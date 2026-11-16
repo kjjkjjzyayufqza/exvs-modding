@@ -34,7 +34,7 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 
 ## Design
 
-- Stock Fumadocs: `neutral` preset and the docs layout. A new style is being picked. Do not restyle before then.
+- Stock Fumadocs: `neutral` preset and the docs layout. Keep it unless the owner asks for a change.
 - Style changes go through Fumadocs presets, layouts, and CSS variables in `app/global.css`.
 - Icons are lucide names, set by `icon:` in frontmatter or `meta.json`. No icons in running text.
 - Interactive content (three.js, model viewers) is a client component in `components/`, loaded only where used.
