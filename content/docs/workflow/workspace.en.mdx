@@ -1,0 +1,38 @@
+---
+title: "EXVS2 Workspace"
+---
+
+The workspace is where you edit extracted files and send them back to the game as packs.
+
+1. Open **EXVS2 Workspace** in the sidebar.
+2. Pick the workspace root in the toolbar field. The left pane lists its files.
+3. Pick an editor in the tabs on the right, such as CHARACTER > Cost. It shows the file it reads.
+4. If that file is not in the workspace yet, click **Init pack**. It unpacks the pack from `dplcache_release`.
+5. Edit, then save. The pack is marked as changed.
+6. Click **Repack changes**, check the list, and click **Repack**.
+
+![EXVS2 Workspace toolbar and editor tabs](/shots/en/workspace.webp)
+
+Repacked packs go to the OB mod directory as `0xHASH.fhm2d`. Tabs marked (outdated) are older editors.
+
+| Group | Editors |
+| --- | --- |
+| PACK | Effect, Motion, Camera |
+| CHARACTER | ID table, Cost, Striker, List, Series, Navi |
+| SOUND | Path, Slot, Voice bank, BGM, HUD, Bank |
+| STAGE | Card icons, Stage icons, Stages |
+| MISSION | Triad |
+| MSC, PARAM | MSC scripts and parameter tables |
+
+## Toolbar
+
+| Control | Action |
+| --- | --- |
+| Refresh workspace | Reread the folder. |
+| Workspace layout | Set the folder of each route, then **Save layout**. |
+| Repack changes | Pack every changed folder. A yellow dot means there is something to pack. |
+| Eraser | Clear the changed state without packing. |
+
+![Workspace layout](/shots/en/workspace-layout.webp)
+
+EXVS common packs are skipped by **Repack changes**. Repack them from the Camera tab or the [Unit Model Editor](../editors/unit-model.mdx).

@@ -1,0 +1,40 @@
+---
+title: "Scene Edit"
+---
+
+Scene Edit はステージを開いて 3D で表示し、オブジェクト、配置、コリジョンを編集する。
+
+## ステージを開く
+
+サイドバーの **Scene Edit** を開き、ツールバーの **File** メニューを開く。
+
+| メニュー | 用途 |
+| --- | --- |
+| Open Stage Folder | 展開済みのステージ。 |
+| Import .fhm2d | ステージのアーカイブをそのまま読む。 |
+| Extract .fhm2d to folder | ステージのアーカイブを展開してから開く。 |
+| Open from map library | マップライブラリに保存したステージ。 |
+
+![File メニューを開いた Scene Edit](/shots/en/scene.webp)
+
+## 編集と保存
+
+1. ビューか左のツリーでオブジェクトを選ぶ。
+2. ギズモで動かす。W で移動、E で回転、R で拡大縮小。
+3. パネルで配置とグラフィックの値を変える。
+4. **Save changes to folder** を押し、次に **Repack to the OB mod folder** を押す。
+
+再パックしたステージは `<HashName>.fhm2d` で書かれる。**Import DAE / FBX** で静的メッシュを足し、**Export selected model** で一つ書き出す。
+
+## キー
+
+| キー | 操作 |
+| --- | --- |
+| F | 選択にフォーカス。 |
+| H | 選択の表示と非表示。 |
+| Ctrl+D | 複製。 |
+| Ctrl+C、Ctrl+V | コピー、貼り付け。 |
+| Ctrl+G | 二つ以上をグループ化。 |
+| Ctrl+Z、Ctrl+Y | 元に戻す、やり直す。 |
+
+左ドラッグで回転、右ドラッグで平行移動、ホイールでズーム。

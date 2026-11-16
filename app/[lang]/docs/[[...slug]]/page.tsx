@@ -6,6 +6,7 @@ import {
   MarkdownCopyButton,
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
+import { Lightbox } from 'fumadocs-ui/components/image-zoom';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -34,13 +35,15 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
         />
       </div>
       <DocsBody>
-        <MDX
-          components={getMDXComponents({
-            // Links to other pages use relative file paths, e.g. `../resources/scope.mdx`.
-            a: createRelativeLink(source, page),
-            SectionCards: () => <SectionCards lang={lang} />,
-          })}
-        />
+        <Lightbox>
+          <MDX
+            components={getMDXComponents({
+              // Links to other pages use relative file paths, e.g. `../start/setup.mdx`.
+              a: createRelativeLink(source, page),
+              SectionCards: () => <SectionCards lang={lang} />,
+            })}
+          />
+        </Lightbox>
       </DocsBody>
     </DocsPage>
   );

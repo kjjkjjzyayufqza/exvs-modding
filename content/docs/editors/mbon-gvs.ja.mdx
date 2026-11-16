@@ -1,0 +1,29 @@
+---
+title: "MBON と GVS"
+---
+
+MBON と GVS は PS4 版。サイドバーにそれぞれ Workspace、Single file、Modding のページがある。
+
+## Workspace
+
+1. **MBON Workspace** か **GVS Workspace** を開く。
+2. mod ファイル用のワークスペースフォルダを選ぶ。ゲームフォルダは不可。
+3. **Data init** を押し、ゲームフォルダを選び、要るテーブルを展開する。
+4. ツリーからパッケージを開く。エントリーを選ぶと、プレビュー、差し替え、削除ができる。
+5. **Repack changes** を押し、次に **Repack N packages** を押す。
+
+![MBON Workspace のツールバー](/shots/en/mbon.webp)
+
+![MBON data init](/shots/en/mbon-init.webp)
+
+パックは mod 出力フォルダに `archives/XX/HASH.bin` で書かれる。その `archives` フォルダをゲームのルートに上書きする。
+
+**Mark clean** は再パックせずに今のファイルを基準にする。**Verify** はメモリ上で再構築し、ゲームのファイルと比べる。
+
+## 単体ファイル
+
+**MBON Single FHM** と **GVS Single FHM2D** は、ゲームのアーカイブ一つをパッケージフォルダに展開するか、パッケージ一つを再パックする。
+
+## サイドバー
+
+Options > Settings > MBON / GVS (PS4) tools で、サイドバーの並べ方を選ぶ: ゲームごと、ゲーム切り替え、一覧、OB のみ。

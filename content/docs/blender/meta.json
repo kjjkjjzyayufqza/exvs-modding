@@ -1,9 +1,0 @@
-{
-  "title": "Blender",
-  "icon": "Box",
-  "defaultOpen": true,
-  "pages": [
-    "import",
-    "export"
-  ]
-}

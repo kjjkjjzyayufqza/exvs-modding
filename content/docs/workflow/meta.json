@@ -1,0 +1,6 @@
+{
+  "title": "Edit game files",
+  "icon": "FolderTree",
+  "defaultOpen": true,
+  "pages": ["init", "workspace", "single-fhm2d"]
+}

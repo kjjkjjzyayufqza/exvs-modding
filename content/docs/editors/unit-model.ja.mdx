@@ -1,0 +1,29 @@
+---
+title: "Unit Model Editor"
+---
+
+Unit Model Editor は機体のモデルパックを開いて 3D でプレビューし、モデル、マテリアル、テクスチャを差し替える。
+
+## モデルを開く
+
+サイドバーの **Unit Model Editor** を開き、**File** メニューを開く。
+
+| メニュー | 用途 |
+| --- | --- |
+| Open model folder | 展開済みの機体モデル。 |
+| Extract .fhm2d to folders | 機体モデルのアーカイブを先に展開する。 |
+| Open / Extract EXVS Common | 共通のカメラ、システム、モデルのパック。dplcache_release から読むだけ。 |
+
+![File メニューを開いた Unit Model Editor](/shots/en/unit-model.webp)
+
+## 編集と再パック
+
+1. フォルダを開くと、左に構造が出て、**Models** にモデルが並ぶ。
+2. モデルを選ぶ。右の **Details** に表示される。
+3. **Replace model** で用意した SSBH フォルダに差し替えるか、FBX や DAE を変換する。
+4. **Validate for repack** を押す。状態は **Ready to repack** か、問題の一覧になる。
+5. **Repack to OB Mod folder** を押す。
+
+**Export loaded models as FBX** でモデルを書き出す。モーション FBX の書き出しは裏で Blender 5.1 を動かす。
+
+ツールバーではグリッド、軸、ワイヤーフレーム、描画統計の切り替えと、カメラのリセットもできる。

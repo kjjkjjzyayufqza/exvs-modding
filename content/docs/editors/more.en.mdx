@@ -1,0 +1,39 @@
+---
+title: "Other tools"
+---
+
+## Resource Registry
+
+Resource Registry names the CRC32 hashes of stage, unit, and prop assets. Pick a workspace folder, and its entries are saved to `resource_registry.json` there.
+
+![Resource Registry](/shots/en/registry.webp)
+
+Workspace entries override the global defaults. **Promote to global** copies one entry to the global list.
+
+## Mission Node Editor
+
+Mission Node Editor edits a mission script as a graph of Opening, Phases, and End.
+
+1. Click **Open mission .c**.
+2. Edit battle rules, units, spawn points, and waves.
+3. Click **Validate**, then **Save .c**. **Pack FHM2D** also builds the pack.
+
+![Mission Node Editor](/shots/en/mission.webp)
+
+It supports the linear OB mission layout. Code it cannot read is reported on open, and the file stays unchanged until you save.
+
+## Misc Tools
+
+![Misc Tools](/shots/en/misc.webp)
+
+| Tool | Use |
+| --- | --- |
+| Image to Nutexb | Convert images to `.nutexb`. |
+| Nutexb View | Browse every `.nutexb` in a folder. |
+| FHM2D Image View | Browse the textures inside one `.fhm2d`. |
+| Numatb Editor | Edit material values in `.numatb` files. |
+| FBX Item Rename | Edit the export names in an FBX. |
+| Template JSON Generator | Build a `data.json` from a project folder. |
+| GVS Map to VS2 | Convert a GVS map for VS2 in three steps. |
+
+File Operations, Calculator, Color Tools, and Dev Tools hold smaller helpers.

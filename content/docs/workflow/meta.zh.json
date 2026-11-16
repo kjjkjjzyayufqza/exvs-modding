@@ -1,0 +1,6 @@
+{
+  "title": "修改遊戲檔",
+  "icon": "FolderTree",
+  "defaultOpen": true,
+  "pages": ["init", "workspace", "single-fhm2d"]
+}

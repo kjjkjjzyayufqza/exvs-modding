@@ -1,0 +1,38 @@
+---
+title: "EXVS2 Workspace"
+---
+
+ワークスペースで展開済みファイルを編集し、パックにしてゲームへ戻す。
+
+1. サイドバーの **EXVS2 Workspace** を開く。
+2. ツールバーの欄でワークスペースのルートを選ぶ。左にファイルが並ぶ。
+3. 右のタブでエディターを選ぶ。例: CHARACTER > Cost。読むファイルが表示される。
+4. そのファイルがまだワークスペースにないときは **Init pack** を押す。`dplcache_release` からパックを展開する。
+5. 編集して保存する。そのパックは変更ありになる。
+6. **Repack changes** を押し、一覧を見て **Repack** を押す。
+
+![EXVS2 Workspace のツールバーとエディタータブ](/shots/en/workspace.webp)
+
+再パックしたファイルは OB mod directory に `0xHASH.fhm2d` で書かれる。(outdated) の付いたタブは古いエディター。
+
+| グループ | エディター |
+| --- | --- |
+| PACK | Effect、Motion、Camera |
+| CHARACTER | ID table、Cost、Striker、List、Series、Navi |
+| SOUND | Path、Slot、Voice bank、BGM、HUD、Bank |
+| STAGE | Card icons、Stage icons、Stages |
+| MISSION | Triad |
+| MSC、PARAM | MSC スクリプトとパラメーターテーブル |
+
+## ツールバー
+
+| 操作 | 内容 |
+| --- | --- |
+| Refresh workspace | フォルダを読み直す。 |
+| Workspace layout | ルートごとのフォルダを決め、**Save layout** を押す。 |
+| Repack changes | 変更のあったフォルダを全部パックする。黄色の点はパック待ちの印。 |
+| 消しゴム | パックせずに変更ありの状態を消す。 |
+
+![Workspace layout](/shots/en/workspace-layout.webp)
+
+**Repack changes** は EXVS common を飛ばす。Camera タブか [Unit Model Editor](../editors/unit-model.mdx) で再パックする。

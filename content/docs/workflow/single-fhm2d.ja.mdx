@@ -1,0 +1,27 @@
+---
+title: "Single FHM2D"
+---
+
+Single FHM2D は `.fhm2d` を一つずつ展開、再パックする。
+
+## 展開
+
+1. サイドバーの **Single FHM2D** を開き、**Unpack** のままにする。
+2. **FHM2D file**: 展開するファイルを選ぶ。
+3. **Output folder** と **Extract name**: 出力先とフォルダ名。
+4. **Asset format**: ファイルの種類を選ぶ。わからなければ Generic。
+5. **Unpack** を押す。
+
+![Single FHM2D の Unpack](/shots/en/single-unpack.webp)
+
+フォルダと `<名前>_structure.json` が並んで書かれる。右の **Archive preview** で展開前にヘッダーを見られる。
+
+## 再パック
+
+1. **Repack** に切り替える。
+2. **Asset folder**: 展開したフォルダを選ぶ。エディターは一つ上のフォルダで structure JSON を探す。
+3. **Repack to parent** を押す。
+
+![Single FHM2D の Repack](/shots/en/single-repack.webp)
+
+新しいファイルはフォルダの隣に書かれる。**Resolved structure** に読んだファイルと出力名が出る。

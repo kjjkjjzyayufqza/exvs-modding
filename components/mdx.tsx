@@ -1,9 +1,12 @@
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
+    // Screenshots open full size on click.
+    img: (props) => <ImageZoom {...(props as React.ComponentProps<typeof ImageZoom>)} />,
     ...components,
   } satisfies MDXComponents;
 }

@@ -1,0 +1,26 @@
+---
+title: "FHM2D Init"
+---
+
+FHM2D Init はゲームの共通テーブルをワークスペースに写す。リスト、コスト、ストライカーを触る前に一度実行する。
+
+1. 上部バーの **FHM2D Init** を押す。
+2. **Source Folder**: ゲームの `dplcache_release` フォルダ。Config と同じパス。
+3. **EXVS2 Workspace Folder**: mod ファイル専用のフォルダ。例: `E:\XB\mod`。
+4. 項目の **Extract** を押す。まとめるときは **Batch** をオンにして選び、**Extract N items** を押す。
+
+![FHM2D Init](/shots/en/fhm2d-init.webp)
+
+各項目はワークスペースのルートフォルダ、例えば `012list` や `041cpm` に入る。
+
+カウンターは 22 項目のうちソースフォルダにある数を示す。ないファイルは **Missing** と出る。
+
+| グループ | 項目 |
+| --- | --- |
+| リスト | Character ID Table、Character List、Series List、Navi List、Stage List、Pilot Name List |
+| 画像 | Stage Image List、Stage Image List 2、Series Image List、Card Icon List |
+| 機体データ | Character Cost、Striker Table、Common Effect、EXVS Common Camera |
+| サウンド | BGM List、BGM Table、BGM AC27 Update 02 Bank、Raw Path ID、Pilot Voice Table |
+| ミッション | Triad Battle List、Scene ID Table、Mission Briefings |
+
+**Again** でもう一度展開する。次: [EXVS2 Workspace](./workspace.mdx)。

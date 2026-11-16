@@ -4,8 +4,7 @@ The contract for this repo. `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructi
 
 ## Project
 
-Fumadocs site with EXVS2 mod notes. Locales: `en`, `zh` (Traditional Chinese), `ja`.
-Covers MBON, GVS, EXVS2, EXVS2XB, EXVS2OB. Not the live release. This repo is not the editor.
+How to use EXVS Mod Project, the editor. Version 1 documents the editor only. Locales: `en`, `zh` (Traditional Chinese), `ja`. Covers MBON, GVS, EXVS2, EXVS2XB, EXVS2OB. Not the live release.
 
 ## Stack
 
@@ -17,7 +16,8 @@ Covers MBON, GVS, EXVS2, EXVS2XB, EXVS2OB. Not the live release. This repo is no
 
 - `content/docs/`: pages and `meta*.json` sidebar files.
 - `app/[lang]/`: home and docs routes. `app/(root)/` sends `/` to a language.
-- `lib/`: i18n, content source, UI strings. `components/`: MDX and site components. `public/`: logo, favicon.
+- `lib/`: i18n, content source, UI strings. `components/`: MDX and site components.
+- `public/`: logo, favicon. `public/shots/en/` and `public/shots/zh/`: editor screenshots as WebP. `ja` uses `en`.
 
 ## Writing
 
@@ -45,8 +45,8 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 - One page, three files: `<path>.en.mdx`, `<path>.zh.mdx`, `<path>.ja.mdx`. Change all three together.
 - The page title is `title:` in frontmatter. No H1 in the body.
 - Sidebar order and folder titles live in `meta.json`, `meta.zh.json`, `meta.ja.json`.
-- Link pages by relative file path, e.g. `../resources/scope.mdx`. Links resolve per locale.
-- The IB limit is written once, on `resources/scope`.
+- Link pages by relative file path, e.g. `../scope.mdx`. Links resolve per locale. The IB limit is written once, on `scope`.
+- Screenshots come from the real editor in that UI language. Name buttons as the UI shows them.
 
 ## Skills
 
@@ -71,7 +71,7 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 
 - Never document a version still in operation, or the latest release. Infinite Boost is out.
 - Never commit game executables, dumps, publisher assets, `.env` files, or secrets.
-- Never invent byte layouts. Format names live on `resources/formats`.
+- Never invent byte layouts or copy the editor's internals into pages.
 
 ## Gotchas
 

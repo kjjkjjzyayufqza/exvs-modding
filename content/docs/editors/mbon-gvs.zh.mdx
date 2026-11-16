@@ -1,0 +1,29 @@
+---
+title: "MBON 與 GVS"
+---
+
+MBON 與 GVS 是 PS4 版。兩者在側欄各有自己的頁面：Workspace、Single file 與 Modding。
+
+## Workspace
+
+1. 開 **MBON Workspace** 或 **GVS Workspace**。
+2. 選一個放 mod 檔的工作區資料夾，不能是遊戲資料夾。
+3. 點 **数据初始化**，選遊戲資料夾，提取需要的表格。
+4. 從樹狀圖開一個包。選條目可以預覽、替換或移除。
+5. 點 **重打包改动**，再點 **重新打包 N 个工作包**。
+
+![MBON Workspace 工具列](/shots/zh/mbon.webp)
+
+![MBON 數據初始化](/shots/zh/mbon-init.webp)
+
+包會以 `archives/XX/HASH.bin` 寫入 mod 輸出資料夾。把這個 `archives` 資料夾覆蓋到遊戲根目錄。
+
+**标记为无改动** 會接受目前的檔案而不打包。**校验** 會在記憶體裡重建包，並和遊戲檔比對。
+
+## 單一檔案
+
+**MBON Single FHM** 與 **GVS Single FHM2D** 把一個遊戲檔解成包資料夾，或打包一個包。
+
+## 側欄
+
+选项 > 设置 > MBON / GVS（PS4）工具 可以設定側欄怎麼列出遊戲：分組、遊戲切換、單一列表，或只顯示 OB。

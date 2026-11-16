@@ -1,0 +1,39 @@
+---
+title: "その他のツール"
+---
+
+## Resource Registry
+
+Resource Registry はステージ、機体、小物アセットの CRC32 ハッシュに名前を付ける。ワークスペースのフォルダを選ぶと、そこの `resource_registry.json` に保存される。
+
+![Resource Registry](/shots/en/registry.webp)
+
+ワークスペースの項目はグローバルの既定より優先される。**Promote to global** で一つをグローバルに写す。
+
+## Mission Node Editor
+
+Mission Node Editor はミッションスクリプトを Opening、Phases、End のグラフとして編集する。
+
+1. **Open mission .c** を押す。
+2. 戦闘ルール、機体、出現位置、ウェーブを編集する。
+3. **Validate** を押し、次に **Save .c** を押す。**Pack FHM2D** はパックも作る。
+
+![Mission Node Editor](/shots/en/mission.webp)
+
+対応するのは OB の直線的なミッション構造。読めないコードは開いたときに知らせ、保存するまで元のファイルは変わらない。
+
+## Misc Tools
+
+![Misc Tools](/shots/en/misc.webp)
+
+| ツール | 用途 |
+| --- | --- |
+| Image to Nutexb | 画像を `.nutexb` に変換する。 |
+| Nutexb View | フォルダ内の `.nutexb` を全部見る。 |
+| FHM2D Image View | 一つの `.fhm2d` の中のテクスチャを見る。 |
+| Numatb Editor | `.numatb` のマテリアル値を編集する。 |
+| FBX Item Rename | FBX の書き出し名を編集する。 |
+| Template JSON Generator | プロジェクトフォルダから `data.json` を作る。 |
+| GVS Map to VS2 | GVS のマップを三段階で VS2 用に変換する。 |
+
+File Operations、Calculator、Color Tools、Dev Tools は小さな補助ツール。

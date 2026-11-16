@@ -1,10 +1,10 @@
 {
   "pages": [
     "index",
-    "install",
-    "tutorials",
-    "resources",
-    "blender",
+    "start",
+    "workflow",
+    "editors",
+    "scope",
     "contributing"
   ]
 }

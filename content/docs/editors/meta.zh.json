@@ -1,0 +1,6 @@
+{
+  "title": "編輯器",
+  "icon": "Box",
+  "defaultOpen": true,
+  "pages": ["scene", "unit-model", "more", "mbon-gvs"]
+}

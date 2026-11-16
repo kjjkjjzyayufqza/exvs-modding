@@ -1,6 +1,6 @@
 # EXVS Modding
 
-EXVS2 mod notes. Pages are in English, Traditional Chinese, and Japanese.
+How to use EXVS Mod Project, the EXVS2 editor. Pages are in English, Traditional Chinese, and Japanese.
 Covers MBON, GVS, EXVS2, EXVS2XB, EXVS2OB.
 
 ## Preview

@@ -1,0 +1,38 @@
+---
+title: "EXVS2 Workspace"
+---
+
+工作區用來編輯解出的檔案，再打包回遊戲。
+
+1. 在側欄開 **EXVS2 Workspace**。
+2. 在工具列的欄位選工作區根資料夾，左側會列出裡面的檔案。
+3. 在右側分頁選一個編輯器，例如 CHARACTER > Cost。它會顯示要讀的檔案。
+4. 檔案還不在工作區時，點 **初始化 pack**，它會從 `dplcache_release` 解出這個包。
+5. 編輯後儲存，這個包會標成已更改。
+6. 點 **重新打包更改**，確認列表後點 **重新打包**。
+
+![EXVS2 Workspace 工具列與編輯器分頁](/shots/zh/workspace.webp)
+
+重新打包的檔案會以 `0xHASH.fhm2d` 寫入 OB mod 目錄。標著 (outdated) 的分頁是舊版編輯器。
+
+| 分組 | 編輯器 |
+| --- | --- |
+| PACK | Effect、Motion、Camera |
+| CHARACTER | ID table、Cost、Striker、List、Series、Navi |
+| SOUND | Path、Slot、Voice bank、BGM、HUD、Bank |
+| STAGE | Card icons、Stage icons、Stages |
+| MISSION | Triad |
+| MSC、PARAM | MSC 腳本與參數表 |
+
+## 工具列
+
+| 控制項 | 作用 |
+| --- | --- |
+| 刷新工作区 | 重新讀取資料夾。 |
+| 工作区布局 | 設定每個路由的資料夾，然後點 **保存布局**。 |
+| 重新打包更改 | 打包所有已更改的資料夾。黃點表示有東西要打包。 |
+| 橡皮擦 | 清除已更改狀態，不打包。 |
+
+![工作區布局](/shots/zh/workspace-layout.webp)
+
+**重新打包更改** 會跳過 EXVS common 包，要在 Camera 分頁或 [Unit Model Editor](../editors/unit-model.mdx) 重新打包。

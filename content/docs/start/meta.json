@@ -1,0 +1,6 @@
+{
+  "title": "Get started",
+  "icon": "Rocket",
+  "defaultOpen": true,
+  "pages": ["install", "setup"]
+}

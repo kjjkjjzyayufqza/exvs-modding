@@ -1,0 +1,39 @@
+---
+title: "其他工具"
+---
+
+## Resource Registry
+
+Resource Registry 為場景、機體與道具資源的 CRC32 雜湊命名。選一個工作區資料夾，條目會存進那裡的 `resource_registry.json`。
+
+![Resource Registry](/shots/zh/registry.webp)
+
+工作區條目優先於全域預設。**提升为全局** 會把一個條目複製到全域列表。
+
+## Mission Node Editor
+
+Mission Node Editor 把任務腳本當成 Opening、Phases、End 的節點圖來編輯。
+
+1. 點 **打开任务 .c**。
+2. 編輯戰鬥規則、機體、出生點與波次。
+3. 點 **检查**，再點 **保存 .c**。**打包到 FHM2D** 會一併打包。
+
+![Mission Node Editor](/shots/zh/mission.webp)
+
+它支援 OB 的線性任務結構。讀不懂的程式碼會在開啟時列出，存檔前原檔不會改動。
+
+## Misc Tools
+
+![Misc Tools](/shots/zh/misc.webp)
+
+| 工具 | 用途 |
+| --- | --- |
+| Image to Nutexb | 把圖片轉成 `.nutexb`。 |
+| Nutexb View | 瀏覽資料夾裡所有 `.nutexb`。 |
+| FHM2D Image View | 瀏覽一個 `.fhm2d` 裡的貼圖。 |
+| Numatb Editor | 編輯 `.numatb` 的材質數值。 |
+| FBX Item Rename | 編輯 FBX 的匯出名稱。 |
+| Template JSON Generator | 從專案資料夾產生 `data.json`。 |
+| GVS Map to VS2 | 分三步把 GVS 地圖轉給 VS2 用。 |
+
+File Operations、Calculator、Color Tools、Dev Tools 是較小的輔助工具。

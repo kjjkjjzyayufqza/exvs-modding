@@ -1,9 +1,0 @@
-{
-  "title": "Resources",
-  "icon": "Library",
-  "defaultOpen": true,
-  "pages": [
-    "formats",
-    "scope"
-  ]
-}

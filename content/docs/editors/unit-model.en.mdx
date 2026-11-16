@@ -1,0 +1,29 @@
+---
+title: "Unit Model Editor"
+---
+
+The Unit Model Editor opens a unit's model package, previews it in 3D, and replaces models, materials, and textures.
+
+## Open a model
+
+Open **Unit Model Editor** in the sidebar, then the **File** menu.
+
+| Menu item | Use |
+| --- | --- |
+| Open model folder | A unit model you already extracted. |
+| Extract .fhm2d to folders | Unpack a unit model archive first. |
+| Open / Extract EXVS Common | The shared camera, system, and model pack. Reads only from dplcache_release. |
+
+![Unit Model Editor with the File menu open](/shots/en/unit-model.webp)
+
+## Edit and repack
+
+1. After a folder opens, the left pane shows its structure and **Models** lists its models.
+2. Select a model. **Details** on the right shows it.
+3. Use **Replace model** with a prepared SSBH folder, or convert an FBX or DAE.
+4. Click **Validate for repack**. The status reads **Ready to repack** or lists the issues.
+5. Click **Repack to OB Mod folder**.
+
+**Export loaded models as FBX** writes the models out. Motion FBX export runs Blender 5.1 in the background.
+
+The toolbar also toggles grid, axes, wireframe, and render stats, and resets the camera.

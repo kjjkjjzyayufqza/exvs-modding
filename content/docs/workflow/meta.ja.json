@@ -1,0 +1,6 @@
+{
+  "title": "ゲームファイルを編集",
+  "icon": "FolderTree",
+  "defaultOpen": true,
+  "pages": ["init", "workspace", "single-fhm2d"]
+}
