@@ -1,0 +1,23 @@
+---
+description: Page rules for the EXVS Modding site.
+globs: content/**/*.mdx,content/**/meta*.json
+alwaysApply: false
+---
+
+# Pages
+
+Project contract: `AGENTS.md`.
+
+- English in `*.en.mdx`. Traditional Chinese in `*.zh.mdx`. Japanese in `*.ja.mdx`.
+- A content change updates all three files together.
+- The title is `title:` in frontmatter. No H1 in the body.
+- A page moves in order: where the reader is, the next action, the result.
+- A paragraph is at most 2 sentences. A page is at most 60 body lines.
+- No intro, no summary, no slogans, no roadmap, no hype verbs, no em dash or en dash.
+- A thin page states the missing fact in one line.
+- No icons or images in running text. Icons go in `icon:` frontmatter or `meta.json`.
+- Link pages by relative file path: `../resources/scope.mdx`.
+- Sidebar titles and order live in `meta.json`, `meta.zh.json`, `meta.ja.json`.
+- Do not add tutorials for a version still in operation, or for the latest release. The covered list is on `resources/scope`.
+- Do not invent byte layouts. Names live on `resources/formats`.
+- Do not embed dumps, executables, or publisher assets.

@@ -1,0 +1,10 @@
+{
+  "title": "教學",
+  "icon": "GraduationCap",
+  "defaultOpen": true,
+  "pages": [
+    "files",
+    "models",
+    "textures"
+  ]
+}

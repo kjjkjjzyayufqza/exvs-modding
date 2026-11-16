@@ -1,0 +1,17 @@
+# deps
+/node_modules
+
+# generated
+.source
+/.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# agent skills, restored by `pnpm skills`
+.agents/skills/
+.claude/skills/
+
+# misc
+.DS_Store
+.env*.local

@@ -1,0 +1,10 @@
+{
+  "title": "Tutorials",
+  "icon": "GraduationCap",
+  "defaultOpen": true,
+  "pages": [
+    "files",
+    "models",
+    "textures"
+  ]
+}

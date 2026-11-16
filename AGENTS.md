@@ -1,0 +1,80 @@
+# AGENTS.md
+
+The contract for this repo. `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, and `.cursor/rules/*.mdc` point here.
+
+## Project
+
+Fumadocs site with EXVS2 mod notes. Locales: `en`, `zh` (Traditional Chinese), `ja`.
+Covers MBON, GVS, EXVS2, EXVS2XB, EXVS2OB. Not the live release. This repo is not the editor.
+
+## Stack
+
+- Next.js 16 with static export to `out/`, Fumadocs UI 16, Fumadocs MDX 15, Tailwind CSS 4, pnpm.
+- Fumadocs changes fast. Check https://fumadocs.dev/llms.txt before relying on memory.
+- `pnpm dev` (port 2010), `pnpm build`, `pnpm serve` (`out/` on 2010), `pnpm types:check`, `pnpm skills`.
+
+## Layout
+
+- `content/docs/`: pages and `meta*.json` sidebar files.
+- `app/[lang]/`: home and docs routes. `app/(root)/` sends `/` to a language.
+- `lib/`: i18n, content source, UI strings. `components/`: MDX and site components. `public/`: logo, favicon.
+
+## Writing
+
+These rules apply to everything in the repo. Agent replies keep the same limits, in the user's language.
+
+- English only. The exceptions are `*.zh.mdx`, `*.ja.mdx`, `meta.zh.json`, `meta.ja.json`, and locale tables in `lib/`.
+- Say it once. No intro, no summary, no restating the title, no filler, no roadmap.
+- One fact per sentence. A paragraph is at most 2 sentences.
+- A page is at most 60 body lines. Split it when it grows past that.
+- A rule file is at most 80 lines. A code comment is one line. A commit body is at most 5 lines.
+- Add nothing the task did not ask for: no extra sections, labels, badges, taglines, or placeholder text.
+- A thin page states the missing fact in one line.
+- No slogans, no "welcome", no hype verbs. No em dash, no en dash.
+
+## Design
+
+- Stock Fumadocs: `neutral` preset and the docs layout. A new style is being picked. Do not restyle before then.
+- Style changes go through Fumadocs presets, layouts, and CSS variables in `app/global.css`.
+- Icons are lucide names, set by `icon:` in frontmatter or `meta.json`. No icons in running text.
+- Interactive content (three.js, model viewers) is a client component in `components/`, loaded only where used.
+- Body text contrast is at least 4.5:1. Focus is always visible.
+
+## Conventions
+
+- One page, three files: `<path>.en.mdx`, `<path>.zh.mdx`, `<path>.ja.mdx`. Change all three together.
+- The page title is `title:` in frontmatter. No H1 in the body.
+- Sidebar order and folder titles live in `meta.json`, `meta.zh.json`, `meta.ja.json`.
+- Link pages by relative file path, e.g. `../resources/scope.mdx`. Links resolve per locale.
+- The IB limit is written once, on `resources/scope`.
+
+## Skills
+
+`skills-lock.json` pins six skills. `pnpm skills` restores them into `.agents/skills/` and `.claude/skills/`, both ignored by git.
+
+- `modern-web-guidance`: check before writing HTML, CSS, or client JS. The other five guide design and review.
+- Skills advise. This file wins on conflict. Do not run a binary a skill downloads without asking.
+
+## Boundaries
+
+### Always
+
+- Keep the three locales saying the same thing.
+- Run `pnpm build`, then check `/en`, `/zh`, `/ja`, and one docs page at 390, 820, and 1440 px, light and dark.
+
+### Ask first
+
+- Adding or removing a dependency or a font.
+- Changing the route structure, locale codes, or the port.
+
+### Never
+
+- Never document a version still in operation, or the latest release. Infinite Boost is out.
+- Never commit game executables, dumps, publisher assets, `.env` files, or secrets.
+- Never invent byte layouts. Format names live on `resources/formats`.
+
+## Gotchas
+
+- Static export has no middleware. `/` picks a language in the browser.
+- pnpm rejects packages published in the last day. Pin the previous version. Do not relax the policy.
+- New install scripts need an entry in `pnpm-workspace.yaml` under `allowBuilds`.

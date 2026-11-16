@@ -1,0 +1,10 @@
+{
+  "title": "導入と作成",
+  "icon": "Download",
+  "defaultOpen": true,
+  "pages": [
+    "installing",
+    "creating",
+    "tools"
+  ]
+}

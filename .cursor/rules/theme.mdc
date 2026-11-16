@@ -1,0 +1,17 @@
+---
+description: Theme rules for the EXVS Modding site.
+globs: app/**,components/**,lib/**,next.config.mjs
+alwaysApply: false
+---
+
+# Theme
+
+Project contract: `AGENTS.md`.
+
+- Stock Fumadocs: `neutral` preset and the docs layout, until a new style is picked.
+- Style changes go through Fumadocs presets, layouts, and CSS variables in `app/global.css`.
+- Interactive content (three.js, model viewers) is a client component, loaded only on pages that use it.
+- UI strings come from `@fumadocs/language` packs. Site strings live in `lib/layout.shared.tsx`.
+- Comments are English, one line each.
+- Check 390, 820, and 1440 px, light and dark, in `en`, `zh`, and `ja`.
+- The IB limit is written once, on `resources/scope`.

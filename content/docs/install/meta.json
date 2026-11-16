@@ -1,0 +1,10 @@
+{
+  "title": "Install and create",
+  "icon": "Download",
+  "defaultOpen": true,
+  "pages": [
+    "installing",
+    "creating",
+    "tools"
+  ]
+}

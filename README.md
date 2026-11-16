@@ -1,0 +1,19 @@
+# EXVS Modding
+
+EXVS2 mod notes. Pages are in English, Traditional Chinese, and Japanese.
+Covers MBON, GVS, EXVS2, EXVS2XB, EXVS2OB.
+
+## Preview
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Open http://127.0.0.1:2010. 2010 is the arcade release year of the first Extreme Vs.
+
+`pnpm build` writes a static site to `out/`. `pnpm serve` serves it on the same port.
+
+The editor zip is a separate download. It does not belong in this folder.
+
+Built with [Fumadocs](https://fumadocs.dev).

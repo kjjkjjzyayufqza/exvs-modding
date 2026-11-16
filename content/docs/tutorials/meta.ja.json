@@ -1,0 +1,10 @@
+{
+  "title": "チュートリアル",
+  "icon": "GraduationCap",
+  "defaultOpen": true,
+  "pages": [
+    "files",
+    "models",
+    "textures"
+  ]
+}
