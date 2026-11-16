@@ -16,7 +16,7 @@ How to use EXVS Mod Project, the editor. Version 1 documents the editor only. Lo
 
 - `content/docs/`: pages and `meta*.json` sidebar files.
 - `app/[lang]/`: home and docs routes. `app/(root)/` sends `/` to a language.
-- `lib/`: i18n, content source, UI strings. `components/`: MDX and site components.
+- `lib/`: i18n, content source, UI strings. `components/`: MDX and site components. `scripts/editor/`: build and screenshot the editor.
 - `public/`: logo, favicon. `public/shots/en/` and `public/shots/zh/`: editor screenshots as WebP. `ja` uses `en`.
 
 ## Writing
@@ -46,7 +46,7 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 - The page title is `title:` in frontmatter. No H1 in the body.
 - Sidebar order and folder titles live in `meta.json`, `meta.zh.json`, `meta.ja.json`.
 - Link pages by relative file path, e.g. `../scope.mdx`. Links resolve per locale. The IB limit is written once, on `scope`.
-- Screenshots come from the real editor in that UI language. Name buttons as the UI shows them.
+- Screenshots come from the real editor in that UI language, via `scripts/editor/README.md`. Name buttons as the UI shows them.
 
 ## Skills
 
