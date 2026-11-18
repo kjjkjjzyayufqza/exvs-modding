@@ -16,13 +16,24 @@ Unit Model Editor 開啟機體模型包，以 3D 預覽，並替換模型、材�
 
 ![開啟文件選單的 Unit Model Editor](/shots/zh/unit-model.webp)
 
+解包模型檔：
+
+1. 點 **文件** > **将 .fhm2d 提取到文件夹**。
+2. **源 .fhm2d**：選模型檔。**Name** 與 **HashName** 會自動填入。
+3. **输出目录**：預設是 Config 的 Extract Output Path。
+4. 點 **解包**。會寫出資料夾與 `<Name>_structure.json`，並開啟模型。
+
+![将 .fhm2d 解包到文件夹](/shots/zh/unit-extract.webp)
+
 ## 編輯與重新打包
 
 1. 開啟資料夾後，左側顯示它的結構，**模型** 列出裡面的模型。
-2. 選一個模型，右側的 **详情** 會顯示它。
+2. 選一個模型，右側的 **详情** 會顯示它。**预览渲染风格** 可切換 标准、动漫、EXVS2 延迟渲染。
 3. 用 **替换模型** 換成準備好的 SSBH 資料夾，或轉換 FBX、DAE。
 4. 點 **验证是否可重新打包**。狀態會顯示 **已准备好重新打包** 或列出問題。
 5. 點 **重新打包到 OB Mod 文件夹**。
+
+![可以重新打包的機體模型](/shots/zh/unit-model-render.webp)
 
 **将已加载模型导出为 FBX** 匯出模型。匯出動作 FBX 時，會在背景執行 Blender 5.1。
 

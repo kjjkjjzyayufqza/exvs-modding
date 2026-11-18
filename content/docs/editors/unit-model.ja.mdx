@@ -16,13 +16,24 @@ Unit Model Editor は機体のモデルパックを開いて 3D でプレビュ�
 
 ![File メニューを開いた Unit Model Editor](/shots/en/unit-model.webp)
 
+アーカイブを展開するには:
+
+1. **File** > **Extract .fhm2d to folders** を押す。
+2. **Source .fhm2d**: アーカイブを選ぶ。**Name** と **HashName** は自動で入る。
+3. **Output directory**: 既定は Config の Extract Output Path。
+4. **Extract** を押す。フォルダと `<Name>_structure.json` が書かれ、モデルが開く。
+
+![Extract .fhm2d to folders](/shots/en/unit-extract.webp)
+
 ## 編集と再パック
 
 1. フォルダを開くと、左に構造が出て、**Models** にモデルが並ぶ。
-2. モデルを選ぶ。右の **Details** に表示される。
+2. モデルを選ぶ。右の **Details** に表示される。**Preview render style** で Standard、Anime、EXVS2 deferred を切り替える。
 3. **Replace model** で用意した SSBH フォルダに差し替えるか、FBX や DAE を変換する。
 4. **Validate for repack** を押す。状態は **Ready to repack** か、問題の一覧になる。
 5. **Repack to OB Mod folder** を押す。
+
+![再パックできる機体モデル](/shots/en/unit-model-render.webp)
 
 **Export loaded models as FBX** でモデルを書き出す。モーション FBX の書き出しは裏で Blender 5.1 を動かす。
 

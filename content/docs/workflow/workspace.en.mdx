@@ -6,14 +6,16 @@ The workspace is where you edit extracted files and send them back to the game a
 
 1. Open **EXVS2 Workspace** in the sidebar.
 2. Pick the workspace root in the toolbar field. The left pane lists its files.
-3. Pick an editor in the tabs on the right, such as CHARACTER > Cost. It shows the file it reads.
+3. Pick an editor in the tabs on the right, such as CHARACTER > ID table. It shows the file it reads.
 4. If that file is not in the workspace yet, click **Init pack**. It unpacks the pack from `dplcache_release`.
 5. Edit, then save. The pack is marked as changed.
-6. Click **Repack changes**, check the list, and click **Repack**.
+6. Click **Repack changes**. The dialog lists each changed pack. Leave the ones to write checked and click **Repack**.
 
-![EXVS2 Workspace toolbar and editor tabs](/shots/en/workspace.webp)
+![EXVS2 Workspace with the Character ID table open](/shots/en/workspace.webp)
 
-Repacked packs go to the OB mod directory as `0xHASH.fhm2d`. Tabs marked (outdated) are older editors.
+![Repack changes](/shots/en/repack.webp)
+
+Repacked packs go to the OB mod directory as `0xHASH.fhm2d`. With the top box checked, the `.vgsht2` of the same name there is removed. Tabs marked (outdated) are older editors.
 
 | Group | Editors |
 | --- | --- |
