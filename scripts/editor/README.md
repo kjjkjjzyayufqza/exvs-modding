@@ -23,7 +23,10 @@ Put the `.fhm2d` files a shot needs in `/EXVS2OB/dplcache_release` (set `DEMO_RO
 | `0x036B9E67.fhm2d` | workspace, repack (Character ID Table) |
 | `0x49235031.fhm2d` | single-unpack, single-repack |
 | `0x0DCED34E.fhm2d` | unit-extract, unit-model-render |
-| `0x179EC42D.fhm2d` | scene-import, scene-render |
+| `0x179EC42D.fhm2d` | scene-import, scene-render, stage-move, stage-save, stage-repack |
+| `0x1444BF61.fhm2d`, `0x45BF8579.fhm2d`, `0x308FB7AF.fhm2d`, `0x0B909FF1.fhm2d` | id-extract-all, param-edit, param-repack, msc, effect |
+| `0x1587139A.fhm2d` | effect (Common Effect, through FHM2D Init) |
+| `0x49235031.fhm2d`, `0x3CC8B10B.fhm2d`, `0x0CEE3991.fhm2d` | card-icons, stage-icons |
 
 fhm2d-init counts every table pack it knows in that folder.
 
@@ -32,9 +35,18 @@ fhm2d-init counts every table pack it knows in that folder.
 1. `./seed.sh en` (or `zh`) writes demo paths. `./seed.sh en blank` gives a first launch.
 2. `./run.sh` starts the editor on display `:99`.
 3. `node bridge.mjs "location.hash = '#/Config'"` opens a page. `./click.sh "File"` clicks a visible label or placeholder.
-4. `./pick.sh /EXVS2OB/dplcache_release/0x179EC42D.fhm2d` answers the next file or folder picker. Run it, then click the field.
-5. `./type.sh "<placeholder>" "<text>"` fills an input.
+4. `./pick.sh <path> [<path>...]` answers the next file, folder, or save dialogs in order. Run it, then click the field.
+5. `./type.sh "<placeholder>" "<text>"` fills an input. `./field.sh ammoCount 12` sets a labelled Param or ID table field.
 6. `./shot.sh en config` writes `public/shots/en/config.webp`. A third argument crops, e.g. `2880x1040+0+0`.
+
+| Helper | Use |
+| --- | --- |
+| `tab.sh "<label>"` | Switch a tab. Tabs ignore synthetic clicks. |
+| `expand.sh "<name>"` | Open a folder in a file tree by its chevron. |
+| `check.sh "<text>"` | Toggle the checkbox in the row that contains the text. |
+| `row-btn.sh "<text>" "<title or icon>"` | Click a button inside the row that contains the text, such as `Replace`. |
+| `only-models.sh <part>...` | In the Unit Model Editor, show only models whose path contains a part. |
+| `toasts.sh [clear]` | Print the toasts seen since the first call. |
 
 The screen is 1440x900 at 2x, so crop values are twice the CSS pixels. `pkill -f target/debug/app` stops the editor.
 
@@ -52,9 +64,16 @@ The screen is 1440x900 at 2x, so crop values are twice the CSS pixels. `pkill -f
 | scene | `#/SceneEdit` | click File | |
 | scene-import | `#/SceneEdit` | File, Import .fhm2d | |
 | scene-render | `#/SceneEdit` | Load into Scene, wait for textures, zoom out | |
+| stage-move, stage-save, stage-repack | `#/SceneEdit` | Open the extracted stage folder, set object #14 Trans Y to 40, Save as Folder, Repack | |
 | unit-model | `#/UnitModelEdit` | click File | |
 | unit-extract | `#/UnitModelEdit` | File, Extract .fhm2d to folders | |
-| unit-model-render | `#/UnitModelEdit` | Extract, then Reset view | |
+| unit-model-render | `#/UnitModelEdit` | Extract, `only-models.sh _body_normal _wep_shield00 _wep_brifle00`, Reset view | |
+| recolor-replace, recolor-render | `#/UnitModelEdit` | Textures, Replace on `pbr1_basecolor` with a hue-shifted PNG | |
+| id-extract-all | `#/` | ID table, search 20008001, Extract All to Workspace | |
+| param-edit, param-repack | `#/` | Param, pick `armsparam.bin`, set ammoCount and initialAmmoCount to 12, Save, Repack changes | |
+| msc | `#/` | MSC, Pick folder, Decompile All | |
+| effect | `#/` | Effect, Browse, Load | |
+| card-icons, stage-icons | `#/` | Init pack, Refresh Nutexb | |
 | registry | `#/ResourceRegistry` | | `2880x1040+0+0` |
 | misc | `#/MiscTools` | | |
 | mission | `#/MissionNodeEditor` | | `1240x580+1080+640` |
