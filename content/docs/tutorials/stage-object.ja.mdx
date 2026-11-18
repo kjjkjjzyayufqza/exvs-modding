@@ -1,0 +1,35 @@
+---
+title: "ステージの建物を動かす"
+description: "ステージ 205 の建物を一つ持ち上げ、ステージを再パックする。"
+---
+
+この mod は [Scene Edit](../editors/scene.mdx) でオブジェクトの配置を変える。ステージは `0x179EC42D.fhm2d`。
+
+## ステージを展開する
+
+**Import .fhm2d** はステージを見るだけである。編集を保存するには、フォルダに展開する。
+
+1. **Scene Edit** を開き、**File** > **Extract .fhm2d to folder** を押す。
+2. ステージのアーカイブ、出力先フォルダの順に選び、フォルダ名を入力する。
+3. **File** > **Open Stage Folder** を押し、できたフォルダを選ぶ。**Loading textures** が終わるまで待つ。
+
+## 建物を動かす
+
+1. **Outliner** で `205stage205_object_build_b_before`（#14）を選ぶ。F でフォーカスする。
+2. **Details** > **Inspect** で **Trans** の Y を `40` にする。建物が土台から浮く。
+
+![40 持ち上げた建物](/shots/en/stage-move.webp)
+
+ビューの移動ギズモでも、マウスで同じことができる。
+
+## 保存して再パックする
+
+1. ツールバーの **Save as Folder** を押す。ダイアログに書き込むファイル、ここでは `placement.csv` が出る。**Save to Folder** を押す。
+
+![Save changes to folder](/shots/en/stage-save.webp)
+
+2. **Repack to the OB mod folder** を押し、**Repack and overwrite** を押す。
+
+![Repack into the OB mod folder](/shots/en/stage-repack.webp)
+
+ステージは `0x179EC42D.fhm2d` として OB mod フォルダに書かれる。そのファイルを Import すると、新しい位置を確かめられる。

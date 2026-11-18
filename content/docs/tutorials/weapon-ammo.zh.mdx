@@ -1,0 +1,37 @@
+---
+title: "增加武器彈數"
+description: "把完美強襲高達的光束步槍從 8 發改成 12 發。"
+---
+
+這個 mod 用到 Character ID Table、Param 編輯器與 **重新打包更改**。請先用 [FHM2D Init](../workflow/init.mdx) 解出 Character ID Table。
+
+## 解出機體
+
+1. 開 **EXVS2 Workspace**，切到 CHARACTER > **ID table** 分頁。
+2. 在搜尋框輸入 `20008001`，選 **ID: 20008001**。
+3. 點 **全部提取到工作区**，再點 **提取到工作区**。
+
+![為 Character ID 20008001 全部提取到工作區](/shots/zh/id-extract-all.webp)
+
+**OB** 標記為綠色的資源會解到各自的路由資料夾：`006effect`、`040msc`、`041cpm`、`090sound`。
+
+## 修改彈數
+
+1. 開 PARAM > **Param** 分頁，**Table type** 保持 Arms param。
+2. 點 **File** 欄位，選 `041cpm/Param_1444BF61/armsparam.bin`，條目隨即載入。
+3. 選 `GUN_020GNSEED_008PSTRIK_001_BEAMRIFLE`。
+4. 把 **ammoCount** 與 **initialAmmoCount** 改成 `12`。改過的欄位與條目會標上 **EDITED**。
+5. 點 **Save**。
+
+![修改光束步槍後的 Param 編輯器](/shots/zh/param-edit.webp)
+
+欄位上方的搜尋框可以按名稱篩選，例如 `ammo`。Param 編輯器的介面保持英文。
+
+## 重新打包
+
+1. 點 **重新打包更改**。
+2. 只勾選 `041cpm/Param_1444BF61`，點 **重新打包**。
+
+![只勾選 Param 包的重新打包更改](/shots/zh/param-repack.webp)
+
+`0x1444BF61.fhm2d` 會寫入 OB mod 目錄。全部提取會把解出的每個包都標成已更改，沒有編輯的包請取消勾選。

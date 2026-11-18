@@ -1,0 +1,65 @@
+---
+title: "Workspace editors"
+description: "The editor tabs of EXVS2 Workspace that the tutorials use."
+---
+
+Each tab of [EXVS2 Workspace](../workflow/workspace.mdx) reads files under the workspace root. Edits mark their pack as changed for **Repack changes**.
+
+## ID table
+
+CHARACTER > **ID table** lists every character ID with its six asset hashes: Model, Effect, Sound, Param, MSC, and Motion. The badges next to a hash show where the pack exists: **OB** in `dplcache_release`, **MOD** in the OB mod folder, **WS** in the workspace.
+
+- **Extract All to Workspace** unpacks every asset of the selected row that exists in `dplcache_release`.
+- **Copy fields** and **Paste fields** copy all six hashes between rows.
+- **Save File** writes `character_id_table.bin`.
+
+## Param
+
+PARAM > **Param** edits the tables in a unit's `041cpm` pack.
+
+1. Choose **Table type**, such as Arms param or Bullet param.
+2. Click **File** and pick the matching `.bin`, such as `armsparam.bin`.
+3. Select an entry. Each field shows its type, offset, and value in decimal and hex.
+4. Edit, then **Save**.
+
+![Param editor](/shots/en/param-edit.webp)
+
+**Clone**, **Add**, and **Delete** change entries. **Export JSON** and **Import** move entries as JSON. Tabs marked (outdated) are older editors for single tables.
+
+## MSC
+
+**MSC** turns a unit's script pack into C and back. **Unit MSC**, **Mission MSC**, and **Traditional MSC** handle the three kinds of script.
+
+1. Click **Pick folder** and choose the unit's `040msc` folder.
+2. Click **Decompile All**. Each `.bscex`, `.cscex`, and `.dscex` gets a `.c` next to it.
+3. Edit a `.c`. **Open** starts the editor command set in the field next to the search box.
+4. Click **Repack** on that file, or **Repack All**, then **Repack .fhm2d**.
+
+![Unit MSC workspace after Decompile All](/shots/en/msc.webp)
+
+**Verify** compiles a `.c` in memory and compares it with the original script. A reported difference does not always mean the script is broken.
+
+## Effect
+
+PACK > **Effect** opens a unit's `006effect` folder. It lists the `.efxbn` effects, models, and textures, and checks every reference.
+
+1. Click **Browse**, choose the folder, and click **Load**.
+2. Select an entry to inspect it. **Validate** checks the pack, and **Repack** writes it.
+
+![Effect folder with shared references resolved](/shots/en/effect.webp)
+
+Many references point into the shared pack `000common_001`. Extract Common Effect in [FHM2D Init](../workflow/init.mdx) so they resolve.
+
+## Card icons and Stage icons
+
+STAGE > **Card icons** and **Stage icons** edit the unit and stage images.
+
+1. Click **Init pack** if the list is empty.
+2. Click **Refresh Nutexb** to build the previews.
+3. **Edit Image** replaces one image. **Move to** reorders it. **Add** appends new ones.
+
+![Stage Icon List with both groups](/shots/en/stage-icons.webp)
+
+Stage icons has two groups, each with its own pack.
+
+![Card Icon List](/shots/en/card-icons.webp)

@@ -1,0 +1,65 @@
+---
+title: "Workspace 編輯器"
+description: "教學裡用到的 EXVS2 Workspace 編輯器分頁。"
+---
+
+[EXVS2 Workspace](../workflow/workspace.mdx) 的每個分頁都讀取工作區根目錄下的檔案。修改後，該包會列入 **重新打包更改**。
+
+## ID table
+
+CHARACTER > **ID table** 依角色 ID 列出六個資源雜湊：Model、Effect、Sound、Param、MSC、Motion。雜湊旁的標記表示包在哪裡：**OB** 在 `dplcache_release`，**MOD** 在 OB mod 目錄，**WS** 在工作區。
+
+- **全部提取到工作区** 會解出所選行在 `dplcache_release` 裡找得到的全部資源。
+- **复制字段** 與 **粘贴字段** 在行與行之間複製六個雜湊。
+- **保存文件** 寫入 `character_id_table.bin`。
+
+## Param
+
+PARAM > **Param** 編輯機體 `041cpm` 包裡的表。這個編輯器的介面保持英文。
+
+1. 選 **Table type**，例如 Arms param 或 Bullet param。
+2. 點 **File**，選對應的 `.bin`，例如 `armsparam.bin`。
+3. 選一個條目。每個欄位會顯示型別、偏移，以及十進位與十六進位的值。
+4. 修改後點 **Save**。
+
+![Param 編輯器](/shots/zh/param-edit.webp)
+
+**克隆**、**添加**、**删除** 增減條目。**导入** 與 **JSON** 以 JSON 交換條目。標著 (outdated) 的分頁是單表的舊版編輯器。
+
+## MSC
+
+**MSC** 把機體的腳本包轉成 C，再轉回去。**机体 MSC**、**关卡 MSC**、**传统 MSC** 分別處理三種腳本。
+
+1. 點 **选择文件夹**，選機體的 `040msc` 資料夾。
+2. 點 **全部反编译**。每個 `.bscex`、`.cscex`、`.dscex` 旁邊會產生 `.c`。
+3. 編輯 `.c`。**打开** 會用搜尋框旁欄位設定的編輯器指令開啟。
+4. 點該檔案的 **重新打包** 或 **全部重新打包**，再點 **重新打包 .fhm2d**。
+
+![全部反編譯後的機體 MSC 工作區](/shots/zh/msc.webp)
+
+**校验** 會在記憶體中編譯 `.c`，再與原本的腳本比較。出現差異不一定代表腳本壞掉。
+
+## Effect
+
+PACK > **Effect** 開啟機體的 `006effect` 資料夾，列出 `.efxbn` 特效、模型與貼圖，並檢查每個引用。
+
+1. 點 **浏览** 選資料夾，再點 **加载**。
+2. 選一個條目檢視內容。**校验** 檢查包，**重新打包** 寫出包。
+
+![共用引用已解析的效果資料夾](/shots/zh/effect.webp)
+
+許多引用指向共用包 `000common_001`。在 [FHM2D Init](../workflow/init.mdx) 解出 Common Effect 後即可解析。
+
+## Card icons 與 Stage icons
+
+STAGE > **Card icons** 與 **Stage icons** 編輯機體與場景的圖片。
+
+1. 列表是空的時候點 **初始化 pack**。
+2. 點 **刷新 Nutexb** 產生預覽。
+3. **编辑图片** 替換一張圖，**移动到** 調整順序，**添加** 加入新圖。
+
+![兩組都已載入的關卡圖標列表](/shots/zh/stage-icons.webp)
+
+Stage icons 有兩組，各自對應一個包。
+
+![卡片圖標列表](/shots/zh/card-icons.webp)

@@ -2,5 +2,5 @@
   "title": "Editors",
   "icon": "Box",
   "defaultOpen": true,
-  "pages": ["scene", "unit-model", "more", "mbon-gvs"]
+  "pages": ["scene", "unit-model", "workspace-editors", "more", "mbon-gvs"]
 }

@@ -1,0 +1,37 @@
+---
+title: "武器の弾数を増やす"
+description: "パーフェクトストライクガンダムのビームライフルを 8 発から 12 発にする。"
+---
+
+この mod は Character ID Table、Param エディター、**Repack changes** を使う。先に [FHM2D Init](../workflow/init.mdx) で Character ID Table を展開しておく。
+
+## 機体を展開する
+
+1. **EXVS2 Workspace** を開き、CHARACTER > **ID table** タブを開く。
+2. 検索欄に `20008001` と入力し、**ID: 20008001** を選ぶ。
+3. **Extract All to Workspace** を押し、続けて **Extract to Workspace** を押す。
+
+![Character ID 20008001 の Extract All to Workspace](/shots/en/id-extract-all.webp)
+
+**OB** バッジが緑の資源が、それぞれのルートフォルダ `006effect`、`040msc`、`041cpm`、`090sound` に展開される。
+
+## 弾数を変える
+
+1. PARAM > **Param** タブを開き、**Table type** は Arms param のままにする。
+2. **File** を押し、`041cpm/Param_1444BF61/armsparam.bin` を選ぶ。エントリが読み込まれる。
+3. `GUN_020GNSEED_008PSTRIK_001_BEAMRIFLE` を選ぶ。
+4. **ammoCount** と **initialAmmoCount** を `12` にする。変えたフィールドと行に **EDITED** が付く。
+5. **Save** を押す。
+
+![ビームライフルを編集した Param エディター](/shots/en/param-edit.webp)
+
+フィールドの上の検索欄で、`ammo` のように名前で絞り込める。
+
+## 再パックする
+
+1. **Repack changes** を押す。
+2. `041cpm/Param_1444BF61` 以外のチェックを外し、**Repack** を押す。
+
+![Param パックだけにチェックを入れた Repack changes](/shots/en/param-repack.webp)
+
+`0x1444BF61.fhm2d` が OB mod フォルダに書かれる。Extract All は展開したパックをすべて変更ありにするので、編集していないパックは外しておく。

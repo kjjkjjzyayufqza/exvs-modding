@@ -1,0 +1,39 @@
+---
+title: "Recolor a unit"
+description: "Turn Char's Gelgoog blue by replacing its body texture."
+---
+
+This mod replaces one texture in the [Unit Model Editor](../editors/unit-model.mdx). Any image editor works for the paint step.
+
+## Open the model
+
+1. Open **Unit Model Editor**, then **File** > **Extract .fhm2d to folders**.
+2. **Source .fhm2d**: `0x0DCED34E.fhm2d`. **Name** fills in as `001gundam_002chrgel_001`.
+3. Click **Extract**. The model opens.
+
+## Export the texture
+
+1. Open the **Textures** tab on the left.
+2. Find `001gundam_002chrgel_001_pbr1_basecolor.nutexb`. It is the body color map.
+3. The eye button previews it. **Export PNG** saves it as a PNG.
+
+## Paint and replace
+
+1. Edit the PNG and keep its size. This example shifts the hue from red to blue.
+2. Click **Replace** on the same row. Keep the **DDS Format** the editor detects, here `BC7RgbaUnormSrgb`.
+3. Click **Select & Replace** and pick the edited PNG.
+
+![Replace dialog for the body texture](/shots/en/recolor-replace.webp)
+
+The view reloads with the new texture.
+
+![Char's Gelgoog in blue](/shots/en/recolor-render.webp)
+
+The assist unit stands at the origin and can hide the body. In **Details** > **Collection**, click **HIDE ALL**, then the eye of `body_normal` and any weapons you want to see.
+
+## Repack
+
+1. Click **Repack unit model** in the toolbar.
+2. Check that **Repack output** ends in `0x0DCED34E.fhm2d`, and click **Repack**.
+
+The pack is written to the OB mod folder.

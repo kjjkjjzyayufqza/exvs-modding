@@ -1,0 +1,6 @@
+{
+  "title": "教學",
+  "icon": "GraduationCap",
+  "defaultOpen": true,
+  "pages": ["weapon-ammo", "recolor", "stage-object"]
+}

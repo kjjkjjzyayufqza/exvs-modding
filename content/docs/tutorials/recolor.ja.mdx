@@ -1,0 +1,39 @@
+---
+title: "機体の色を変える"
+description: "胴体のテクスチャを差し替えて、シャア専用ゲルググを青くする。"
+---
+
+この mod は [Unit Model Editor](../editors/unit-model.mdx) でテクスチャを一枚差し替える。色を塗る作業はどの画像エディターでもよい。
+
+## モデルを開く
+
+1. **Unit Model Editor** を開き、**File** > **Extract .fhm2d to folders** を押す。
+2. **Source .fhm2d**: `0x0DCED34E.fhm2d`。**Name** は `001gundam_002chrgel_001` と入る。
+3. **Extract** を押す。モデルが開く。
+
+## テクスチャを書き出す
+
+1. 左の **Textures** タブを開く。
+2. `001gundam_002chrgel_001_pbr1_basecolor.nutexb` を探す。胴体のカラーマップである。
+3. 目のボタンでプレビューできる。**Export PNG** で PNG として保存する。
+
+## 塗って差し替える
+
+1. PNG をサイズを変えずに編集する。この例では色相を赤から青にずらした。
+2. 同じ行の **Replace** を押す。**DDS Format** はエディターが検出した値、ここでは `BC7RgbaUnormSrgb` のままにする。
+3. **Select & Replace** を押し、編集した PNG を選ぶ。
+
+![胴体テクスチャの Replace ダイアログ](/shots/en/recolor-replace.webp)
+
+ビューが新しいテクスチャで読み直される。
+
+![青くなったシャア専用ゲルググ](/shots/en/recolor-render.webp)
+
+アシスト機体が原点に立っていて、胴体が隠れることがある。**Details** > **Collection** で **HIDE ALL** を押し、`body_normal` と見たい武器の目のボタンを押す。
+
+## 再パックする
+
+1. ツールバーの **Repack unit model** を押す。
+2. **Repack output** の末尾が `0x0DCED34E.fhm2d` であることを確かめ、**Repack** を押す。
+
+パックが OB mod フォルダに書かれる。

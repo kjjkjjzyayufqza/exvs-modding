@@ -1,0 +1,65 @@
+---
+title: "Workspace のエディター"
+description: "チュートリアルで使う EXVS2 Workspace のエディタータブ。"
+---
+
+[EXVS2 Workspace](../workflow/workspace.mdx) の各タブは、ワークスペースルートの下のファイルを読む。編集するとそのパックが **Repack changes** の対象になる。
+
+## ID table
+
+CHARACTER > **ID table** は、キャラクター ID ごとに六つの資源ハッシュを並べる。Model、Effect、Sound、Param、MSC、Motion。ハッシュの横のバッジは、パックのある場所を示す。**OB** は `dplcache_release`、**MOD** は OB mod フォルダ、**WS** はワークスペース。
+
+- **Extract All to Workspace** は、選んだ行の資源のうち `dplcache_release` にあるものをすべて展開する。
+- **Copy fields** と **Paste fields** は、六つのハッシュを行から行へ写す。
+- **Save File** は `character_id_table.bin` を書く。
+
+## Param
+
+PARAM > **Param** は機体の `041cpm` パックの表を編集する。
+
+1. **Table type** を選ぶ。Arms param や Bullet param など。
+2. **File** を押し、対応する `.bin`、たとえば `armsparam.bin` を選ぶ。
+3. エントリを選ぶ。各フィールドに型、オフセット、10 進と 16 進の値が出る。
+4. 編集して **Save** を押す。
+
+![Param エディター](/shots/en/param-edit.webp)
+
+**Clone**、**Add**、**Delete** でエントリを増減する。**Export JSON** と **Import** でエントリを JSON でやりとりする。(outdated) の付いたタブは、表ごとの古いエディター。
+
+## MSC
+
+**MSC** は機体のスクリプトパックを C にし、また戻す。**Unit MSC**、**Mission MSC**、**Traditional MSC** が三種類のスクリプトを扱う。
+
+1. **Pick folder** を押し、機体の `040msc` フォルダを選ぶ。
+2. **Decompile All** を押す。`.bscex`、`.cscex`、`.dscex` それぞれの横に `.c` ができる。
+3. `.c` を編集する。**Open** は検索欄の横の欄に設定したエディターのコマンドで開く。
+4. そのファイルの **Repack** か **Repack All** を押し、続けて **Repack .fhm2d** を押す。
+
+![Decompile All 後の Unit MSC ワークスペース](/shots/en/msc.webp)
+
+**Verify** は `.c` をメモリ上でコンパイルし、元のスクリプトと比べる。差分が出ても、スクリプトが壊れているとは限らない。
+
+## Effect
+
+PACK > **Effect** は機体の `006effect` フォルダを開く。`.efxbn` エフェクト、モデル、テクスチャを並べ、参照をすべて確かめる。
+
+1. **Browse** でフォルダを選び、**Load** を押す。
+2. エントリを選ぶと中身が見える。**Validate** でパックを確かめ、**Repack** で書き出す。
+
+![共有参照が解決された Effect フォルダ](/shots/en/effect.webp)
+
+多くの参照は共有パック `000common_001` を指す。[FHM2D Init](../workflow/init.mdx) で Common Effect を展開すると解決する。
+
+## Card icons と Stage icons
+
+STAGE > **Card icons** と **Stage icons** は機体とステージの画像を編集する。
+
+1. 一覧が空なら **Init pack** を押す。
+2. **Refresh Nutexb** を押してプレビューを作る。
+3. **Edit Image** で一枚差し替える。**Move to** で並べ替える。**Add** で追加する。
+
+![二つのグループを開いた Stage Icon List](/shots/en/stage-icons.webp)
+
+Stage icons には二つのグループがあり、それぞれ別のパックを持つ。
+
+![Card Icon List](/shots/en/card-icons.webp)

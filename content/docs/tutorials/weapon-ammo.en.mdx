@@ -1,0 +1,37 @@
+---
+title: "Give a weapon more ammo"
+description: "Raise Perfect Strike Gundam's beam rifle from 8 to 12 shots."
+---
+
+This mod uses the Character ID Table, the Param editor, and **Repack changes**. Run [FHM2D Init](../workflow/init.mdx) for Character ID Table first.
+
+## Unpack the unit
+
+1. Open **EXVS2 Workspace** and the CHARACTER > **ID table** tab.
+2. Type `20008001` in the search box and select **ID: 20008001**.
+3. Click **Extract All to Workspace**, then **Extract to Workspace**.
+
+![Extract All to Workspace for Character ID 20008001](/shots/en/id-extract-all.webp)
+
+Each asset whose **OB** badge is green is unpacked into its route folder: `006effect`, `040msc`, `041cpm`, and `090sound`.
+
+## Edit the ammo
+
+1. Open the PARAM > **Param** tab and keep **Table type** on Arms param.
+2. Click **File** and pick `041cpm/Param_1444BF61/armsparam.bin`. The entries load.
+3. Select `GUN_020GNSEED_008PSTRIK_001_BEAMRIFLE`.
+4. Set **ammoCount** and **initialAmmoCount** to `12`. Changed fields and rows are marked **EDITED**.
+5. Click **Save**.
+
+![Param editor with the beam rifle edited](/shots/en/param-edit.webp)
+
+The search box above the fields filters them by name, such as `ammo`.
+
+## Repack
+
+1. Click **Repack changes**.
+2. Clear every pack except `041cpm/Param_1444BF61`, and click **Repack**.
+
+![Repack changes with only the param pack checked](/shots/en/param-repack.webp)
+
+`0x1444BF61.fhm2d` is written to the OB mod folder. Extract All marks every pack it unpacked as changed, so leave unedited packs out.

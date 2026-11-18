@@ -1,0 +1,35 @@
+---
+title: "Move a building in a stage"
+description: "Lift one building in stage 205 and repack the stage."
+---
+
+This mod edits an object's placement in [Scene Edit](../editors/scene.mdx). The stage is `0x179EC42D.fhm2d`.
+
+## Extract the stage
+
+**Import .fhm2d** only views a stage. To save edits, extract it to a folder.
+
+1. Open **Scene Edit**, then **File** > **Extract .fhm2d to folder**.
+2. Pick the stage archive, then an output folder, then type a folder name.
+3. Click **File** > **Open Stage Folder** and pick the new folder. Wait for **Loading textures** to finish.
+
+## Move the building
+
+1. In the **Outliner**, select `205stage205_object_build_b_before` (#14). Press F to focus it.
+2. In **Details** > **Inspect**, set **Trans** Y to `40`. The building rises off its base.
+
+![The building raised 40 units](/shots/en/stage-move.webp)
+
+The move gizmo in the view does the same with the mouse.
+
+## Save and repack
+
+1. Click **Save as Folder** in the toolbar. The dialog lists the files it writes, here `placement.csv`. Click **Save to Folder**.
+
+![Save changes to folder](/shots/en/stage-save.webp)
+
+2. Click **Repack to the OB mod folder**, then **Repack and overwrite**.
+
+![Repack into the OB mod folder](/shots/en/stage-repack.webp)
+
+The stage is written to the OB mod folder as `0x179EC42D.fhm2d`. Import that file to check the new position.
