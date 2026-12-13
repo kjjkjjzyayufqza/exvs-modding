@@ -1,0 +1,27 @@
+---
+title: "エフェクトが参照するモーションを確認する"
+description: "EXVS2 の Effect Folder のコピー計画で、EFXBN が参照する同一パック内の NUANMB を調べ、コピーせずに閉じます。"
+---
+
+EXVS Mod Project v0.1.18 を使い、展開済みの `006effect` パッケージと隣の `_structure.json` をコピーして作業します。対象はすでにモーション参照がある EFXBN です。以下の Workshop 名は練習例です。
+
+## コピーせず依存ファイルを確認する
+
+1. **EXVS2 Workspace** > **Effect** を開きます。**Effect Folder** の **Browse** で `006effect` 内のパッケージフォルダを選び、**Load** を押します。
+2. `workshop_model_motion` などの EFXBN を検索し、結果が1件だけであることを確認します。別の項目が選択されている場合は **Clear** を押してから **Select visible** を使うと、3D プレビューを開かずに対象を選択できます。
+
+![実際の Effect Folder で、絞り込んだ EFXBN 1件を Select visible で選択している](/shots/en/effect-motion-copy-select.webp)
+
+3. **Copy** > **Files** を開きます。**Dependency** 行で種類が `animation` の項目を探し、名前と `.nuanmb` 拡張子を確認します。
+
+![実際の Copy の Files に workshop-lift が animation の依存ファイルとして表示される](/shots/en/effect-motion-copy-matched.webp)
+
+Workshop パッケージには `workshop-lift.nuanmb` と `workshop-sweep.nuanmb` がありますが、計画に表示されるのは参照されている `workshop-lift.nuanmb` だけです。フォルダ内のすべての NUANMB が必要だと考えず、目的のファイルを確認します。
+
+## animation 行がない場合
+
+別の Workshop テストでは、EFXBN の参照 ID に一致するモーションが2個のうちどちらにもありませんでした。**Files** に animation 行は出ませんが、モーション参照自体がないとは限りません。
+
+![一致しない参照のテストでは、選択した EFXBN とモデルの依存ファイルだけが表示される](/shots/en/effect-motion-copy-unmatched.webp)
+
+**Cancel** を押して、コピーせずに閉じます。ここで確認できるのは依存関係だけで、再割り当て、3D 再生、コピーの実行、再梱包、ゲーム内動作は検証していません。

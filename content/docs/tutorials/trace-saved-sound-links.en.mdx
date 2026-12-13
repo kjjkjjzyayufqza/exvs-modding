@@ -1,0 +1,53 @@
+---
+title: Trace saved voice and BGM links
+description: Follow a saved voice from Path to Slot and VOT, identify a missing VOT, and check a separate BGM HUD link.
+icon: Route
+---
+
+Use a copy of an extracted Over Boost workspace. These steps inspect saved references, not drafts.
+
+## Trace one saved voice
+
+Open **EXVS2 Workspace → SOUND → Path** and select the voice. Note its **Hash** and the path in **Audio file**.
+
+![The native Path tab shows VO_2107_P74_4, its stream hash, and its registered audio path](/shots/en/sound-trace-path.webp)
+
+Click **Slot** in the right-hand workflow rail. Check that the same voice opens and Path's **Hash** matches the Slot row's `streamPathId`.
+
+![The native Slot row shows the matching streamPathId and votPackage 0xED69FAD2](/shots/en/sound-trace-slot.webp)
+
+Click **VOT** for the existing `0.vot`. Check that **File** includes the Slot row's `votPackage`; in this example the table shows situation `0x20715002`.
+
+![The native VOT page opens 0xED69FAD2/0.vot and shows situation 0x20715002](/shots/en/sound-trace-vot.webp)
+
+Click **Voice bank** in the rail and check that the same voice is selected. The sample has neither a bank nor a physical audio file, even though its Path is registered.
+
+![Pilot Voice Bank keeps the same voice selected and reports that its bank is absent](/shots/en/sound-trace-bank.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+For this voice, the **Audio file** header in **Voice bank** shows the default path, not the saved custom Path. Use **Path** to check the registered audio path.
+</KnownIssue>
+
+## Recognize an unresolved VOT
+
+Return to **Slot** and compare the separate test voice `VO_2106_P73_2`. Its Path is registered and `votPackage` is nonzero, but **VOT** reports **File is not on disk**.
+
+![The other native Slot row has a registered Path and a VOT file missing on disk](/shots/en/sound-trace-missing-slot.webp)
+
+In this copy, **VOT** reports **Source FHM2D not found** for `0x6600EE3C`. It does not show the previous voice's table.
+
+For a read-only audit outside this test, stop at the unresolved status. Opening VOT can unpack an available source archive or rename an existing loose file.
+
+![The other native VOT row reports the missing source archive and shows no loaded VOT file](/shots/en/sound-trace-missing-vot.webp)
+
+## Check BGM separately
+
+Open **SOUND → BGM** and select the cue you want to check. BGM uses `cueHash (entryId)`, not a pilot `voiceKey`.
+
+![The native BGM row shows its separate cueHash 0x6B812062](/shots/en/sound-trace-bgm.webp)
+
+Click **HUD** in the rail. Confirm the expected title opens in **BGM list** with the same `cueHash`.
+
+![The native HUD row shows Workshop Current and the same cueHash](/shots/en/sound-trace-hud.webp)
+
+This test used original Over Boost metadata and left all workspace files unchanged. It did not test audio, playback, repacking, or other game versions.

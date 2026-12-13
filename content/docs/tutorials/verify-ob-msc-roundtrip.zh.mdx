@@ -1,0 +1,49 @@
+---
+title: "檢視並校驗 Over Boost 的 MSC 腳本"
+description: "選擇對應的 MSC 模式，在副本中反編譯一個機體腳本，校驗時不改寫原檔。"
+---
+
+請在已解包的腳本資料夾副本中操作。本例的原創 `0.bscex` 含一個未使用的宣告和一個立即返回的函式，不是可遊玩的腳本。
+
+## 依照資料夾內容選擇模式
+
+開啟 [EXVS2 Workspace](../workflow/workspace.mdx)，需要時先展開 **编辑器**，再選 **MSC > MSC**。切換到對應模式後，點 **选择文件夹**。
+
+- **机体 MSC** 適用於含有 `.bscex`、`.cscex` 或 `.dscex` 的資料夾。本例使用這個模式。
+- **关卡 MSC** 用於 `.mismsexc` 街機關卡腳本。本例只含機體腳本，因此會被此模式拒絕。
+- **传统 MSC** 列出獨立的 MSC `.bin`，其 C 檔列沒有 **校验**。不是所有副檔名為 `.bin` 的檔案都是 MSC。
+
+![原生关卡 MSC 模式拒絕只有原創機體腳本的範例資料夾](/shots/zh/workspace-ob-msc-mission-folder-guard.webp)
+
+![原生传统 MSC 模式列出範例 .bin 和 C 檔，C 檔沒有校验按鈕](/shots/zh/workspace-ob-msc-traditional-mode.webp)
+
+## 只轉換機體腳本的副本
+
+1. 回到 **机体 MSC**，點 **选择文件夹** 並開啟含有 `0.bscex` 的副本。在該檔案列點 **转换**，核對 **输出目标**。
+2. 若畫面列出將覆蓋的 `0.c` 或 `0.txt`，點 **取消**，改用另一份乾淨副本。不要覆蓋要保留的 C 檔或記錄。
+
+![原生转换對話框指出已存在的 0.txt 會被覆蓋](/shots/zh/workspace-ob-msc-cancel-guard.webp)
+
+3. 確認不會覆蓋後點 **继续**。App 會在 `0.bscex` 旁寫入 `0.c` 和記錄 `0.txt`，不替換原本的二進位檔。
+
+![原生转换對話框列出 C 檔與記錄的輸出位置，並顯示不會覆蓋](/shots/zh/workspace-ob-msc-convert-preview.webp)
+
+4. 在 `0.c` 那一列點 **预览**，直接在 App 內檢視產出的 C 檔。
+
+![原創範例反編譯出的 C 檔只有一個未使用的宣告和一個立即返回的函式](/shots/zh/workspace-ob-msc-source-preview.webp)
+
+## 校驗同一組檔案
+
+讓 `0.c` 和 `0.bscex` 留在同一個資料夾，然後點 C 檔那一列的 **校验**。本例顯示 **byte-identical (96 bytes)**，即 96 個位元組完全一致。
+
+![原生机体 MSC 工作區確認 96 位元組的原創腳本往返校驗完全一致](/shots/zh/workspace-ob-msc-verified.webp)
+
+**校验** 在記憶體內編譯並比較位元組，不會寫入原始腳本。若結果不一致或報錯，請保留原檔，不要用 **重新打包** 嘗試修復。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+另一個沒有全域宣告的樣本在反編譯後多出未使用的 `global0`，**校验** 顯示位元組不一致。原始二進位檔沒有變更。
+</KnownIssue>
+
+![另一個沒有全域宣告的原創樣本，原生校验狀態顯示不一致](/shots/zh/workspace-ob-msc-zero-mismatch.webp)
+
+本例只驗證一個成功的機體檔離線流程。關卡及傳統模式只示範如何選擇，未驗證兩者的轉換，也未測重新打包或遊戲執行。

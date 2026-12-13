@@ -1,0 +1,49 @@
+---
+title: "Inspect and verify an Over Boost MSC script"
+description: "Choose the right MSC mode, decompile one disposable Unit script, and compare the result without rewriting the input."
+---
+
+Work on a separate copy of an unpacked script folder. The original `0.bscex` example has one unused declaration and a function that only returns; it is not a playable script.
+
+## Pick the mode that matches the folder
+
+Open [EXVS2 Workspace](../workflow/workspace.mdx), expand **EDITORS** if needed, and choose **MSC > MSC**. Choose the mode before clicking **Pick folder**.
+
+- **Unit MSC** accepts folders with `.bscex`, `.cscex`, or `.dscex` scripts. Use it for the example below.
+- **Mission MSC** is for arcade mission `.mismsexc` files. It rejects this Unit-only folder.
+- **Traditional MSC** lists standalone MSC `.bin` files; the C row has no **Verify** action. A `.bin` extension alone does not mean the file is a valid MSC script.
+
+![Mission MSC refuses the example folder that contains only an original Unit script](/shots/en/workspace-ob-msc-mission-folder-guard.webp)
+
+![Traditional MSC lists the original standalone .bin and a C row without a Verify action](/shots/en/workspace-ob-msc-traditional-mode.webp)
+
+## Convert only the disposable Unit script
+
+1. Return to **Unit MSC**, click **Pick folder**, and choose the copy containing `0.bscex`. Click **Convert** on that file and check **Output targets**.
+2. If `0.c` or `0.txt` is listed for overwrite, click **Cancel** and use a fresh copy. Keep any earlier C and logs you still need.
+
+![The native Convert dialog identifies an existing 0.txt that would be overwritten](/shots/en/workspace-ob-msc-cancel-guard.webp)
+
+3. With no overwrite listed, click **Continue**. The app writes `0.c` and its `0.txt` log beside `0.bscex` without replacing the binary.
+
+![The native Convert dialog lists the C and log output targets and says no existing output will be overwritten](/shots/en/workspace-ob-msc-convert-preview.webp)
+
+4. Click **Preview** on `0.c` to inspect the generated C in the app.
+
+![The original example's decompiled C contains an unused declaration and a function that only returns](/shots/en/workspace-ob-msc-source-preview.webp)
+
+## Verify the same source pair
+
+Keep `0.c` beside `0.bscex` and click **Verify** on the C row. In this example the app reports **byte-identical (96 bytes)**.
+
+![The native Unit MSC workspace reports byte-identical verification of the original 96-byte script](/shots/en/workspace-ob-msc-verified.webp)
+
+**Verify** recompiles in memory and compares bytes without writing the source binary. If it reports a mismatch or an error, keep the original and do not use **Repack** to try to fix it.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+Decompiling the separate zero-global example added an unused `global0` declaration and **Verify** reported a byte mismatch. Its original binary was unchanged.
+</KnownIssue>
+
+![The app marks Verify as mismatched on the separate zero-global original fixture](/shots/en/workspace-ob-msc-zero-mismatch.webp)
+
+This tests one successful Unit example offline. Mission and Traditional mode selection are shown, but their conversion, all repacking, and gameplay are outside this test.

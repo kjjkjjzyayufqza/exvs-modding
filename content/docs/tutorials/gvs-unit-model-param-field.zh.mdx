@@ -1,0 +1,36 @@
+---
+title: "在 GVS 機體模型編輯器儲存一個 Param 欄位"
+description: "從 GVS 機體模型階層開啟 Character Param，儲存單一欄位，再從同一個解包資料夾讀回。"
+---
+
+使用 EXVS Mod Project v0.1.18 與原創 [GVS Workshop Param 練習封包](/fixtures/ps4/A4E76375.bin)。這個封包在原創 Workshop 範例加入一張含兩筆資料的表，不需要安裝遊戲。
+
+## 開啟參數表
+
+1. 在 **GVS Unit Model Editor** 選 **文件** > **将 PS4 .bin 提取到文件夹**。選 `A4E76375.bin`，再選新的空資料夾，例如 `GVS-Unit-Param-Working`。保留解包資料夾與旁邊的 `_structure.json`。
+2. 在 **层级** 把 **资源分类** 設為 **参数 (1)**。點 `characterparam.bin`，開啟 **Character Param** 視窗。
+
+![GVS 原生機體模型編輯器的階層已篩選到唯一一張練習參數表](/shots/zh/gvs-unit-param-member.webp)
+
+## 儲存一個數值，核對兩筆資料
+
+1. 選 `0x0000A102`，在 `camera_vertical_height_correction` 的 **Float32** 輸入框把 `1.5` 改為 `1.75`，不改其他欄位或 ID。
+
+![GVS 原生參數視窗顯示待儲存的 1.75，保存參數表按鈕已可用](/shots/zh/gvs-unit-param-draft.webp)
+
+2. 點 **保存参数表**，再按 **重新加载**。重新載入後會回到第一筆。再選 `0x0000A102`，確認值為 `1.75`。
+3. 關閉參數視窗，再點 **Close model**。在 **文件** > **打开模型文件夹** 選同一個解包資料夾，不要再選來源 `.bin`。重新開啟參數表，確認 `0x0000A102` 仍是 `1.75`。
+
+![GVS 原生參數視窗從相同工作資料夾重新開啟，讀回儲存的 1.75](/shots/zh/gvs-unit-param-readback.webp)
+
+4. 改選相鄰的 `0x0000A101`，確認它的 `camera_vertical_height_correction` 仍是 `2.25`。
+
+![GVS 原生畫面重新讀回未改動的相鄰資料，其原值仍是 2.25](/shots/zh/gvs-unit-param-control.webp)
+
+這個練習只儲存解包資料夾內的 `param/characterparam.bin`。原始封包、結構清單、模型與貼圖檔均未改動，沒有重打包或修改動作，也未確認遊戲內相機效果。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+在另一個練習副本中，未修改的 `0x0000A101` 之 `target_relative_camera_height_near` 是整數形式的 **Float32** 值 `8`。即使只改另一筆，儲存仍被拒絕，顯示 `GVS parameter encode/readback changed the requested cells`，沒有寫入檔案。遇到同一錯誤時不要為了存檔去改無關欄位。此教學提供的封包一開始就使用小數，不用修改該欄位。
+</KnownIssue>
+
+![GVS 原生畫面顯示另一個整數形式 Float32 的練習案例被拒絕儲存；1.75 仍是草稿](/shots/zh/gvs-unit-param-blocked.webp)

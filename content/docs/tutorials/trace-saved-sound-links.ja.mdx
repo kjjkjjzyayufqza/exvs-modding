@@ -1,0 +1,53 @@
+---
+title: 保存済みのボイスと BGM の参照をたどる
+description: Path から同じボイスの Slot と VOT を確認し、欠けた VOT と別系統の BGM の HUD 参照を調べる。
+icon: Route
+---
+
+展開済みの Over Boost ワークスペースのコピーを使う。下書きではなく、保存済みの参照を確認する。
+
+## 保存済みのボイスを確認する
+
+**EXVS2 Workspace → SOUND → Path** を開き、対象のボイスを選ぶ。**Hash** と **Audio file** に表示されるパスを控える。
+
+![実際の Path に VO_2107_P74_4、そのストリームハッシュと登録済み音声パスが表示されている](/shots/en/sound-trace-path.webp)
+
+右側のワークフローで **Slot** を押す。同じボイスが選ばれ、Path の **Hash** と Slot の `streamPathId` が一致することを確認する。
+
+![実際の Slot 行に同じ streamPathId と votPackage 0xED69FAD2 が表示されている](/shots/en/sound-trace-slot.webp)
+
+既存の `0.vot` がある **VOT** を押す。**File** のパスに Slot の `votPackage` が含まれることを確認する。
+
+![実際の VOT が 0xED69FAD2/0.vot を開き、situation 0x20715002 が表示されている](/shots/en/sound-trace-vot.webp)
+
+ワークフローの **Voice bank** を押し、同じボイスが選ばれていることを確認する。この例では Path は登録済みだが、バンクと実体の音声ファイルはない。
+
+![Pilot Voice Bank で同じボイスが選択され、バンクがないことが表示されている](/shots/en/sound-trace-bank.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+このボイスの **Voice bank** にある **Audio file** ヘッダーには、保存済みのカスタムパスではなく既定のパスが表示される。登録済みの音声パスは **Path** で確認する。
+</KnownIssue>
+
+## VOT を解決できない場合を見分ける
+
+**Slot** に戻り、別のテスト用ボイス `VO_2106_P73_2` を見る。Path は登録済みで `votPackage` も 0 ではないが、**VOT** には **File is not on disk** と表示される。
+
+![別の Slot 行に登録済み Path がある一方、対応する VOT が見つからない](/shots/en/sound-trace-missing-slot.webp)
+
+このコピーで **VOT** を開くと、`0x6600EE3C` に対して **Source FHM2D not found** と表示される。直前のボイスの表は表示されない。
+
+別のワークスペースを読み取り専用で点検する場合は未解決の表示で止める。VOT を開くと元のアーカイブが展開されるか、既存の展開済みファイルが改名されることがある。
+
+![別の VOT 行に元のアーカイブがないと表示され、読み込まれた VOT ファイルは表示されていない](/shots/en/sound-trace-missing-vot.webp)
+
+## BGM を別に確認する
+
+**SOUND → BGM** を開いて対象のキューを選ぶ。BGM はボイスの `voiceKey` ではなく `cueHash (entryId)` を使う。
+
+![実際の BGM 行に別系統の cueHash 0x6B812062 が表示されている](/shots/en/sound-trace-bgm.webp)
+
+ワークフローの **HUD** を押す。**BGM list** で目的のタイトルが同じ `cueHash` で開くことを確認する。
+
+![実際の HUD 行で Workshop Current と同じ cueHash を確認できる](/shots/en/sound-trace-hud.webp)
+
+このテストでは自作の Over Boost 用メタデータを使用し、ワークスペース内のファイルは変更していない。音声、再生、再パック、他のゲームバージョンは検証していない。

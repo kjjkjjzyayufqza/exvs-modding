@@ -1,0 +1,42 @@
+---
+title: "Vernier のロケーターを照合して修正する"
+description: "OB の Vernier 行を Shell のモデルと JNTTBL の関節に照合し、関節キーを一つ修正します。"
+---
+
+[Unit Model Editor](../editors/unit-model.mdx) で、展開済み OB 機体の作業用コピーを開きます。自作 Workshop サンプルは Shell、名前付きのスケルトン、JNTTBL、2 行の Vernier テーブルを持ち、エフェクトの値は両方とも 0 です。
+
+## モデルと関節を特定する
+
+1. **Structure** で `vernier_table_workshop_fixture.bin` を開きます。`0x064A0001` 行を選び、**Filter field…** で所属モデルの ID を示す `hitgroupRef` を探します。
+
+![実際の Vernier 行に所属モデルの ID が表示される](/shots/en/vernier-owning-model.webp)
+
+2. **Shell** で、サンプルのモデル ID `0x78B17DA1`（10 進数 `2024897953`）が `workshop_core` を指すことを確認します。Shell の **Model id (LE)** と Vernier の 16 進欄は、空白を除くとどちらも `A17DB178` と表示されます。
+
+![実際の Shell の Body レコードが workshop_core を指す画面](/shots/en/vernier-shell-binding.webp)
+
+3. 対応するスケルトンを読み込んだ状態で、そのモデルの [JNTTBL](./edit-model-tables.mdx) を開きます。`0x4A3D5211` は `1. NODE` の関節キーであり、`boneHash` にはインデックスの `1` や骨名から推測した値を使いません。
+
+![実際の JNTTBL で関節キーに 1. NODE が対応している](/shots/en/vernier-jnttbl-binding.webp)
+
+## 見つからない関節キーだけを変更する
+
+1. 元の Vernier 行に戻り、`boneHash` を絞り込みます。サンプルの旧キー `0x0B7D3001` は対象の JNTTBL にないため、**Int32** 欄に `0x4A3D5211` の 10 進値 `1245532689` を入力します。
+
+![実際の Vernier エディターで選択行の関節キーだけを下書き変更した画面](/shots/en/vernier-locator-draft.webp)
+
+2. **Reset** では下書きを取り消し、ファイルには書き込みません。修正値を再度入力し、**Save** を選びます。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+中国語の画面でも、保存成功の通知は英語の `Saved vernier table` のままです。ファイルを開き直して修正結果を確認してください。
+
+</KnownIssue>
+
+3. エディターを再起動し、同じコピーの Vernier テーブルを開き直します。`0x064A0001` が `1245532689` のままで、対照行 `0x064A0002` と他の機体ファイルが変わっていないことを確認します。
+
+![新しいネイティブアプリの起動後に保存済みの Vernier ロケーターが読み込まれる](/shots/en/vernier-locator-reopened.webp)
+
+この手順で確認するのは静的なモデルと関節の参照です。スケルトンの差し替え、エフェクト表示、アーカイブの再パック、ゲーム内動作は未検証です。
+
+Linux の撮影環境には、[新しいシーンオブジェクトの保存](./save-new-scene-object.mdx)で説明したテスト用のパス補正が含まれます。

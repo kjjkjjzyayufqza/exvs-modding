@@ -1,0 +1,27 @@
+---
+title: "確認特效引用了哪個動作"
+description: "在 EXVS2 效果文件夾用複製預覽核對 EFXBN 解析到的本包 NUANMB，再取消，不實際複製。"
+---
+
+使用 EXVS Mod Project v0.1.18，準備已提取的 `006effect` 封包副本及旁邊的 `_structure.json`。請選已設定動作引用的 EFXBN；下方 Workshop 檔名是本篇範例。
+
+## 只預覽依賴，不複製
+
+1. 開啟 **EXVS2 Workspace** > **Effect**。在 **效果文件夹** 點 **浏览**，選 `006effect` 裡的實際封包資料夾，再點 **加载**。
+2. 搜尋一個 EFXBN，例如 `workshop_model_motion`，確認只剩該筆。若已選其他項目，先點 **清除**，再用 **选择可见项** 選取結果，不用開啟 3D 預覽。
+
+![原生效果文件夾顯示用「选择可见项」選取的唯一 EFXBN 搜尋結果](/shots/zh/effect-motion-copy-select.webp)
+
+3. 點 **复制** > **文件**。找類型為 `animation` 的依賴列，核對檔名及 `.nuanmb` 副檔名。
+
+![實際複製檔案清單把 workshop-lift 列為動畫依賴](/shots/zh/effect-motion-copy-matched.webp)
+
+Workshop 封包有 `workshop-lift.nuanmb` 和 `workshop-sweep.nuanmb`，但計畫只列出實際引用的 `workshop-lift.nuanmb`。請核對預期的片段，不要把資料夾裡所有 NUANMB 都當作依賴。
+
+## 如何判讀沒有動畫列
+
+另一個 Workshop 測試的 EFXBN 引用與兩個現有片段都不相符的 ID。**文件** 沒有動畫列，但這不能證明 EFXBN 未設定動作引用。
+
+![另一份不匹配的測試副本列出選定的 EFXBN 和模型依賴，沒有動畫依賴](/shots/zh/effect-motion-copy-unmatched.webp)
+
+點 **取消** 離開預覽，不實際複製。本篇只核對依賴解析，沒有驗證重新綁定、3D 播放、實際複製、重新打包或遊戲內行為。

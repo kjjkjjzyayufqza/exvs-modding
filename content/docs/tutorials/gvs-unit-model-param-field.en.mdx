@@ -1,0 +1,36 @@
+---
+title: "Save one Param field in the GVS Unit Model Editor"
+description: "Open a typed Character Param table from the GVS model hierarchy, save one field, and read it back from the same extracted folder."
+---
+
+Use EXVS Mod Project v0.1.18 and the original [GVS Workshop Param archive](/fixtures/ps4/A4E76375.bin). The practice archive adds a two-entry table to the original Workshop sample. No game installation is needed.
+
+## Open the typed table
+
+1. In **GVS Unit Model Editor**, choose **File** > **Extract PS4 .bin to folder**. Select `A4E76375.bin` and a new empty folder, such as `GVS-Unit-Param-Working`. Keep the extracted folder and the adjacent `_structure.json` together.
+2. In **Hierarchy**, set **Resource category** to **Param (1)**. Click `characterparam.bin` to open the **Character Param** window.
+
+![Actual GVS Unit Model Editor hierarchy filtered to the one original parameter table](/shots/en/gvs-unit-param-member.webp)
+
+## Save one value and check both rows
+
+1. Select `0x0000A102`. In the **Float32** box for `camera_vertical_height_correction`, change `1.5` to `1.75`. Leave the other fields and the entry ID unchanged.
+
+![Native Character Param window shows the one-field draft at 1.75 and the Save parameter table button](/shots/en/gvs-unit-param-draft.webp)
+
+2. Click **Save parameter table**, then **Reload**. Reload returns to the first entry. Select `0x0000A102` again and verify `1.75`.
+3. Close the Param window, then click **Close model**. Use **File** > **Open model folder** to open the same extracted folder, not the input `.bin`. Find the table again and confirm `0x0000A102` still reads `1.75`.
+
+![Actual GVS Character Param window reopened from the same working folder and reads back 1.75](/shots/en/gvs-unit-param-readback.webp)
+
+4. Select the neighboring entry `0x0000A101`. Its `camera_vertical_height_correction` remains `2.25`.
+
+![Native readback of the untouched neighboring entry shows the original 2.25](/shots/en/gvs-unit-param-control.webp)
+
+Only `param/characterparam.bin` in the extracted folder was saved. The source archive, structure manifest, model and texture files were unchanged. This does not repack the archive, edit motion, or confirm an in-game camera effect.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+In a separate practice copy, the save was rejected when the untouched entry `0x0000A101` had a **Float32** value of `8` in `target_relative_camera_height_near`. The error was `GVS parameter encode/readback changed the requested cells`, even though the intended edit was on a different entry. Nothing was written. If you see this error, leave the unrelated field alone. This guide's practice archive was authored separately with a fractional value and does not require changing that field.
+</KnownIssue>
+
+![Actual save rejection in the separate whole-number Float32 practice case. The intended 1.75 remains a draft.](/shots/en/gvs-unit-param-blocked.webp)

@@ -1,0 +1,42 @@
+---
+title: "Check and correct a Vernier locator"
+description: "Match an OB Vernier row to its Shell model and JNTTBL joint, then save one joint-key correction."
+---
+
+Open a disposable extracted OB unit copy in [Unit Model Editor](../editors/unit-model.mdx). The original Workshop sample has a Shell, named skeleton, JNTTBL, and a two-row Vernier table whose two effect fields are zero.
+
+## Identify the model and joint
+
+1. In **Structure**, open `vernier_table_workshop_fixture.bin`. Select row `0x064A0001` and use **Filter field…** to find `hitgroupRef`, the owning Model ID.
+
+![The actual Vernier row shows its owning Model ID](/shots/en/vernier-owning-model.webp)
+
+2. Cross-check **Shell**: the example Model ID `0x78B17DA1` (decimal `2024897953`) points to `workshop_core`. The Shell’s **Model id (LE)** and the Vernier hex box both show `A17DB178` if spaces are ignored.
+
+![The actual Shell has a Body record pointing to workshop_core](/shots/en/vernier-shell-binding.webp)
+
+3. Open that model’s [JNTTBL](./edit-model-tables.mdx), with its matching skeleton loaded. The key `0x4A3D5211` resolves to `1. NODE`; `boneHash` takes the joint key, not index `1` or a value guessed from the bone name.
+
+![The native JNTTBL associates the selected key with 1. NODE](/shots/en/vernier-jnttbl-binding.webp)
+
+## Change only the unresolved joint key
+
+1. Back in the Vernier row, filter for `boneHash`. This sample’s old key `0x0B7D3001` is absent from the owning JNTTBL, so replace it with `1245532689` (the decimal value of `0x4A3D5211`) in **Int32**.
+
+![The real Vernier editor shows the new joint key staged on just the selected row](/shots/en/vernier-locator-draft.webp)
+
+2. **Reset** discards the draft without writing. Enter the correction again and click **Save**.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+In the Chinese interface, a successful save still shows the English notification `Saved vernier table`. Reopen the file to confirm the correction.
+
+</KnownIssue>
+
+3. Restart the editor and reopen the same unit copy and Vernier table. Verify row `0x064A0001` still shows `1245532689`, while row `0x064A0002` and all other unit files stay unchanged.
+
+![The new native app session reads back the saved Vernier locator](/shots/en/vernier-locator-reopened.webp)
+
+This checks a static model and joint reference, not effect playback. No skeleton replacement, particle behavior, archive repack, or game runtime was verified.
+
+The Linux capture harness included the fixture-only path normalization described under [saving a new scene object](./save-new-scene-object.mdx).

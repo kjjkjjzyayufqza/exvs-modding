@@ -1,0 +1,49 @@
+---
+title: "Over Boost の MSC スクリプトを確認・検証する"
+description: "対応する MSC モードを選び、複製したユニットスクリプトを逆コンパイルして、元の入力を書き換えずに照合します。"
+---
+
+展開したスクリプトフォルダーをコピーして使います。例の自作 `0.bscex` には使われない宣言が一つと、戻るだけの関数が一つあり、ゲームで遊ぶためのものではありません。
+
+## フォルダーに対応するモードを選ぶ
+
+[EXVS2 Workspace](../workflow/workspace.mdx) を開き、必要に応じて **EDITORS** を展開して **MSC > MSC** を選びます。モードを選んだあと、**Pick folder** を押します。
+
+- **Unit MSC** は `.bscex`、`.cscex`、`.dscex` スクリプトを含むフォルダーを受け付けます。この例ではこのモードを使います。
+- **Mission MSC** はアーケードの `.mismsexc` ミッションスクリプト用です。ユニット用スクリプトしかないこの例のフォルダーは開けません。
+- **Traditional MSC** には単体の MSC `.bin` が表示され、C の行に **Verify** はありません。拡張子が `.bin` であればすべて MSC というわけではありません。
+
+![Mission MSC がユニット用スクリプトだけを含む自作フォルダーを受け付けない](/shots/en/workspace-ob-msc-mission-folder-guard.webp)
+
+![Traditional MSC に単体の .bin と Verify がない C の行が表示される](/shots/en/workspace-ob-msc-traditional-mode.webp)
+
+## 作業コピーのユニットスクリプトだけを変換する
+
+1. **Unit MSC** に戻り、**Pick folder** から `0.bscex` を含むコピーを開きます。その行の **Convert** を押して **Output targets** を確認します。
+2. `0.c` や `0.txt` が上書き対象にあれば、**Cancel** を押して新しいコピーを使います。残したい C ファイルやログは上書きしません。
+
+![アプリの変換確認で既存の 0.txt が上書き対象に表示されている](/shots/en/workspace-ob-msc-cancel-guard.webp)
+
+3. 上書きがないことを確認して **Continue** を押します。`0.bscex` は置き換えられず、同じフォルダーに `0.c` とログの `0.txt` ができます。
+
+![上書きなしの変換確認に C ファイルとログの出力先が表示される](/shots/en/workspace-ob-msc-convert-preview.webp)
+
+4. `0.c` の行で **Preview** を押し、出力された C をアプリ内で確認します。
+
+![逆コンパイルした自作 C に、使用されない宣言と戻るだけの関数が一つずつ表示される](/shots/en/workspace-ob-msc-source-preview.webp)
+
+## 同じファイルの組を照合する
+
+`0.c` と `0.bscex` を同じフォルダーに置いたまま、C の行で **Verify** を押します。この例では **byte-identical (96 bytes)** と表示されます。
+
+![Unit MSC で 96 バイトの自作スクリプトと再コンパイル結果の完全一致が表示される](/shots/en/workspace-ob-msc-verified.webp)
+
+**Verify** はメモリー内で再コンパイルして比較し、元のスクリプトには書き込みません。不一致やエラーが出たときは元のファイルを残し、修正のために **Repack** を押さないでください。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+グローバル変数の宣言がない別の自作例では、逆コンパイルで未使用の `global0` が追加され、**Verify** が不一致になりました。元のバイナリは変わりませんでした。
+</KnownIssue>
+
+![グローバル宣言がない別の自作例で Verify が不一致を示している](/shots/en/workspace-ob-msc-zero-mismatch.webp)
+
+この例で検証したのはオフラインのユニット用ファイル一つです。Mission と Traditional はモードの選択のみを示し、各形式の変換、再パック、ゲーム内の挙動は検証していません。

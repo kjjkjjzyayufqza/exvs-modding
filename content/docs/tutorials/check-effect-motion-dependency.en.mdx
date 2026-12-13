@@ -1,0 +1,27 @@
+---
+title: "Check which motion an effect references"
+description: "Use the EXVS2 Effect Folder copy preview to see which local NUANMB an EFXBN resolves, then cancel without copying."
+---
+
+Use EXVS Mod Project v0.1.18 and a copy of an extracted `006effect` package with its sibling `_structure.json`. Start with an EFXBN that already has an animation reference; the Workshop names below are examples.
+
+## Preview the dependency without copying
+
+1. Open **EXVS2 Workspace** > **Effect**. In **Effect Folder**, use **Browse** to choose the actual package folder inside `006effect`, then click **Load**.
+2. Search for one EFXBN, such as `workshop_model_motion`, and confirm it is the only result. Click **Clear** if other items are selected, then use **Select visible** to select the result without opening its 3D preview.
+
+![The native Effect Folder shows one filtered EFXBN entry selected using Select visible](/shots/en/effect-motion-copy-select.webp)
+
+3. Open **Copy** > **Files**. Look for a **Dependency** row of kind `animation`, and check the file name and its `.nuanmb` extension.
+
+![The actual Copy Files table includes workshop-lift as an animation dependency](/shots/en/effect-motion-copy-matched.webp)
+
+The Workshop pack contains `workshop-lift.nuanmb` and `workshop-sweep.nuanmb`, but only the referenced `workshop-lift.nuanmb` appears in this plan. Check the expected clip rather than assuming every NUANMB in the folder is needed.
+
+## Interpret an absent animation row
+
+In a separate Workshop test, the EFXBN pointed to an ID that matched neither of the two existing clips. The **Files** table had no animation row; that does not prove the EFXBN has no animation reference.
+
+![The separate unmatched-reference test shows the selected EFXBN and model dependencies but no animation dependency](/shots/en/effect-motion-copy-unmatched.webp)
+
+Choose **Cancel** to leave the preview without copying. This checks dependency resolution only, not rebinding, 3D playback, a completed copy, repacking or in-game behavior.

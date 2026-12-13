@@ -1,0 +1,53 @@
+---
+title: 追查已儲存的語音與 BGM 引用
+description: 從 Path 追查同一筆語音的 Slot 和 VOT，辨認缺檔，並另外核對 BGM 與 HUD。
+icon: Route
+---
+
+使用已解包的 Over Boost 工作區副本。以下步驟檢查已儲存的引用，不是草稿。
+
+## 追查一筆已儲存的語音
+
+開啟 **EXVS2 Workspace → SOUND → Path**，選取語音。記下 **Hash** 與 **音频文件** 欄內的路徑。
+
+![原生 Path 頁面顯示 VO_2107_P74_4、其串流雜湊與已登記音訊路徑](/shots/zh/sound-trace-path.webp)
+
+在右側流程列按 **Slot**。確認開啟同一筆語音，且 Path 的 **Hash** 與 Slot 的 `streamPathId` 相同。
+
+![原生 Slot 記錄顯示相符的 streamPathId 與 votPackage 0xED69FAD2](/shots/zh/sound-trace-slot.webp)
+
+按已有 `0.vot` 的 **VOT**。確認「文件」包含 Slot 的 `votPackage`；本例顯示 situation `0x20715002`。
+
+![原生 VOT 頁面開啟 0xED69FAD2/0.vot 並顯示 situation 0x20715002](/shots/zh/sound-trace-vot.webp)
+
+在流程列按 **Voice bank**，確認仍選中同一筆語音。本例雖已登記 Path，仍沒有 bank，也沒有實際音訊檔。
+
+![駕駛員語音 Bank 保留同一筆語音的選取，並回報找不到 bank](/shots/zh/sound-trace-bank.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+本例的 **Voice bank** 頁首「音频文件」顯示預設路徑，不是已儲存的自訂 Path。請從 **Path** 核對實際登記的音訊路徑。
+</KnownIssue>
+
+## 辨認未解析的 VOT
+
+回到 **Slot**，比較另一筆測試語音 `VO_2106_P73_2`。它已登記 Path，`votPackage` 也不為零，但 **VOT** 顯示 **磁盘上没有这个文件**。
+
+![另一筆原生 Slot 記錄有已登記的 Path，但磁碟上沒有對應 VOT](/shots/zh/sound-trace-missing-slot.webp)
+
+在本副本開啟 **VOT**，會針對 `0x6600EE3C` 回報 **Source FHM2D not found**。畫面不會顯示上一筆語音的表。
+
+若在其他工作區只想讀取檢查，停在未解析的提示即可。開啟 VOT 可能解包已有的來源歸檔，或重新命名現有的散檔。
+
+![另一筆原生 VOT 記錄回報缺少來源歸檔，沒有顯示已載入的 VOT 檔](/shots/zh/sound-trace-missing-vot.webp)
+
+## 另外核對 BGM
+
+開啟 **SOUND → BGM**，選取要核對的 cue。BGM 使用 `cueHash (entryId)`，不是駕駛員語音的 `voiceKey`。
+
+![原生 BGM 記錄顯示獨立的 cueHash 0x6B812062](/shots/zh/sound-trace-bgm.webp)
+
+在流程列按 **HUD**。確認 **BGM 列表** 開啟預期的標題，且 `cueHash` 相同。
+
+![原生 HUD 記錄顯示 Workshop Current 與相同的 cueHash](/shots/zh/sound-trace-hud.webp)
+
+本次使用自製的 Over Boost 中繼資料，工作區檔案均未變更。未測試音訊、播放、重新打包或其他遊戲版本。

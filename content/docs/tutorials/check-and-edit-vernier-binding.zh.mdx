@@ -1,0 +1,42 @@
+---
+title: "核对并修正 Vernier 定位点"
+description: "将 OB Vernier 行与 Shell 模型、JNTTBL 骨骼对应，并保存一处关节键修正。"
+---
+
+在[机体模型编辑器](../editors/unit-model.mdx)中打开可丢弃的已解包 OB 机体副本。本原创 Workshop 样本有 Shell、带名称的骨架、JNTTBL 和两行 Vernier，两列特效值均为零。
+
+## 先找模型，再找关节
+
+1. 在**结构**打开 `vernier_table_workshop_fixture.bin`。选中行 `0x064A0001`，用**筛选字段…**查找 `hitgroupRef`，也就是所属模型的 ID。
+
+![实际 Vernier 行显示所属模型 ID](/shots/zh/vernier-owning-model.webp)
+
+2. 到 **Shell** 核对：样本的模型 ID `0x78B17DA1`（十进制 `2024897953`）指向 `workshop_core`。Shell 的 **Model id (LE)** 与 Vernier 的十六进制框去掉空格后都显示 `A17DB178`。
+
+![实际 Shell 的主体记录指向 workshop_core](/shots/zh/vernier-shell-binding.webp)
+
+3. 打开该模型的 [JNTTBL](./edit-model-tables.mdx)，确认已加载对应骨架。关节键 `0x4A3D5211` 对应 `1. NODE`；`boneHash` 填的是关节键，不是索引 `1`，也不要从骨名猜测。
+
+![实际 JNTTBL 将选中的关节键对应到 1. NODE](/shots/zh/vernier-jnttbl-binding.webp)
+
+## 只修正找不到的关节键
+
+1. 回到原 Vernier 行，筛选 `boneHash`。样本旧键 `0x0B7D3001` 不在所属模型的 JNTTBL 中，在 **Int32** 输入 `1245532689`，即 `0x4A3D5211` 的十进制值。
+
+![实际 Vernier 编辑器仅在选定行暂存新的关节键](/shots/zh/vernier-locator-draft.webp)
+
+2. **重置**会放弃草稿而不写入。重新输入该修正，再点击**保存**。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+中文界面保存成功时仍会显示英文提示 `Saved vernier table`。请重新打开该表，核对修正结果。
+
+</KnownIssue>
+
+3. 重启编辑器，重新打开同一副本和 Vernier 表。确认 `0x064A0001` 仍显示 `1245532689`，对照行 `0x064A0002` 及其他机体文件不变。
+
+![新的原生编辑器进程重新读取已保存的 Vernier 定位点](/shots/zh/vernier-locator-reopened.webp)
+
+这里只验证静态的模型和关节引用，不验证播放。本例未测试骨架替换、粒子行为、资源回包或游戏内运行。
+
+Linux 截图的测试环境包含[保存新场景对象](./save-new-scene-object.mdx)中说明的、仅用于样本的路径适配。

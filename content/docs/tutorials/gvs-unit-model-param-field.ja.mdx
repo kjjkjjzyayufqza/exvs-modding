@@ -1,0 +1,36 @@
+---
+title: "GVS 機体モデルエディターで Param の項目を1つ保存する"
+description: "GVS の機体階層から Character Param を開き、1項目を保存して同じ展開先から読み直します。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの [GVS Workshop Param 練習用アーカイブ](/fixtures/ps4/A4E76375.bin) を使います。オリジナルの Workshop サンプルに2件の表を追加したもので、ゲームのインストールは不要です。画像は英語版の実画面です。
+
+## パラメーターテーブルを開く
+
+1. **GVS 機体モデルエディター**で **ファイル** > **PS4 .bin をフォルダーに展開**（**Extract PS4 .bin to folder**）を選びます。`A4E76375.bin` を指定し、`GVS-Unit-Param-Working` など新しい空フォルダに展開します。展開先と隣の `_structure.json` は一緒に残します。
+2. **階層**の **リソース分類**（**Resource category**）を **パラメータ (1)**（**Param (1)**）にします。`characterparam.bin` をクリックし、**Character Param** を開きます。
+
+![実際の GVS 機体モデルエディターで練習用のパラメーターテーブルを選ぶ](/shots/en/gvs-unit-param-member.webp)
+
+## 1項目を保存して2件を確認する
+
+1. `0x0000A102` を選び、`camera_vertical_height_correction` の **Float32** 欄を `1.5` から `1.75` に変更します。ほかの項目と ID は変更しません。
+
+![実際の Character Param に保存前の1.75と有効になった保存ボタンが表示される](/shots/en/gvs-unit-param-draft.webp)
+
+2. **パラメーターテーブルを保存**（**Save parameter table**）、**再読み込み**（**Reload**）の順に押します。先頭の行に戻るので、`0x0000A102` をもう一度選び、`1.75` を確認します。
+3. パラメーターウィンドウを閉じ、**Close model** で現在のモデルを閉じます。**ファイル** > **モデルフォルダーを開く**（**Open model folder**）で、元の `.bin` ではなく同じ展開先を選びます。表を開き、`0x0000A102` が `1.75` のままか確かめます。
+
+![同じ展開先から開き直した実際の GVS 画面で1.75を確認する](/shots/en/gvs-unit-param-readback.webp)
+
+4. 隣の `0x0000A101` に切り替え、`camera_vertical_height_correction` が `2.25` のままか確かめます。
+
+![対照用の別の行を開き、元の2.25を確認した GVS の実画面](/shots/en/gvs-unit-param-control.webp)
+
+保存するのは展開先の `param/characterparam.bin` だけです。元のアーカイブ、構造マニフェスト、モデル、テクスチャは変わりません。再パック、アニメーション編集、ゲーム内のカメラ動作は検証していません。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+別の練習用コピーで、未変更の行 `0x0000A101` の `target_relative_camera_height_near` が整数の形をした **Float32** 値 `8` の場合、別の行だけを編集しても保存が拒否されました。表示は `GVS parameter encode/readback changed the requested cells` で、ファイルは書き込まれません。このエラーが出ても無関係な項目は変更しないでください。この手順の練習用アーカイブでは、その値は初めから小数として用意されています。
+</KnownIssue>
+
+![別の練習用ファイルで保存が拒否された GVS の実画面。1.75 は未保存のままです。](/shots/en/gvs-unit-param-blocked.webp)
