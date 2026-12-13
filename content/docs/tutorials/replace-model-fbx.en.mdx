@@ -16,14 +16,18 @@ Right-click the target in **Models** and choose **Replace model…**. Check the 
 
 **Full SSBH folder** takes a prepared folder, not an FBX. Choose the scope before converting because changing it clears the preview.
 
+![The editor's three replacement scopes for workshop_core](/shots/en/fbx-scope.webp)
+
 ## Prepare the FBX
 
 1. Test an unedited FBX for this slot first. For an unrigged example, see the [static round trip](./model-round-trip.mdx).
 2. When importing a rig in [Blender 5.1](https://github.com/kjjkjjzyayufqza/exvs-mod-project/blob/bfa501ad9b49e449606a7f27e405e5a41ba29dac/docs/fbx-blender-51-nusktb-skeleton-roundtrip.md), enable **Use Pre/Post Rotation** and disable **Automatic Bone Orientation**.
 3. For a rigged model, export the armature with every mesh you want to keep. Disable **Add Leaf Bones** and **Only Deform Bones** to keep authored helper bones without adding tips.
 4. Click **Convert FBX / DAE** and select the file. Match **Scale**, **Up axis** and **Flip UV (V)** to the control.
-5. In **Include Geometries**, keep every part you need. If the slot contains `Panel` and `Frame`, editing only `Panel` still requires both in the output.
+5. In **Include Geometries**, keep every part you need. In the `workshop_core` example, include `Panel` and `Frame` even if you only edit `Panel`.
 6. Assign a material label to every row in **NUMDLB Mapping**. Resolve texture paths in both **NUMATB Profiles (Texture Data)** before converting.
+
+![Frame and Panel both selected in the mesh conversion dialog](/shots/en/fbx-include-geometries.webp)
 
 ## Keep the target skeleton
 
@@ -32,6 +36,8 @@ Right-click the target in **Models** and choose **Replace model…**. Check the 
 3. Stop if **Missing in skeleton** is nonzero or a texture is absent from the package pool. These warnings may still allow confirmation.
 4. Check the bind pose and weights against the target rig even if every name matches. Click **Replace mesh and materials** when the differences are intentional.
 
+![Frame#0 and Panel#0 retained with no missing influence bones](/shots/en/fbx-mesh-preview.webp)
+
 ## Replace the skeleton too
 
 1. With **Full replace from FBX / DAE** selected, click **Convert and preview replace**. Check the added and missing bones and material labels under **Compatibility**.
@@ -39,6 +45,8 @@ Right-click the target in **Models** and choose **Replace model…**. Check the 
 3. If you need a distinct image, give it a unique name and update its material reference before reconverting. Check for missing textures and old textures marked for possible removal.
 4. Resolve all **Blockers** before clicking **Replace contents**. Full replacement builds a fresh JNTTBL in bone order, so custom mappings do not carry over.
 5. [Check the joint mappings](./edit-model-tables.mdx) against the new skeleton. Confirm that retained NUHLPB constraints still point to the intended bones.
+
+![Full replacement preview showing three target bones, four incoming bones, and AUXTAB](/shots/en/fbx-full-preview.webp)
 
 ## Reopen the result
 

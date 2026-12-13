@@ -16,14 +16,18 @@ description: "対象のスケルトンと関節テーブルを残すかどうか
 
 **Full SSBH folder** は FBX ではなく準備済みのフォルダーを選ぶ項目。範囲を切り替えるとプレビューが消えるので、変換前に決めておく。
 
+![workshop_core の差し替え範囲を選ぶ画面](/shots/en/fbx-scope.webp)
+
 ## FBX を準備する
 
 1. まず同じスロットの未編集の FBX で比較用のデータを作る。リグがない場合は[静的モデルの往復例](./model-round-trip.mdx)を参照。
 2. [Blender 5.1](https://github.com/kjjkjjzyayufqza/exvs-mod-project/blob/bfa501ad9b49e449606a7f27e405e5a41ba29dac/docs/fbx-blender-51-nusktb-skeleton-roundtrip.md) にリグを読み込むときは **Use Pre/Post Rotation** をオン、**Automatic Bone Orientation** をオフにする。
 3. リグ付きの場合はアーマチュアと残したいメッシュをすべて一緒に書き出す。**Add Leaf Bones** と **Only Deform Bones** をオフにし、末端ボーンを増やさず補助ボーンを残す。
 4. **Convert FBX / DAE** でファイルを選ぶ。**Scale**、**Up axis**、**Flip UV (V)** を比較用データとそろえる。
-5. **Include Geometries** で残す部品をすべて選ぶ。たとえば `Panel` と `Frame` がある場合、`Panel` だけを編集しても両方を書き出す。
+5. **Include Geometries** で残す部品をすべて選ぶ。`workshop_core` では `Panel` だけを編集しても、`Panel` と `Frame` の両方を書き出す。
 6. **NUMDLB Mapping** の各行にマテリアルラベルを指定する。変換前に **NUMATB Profiles (Texture Data)** の両プロファイルでテクスチャの参照先を確認する。
+
+![メッシュ変換で Frame と Panel の両方を選択](/shots/en/fbx-include-geometries.webp)
 
 ## 対象のスケルトンを残す
 
@@ -32,6 +36,8 @@ description: "対象のスケルトンと関節テーブルを残すかどうか
 3. **Missing in skeleton** がゼロでない場合や、参照先のテクスチャが共有プールにない場合は作業を止める。この警告が出ても確定ボタンは押せることがある。
 4. 名前が一致していても対象のリグでバインドポーズとウェイトを確認する。意図した差分だけなら **Replace mesh and materials** を押す。
 
+![Frame#0 と Panel#0 を維持し、不足する影響ボーンがないことを確認](/shots/en/fbx-mesh-preview.webp)
+
 ## スケルトンごと差し替える
 
 1. **Full replace from FBX / DAE** を選んだ場合は **Convert and preview replace** を押す。**Compatibility** で追加、削除されるボーンとマテリアルラベルを確認する。
@@ -39,6 +45,8 @@ description: "対象のスケルトンと関節テーブルを残すかどうか
 3. 別の画像を使う場合は固有の名前を付け、マテリアルの参照先を直して再変換する。不足している画像と削除候補の旧テクスチャを確認する。
 4. **Blockers** の問題をすべて解消してから **Replace contents** を押す。JNTTBL は新しいボーン順で作り直され、独自の対応は引き継がれない。
 5. 新しいスケルトンに合わせて[関節の対応を確認する](./edit-model-tables.mdx)。残った NUHLPB の制約が意図したボーンを参照しているかも確認する。
+
+![対象の三本とソースの四本を比較し、追加された AUXTAB を表示するプレビュー](/shots/en/fbx-full-preview.webp)
 
 ## 書き出した結果を開き直す
 

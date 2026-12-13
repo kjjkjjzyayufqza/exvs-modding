@@ -3,9 +3,7 @@ title: "Add a model and assign its Shell ID"
 description: "Register one static part in a unit pack or EXVS Common without replacing an existing slot."
 ---
 
-Use an offline EXVS2OB pack for this example.
-
-To keep the same slot and ID, use [Replace model](./replace-model-fbx.mdx) instead. Adding a part does not create a playable unit or tell a script when to display it.
+Use an offline EXVS2OB pack for this example. For the same slot and ID, use [Replace model](./replace-model-fbx.mdx).
 
 ## Reserve an ID
 
@@ -13,7 +11,9 @@ To keep the same slot and ID, use [Replace model](./replace-model-fbx.mdx) inste
 2. Click the pack's `shell_*.shl` in the structure tree. Use **Copy JSON** to keep a local snapshot, then close the SHL window.
 3. In `recordsAnnotated`, check existing `modelId` values and folder names. Reserve an unused ID for your part and check for conflicts with other mods you plan to combine.
 
-The Shell ID here is the model ID in SHL. Do not substitute the row number, folder index, character table's Model hash, or a script's loadout slot.
+The Shell ID here is the model ID in SHL. Adding a part does not create a playable unit or make a script select it.
+
+Do not substitute a row number, folder index, character table Model hash, or script loadout slot.
 
 | Where to look | Same example ID |
 | --- | --- |
@@ -27,34 +27,36 @@ For the LE field, write eight hex digits and reverse the pairs: `12 34 AB CD` be
 
 Use one of these sources under **Models** > **Add**. For Common, enter the unused ID in **Runtime model ID** in normal hex order, before picking an FBX or in the SSBH folder preview.
 
-- **Import FBX / DAE**: select a static `panel.fbx` and wait for analysis. Check the output name, included geometry, material assignments and textures, then click **Add Unit Model**.
+- **Import FBX / DAE**: select a static `workshop_addon.fbx` and wait for analysis. Check the output name, included geometry, material assignments and textures, then click **Add Unit Model**.
 - **Add SSBH Folder**: select a folder with one complete model, such as the set below. Check the name and the list of copied and reused textures before clicking **Add model**.
 
 ```text
-panel.numdlb
-panel.numshb
-panel.nusktb
-panel.jnttbl
-panel__maya__.numatb
-panel__nust__.numatb
+workshop_addon.numdlb
+workshop_addon.numshb
+workshop_addon.nusktb
+workshop_addon.jnttbl
+workshop_addon__maya__.numatb
+workshop_addon__nust__.numatb
 ```
 
-For unit packs, the editor creates an empty `.nuhlpb` instead of importing the source helper.
+For unit packs, the editor creates an empty `.nuhlpb` instead of importing the source helper. Supply referenced `.nutexb` files missing from the shared texture pool.
 
-Supply any referenced `.nutexb` files missing from the shared texture pool. If the model name is taken, export under a new name rather than renaming only the folder.
+![Actual editor: the six required source files for the synthetic workshop_addon.](/shots/en/register-model-add.webp)
 
 ## Register the part
 
-1. Check that `panel` appears once in **Models** and in the structure tree. Open `shell_*.shl` again.
+1. Check that `workshop_addon` appears once in **Models** and in the structure tree. Open `shell_*.shl` again.
 2. **EXVS Common** adds the type 3 **Part** row automatically and rejects duplicate IDs. Check that row and skip to verification without clicking **Add slot**.
-3. **Unit pack**: click **Add slot** once if the new part has no entry. In **Model (folder)**, select `panel` by name even if the suggested index looks right.
+3. **Unit pack**: click **Add slot** once if the new part has no entry. In **Model (folder)**, select `workshop_addon` by name even if the suggested index looks right.
 4. Keep **Type** at `3` for this part and leave `unk1` at its new-row default. Preserve the existing **Body** (type 0) row.
 5. Enter the ID in **Model id (LE)** and click outside the field to commit it. Choosing a folder does not fill in the ID.
 6. Use **Copy JSON** to check the draft against the snapshot, then click **Save** only if `recordsAnnotated` shows just one added row and no other edits.
 
+![Actual editor before Save: workshop_addon uses Model id (LE) CDAB3412 in the new Part row.](/shots/en/register-model-shell.webp)
+
 ## Verify the binding
 
-Reopen the SHL and use **Copy JSON** again. In `recordsAnnotated`, confirm your `modelId` appears exactly once and its `folderName` is `panel`.
+Reopen the SHL and use **Copy JSON** again. In `recordsAnnotated`, confirm your `modelId` appears exactly once and its `folderName` is `workshop_addon`.
 
 Multiple SHL rows can share a model folder, so compare the binding rather than the counts.
 

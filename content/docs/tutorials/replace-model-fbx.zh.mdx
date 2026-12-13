@@ -16,14 +16,18 @@ description: "依照是否要保留目標骨架與關節表，選擇整套替換
 
 **完整 SSBH 文件夹** 要選已備妥的資料夾，不能直接選 FBX。切換範圍會清除預覽，請在轉換前選好。
 
+![編輯器顯示 workshop_core 的三種替換範圍](/shots/zh/fbx-scope.webp)
+
 ## 準備 FBX
 
 1. 先用同一個模型槽位匯出的未編輯 FBX 當對照。無骨架的範例見[靜態模型的 FBX 往返](./model-round-trip.mdx)。
 2. 在 [Blender 5.1](https://github.com/kjjkjjzyayufqza/exvs-mod-project/blob/bfa501ad9b49e449606a7f27e405e5a41ba29dac/docs/fbx-blender-51-nusktb-skeleton-roundtrip.md) 匯入骨架時，開啟 **Use Pre/Post Rotation**，關閉 **Automatic Bone Orientation**。
 3. 有骨架的模型要把骨架和所有要保留的網格一起匯出。關閉 **Add Leaf Bones** 和 **Only Deform Bones**，保留原有輔助骨且不另加末端骨。
 4. 點 **转换 FBX / DAE** 並選取檔案。讓 **缩放**、**上方向轴** 和 **翻转 UV（V）** 與對照一致。
-5. 在 **包含几何体** 勾選所有要留下的零件。假設模型有 `Panel` 和 `Frame`，即使只修改 `Panel`，仍要輸出兩者。
+5. 在 **包含几何体** 勾選所有要留下的零件。以 `workshop_core` 為例，即使只修改 `Panel`，仍要輸出 `Panel` 和 `Frame`。
 6. 在 **NUMDLB 映射** 為每一列指定材質標籤。轉換前先修好兩份 **NUMATB 配置文件（纹理数据）** 的貼圖路徑。
+
+![網格轉換畫面同時勾選 Frame 和 Panel](/shots/zh/fbx-include-geometries.webp)
 
 ## 沿用目標骨架
 
@@ -32,6 +36,8 @@ description: "依照是否要保留目標骨架與關節表，選擇整套替換
 3. 如果 **骨架中缺失** 不為零，或套件的共享貼圖池缺少引用的貼圖，請先停下。這些警告不一定會停用確認按鈕。
 4. 即使骨名全部相符，也要依照目標骨架檢查綁定姿勢與權重。確認只有預期的差異後，點 **替换网格和材质球**。
 
+![預覽保留 Frame#0 和 Panel#0，沒有缺少蒙皮影響骨骼](/shots/zh/fbx-mesh-preview.webp)
+
 ## 連骨架一起替換
 
 1. 選擇 **从 FBX / DAE 完整替换** 時，點 **Convert and preview replace**。在 **兼容性** 核對新增與缺少的骨骼及材質標籤。
@@ -39,6 +45,8 @@ description: "依照是否要保留目標骨架與關節表，選擇整套替換
 3. 若要用不同圖片，請給它唯一的名稱並更新材質引用後再轉換。核對缺少的貼圖及可能被移除的舊貼圖。
 4. 排除所有 **阻止项** 後再點 **替换内容**。完整替換會依新骨架的骨骼順序重建 JNTTBL，不會沿用自訂對應。
 5. 依照新骨架[核對關節對應](./edit-model-tables.mdx)。確認保留下來的 NUHLPB 約束仍指向正確骨骼。
+
+![完整替換預覽：原有三根骨骼，來源四根，新增 AUXTAB](/shots/zh/fbx-full-preview.webp)
 
 ## 重新開啟結果
 

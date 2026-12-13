@@ -3,11 +3,11 @@ title: "Edit JNTTBL, Shell and Param"
 description: "Restore a bone binding, correct a Shell slot and check a camera value after saving."
 ---
 
-Keep an untouched copy of the extracted unit folder and its `<Name>_structure.json`. Use a separate working copy for each exercise.
+Keep the extracted unit folder and its `<Name>_structure.json` unchanged, and use a working copy for each exercise. The screenshots use a synthetic Workshop fixture.
 
 ## Restore a JNTTBL binding
 
-1. Before [replacing the full model](./replace-model-fbx.mdx), open **Structure** in the [Unit Model Editor](../editors/unit-model.mdx). Click the model's `.jnttbl`.
+1. Before [replacing the full model](./replace-model-fbx.mdx), open **Structure** in the [Unit Model Editor](../editors/unit-model.mdx). Expand **Package root**, **models** and the model folder, then click its `.jnttbl`.
 2. Check **Loaded** against the original skeleton. Set **Hash display** to **BE**, clear the search and save the output of **Copy list** outside the pack.
 3. Close the table before replacing the model. Full replacement builds a new table with the bone index as the initial hash on each row.
 4. Open the new `.jnttbl` and check **Loaded** again. Use **Pick .nusktb** if the target skeleton is missing or wrong.
@@ -17,17 +17,23 @@ Keep an untouched copy of the extracted unit folder and its `<Name>_structure.js
 8. Choose the target under **Bone index**. For example, if `MARKER` moved from index `1` to `2`, keep its hash and select `2. MARKER`.
 9. Click **Save**, then **Reload**. Check the loaded skeleton and compare the hash, index and bone name with your notes.
 
+![Choose MARKER from the compatible skeleton while keeping the original hash](/shots/en/tables-jnttbl-select.webp)
+
+![JNTTBL read from disk with the hash mapped to 2. MARKER](/shots/en/tables-jnttbl-reload.webp)
+
 **Fill missing (debug)** generates test hashes. Repeat the check for every required binding before repacking.
 
 ## Correct an existing Shell slot
 
-1. Under **Structure**, click the unit's `shell_*.shl`. Save a local copy of **Copy JSON** before editing.
+1. Under **Structure**, expand **Package root** and click the unit's `shell_*.shl`. Save a local copy of **Copy JSON** before editing.
 2. Match the affected row to the untouched pack by folder, type and ID. Several Shell rows can point to the same model folder.
 3. To fix a wrong folder, choose the intended one under **Model (folder)**. This also changes the slot index but leaves **Model id (LE)** alone.
 4. To fix a wrong ID, copy the eight digits from the reference row's **Model id (LE)** and press Tab. For example, numeric ID `0x1234ABCD` displays as `CDAB3412`.
 5. Keep **Type** and **unk1** unchanged for this repair. A unit pack needs at least one **Body (type 0)** slot.
 6. Click **Save**, then **Reload** and compare **Copy JSON** with the first copy. If unrelated rows changed or a folder is out of range, restore the backup.
 7. Run **Validate for repack** and [check the written model](./verify-repacked-model.mdx). For a new slot, follow [model registration](./register-model-shell.mdx) instead.
+
+![The edited Shell ID for workshop_addon with the Body row unchanged](/shots/en/tables-shell-edit.webp)
 
 ## Change one Character param value
 
@@ -39,3 +45,7 @@ Keep an untouched copy of the extracted unit folder and its `<Name>_structure.js
 6. Click **Save**, then **Reload** and select the same ID. Move the second JSON export outside the pack and compare both entries for any other changes.
 7. For an isolated repack, temporarily point **OB mod directory** in [Config](../start/setup.mdx) at an empty test folder and click **Save paths**. Under **Repack changes**, select only that Param pack and click **Repack**.
 8. Restore the previous output path and click **Save paths**. Reloading the table checks the saved value, not the in-game camera.
+
+![Character param entry 0x000004D2 with the camera field edited to 1.25](/shots/en/tables-param-edit.webp)
+
+![Character param reloaded from disk with the saved camera value of 1.25](/shots/en/tables-param-reload.webp)
