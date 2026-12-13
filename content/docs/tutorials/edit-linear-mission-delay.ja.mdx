@@ -1,0 +1,40 @@
+---
+title: "直列ミッションの待ち時間を一つ変更する"
+description: "互換性のある Over Boost のソースコピーで、一つのフェーズだけを編集し、検証と再読み込みを行います。"
+---
+
+元の `.c` は残し、別の作業用コピーを編集します。この例はアプリが必要とする OBHK の構造を使った自作の二段階の練習で、ゲーム用の配布データではありません。
+
+## 対応するソースのコピーを開く
+
+1. アプリのサイドバーから **Mission Node Editor** を開き、**Open mission .c** を押します。パックではなく、破棄できる `.c` のコピーを選びます。
+2. **Mission start**、**Phase 1**、**Phase 2**、**End of sequence** がつながっていることを確認します。互換性がないと表示された場合は中止し、ソースを変更しません。
+
+![ネイティブエディターが対象構造を持たない自作の C ファイルを拒否する](/shots/en/workspace-mission-delay-unsupported.webp)
+
+## 接続はそのままで、一つのフェーズを変更する
+
+1. **Outline** から **Phase 1** を選びます。**Node** で元のトリガー、**Threshold**、**Delay (seconds)** を控えます。
+2. **Delay (seconds)** だけを `2` から `3` に変更します。トリガー、しきい値、接続と後続のフェーズはそのままにします。
+
+![変更前のネイティブ画面で Phase 1 の待ち時間が 2 と表示される](/shots/en/workspace-mission-delay-phase-before.webp)
+
+ここでは `0` 秒は無効です。**Problems** に理由が表示され、有効な整数秒を設定するまでは **Save .c** を使えません。
+
+![ネイティブの問題パネルが 0 秒の待ち時間を保存前に止める](/shots/en/workspace-mission-delay-blocked-delay.webp)
+
+## 検証して保存し、同じコピーを開き直す
+
+1. **Validate** を押します。ネイティブのコンパイルとラウンドトリップの成功を確認し、この段階では `.c` が書き換わらないことに注意します。
+
+![変更をネイティブで検証でき、まだソースのコピーは未保存](/shots/en/workspace-mission-delay-validated.webp)
+
+2. **Save .c** を押し、作業用コピーに **Saved** が表示されたことを確認します。**Open mission .c** から同じコピーを開き直します。
+
+![ネイティブ画面に検証済みのソース保存が表示される](/shots/en/workspace-mission-delay-saved.webp)
+
+3. **Phase 1** を選び直して `3` を確認します。この例で **Phase 2** は元の `4` のまま、グラフの接続も変わりません。
+
+![別に起動したネイティブエディターで待ち時間 3 が読み込まれ、接続も維持される](/shots/en/workspace-mission-delay-fresh-reopen.webp)
+
+確認したのは対応範囲内の一つのソース編集です。一般の C、非直列ノード、ゲーム用ファイルの出力、実行時の挙動は未検証です。

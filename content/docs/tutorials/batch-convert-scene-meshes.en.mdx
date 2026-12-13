@@ -1,0 +1,42 @@
+---
+title: "Batch convert scene meshes directly to disk"
+description: "Write separate SSBH model folders from an FBX and a DAE using shared manual settings."
+---
+
+In **Scene Edit**, batch conversion writes one loose SSBH model folder per source. In v0.1.18 this dialog does not offer **Import Config Profiles**; set the shared options here rather than expecting a saved Unit Model profile to apply.
+
+## Choose sources and shared settings
+
+1. Use the **Batch import static meshes to disk** toolbar button and select both files together; this original Workshop example uses `WorkshopBeam.fbx` and `WorkshopWedge.dae`. Wait for both rows to say **Ready** in **Batch Sources (2)**.
+
+![The native Batch dialog lists WorkshopBeam.fbx and WorkshopWedge.dae as Ready and shows Direct-to-disk batch](/shots/en/scene-batch-sources.webp)
+
+2. Choose a new empty **Output Directory** and leave **Generate HKT Collision** off. Set shared **Scale** to `1.5` in **Output** for this example.
+
+![The native Output section says the settings are shared by two files and shows Scale 1.5](/shots/en/scene-batch-ready.webp)
+
+3. Resolve material texture references before converting; see [single-file static import](./import-static-scene-mesh.mdx). **Output Files** > **Import JSON** loads material data for this job, not a saved import configuration profile.
+
+4. Use the convert button at the bottom of the dialog. Check for `WorkshopBeam/0` and `WorkshopWedge/0` in the destination; the results are not added to the scene viewport.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+With two files, the subtitle can read `2 FBX/DAE file2} to disk`, the button can read `Convert 2 file2} to Disk`, and the completion notice can show the untranslated title `success.convertedToDisk`. Use the two Ready rows and the output files to confirm the conversion.
+
+![The shipped two-file convert button contains a malformed plural label](/shots/en/scene-batch-button.webp)
+
+</KnownIssue>
+
+## Inspect the files
+
+Each source produced one mesh and five files: NUMDLB, NUMSHB, NUSKTB, and the Nust and Maya NUMATB files. Each output measured 1.5× its own scale-1 conversion, not necessarily 1.5× its original DCC dimensions.
+
+In this test the FBX and DAE used different source-unit conversions. Check the resulting physical dimensions before reusing one scale for mixed formats.
+
+Open the first `.numdlb` with **Open .numdlb** in **Unit Model Editor** and the second with **Add .numdlb**. Check each under **Motion** > **Target model**, without opening or repacking a game stage.
+
+![The original app displays the emitted WorkshopBeam loose model as the only preview target](/shots/en/scene-batch-beam.webp)
+
+![The original app displays the emitted WorkshopWedge loose model as the only preview target](/shots/en/scene-batch-wedge.webp)
+
+The source copies were unchanged, and the referenced texture was not copied into the output folders. This was a geometry check; no collision or in-game behavior was tested.

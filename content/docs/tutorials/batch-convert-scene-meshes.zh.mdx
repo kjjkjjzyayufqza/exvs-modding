@@ -1,0 +1,42 @@
+---
+title: "將場景網格批次轉換並直接寫入磁碟"
+description: "手動設定共用轉換選項，將 FBX 與 DAE 各自寫成 SSBH 模型資料夾。"
+---
+
+在 **场景编辑**，批次轉換會為每個來源寫出一個獨立的 SSBH 模型資料夾。v0.1.18 的這個對話框沒有 **Import Config Profiles**，請在此手動設定共用選項，不要當成會套用機體模型編輯器已儲存的設定檔。
+
+## 選來源並設定共用選項
+
+1. 點工具列的 **批量导入静态网格到磁盘**，同時選取兩個檔案；原創 Workshop 範例使用 `WorkshopBeam.fbx` 和 `WorkshopWedge.dae`。等 **Batch Sources (2)** 兩列都顯示 **Ready**。
+
+![原生批次轉換對話框列出 WorkshopBeam.fbx 和 WorkshopWedge.dae，兩個來源皆 Ready](/shots/zh/scene-batch-sources.webp)
+
+2. 選一個新的空白 **Output Directory**，並保持 **Generate HKT Collision** 關閉。本例在 **输出** 的共用 **缩放** 填入 `1.5`。
+
+![原生輸出面板顯示設定共用於兩個檔案，縮放為 1.5](/shots/zh/scene-batch-ready.webp)
+
+3. 先確認材質的貼圖參照可解析，請參考[單檔靜態網格匯入](./import-static-scene-mesh.mdx)。**输出文件** > **Import JSON** 只載入本次轉換的材質資料，不是套用已儲存的匯入設定檔。
+
+4. 按對話框底部的轉換按鈕。到輸出資料夾查看 `WorkshopBeam/0` 與 `WorkshopWedge/0`；結果不會自動加到場景視窗。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+選取兩個檔案時，副標題可能顯示 `2 FBX/DAE file2} to disk`，按鈕可能顯示 `Convert 2 file2} to Disk`，完成通知標題可能顯示未翻譯的 `success.convertedToDisk`。請以兩列 Ready 以及磁碟上的輸出檔案確認轉換。
+
+![實際版本的批次轉換按鈕顯示格式錯誤的複數文字](/shots/zh/scene-batch-button.webp)
+
+</KnownIssue>
+
+## 重開並檢查
+
+兩個來源各輸出一個網格、五個檔案：NUMDLB、NUMSHB、NUSKTB 和 Nust、Maya 的兩份 NUMATB。兩組輸出各是同一來源以縮放 1 轉換後的 1.5 倍，不一定等於建模軟體裡的原尺寸乘 1.5。
+
+本例的 FBX 和 DAE 經過不同的來源單位換算。打算用同一縮放處理混合格式前，先逐一核對輸出的實際尺寸。
+
+在 **机体模型编辑器** 以 **打开 .numdlb** 開第一個、用 **添加 .numdlb** 加入第二個。再到 **动作** > **目标模型** 分別檢查，不必開啟或重打包遊戲場景。
+
+![原生編輯器將輸出的 WorkshopBeam 獨立模型單獨顯示](/shots/zh/scene-batch-beam.webp)
+
+![原生編輯器將輸出的 WorkshopWedge 獨立模型單獨顯示](/shots/zh/scene-batch-wedge.webp)
+
+來源副本維持不變，轉換也未把參照的貼圖複製進輸出資料夾。本例只檢查幾何，未產生碰撞資料或測試遊戲內行為。

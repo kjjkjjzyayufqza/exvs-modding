@@ -1,0 +1,49 @@
+---
+title: 既存のボイススロットを別の既存 VOT にリンクする
+description: 既存の votPackage 参照をひとつコピーし、Slot テーブルだけが書き込まれることを確認する。
+icon: Link2
+---
+
+既存の Slot 行 2 件と再利用する VOT を含む、展開済みワークスペースのコピーを使う。この例は自作のメタデータだけを使い、音声やボイスバンクを含まない。
+
+## 対象行と参照元を確認する
+
+**EXVS2 Workspace → SOUND → Slot** を開く。左側で対象を選び、現在の `votPackage` を確認する。
+
+![ネイティブアプリの Slot で VO_2108_P61_6 の現在の votPackage は 0x9AC3724D](/shots/en/slot-vot-before.webp)
+
+VOT を再利用したいボイスを選んで確認する。この例では `VO_2109_P63_4` がすでに `0xB612EFC4` を参照している。
+
+![既存の参照元スロットに再利用する votPackage が表示されている](/shots/en/slot-vot-reference.webp)
+
+## ファイルではなく参照だけをコピーする
+
+対象の行に戻る。右ペインで **Copy votPackage** の隣のメニューから参照元ボイスを選び、**Copy votPackage** を押す。
+
+![左側では対象行、右側の Copy votPackage の横では参照元のボイスが選ばれている](/shots/en/slot-vot-choice.webp)
+
+変更されたのが `votPackage` だけであることを確認する。既存の VOT 参照を共有するだけで、ファイルの複製や対象のボイスキー、パス ID、バンク参照の変更は行われない。
+
+![対象の行が 0xB612EFC4 を参照し、Save File が有効になっている](/shots/en/slot-vot-draft.webp)
+
+## 書き込み対象を確認して開き直す
+
+**Save File** を押す。**Write these voice files?** に `pilotvoiceresourcetable.vrtbl` だけが表示されていることを確認して、**Save** を押す。
+
+![上書き対象として Slot テーブルだけが確認画面に表示されている](/shots/en/slot-vot-plan.webp)
+
+想定外の書き込み先があれば **Cancel** を押す。このテストではキャンセルでディスクは変わらず、次の保存で元のテーブルが `pilotvoiceresourcetable.vrtbl.orig` に残った。
+
+![既存の Slot テーブルを書き込んだ後に Saved と表示されている](/shots/en/slot-vot-saved.webp)
+
+エディターを閉じてから、同じワークスペースで対象の Slot 行を開き直す。`votPackage` が `0xB612EFC4` のままか確認する。
+
+![開き直した後もコピーしたパッケージ参照が残っている](/shots/en/slot-vot-reopened.webp)
+
+対象の行を選んだまま、右側の操作列にある **VOT** を押す。**File** が目的の既存パッケージを指すことを確認する。
+
+![対象ボイスの選択を保ったまま既存の 0xB612EFC4 VOT が開かれている](/shots/en/slot-vot-linked.webp)
+
+cue の編集と VOT の狭い画面での表示については、[ボイス順序表の cue を変更する](./edit-voice-order-cue-and-export.mdx)を参照する。
+
+このテストはエディターの参照だけを確認した。新しいボイスの作成、音声編集、再パック、ゲーム内再生の確認は行っていない。

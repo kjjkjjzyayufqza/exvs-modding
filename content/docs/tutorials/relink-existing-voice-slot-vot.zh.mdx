@@ -1,0 +1,49 @@
+---
+title: 將既有語音槽位連到另一個既有 VOT
+description: 複製一筆既有 votPackage 引用，確認只寫入 Slot 表，再重開核對 VOT。
+icon: Link2
+---
+
+使用含有兩筆既有 Slot 資料及要重用的 VOT 的工作區副本。本例只使用自製資料，不含音訊或語音 bank。
+
+## 確認目標和來源
+
+開啟 **EXVS2 Workspace → SOUND → Slot**。先在左側選目標列，記下原本的 `votPackage`。
+
+![原生 Slot 頁面顯示 VO_2108_P61_6 原本的 votPackage 0x9AC3724D](/shots/zh/slot-vot-before.webp)
+
+再選取要重用其 VOT 的語音。本例的 `VO_2109_P63_4` 已指向 `0xB612EFC4`。
+
+![既有來源語音槽位顯示要重用的 votPackage](/shots/zh/slot-vot-reference.webp)
+
+## 複製引用，不複製檔案
+
+回到目標列。在右側 **复制 votPackage** 旁的下拉選單選擇來源語音，再按 **复制 votPackage**。
+
+![左側仍選中目標，右側下拉選單已選來源語音](/shots/zh/slot-vot-choice.webp)
+
+確認只有 `votPackage` 變更。這會共用既有 VOT 引用，不會複製 VOT 檔案，也不會更改目標的語音鍵、路徑 ID 或 bank 引用。
+
+![目標列已指向 0xB612EFC4，且保存文件可按](/shots/zh/slot-vot-draft.webp)
+
+## 確認寫入範圍後重開
+
+按 **保存文件**。在 **写入这些语音文件？** 確認只列出 `pilotvoiceresourcetable.vrtbl`，再按 **保存**。
+
+![原生儲存確認僅列出要覆蓋的 Slot 表](/shots/zh/slot-vot-plan.webp)
+
+若寫入清單不符預期，按 **取消**。本次測試取消後磁碟不變，再確認儲存時保留了原表 `pilotvoiceresourcetable.vrtbl.orig`。
+
+![原生編輯器顯示既有槽位表已保存](/shots/zh/slot-vot-saved.webp)
+
+關閉編輯器後，重開同一工作區及目標 Slot 列。確認 `votPackage` 仍為 `0xB612EFC4`。
+
+![重開後複製的套件引用仍然存在](/shots/zh/slot-vot-reopened.webp)
+
+保持目標列選取，在右側流程列按 **VOT**。確認「文件」指向原本就存在的套件。
+
+![仍選中目標語音，但已開啟 0xB612EFC4 既有 VOT](/shots/zh/slot-vot-linked.webp)
+
+若要修改 cue，或遇到 VOT 窄視窗裁切，請參考[修改一個語音順序表 cue](./edit-voice-order-cue-and-export.mdx)。
+
+這只驗證編輯器中的已儲存引用。未建立新語音、修改音訊、重新打包或驗證遊戲內播放。

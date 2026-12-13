@@ -1,0 +1,30 @@
+---
+title: "修改 GVS Triad 任務簡報的一筆時間限制"
+description: "開啟一筆原創 GVS 任務簡報，儲存計時欄位，再確認另一筆簡報未被改動。"
+---
+
+使用 EXVS Mod Project v0.1.18 與原創 [GVS Triad 簡報練習 ZIP](/fixtures/ps4/gvs-triad-briefing-fixture.zip)。裡面只有兩筆空白簡報，沒有地圖、陣容或任務腳本，不需要安裝遊戲。
+
+## 開啟可儲存的簡報
+
+1. 在 **GVS Workspace** > **数据初始化**，選解壓後包含 `archives` 的 `GVS-Triad-Briefing-Workshop` 作為來源。另選空資料夾 `GVS-Triad-Briefing-Working` 作為工作區，不要勾選 **覆盖已有工作包**。
+2. 搜尋 `F7B91DE7`，在 **Mission Briefings** 那列點 **解包**，再點 **打开**。
+3. 在 **MISSION** 選 **Triad** > **任务简报**，選 `0.bsfo`。確認畫面顯示可以逐位元組重建。如果檔案顯示唯讀，就停止，不要強制儲存。
+
+![GVS 原生 Triad 簡報畫面顯示兩個原創成員，0.bsfo 的時間限制為 90 秒](/shots/zh/gvs-briefing-before.webp)
+
+## 儲存一個計時欄位並讀回
+
+1. 把 `0.bsfo` 的 **时间限制（秒）** 從 `90` 改成 `105`，**场景类型**、**地图哈希** 和其他控制項保持不變。
+
+![GVS 原生簡報編輯器顯示 105 秒的未儲存草稿，儲存按鈕可用](/shots/zh/gvs-briefing-draft.webp)
+
+2. 點 **保存文件**，再按 **重新加载**。重新開啟同一個 **任务简报** 檢視，確認 `0.bsfo` 仍顯示 `105`。
+
+![GVS 原生簡報重新讀回已儲存的成員，時間限制為 105 秒](/shots/zh/gvs-briefing-readback.webp)
+
+3. 選 `1.bsfo`，確認仍顯示 `120`。原始封包與獨立的結構清單也未改動。
+
+![GVS 原生簡報重新讀回未改動的對照成員，時間限制仍為 120 秒](/shots/zh/gvs-briefing-control.webp)
+
+這個練習只儲存工作區內的一個簡報欄位，不修改任務腳本，也不重打包 PS4 封包或驗證遊戲內計時。

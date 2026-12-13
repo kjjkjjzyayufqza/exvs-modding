@@ -1,0 +1,49 @@
+---
+title: Point an existing voice slot to an existing VOT
+description: Copy one existing votPackage reference, confirm only Slot will be written, and reopen the linked VOT.
+icon: Link2
+---
+
+Use a copy of the extracted workspace with two existing Slot rows and the VOT you intend to reuse. This example uses original metadata and no audio or voice banks.
+
+## Identify the target and source
+
+Open **EXVS2 Workspace → SOUND → Slot**. Select the target on the left and note its current `votPackage`.
+
+![The native Slot tab shows VO_2108_P61_6 with its original votPackage 0x9AC3724D](/shots/en/slot-vot-before.webp)
+
+Select the voice whose VOT you intend to reuse. In this example, `VO_2109_P63_4` already points to `0xB612EFC4`.
+
+![The existing source slot shows the votPackage value to reuse](/shots/en/slot-vot-reference.webp)
+
+## Copy the reference, not the file
+
+Return to the target row. In the right pane, choose the source voice in the dropdown next to **Copy votPackage**, then click **Copy votPackage**.
+
+![The target is still selected on the left and the source voice is selected in the Copy votPackage dropdown](/shots/en/slot-vot-choice.webp)
+
+Check that only `votPackage` changes. This shares the existing VOT reference; it does not duplicate the VOT file or change the target's voice key, path ID, or bank reference.
+
+![The target now points to 0xB612EFC4 and Save File is enabled](/shots/en/slot-vot-draft.webp)
+
+## Confirm the write scope and reopen
+
+Click **Save File**. In **Write these voice files?**, check that only `pilotvoiceresourcetable.vrtbl` is listed, then click **Save**.
+
+![The native save confirmation lists only the Slot table as an overwrite](/shots/en/slot-vot-plan.webp)
+
+If the write list is not what you expect, click **Cancel**. In this test, cancelling left the disk unchanged; confirming the next save kept the original table as `pilotvoiceresourcetable.vrtbl.orig`.
+
+![The native editor shows Saved after writing the existing slot table](/shots/en/slot-vot-saved.webp)
+
+Close the editor and reopen the same workspace and target Slot row. Verify `votPackage` still reads `0xB612EFC4`.
+
+![The copied package reference remains after a fresh reopen](/shots/en/slot-vot-reopened.webp)
+
+With the target selected, click **VOT** in the right-hand workflow rail. Check **File** points to the intended existing package.
+
+![The target voice opens the existing 0xB612EFC4 VOT while retaining its own voice selection](/shots/en/slot-vot-linked.webp)
+
+For cue editing and the narrow-window VOT layout issue, see [Change one voice order cue](./edit-voice-order-cue-and-export.mdx).
+
+This checks the saved reference in the editor. It does not create a voice, edit audio, repack, or verify in-game playback.

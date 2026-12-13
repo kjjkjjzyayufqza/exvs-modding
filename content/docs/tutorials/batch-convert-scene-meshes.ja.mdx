@@ -1,0 +1,44 @@
+---
+title: "シーン用メッシュを一括変換してディスクに書き出す"
+description: "FBX と DAE に共通設定を適用し、それぞれの SSBH モデルフォルダーを作ります。"
+---
+
+**Scene Edit** の一括変換は、ソースごとに独立した SSBH モデルフォルダーを出力します。v0.1.18 のこの画面には **Import Config Profiles** がないため、共通設定は手入力します。
+
+## ソースと共通設定を選ぶ
+
+1. ツールバーの **Batch import static meshes to disk** から 2 ファイルを選びます。この Workshop の例では `WorkshopBeam.fbx` と `WorkshopWedge.dae` がオリジナルのソースです。
+
+   **Batch Sources (2)** の両方が **Ready** になるまで待ちます。
+
+![実際の一括変換ダイアログで WorkshopBeam.fbx と WorkshopWedge.dae が Ready になった](/shots/en/scene-batch-sources.webp)
+
+2. 新しい空の **Output Directory** を選び、**Generate HKT Collision** はオフのままにします。この例では **Output** の共通 **Scale** を `1.5` にします。
+
+![実際の Output 欄には共通設定と Scale 1.5 が表示されている](/shots/en/scene-batch-ready.webp)
+
+3. マテリアルのテクスチャ参照が解決できることを[単体の静的メッシュの読み込み](./import-static-scene-mesh.mdx)の手順で確認します。**Output Files** > **Import JSON** はマテリアルデータの読み込みで、保存済みインポート設定プロフィールの適用ではありません。
+
+4. ダイアログ下部の変換ボタンを押します。変換結果は自動でビューポートに追加されないので、出力先の `WorkshopBeam/0` と `WorkshopWedge/0` を確認します。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+2 ファイルを選ぶと、副見出しに `2 FBX/DAE file2} to disk`、変換ボタンに `Convert 2 file2} to Disk`、完了通知の見出しに未翻訳の `success.convertedToDisk` が表示されることがあります。両方の Ready 表示とディスク上の出力ファイルで確認してください。
+
+![実際の変換ボタンで複数形のラベルの書式が崩れている](/shots/en/scene-batch-button.webp)
+
+</KnownIssue>
+
+## 出力を開いて確認する
+
+各ソースからメッシュ 1 つと、NUMDLB、NUMSHB、NUSKTB、Nust と Maya の NUMATB の計 5 ファイルが作られました。両方とも同じソースをスケール 1 で変換した結果の 1.5 倍で、DCC 上の元の寸法の 1.5 倍とは限りません。
+
+この例の FBX と DAE では、ソースからの単位換算が異なりました。複数形式に同じスケールを使う前に、出力したモデルの実寸を確認します。
+
+**Unit Model Editor** で最初の `.numdlb` を **Open .numdlb**、2 つ目を **Add .numdlb** で開きます。**Motion** > **Target model** で個別に確認し、ゲーム用ステージの読み込みや再パックは行いません。
+
+![実際のエディターで出力済み WorkshopBeam を単独表示した](/shots/en/scene-batch-beam.webp)
+
+![実際のエディターで出力済み WorkshopWedge を単独表示した](/shots/en/scene-batch-wedge.webp)
+
+ソースのコピーは変更されず、参照テクスチャも出力先にコピーされませんでした。形状のみを確認し、コリジョン生成やゲーム内動作は検証していません。

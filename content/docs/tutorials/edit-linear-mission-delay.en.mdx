@@ -1,0 +1,40 @@
+---
+title: "Edit one delay in a linear mission"
+description: "Open a compatible Over Boost mission source copy, edit one phase delay, validate it, and reopen the saved file."
+---
+
+Keep the original `.c` untouched and edit a separate copy. This example uses an authored two-phase exercise with the app's required OBHK scaffold, not a ready-to-play mission.
+
+## Open a compatible source copy
+
+1. Open **Mission Node Editor** from the app sidebar and click **Open mission .c**. Select the disposable `.c` copy, not a packed file.
+2. Confirm that the editor shows a connected **Mission start**, **Phase 1**, **Phase 2**, and **End of sequence**. If the app refuses the source as incompatible, stop and keep the file unchanged.
+
+![The native editor refuses an original .c file that lacks the supported mission scaffold](/shots/en/workspace-mission-delay-unsupported.webp)
+
+## Change one phase without reconnecting the graph
+
+1. Select **Phase 1** from **Outline**. Note the current trigger, **Threshold**, and **Delay (seconds)** in the **Node** pane.
+2. Change only **Delay (seconds)** from `2` to `3`. Leave the trigger, threshold, connections, and second phase alone.
+
+![The selected Phase 1 has its original delay 2 before the edit](/shots/en/workspace-mission-delay-phase-before.webp)
+
+A delay of `0` is invalid here. **Problems** reports the blocker and **Save .c** remains unavailable until you set a valid whole number of seconds.
+
+![The real Problems panel blocks a zero delay before writing](/shots/en/workspace-mission-delay-blocked-delay.webp)
+
+## Validate before you write, then check the saved copy
+
+1. Click **Validate**. Check that the app reports a successful native compile and round-trip check; validation itself does not write the `.c`.
+
+![The native validation succeeds for the edited phase while the source copy is still unsaved](/shots/en/workspace-mission-delay-validated.webp)
+
+2. Click **Save .c** and check that the current copy reports **Saved**. Use **Open mission .c** again to reopen that same copy.
+
+![The native app confirms the validated source was saved](/shots/en/workspace-mission-delay-saved.webp)
+
+3. Reselect **Phase 1** and read back `3`. In this example **Phase 2** still has its original `4` and the linear graph is unchanged.
+
+![A fresh native editor instance reopens the saved phase delay 3 without changing the graph](/shots/en/workspace-mission-delay-fresh-reopen.webp)
+
+This checks one supported source edit, not arbitrary C, non-linear nodes, exported game files, or runtime behavior.

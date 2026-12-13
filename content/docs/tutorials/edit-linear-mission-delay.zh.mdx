@@ -1,0 +1,40 @@
+---
+title: "修改線性任務的一個階段延遲"
+description: "開啟相容的 Over Boost 任務源碼副本，只修改一個階段延遲，再檢查、儲存及重新開啟。"
+---
+
+請保留原本的 `.c`，只編輯另外存下的副本。本例用 App 所需的 OBHK 結構搭配自製的兩階段練習，不是可直接使用的遊戲任務。
+
+## 開啟相容的任務源碼副本
+
+1. 在 App 側欄開啟 **Mission Node Editor**（任务节点编辑器），按 **打开任务 .c**。請選可丟棄的 `.c` 副本，不要選已打包的檔案。
+2. 確認畫面有連接好的 **Mission start**、**Phase 1**、**Phase 2** 與 **End of sequence**。如果 App 拒絕不相容的源碼，請先停下並保留檔案不動。
+
+![原生編輯器拒絕載入不含支援任務結構的自製 .c](/shots/zh/workspace-mission-delay-unsupported.webp)
+
+## 只改一個階段，不動節點連線
+
+1. 在 **大纲** 選 **Phase 1**。在 **节点** 記下原本的觸發條件、**Threshold** 和 **Delay (seconds)**。
+2. 只把 **Delay (seconds)** 由 `2` 改成 `3`。不要更動觸發條件、門檻、連線或第二階段。
+
+![先核對原生 Phase 1 的延遲原本為 2](/shots/zh/workspace-mission-delay-phase-before.webp)
+
+此處的延遲不能設為 `0`。**问题** 會列出阻塞原因，須填入有效的整數秒數才能按 **保存 .c**。
+
+![原生問題面板在寫入前攔下零秒延遲](/shots/zh/workspace-mission-delay-blocked-delay.webp)
+
+## 先檢查，再寫入並重新開啟
+
+1. 按 **检查**。確認 App 回報原生編譯及回編檢查成功，此時不會寫入 `.c`。
+
+![原生檢查通過，任務源碼副本仍未儲存](/shots/zh/workspace-mission-delay-validated.webp)
+
+2. 按 **保存 .c**，核對副本顯示 **已保存**。再用 **打开任务 .c** 重新開啟同一份副本。
+
+![原生 App 顯示相容的任務源碼已儲存](/shots/zh/workspace-mission-delay-saved.webp)
+
+3. 重新選取 **Phase 1**，核對讀回仍為 `3`。本例 **Phase 2** 保持原來的 `4`，順序連線也沒有改變。
+
+![重新啟動的原生編輯器讀回延遲 3，節點連線未改](/shots/zh/workspace-mission-delay-fresh-reopen.webp)
+
+這只驗證一個支援的源碼編輯，不涵蓋一般 C、非線性節點、匯出遊戲檔或遊戲內行為。

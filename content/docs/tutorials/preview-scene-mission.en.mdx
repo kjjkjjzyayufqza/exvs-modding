@@ -1,0 +1,36 @@
+---
+title: "Preview a mission on a Scene map"
+description: "Load a readable mission .c, inspect its deployment phases and spawn markers, and reload an external change."
+---
+
+This OB walkthrough uses an original Workshop stage copy and an original preview-only mission `.c`. Use a `.c` that this build can read, an initialized Stage List, and a prepared stage folder in the same workspace.
+
+## Load the script and its map
+
+1. In [Scene Edit](../editors/scene.mdx), click the toolbar’s **Mission** button, then **Open script**. Choose the mission `.c` and check that **Waves** reads **Readable**.
+2. Under **Script**, check the **Map** hash and click **Load map**. In this sample, map `0x417B20A1` opens geometry folder `0x631F41A7` through the [Map Library’s Stage List](./open-stage-from-map-library.mdx).
+
+![The actual Mission Preview shows the map ID and wave phases over the loaded Workshop stage](/shots/en/scene-mission-phases.webp)
+
+## Inspect a phase without writing
+
+1. Under **Deployment phases**, the sample shows two **On field at start** slots, one **Deployed by the opening** slot, and one **Wave 1** slot. The displayed rule is a four-second delay when at most one enemy remains.
+2. Click the eye beside **Wave 1** to hide just that phase’s viewport marker. Click it again to restore the marker without editing the script.
+
+![The actual Wave 1 eye is off: its row remains listed while its viewport marker is hidden](/shots/en/scene-mission-wave-hidden.webp)
+
+3. Select slot `3` in the list. Read its **Position** `(40, 12, 65)` and **Facing** `-90°`; **Show labels** controls just the viewport labels.
+
+![The actual slot 3 readout shows XYZ and facing](/shots/en/scene-mission-inspect-slot.webp)
+
+## Reread a source change
+
+Turn **Hot reload** off to check a change manually. After an outside editor changes only slot `3`’s Y from `12` to `28` in this disposable `.c` copy, click **Reload** and check `(40, 28, 65)`.
+
+![After a manual reload, the actual Mission Preview reads slot 3 Y as 28](/shots/en/scene-mission-reloaded.webp)
+
+Use **Clear** to remove the current script from the preview. This walkthrough does not change the original script, the stage source files or the separate [spawn plan](./edit-scene-spawn-marker.mdx).
+
+**Edit nodes** is a separate authoring workflow with stricter source requirements. Being readable in Mission Preview does not establish that the source can be edited there; dragging, node saving, compiled scripts, archive extraction, and game runtime were not verified.
+
+The Linux captures used the fixture-only path adapter described under [saving a new scene object](./save-new-scene-object.mdx).

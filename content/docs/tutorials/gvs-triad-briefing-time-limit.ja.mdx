@@ -1,0 +1,30 @@
+---
+title: "GVS Triad のブリーフィングの制限時間を変更する"
+description: "GVS の練習用ブリーフィング1件の時間を保存し、別のメンバーは変更されていないことを確認します。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの [GVS Triad ブリーフィング練習用 ZIP](/fixtures/ps4/gvs-triad-briefing-fixture.zip) を使います。空のブリーフィング2件だけが入っており、マップ、キャスト、ミッションスクリプトやゲームのインストールは不要です。
+
+## 保存できるブリーフィングを開く
+
+1. **GVS Workspace** > **Data init** で、`archives` を含む解凍済みの `GVS-Triad-Briefing-Workshop` を入力先に選びます。別の空フォルダ `GVS-Triad-Briefing-Working` を作業先に指定し、**Overwrite existing packages** はオフにします。
+2. `F7B91DE7` を検索し、**Mission Briefings** の行で **Extract**、続けて **Open** を押します。
+3. **MISSION** > **Triad** > **Briefings** で `0.bsfo` を選びます。バイト単位で再構築できるという表示を確認します。読み取り専用の場合は、そのまま保存を試みずに停止します。
+
+![実際の GVS Triad 画面に練習用ブリーフィング2件と 0.bsfo の90秒が表示される](/shots/en/gvs-briefing-before.webp)
+
+## 制限時間を1つ保存して読み直す
+
+1. `0.bsfo` の **Time limit (seconds)** を `90` から `105` に変更します。**Scene class** と **Map hash**、ほかの項目は変更しません。
+
+![実際の GVS 画面で未保存の値105秒と有効になった Save file を確認する](/shots/en/gvs-briefing-draft.webp)
+
+2. **Save file**、**Reload** の順に押します。同じ **Briefings** を開き直し、`0.bsfo` が `105` のままであることを確認します。
+
+![保存したブリーフィングの制限時間105秒を読み直した GVS の実画面](/shots/en/gvs-briefing-readback.webp)
+
+3. `1.bsfo` に切り替え、`120` のままか確かめます。元のアーカイブと別ファイルの構造マニフェストは変更されていません。
+
+![対照用の別メンバーの120秒を確認した GVS の実画面](/shots/en/gvs-briefing-control.webp)
+
+ワークスペースのブリーフィング1項目だけを保存する手順です。スクリプトの変更、PS4 アーカイブの再梱包、ゲーム内の動作確認は行いません。
