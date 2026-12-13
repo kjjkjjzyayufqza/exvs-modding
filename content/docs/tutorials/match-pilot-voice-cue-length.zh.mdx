@@ -1,0 +1,59 @@
+---
+title: 核對並調整駕駛員語音 Bank 的 cue 長度
+description: 讓一筆既有 cue 的時長資料符合已準備的音訊，再重開確認。
+icon: AudioLines
+---
+
+使用已有語音 bank 的 Over Boost 解包工作區副本。先確認已準備的音訊 cue 的確切長度。
+
+## 開啟既有 cue
+
+開啟 **EXVS2 Workspace → SOUND → Voice bank**。在左側選語音，再於右側選要調整的 cue。
+
+![原生駕駛員語音 Bank 顯示目標 cue 原本為 9600 samples](/shots/zh/bank-clock-before.webp)
+
+本例只使用自製的 48 kHz、16 位元單聲道 PCM 短音。已準備的 cue 為 14,400 samples（0.3 秒），但 bank 仍記錄 9,600。
+
+Bank 的時鐘每秒計 48,000 個樣本。若音訊取樣率不同，請以音訊時長換算成 bank 的計數，不要直接填來源的樣本數。
+
+## 同步 bank 記錄的長度
+
+在 **n_samples** 輸入 `14400`，再按 **Tab**。確認 **秒** 顯示 `0.3`，保持循環欄位不變。
+
+![原生草稿顯示 14400 samples 和 0.3 秒，循環起點與終點未變](/shots/zh/bank-clock-draft.webp)
+
+按 **保存文件**。本次測試中，編輯器只寫入 bank，並以 `.nus3bank.orig` 保留原檔。
+
+![原生編輯器確認駕駛員語音 bank 已保存](/shots/zh/bank-clock-saved.webp)
+
+關閉編輯器，再重開相同工作區、語音與 cue。確認 **n_samples** 仍是 `14400`。
+
+![新啟動的原生編輯器讀到目標已儲存的長度](/shots/zh/bank-clock-reopened.webp)
+
+選另一筆 cue，確認它的值沒有變動。本例對照仍是 `7200`。
+
+![新啟動的編輯器顯示對照 cue 維持 7200 samples](/shots/zh/bank-clock-control.webp)
+
+**Voice bank** 不提供單筆波形的試聽或替換。此測試未改動配對的 `.nus3audio`，也未驗證遊戲內播放。
+
+## 從完整 cue 清單重建
+
+在另一份 bank 副本按 **从 nus3audio 生成**，選擇完整的配對 `.nus3audio`，不是 WAV。編輯器會使用容器的整份 cue 清單，直接重寫 bank。
+
+![原生重建結果回報保留兩筆 cue，無新增或移除](/shots/zh/bank-clock-generated.webp)
+
+重建後核對 cue 清單。本例的容器保留兩筆 cue 原名，bank 只更改目標的時長。
+
+## 將驗證過的 bank 打包到獨立位置
+
+將 **OB Mod** 路徑設為空的測試輸出資料夾。核對已儲存的 bank 後，在 **Voice bank** 按 **重新打包**。
+
+![原生重新打包視窗只選取該 bank，且未勾選刪除相符檔案](/shots/zh/bank-clock-repack.webp)
+
+確認只選取該 bank，取消勾選刪除同名 `.vgsht2` 的選項。在視窗內按 **重新打包**。
+
+![原生編輯器回報已將 bank 歸檔寫入獨立的測試輸出](/shots/zh/bank-clock-packed.webp)
+
+將歸檔解包到另一個資料夾，核對 bank。本例的 `0x808FF462.fhm2d` 只包含與已儲存 bank 逐位元相同的檔案，不包含音訊。
+
+Linux 截圖測試只在測試環境內調整路徑分隔符。未驗證 Windows 重新打包。

@@ -1,0 +1,45 @@
+---
+title: "Restore Scene object order and check placement references"
+description: "Restore OB Scene object indices against a matching reference, then verify and repair one placement row on a copy."
+---
+
+In [Scene Edit](../editors/scene.mdx), use a disposable copy of the extracted OB stage folder **and its sibling structure JSON**. Keep the original untouched: restoring order writes the copy’s structure JSON immediately.
+
+In **Config**, set **OB dplcache_release directory** to the folder containing the reference archive matching the working stage’s archive name. This demo used an original authored reference named `0x6DA91C47.fhm2d`; **vanilla** is the app’s label, not a claim that this is a stock game stage.
+
+## Restore object indices
+
+1. Use **File** → **Open Stage Folder** to open the copy. Before editing, open **Details** → **Placement** and note that `Yard choice` points to `0 · yard_zeta`.
+
+![Native Placement before restoration: row 0 refers to object 0, yard_zeta](/shots/en/scene-order-original-binding.webp)
+
+2. With no pending edits, choose **File** → **Restore vanilla object order**.
+
+![The actual Scene File menu offers Restore vanilla object order](/shots/en/scene-order-menu.webp)
+
+3. After reload, check the reported indices: `yard_alpha` goes from #1 to #0, `yard_zeta` from #0 to #1, and `yard_new` stays at #2 after the reference objects.
+
+![Native report shows two changed indices and the retained extra object](/shots/en/scene-order-report.webp)
+
+## Repair and verify one placement
+
+1. Reopen `Yard choice` in **Placement**. Its number is still `0`, but it now points to `yard_alpha`: restoring order did not edit `placement.csv`.
+2. To keep this row using `yard_zeta`, set **Object index** to `1 · yard_zeta`. Use the number and name shown, not the item’s position in the dropdown.
+
+![Native Object index menu offers yard_zeta at index 1 while the row still points to yard_alpha at index 0](/shots/en/scene-order-object-index.webp)
+
+3. Choose **Save as Folder**. Check that the preview lists `placement.csv`, click **Save to Folder**, and wait for **Complete**.
+
+![Native completion dialog confirms the object placement write](/shots/en/scene-order-complete.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+The save notification can show the untranslated key `success.folderSaved` even when the write succeeds. Check **Complete** and reopen the folder.
+</KnownIssue>
+
+4. Close and reopen the copy in a new app session. Check `Yard choice` points to `1 · yard_zeta` and `Yard extra` still points to `2 · yard_new`.
+
+![Fresh native session confirms both placement rows and the corrected yard_zeta index](/shots/en/scene-order-reopened.webp)
+
+In this example, the separate save changed only the one `VDK_OBJECTNUMBER` value, with the other row, transforms and model files unchanged. The Linux captures used the [fixture-only path adapter](./save-new-scene-object.mdx); no stage repack, game validation or other reference types are covered.
+
+For the rest of the row controls, see [Edit a row in the Scene Placement table](./edit-stage-placement-row.mdx).

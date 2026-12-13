@@ -1,0 +1,59 @@
+---
+title: Match the length of a pilot voice bank cue
+description: Update one existing cue clock to match its prepared audio and reopen the saved bank.
+icon: AudioLines
+---
+
+Use a copy of an extracted Over Boost workspace with an existing voice bank. Know the exact duration of the prepared audio cue.
+
+## Open the existing cue
+
+Open **EXVS2 Workspace → SOUND → Voice bank**. Select the voice on the left and the intended cue on the right.
+
+![The native Pilot Voice Bank shows the existing target cue at 9600 samples](/shots/en/bank-clock-before.webp)
+
+This example uses original 48 kHz, 16-bit mono PCM tones. The prepared cue is already 14,400 samples (0.3 s); the bank still shows 9,600.
+
+The bank clock uses 48,000 counts per second. If the audio uses a different sample rate, calculate the bank count from its duration instead of copying the source sample count.
+
+## Synchronize the bank clock
+
+Enter `14400` in **n_samples** and press **Tab**. Confirm **Seconds** reads `0.3` and leave the loop fields unchanged.
+
+![The native draft shows 14400 samples and 0.3 seconds with loop start and end unchanged](/shots/en/bank-clock-draft.webp)
+
+Click **Save File**. In this test the app wrote only the bank and kept its original as a `.nus3bank.orig` backup.
+
+![The native editor confirms the pilot voice bank was saved](/shots/en/bank-clock-saved.webp)
+
+Close the editor and reopen the same workspace, voice, and cue. Check that **n_samples** is still `14400`.
+
+![A fresh native editor process reads the saved target length](/shots/en/bank-clock-reopened.webp)
+
+Select the other cue and confirm its value did not change. The control in this test stays at `7200`.
+
+![The fresh editor shows the existing control cue at its unchanged 7200 samples](/shots/en/bank-clock-control.webp)
+
+**Voice bank** does not preview or replace an individual waveform. The paired `.nus3audio` remained unchanged in this test, and gameplay was not verified.
+
+## Rebuild from the complete cue list
+
+On a separate bank copy, click **Generate from nus3audio** and choose the complete paired `.nus3audio`, not a WAV. This rewrites the bank immediately using the selected container's whole cue list.
+
+![The native rebuild reports two cues with none added or removed](/shots/en/bank-clock-generated.webp)
+
+Check the cue list after rebuilding. The prepared container in this test retains both cue names and changes only the target length in the bank.
+
+## Repack the verified bank separately
+
+Set the **OB Mod** path to an empty test output folder. Click **Repack** in **Voice bank** after verifying the saved bank.
+
+![The native repack dialog selects only the bank and leaves matching-file deletion unchecked](/shots/en/bank-clock-repack.webp)
+
+Confirm only this bank is selected and uncheck deletion of matching `.vgsht2` files. Click **Repack** in the dialog.
+
+![The native editor reports writing the bank archive to the separate test output](/shots/en/bank-clock-packed.webp)
+
+Extract the archive to a different folder to verify the bank. The tested `0x808FF462.fhm2d` contained one byte-identical copy of the saved bank, not the audio.
+
+The Linux capture adjusted path separators only in the test harness. Windows repacking was not tested.

@@ -1,0 +1,34 @@
+---
+title: "將 OB 效果與貼圖複製到另一個資料夾"
+description: "從效果資料夾複製一個靜態 EFXBN 與本地貼圖，為副本設定新 hash，再重新載入目標確認。"
+---
+
+使用 EXVS Mod Project v0.1.18 與原創 [OB 效果複製練習 ZIP](/fixtures/ob/ob-effect-copy-workshop.zip)。解壓到獨立練習位置。裡面有兩個已解包的效果資料夾及各自旁邊的結構 JSON、一個靜態 EFXBN 和一張原創貼圖，不需要安裝遊戲。
+
+## 只選來源效果
+
+1. 在 **EXVS2 Workspace** 選 **PACK** > **Effect**。在 **效果文件夹** 按 **浏览**，選 `OB-Effect-Copy-Workshop/006effect/0xCA5E2101`，再按 **加载**。
+2. 搜尋 `workshop_static_marker`。先點 **清除** 再點 **选择可见项**，確認只選一筆，然後按 **复制**。不需要開啟 3D 預覽。
+3. 對話框預設指向目前的效果包。保留建議的新檔名，在 **新效果 hash ID** 輸入原 hash `0xBD50EFF9`，可以看到複製按鈕停用。請保持原資料夾不變。
+
+![OB 原生複製對話框顯示目前效果包，禁止重複使用來源 hash](/shots/zh/ob-effect-copy-guard.webp)
+
+## 複製到另一個練習效果包
+
+1. 在 **目标效果包文件夹** 按 **浏览**，選另一個 `006effect/0xCA5E2102`。**新文件名** 設為 `workshop_static_marker_copy.efxbn`，再點 **CRC32**。這個範例的新效果 hash 是 `0xE670569E`。
+
+![OB 原生複製對話框顯示不同的目標資料夾、檔名與效果 hash](/shots/zh/ob-effect-copy-target.webp)
+
+2. 打開 **文件**，確認只有所選的 EFXBN 和本地相依貼圖 `workshop_static_grid.nutexb`。核對目標後按 **复制 2 个文件**。
+
+![OB 原生檔案清單顯示一個被選取的 EFXBN 以及一張相依貼圖](/shots/zh/ob-effect-copy-plan.webp)
+
+3. **复制完成** 後確認已複製 2、跳過 0、警告 0，目標結構有 3 筆資料。再關閉對話框。
+
+![OB 原生結果列出已寫出的兩個檔案和目標結構 JSON](/shots/zh/ob-effect-copy-result.webp)
+
+4. 回到 **效果文件夹**，**浏览** 至 `0xCA5E2102`，按 **加载** 再按 **刷新**。確認副本和新 hash、格紋貼圖，以及原有的 `workshop_target_control` 都在。這份練習資料沒有共享的 `000common_001`，清單可能顯示提示；這個效果使用的是同包內的貼圖。
+
+![重新載入後，OB 原生清單顯示副本、原有對照檔和貼圖](/shots/zh/ob-effect-copy-readback.webp)
+
+來源檔案和來源結構沒有改動。複製動作在目標結構登記新檔名和 hash，兩個被複製檔案的位元組保持一致。本頁未驗證匯入、移除、貼圖替換、重打包或遊戲內效果。

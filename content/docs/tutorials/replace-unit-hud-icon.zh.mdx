@@ -1,0 +1,48 @@
+---
+title: "替換機體 HUD 圖示而不改變索引"
+description: "依結構順序找到現有圖示，在機體模型副本中替換圖像，再重開確認 HUD 索引。"
+---
+
+請使用已解包的 Over Boost 角色模型資料夾副本。保留原始資料夾、對應的 `_structure.json`，以及相關 Param 和 MSC 檔案。
+
+## 先核對圖像索引
+
+在 **Unit Model Editor** 選 **文件 > 打开模型文件夹**，開啟角色模型的副本。切換到 **图标**，清單遵循 **结构** 順序，不是檔名排序。
+
+在 **HUD 1** 找到 `amber_loop.nutexb`，列上另標有檔案索引 `fi 11`。若資訊被截斷，可將分隔線往右拖。
+
+![原生图标清單按 HUD 順序顯示三個原創圖示，amber_loop.nutexb 在 HUD 1](/shots/zh/unit-hud-icon-replace-order.webp)
+
+## 在同一列替換圖像
+
+1. 在 **HUD 1** 找到 `amber_loop.nutexb`，點 **预览**。先記下原本的圖像、尺寸與偵測到的格式。
+
+![原創的橘色圖示已在原生紋理預覽中顯示](/shots/zh/unit-hud-icon-replace-before.webp)
+
+2. 關閉預覽，在同一列點 **替换图像**。若列或偵測到的 DDS 格式不對，請點 **取消**，不要選檔。
+
+![原生替換對話框指向 amber_loop.nutexb，並顯示原本的 DDS 格式](/shots/zh/unit-hud-icon-replace-replace.webp)
+
+3. 保留偵測到的 DDS 格式，準備相同尺寸的 PNG。點 **选择并替换** 後選擇該 PNG。
+
+App 會直接寫入副本裡原有的紋理。
+
+## 重開並核對結果
+
+1. 再預覽 **HUD 1**。圖像應有變更，但檔名及相鄰的 **HUD 0**、**HUD 2** 應維持不變。
+
+![原生預覽顯示新圖像，檔名仍是 amber_loop.nutexb](/shots/zh/unit-hud-icon-replace-after.webp)
+
+2. 重新開啟同一份模型資料夾，再查看 **图标**。新圖像仍在 **HUD 1**。
+
+![全新啟動的原生 App 重開模型副本後，在同一個 HUD 索引顯示新圖像](/shots/zh/unit-hud-icon-replace-cold.webp)
+
+## 選做：核對配套 Param
+
+開啟 **EXVS2 Workspace > PARAM > Param**，選 **Arms param**，只讀取 `armsparam.bin`，不要修改。本原創範例的配套列 `0x76221602` 仍顯示 `slotIndex = 4` 和 `fieldBb93d195 = 1`。
+
+![原生 Param 編輯器顯示原創範例列的 slotIndex 為 4、fieldBb93d195 為 1](/shots/zh/unit-hud-icon-replace-reference.webp)
+
+這只確認配套列沒有變更。本例未驗證 Param 欄位與圖示的對應關係。
+
+這是機體的圖示清單，不是 **SOUND > HUD**，也不是模型的 **纹理** 分頁。本例未測新增、排序、移除、修改 Param 或 MSC 綁定、重新打包及遊戲內 HUD。

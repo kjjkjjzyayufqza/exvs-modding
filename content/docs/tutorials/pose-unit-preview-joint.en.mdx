@@ -1,0 +1,29 @@
+---
+title: "Pose a joint in the Unit Model preview"
+description: "Use Inspect and the Bone Explorer to move one joint temporarily, then undo, redo or reset the preview without saving the model."
+---
+
+Use the EXVS2 **Unit Model Editor** in EXVS Mod Project v0.1.18 with a copy of an extracted rigged model. This example starts at rest with no motion clip loaded.
+
+## Move one joint in the preview
+
+1. Use **File** > **Open model folder** and open the extracted model folder, keeping its sibling structure JSON in place. In **Inspect**, select the model in **Collection** if it is not active.
+2. In **Display Settings**, enable **Skeleton**. Scroll down to **Bone Explorer**, select `NODE` in the Workshop example and choose **Move**.
+
+![Actual Inspect Bone Explorer panel with Node selected, Move active and Reset bone pose available](/shots/en/unit-bone-pose-inspect.webp)
+
+3. Drag the green Y-axis arrow upward in the viewport and release. Check the gizmo at its new position before making another change.
+
+![Workshop at rest in the actual viewport, with the Move gizmo at the original joint position](/shots/en/unit-bone-pose-rest.webp)
+
+![The same camera after the native drag, with the joint gizmo above the unchanged Workshop mesh](/shots/en/unit-bone-pose-offset.webp)
+
+The Workshop test confirmed an increase in NODE's local Y position without changing the other bones' local transforms. The source Panel has NODE weights, but neither mesh visibly moved in this EXVS2 deferred preview, so the images do not verify mesh deformation.
+
+## Undo or reset
+
+Keep the viewport focused and press **Ctrl+Z** to undo the drag or **Ctrl+Y** to redo it. Click **Reset bone pose** in **Bone Explorer** to return to rest.
+
+![The joint gizmo is back at its rest position after Reset bone pose](/shots/en/unit-bone-pose-reset.webp)
+
+These are temporary preview actions; the NUSKTB, model files and separate NUANMB clips stayed unchanged. To inspect sampled animation values instead, see [the timeline Bones inspector](./inspect-unit-motion-bones.mdx).

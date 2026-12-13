@@ -1,0 +1,48 @@
+---
+title: "Replace a Unit HUD icon without changing its index"
+description: "Find an existing icon in Structure order, replace its artwork in the unit model copy, and reopen the same HUD index."
+---
+
+Use a copy of an unpacked Over Boost character model folder. Keep the original folder, its matching `_structure.json`, and any related Param or MSC files unchanged.
+
+## Identify the artwork index
+
+Open **Unit Model Editor > File > Open model folder** and pick the character model copy. Open **Icons**; this list follows **Structure** order, not filename order.
+
+Find `amber_loop.nutexb` at **HUD 1**, with `fi 11` shown separately as its file index. Drag the divider right if the row details are cut off.
+
+![The native Icons list shows all three original icons in HUD order; amber_loop.nutexb is HUD 1](/shots/en/unit-hud-icon-replace-order.webp)
+
+## Replace the same row
+
+1. On **HUD 1**, find `amber_loop.nutexb` and click **Preview**. Note its artwork, dimensions, and detected format.
+
+![The original amber icon rendered in the native texture preview](/shots/en/unit-hud-icon-replace-before.webp)
+
+2. Close the preview and click **Replace art** on that same row. If the row or detected DDS format is wrong, click **Cancel** without choosing a file.
+
+![The native Replace art dialog targets amber_loop.nutexb and shows its original DDS format](/shots/en/unit-hud-icon-replace-replace.webp)
+
+3. Keep the detected DDS format and prepare a PNG with the same dimensions. Click **Select & Replace** and pick the PNG.
+
+This writes the existing texture in the model copy.
+
+## Reopen and check the result
+
+1. Open **Preview** again on **HUD 1**. The artwork should change, while the filename and the adjacent **HUD 0** and **HUD 2** stay the same.
+
+![The native preview shows the replacement artwork under the same amber_loop.nutexb name](/shots/en/unit-hud-icon-replace-after.webp)
+
+2. Reopen that same model folder and check **Icons** again. The replacement remains at **HUD 1**.
+
+![A fresh native app reopens the copied unit and previews the replacement at the same HUD index](/shots/en/unit-hud-icon-replace-cold.webp)
+
+## Optional: check the companion Param
+
+Open **EXVS2 Workspace > PARAM > Param**, choose **Arms param**, and read `armsparam.bin` without editing it. In this original sample, companion row `0x76221602` still shows `slotIndex = 4` and `fieldBb93d195 = 1`.
+
+![The native Param Editor shows the sample row with slotIndex 4 and fieldBb93d195 1](/shots/en/unit-hud-icon-replace-reference.webp)
+
+This confirms the companion row is unchanged. The example does not establish a Param-to-icon mapping.
+
+This is the unit's icon list, not **SOUND > HUD** or the model **Textures** tab. This example does not test adding, reordering, removing, changing a Param or MSC binding, repacking, or the in-game HUD.

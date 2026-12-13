@@ -1,0 +1,45 @@
+---
+title: "恢复场景对象顺序并检查放置引用"
+description: "用匹配的参考归档恢复 OB 场景的对象编号，在副本中核对并修正一条放置记录。"
+---
+
+在[场景编辑](../editors/scene.mdx)中操作前，复制解包后的 OB 场景文件夹，**连同同级的结构 JSON 一起复制**。恢复顺序会立即写入副本的结构 JSON，原件不要动。
+
+在 **Config** 中，把 **OB dplcache_release 目录**设为存放与工作副本同名的对应参考归档的文件夹。本例使用自行制作的 `0x6DA91C47.fhm2d`；**原版**是应用的按钮用语，不表示示例是游戏原始地图。
+
+## 恢复对象编号
+
+1. 用 **文件** → **打开场景文件夹**打开副本。编辑前，在 **详情** → **放置**确认 `Yard choice` 指向 `0 · yard_zeta`。
+
+![原生放置表：恢复前，第 0 行引用的是 0 号对象 yard_zeta](/shots/zh/scene-order-original-binding.webp)
+
+2. 确认没有待保存的修改，选择 **文件** → **恢复原版对象顺序**。
+
+![原生场景文件菜单中的恢复原版对象顺序](/shots/zh/scene-order-menu.webp)
+
+3. 重新载入后核对报告：`yard_alpha` 从 #1 变成 #0，`yard_zeta` 从 #0 变成 #1，参考中没有的 `yard_new` 仍排在最后，编号 #2。
+
+![真实应用通知显示两个编号发生变化，并保留额外的对象](/shots/zh/scene-order-report.webp)
+
+## 修正并复查一条放置引用
+
+1. 回到 **放置**，打开 `Yard choice`。编号仍是 `0`，现在却指向 `yard_alpha`，因为恢复顺序没有改写 `placement.csv`。
+2. 若这行仍应引用 `yard_zeta`，就将 **Object index**（对象索引）设为 `1 · yard_zeta`。按显示的编号和名称选，不按下拉列表里的位置选。
+
+![原生对象索引菜单：当前指向 0 号 yard_alpha，可改选 1 号 yard_zeta](/shots/zh/scene-order-object-index.webp)
+
+3. 点击 **保存为文件夹**，确认预览列出 `placement.csv`，再点击 **保存到文件夹**，等进度窗口显示 **Complete**。
+
+![真实应用的完成窗口确认对象放置文件已写入](/shots/zh/scene-order-complete.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+写入成功时，通知仍可能显示未翻译的 `success.folderSaved`。请确认 **Complete** 并重新打开文件夹核对。
+</KnownIssue>
+
+4. 关闭应用，在新会话中打开副本。确认 `Yard choice` 指向 `1 · yard_zeta`，`Yard extra` 仍指向 `2 · yard_new`。
+
+![新开启的原生应用中，两条放置记录仍在，yard_zeta 的引用已修正](/shots/zh/scene-order-reopened.webp)
+
+本例另行保存时只改了一个 `VDK_OBJECTNUMBER` 值，另一行、变换和模型文件均未改动。Linux 实拍使用了[仅针对测试样本的路径适配](./save-new-scene-object.mdx)；不涵盖场景重打包、游戏内验证或其他引用类型。
+
+其他行操作见[编辑场景放置表中的一行](./edit-stage-placement-row.mdx)。

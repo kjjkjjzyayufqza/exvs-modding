@@ -1,0 +1,45 @@
+---
+title: "シーンのオブジェクト順を戻して配置の参照を確認する"
+description: "対応する参照アーカイブで OB シーンの番号を復元し、コピー上で配置 1 行の参照を修正します。"
+---
+
+[シーン編集](../editors/scene.mdx)では、展開した OB ステージフォルダーを**同じ階層の構造 JSON ごと**コピーして作業します。順序の復元は構造 JSON に即座に書き込むため、元のファイルは変更しません。
+
+**設定**の **OB dplcache_release ディレクトリ**には、作業用ステージと同じアーカイブ名の参照ファイルを含むフォルダーを指定します。この例の `0x6DA91C47.fhm2d` は独自に作った参照用で、アプリの「元に戻す」という表示はゲーム配布物であることを意味しません。
+
+## オブジェクト番号を復元する
+
+1. **ファイル** → **ステージフォルダーを開く**でコピーを開きます。編集前に **詳細** → **配置**で、`Yard choice` が `0 · yard_zeta` を参照することを確認します。
+
+![実際の配置画面：復元前は行 0 がオブジェクト 0 の yard_zeta を参照する](/shots/en/scene-order-original-binding.webp)
+
+2. 未保存の編集がないことを確認し、**ファイル** → **オブジェクト順を元に戻す**を選びます。
+
+![実際のシーン編集画面に表示される順序復元のメニュー項目](/shots/en/scene-order-menu.webp)
+
+3. 読み込み後に報告を確認します。`yard_alpha` は #1 から #0、`yard_zeta` は #0 から #1 になり、参照にない `yard_new` は後ろの #2 に残ります。
+
+![二つの番号変更と追加オブジェクトの保持を示す通知](/shots/en/scene-order-report.webp)
+
+## 配置行の参照を修正する
+
+1. **配置**で `Yard choice` を開き直すと、番号は `0` のまま、参照先が `yard_alpha` に変わっています。順序を戻す処理は `placement.csv` を変更しません。
+2. この行で引き続き `yard_zeta` を使うには、**Object index**（オブジェクト番号）を `1 · yard_zeta` に設定します。リストの順番ではなく、表示された番号と名前で判断します。
+
+![配置の番号一覧で現在の 0 yard_alpha から 1 yard_zeta に変更できる](/shots/en/scene-order-object-index.webp)
+
+3. **フォルダーとして保存**を押し、プレビューに `placement.csv` があることを確認して保存します。進捗画面の **Complete** を待ちます。
+
+![配置ファイルへの書き込みを示す実際の完了画面](/shots/en/scene-order-complete.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+保存に成功しても、通知に未翻訳の `success.folderSaved` が表示される場合があります。**Complete** を確認し、フォルダーを開き直してください。
+</KnownIssue>
+
+4. アプリを閉じ、新しいセッションでコピーを開きます。`Yard choice` は `1 · yard_zeta`、`Yard extra` は `2 · yard_new` を指すことを確認します。
+
+![新しい起動後にも保持された二つの配置行と修正後の yard_zeta 参照](/shots/en/scene-order-reopened.webp)
+
+この例で改めて保存した変更は `VDK_OBJECTNUMBER` 1 個だけです。もう一方の行、変換値、モデルファイルは変更されず、Linux の撮影には[検証用サンプルに限定したパス調整](./save-new-scene-object.mdx)を使用しました。
+
+ステージの再パック、ゲーム内動作、他の参照形式は対象外です。他の行操作は[シーン配置表の行を編集する](./edit-stage-placement-row.mdx)を参照してください。

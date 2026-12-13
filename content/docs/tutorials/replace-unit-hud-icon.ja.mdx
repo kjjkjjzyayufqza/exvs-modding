@@ -1,0 +1,48 @@
+---
+title: "番号を変えずにユニット HUD のアイコンを差し替える"
+description: "Structure の順番で既存アイコンを特定し、ユニットの作業コピーで差し替えて再読み込みします。"
+---
+
+展開した Over Boost のキャラクターモデルフォルダーをコピーして使います。元のフォルダー、対応する `_structure.json`、関連する Param や MSC はそのまま残します。
+
+## 先に画像番号を確認する
+
+**Unit Model Editor > File > Open model folder** でモデルのコピーを開きます。**Icons** の表示順は **Structure** で決まり、ファイル名順ではありません。
+
+`amber_loop.nutexb` が **HUD 1** にあり、ファイル番号は `fi 11` と別に表示されます。詳細が見切れる場合は、仕切りを右にドラッグします。
+
+![Icons に三つの自作画像が HUD 順で表示され、amber_loop.nutexb は HUD 1 にある](/shots/en/unit-hud-icon-replace-order.webp)
+
+## 同じ行の画像を差し替える
+
+1. **HUD 1** の `amber_loop.nutexb` で **Preview** を押します。変更前の画像とサイズ、検出された形式を控えます。
+
+![変更前のオレンジ色の画像をアプリのテクスチャプレビューで表示](/shots/en/unit-hud-icon-replace-before.webp)
+
+2. プレビューを閉じ、その行の **Replace art** を押します。対象行や検出された DDS 形式が違うときはファイルを選ばず、**Cancel** を押します。
+
+![アプリの差し替えダイアログで amber_loop.nutexb と元の DDS 形式を確認](/shots/en/unit-hud-icon-replace-replace.webp)
+
+3. 検出された DDS 形式を維持し、同じサイズの PNG を用意します。**Select & Replace** を押して、その PNG を選びます。
+
+コピーの既存テクスチャに書き込まれます。
+
+## 開き直して結果を確認する
+
+1. **HUD 1** の **Preview** を開き直します。画像だけが変わり、ファイル名と隣の **HUD 0**、**HUD 2** は変わっていないことを確認します。
+
+![差し替え後の画像が同じ amber_loop.nutexb 名でプレビューに表示される](/shots/en/unit-hud-icon-replace-after.webp)
+
+2. 同じモデルフォルダーを開き直して **Icons** を確認します。差し替えた画像は **HUD 1** のままです。
+
+![アプリを起動し直してモデルのコピーを開き、同じ HUD 番号で差し替え画像を表示](/shots/en/unit-hud-icon-replace-cold.webp)
+
+## 任意：付随する Param を確認する
+
+**EXVS2 Workspace > PARAM > Param** で **Arms param** を選び、`armsparam.bin` は編集せずに確認します。この自作サンプルの行 `0x76221602` には、引き続き `slotIndex = 4` と `fieldBb93d195 = 1` が表示されます。
+
+![アプリの Param Editor で自作行の slotIndex が 4、fieldBb93d195 が 1 と表示される](/shots/en/unit-hud-icon-replace-reference.webp)
+
+ここで確認したのは付随する行が変わっていないことです。Param のフィールドとアイコンの対応は検証していません。
+
+これはユニット用のアイコン一覧で、**SOUND > HUD** やモデルの **Textures** とは別です。この例では追加、並べ替え、削除、Param や MSC の参照変更、再パック、ゲーム内 HUD は検証していません。

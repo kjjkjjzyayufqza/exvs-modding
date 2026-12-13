@@ -1,0 +1,29 @@
+---
+title: "機体モデルのプレビューで関節を動かす"
+description: "Inspect の Bone Explorer で関節を一時的に動かし、モデルを保存せずに取り消し、やり直し、リセットを試します。"
+---
+
+EXVS Mod Project v0.1.18 の EXVS2 **Unit Model Editor** で、骨格のある展開済みモデルのコピーを使います。モーションを読み込まず、静止ポーズから始めます。
+
+## プレビューで関節を1つ動かす
+
+1. **File** > **Open model folder** で展開済みフォルダを選び、隣の構造 JSON はそのままにします。モデルが選択されていなければ、**Inspect** の **Collection** で選びます。
+2. **Display Settings** の **Skeleton** をオンにします。下の **Bone Explorer** で、Workshop の例では `NODE` を選び、**Move** に切り替えます。
+
+![実際の Bone Explorer で NODE を選び、Move と Reset bone pose を確認できる](/shots/en/unit-bone-pose-inspect.webp)
+
+3. ビューポートで緑の Y 軸矢印を上にドラッグして離します。次の操作に進む前に、ギズモが移動したことを確認します。
+
+![実際のビューポートに静止ポーズの Workshop と元のギズモ位置が表示される](/shots/en/unit-bone-pose-rest.webp)
+
+![同じ視点でギズモだけが上に移動し、Workshop の形は変わらない](/shots/en/unit-bone-pose-offset.webp)
+
+このテストでは NODE のローカル Y が増え、ほかのボーンのローカル変換は変わりませんでした。元の Panel には NODE のウェイトがありますが、この EXVS2 遅延描画プレビューではどちらのメッシュも画面上で動かず、変形は未検証です。
+
+## 取り消しとリセット
+
+ビューポートにフォーカスを置いたまま **Ctrl+Z** で取り消し、**Ctrl+Y** でやり直します。静止ポーズに戻すには **Bone Explorer** の **Reset bone pose** を押します。
+
+![Reset bone pose の後、関節ギズモが静止位置に戻っている](/shots/en/unit-bone-pose-reset.webp)
+
+この操作はプレビュー中だけ有効で、NUSKTB、モデル、別の NUANMB クリップは変更されません。モーションのサンプル値を調べる場合は、[タイムラインの Bones インスペクター](./inspect-unit-motion-bones.mdx)を参照してください。

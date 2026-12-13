@@ -1,0 +1,34 @@
+---
+title: "OB のエフェクトとテクスチャを別のフォルダーへコピーする"
+description: "静的な EFXBN と同梱テクスチャをコピーし、新しいハッシュを付けてコピー先から読み直します。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの [OB エフェクトコピー練習用 ZIP](/fixtures/ob/ob-effect-copy-workshop.zip) を使います。別の練習用フォルダに展開してください。展開済みエフェクトフォルダ2つ、隣接する構造 JSON、静的な EFXBN とオリジナルのテクスチャが入っています。ゲームのインストールは不要です。画像は英語版の実画面です。
+
+## コピー元のエフェクトだけを選ぶ
+
+1. **EXVS2 Workspace** > **PACK** > **Effect** を開きます。**Effect Folder** の **Browse** から `OB-Effect-Copy-Workshop/006effect/0xCA5E2101` を選び、**Load** を押します。
+2. `workshop_static_marker` を検索し、**Clear**、**Select visible** の順に押します。選択が1件であることを確認し、**Copy** を押します。3D プレビューは不要です。
+3. 最初のコピー先は **This pack** です。新しいファイル名はそのままに、**New effect hash ID** に元の `0xBD50EFF9` を入れると **Copy** が無効になります。コピー元のフォルダは変更しません。
+
+![元のパックで同じハッシュを使うとコピーできない実際の OB ダイアログ](/shots/en/ob-effect-copy-guard.webp)
+
+## 別の練習用パックにコピーする
+
+1. **Destination effect pack folder** の **Browse** で別の `006effect/0xCA5E2102` を選びます。**New filename** に `workshop_static_marker_copy.efxbn`、続けて **CRC32** を押します。この例の新しいハッシュは `0xE670569E` です。
+
+![別のコピー先と新しいハッシュが表示された実際の OB コピー画面](/shots/en/ob-effect-copy-target.webp)
+
+2. **Files** で、選択した EFXBN と同じパック内の依存テクスチャ `workshop_static_grid.nutexb` だけを確認します。コピー先を確かめてから **Copy 2 files** を押します。
+
+![実際の Files タブに選択した EFXBN と依存テクスチャ1つが表示される](/shots/en/ob-effect-copy-plan.webp)
+
+3. **Copy finished** で、コピー2件、スキップ0件、警告0件、構造レコード3件を確認します。結果を閉じます。
+
+![コピーした2ファイルとコピー先の構造 JSON を表示した実際の結果画面](/shots/en/ob-effect-copy-result.webp)
+
+4. **Effect Folder** に戻り、**Browse** から `0xCA5E2102` を選んで **Load**、**Refresh** の順に押します。コピーしたエフェクトと新しいハッシュ、テクスチャ、元からある `workshop_target_control` を確認します。練習データには共通パック `000common_001` がなく、その注意が表示される場合があります。このエフェクトは同梱のテクスチャを使います。
+
+![開き直した実際のコピー先に新しいエフェクト、元の対照ファイル、テクスチャが並ぶ](/shots/en/ob-effect-copy-readback.webp)
+
+コピー元のファイルと構造は変わりません。コピー先の構造には新しいファイル名とハッシュが登録され、コピーされた2ファイルのバイトは元のままです。インポート、削除、テクスチャの置き換え、再パックやゲーム内での動作は扱いません。
