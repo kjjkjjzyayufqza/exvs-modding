@@ -14,13 +14,22 @@ title: "設定"
 
 サイドバーの **Config** を開き、パスを入れて **Save paths** を押す。
 
-![Config ページ](/shots/en/config.webp)
+![隔離した設定で表示する VS2、GVS、MBON の各パス](/shots/en/config.webp)
+
+### VS2 · Over Boost
 
 | 項目 | 入れるもの |
 | --- | --- |
+| Workspace folder | EXVS2 の各エディターと Extract to Workspace が使うルート。 |
 | OB dplcache_release directory | ゲームの `dplcache_release` フォルダ。エディターは読むだけ。 |
 | OB mod directory | 再パックした `.fhm2d` の出力先。 |
 | Extract output path | 任意。Character ID テーブル用の二つ目の展開先。 |
 | Character ID debug MSC output root | 任意。Character ID テーブルの MSC デバッグ展開先。 |
 
-パスの下の **Raw settings** は保存済みの全キーを JSON で見せる。EXVS2 Workspace のフォルダは別ページで決める: [FHM2D Init](../workflow/init.mdx)。
+### GVS と MBON
+
+ゲームごとに **Workspace folder**、**Game folder**、**Mod folder** を別々に指定する。ワークスペースと mod の出力先は読み取り専用のゲームフォルダの外に置く。
+
+**Repack changes** を確定する前に **Mod output folder** を確認する。v0.1.18 ではハッシュ名として認識された PS4 コンテナーを、両方のゲームとも指定先の `XX/HASH.bin` に書き出す。**Config** と一括再パック画面の MBON 用ヘルプにはまだ `archives/XX/HASH.bin` とあるため、再パック後は指定したフォルダで実際の出力ファイルを確認する。
+
+**Raw settings** は保存済みのキーを JSON で表示する。[FHM2D Init](../workflow/init.mdx) も同じ EXVS2 Workspace フォルダを使う。

@@ -1,0 +1,26 @@
+---
+title: "Save and transfer a workspace resource alias"
+description: "Use a test seed to name an asset locally, then check the same mapping in a second workspace."
+---
+
+## Create one alias
+
+1. Open **Resource Registry** and select an empty **Workspace folder**. Under **Source**, choose **Workspace**.
+2. Click **New**. Set **Category** to `stage` and **Slot** to `fileName`.
+3. Enter `workshop_stage_marker` in **Seed** and `Workshop Stage Marker` in **Display name (optional)**. The preview hash is `0x8F1FB219`.
+4. Set **Save target** to **Workspace registry**. Click **Save**, then **Reload**, and check that the row reappears with the same seed and hash.
+
+![New workspace registry entry, with its calculated hash](/shots/en/registry-alias-add.webp)
+
+The editor writes `resource_registry.json` in the chosen workspace. An alias names a hash in the editor without importing an asset or changing a game file.
+
+## Transfer only the workspace entries
+
+1. Leave **Source** on **Workspace**. Create a disposable `workshop-aliases.json` containing `{}` outside both workspace folders.
+2. Click **Export** and choose that file. The editor overwrites it with the workspace entries.
+3. Select a second empty **Workspace folder**. Click **Import JSON** and pick the exported file.
+4. Click **Reload** and check the workspace badge, name, seed and hash. The first workspace remains unchanged.
+
+![The transferred workspace entry in the second workspace](/shots/en/registry-alias-imported.webp)
+
+Do not use **Global registry** or **Promote to global** for a workspace-only alias. See [Other tools](../editors/more.mdx) for scope.

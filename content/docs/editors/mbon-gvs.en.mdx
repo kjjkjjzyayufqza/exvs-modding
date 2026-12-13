@@ -4,25 +4,32 @@ title: "MBON and GVS"
 
 MBON and GVS are the PS4 games. Each has its own pages in the sidebar: Workspace, Single file, and Modding.
 
+GVS also has **GVS Unit Model Editor**.
+
 ## Workspace
 
 1. Open **MBON Workspace** or **GVS Workspace**.
 2. Choose a workspace folder for mod files. It must not be the game folder.
 3. Click **Data init**, choose the game folder, and extract the tables you need.
-4. Open a package from the tree. Select an entry to preview, replace, or remove it.
-5. Click **Repack changes**, then **Repack N packages**.
+4. Back up the working package before you replace or remove entries. Choose an empty mod output folder outside the game and workspace.
+5. Open the package from the tree. Preview the selected entry before editing it.
+6. Click **Repack changes**. Check the destination before you confirm **Repack N packages**.
 
 ![MBON Workspace toolbar](/shots/en/mbon.webp)
 
 ![MBON data init](/shots/en/mbon-init.webp)
 
-Packs are written to the mod output folder as `archives/XX/HASH.bin`. Copy that `archives` folder over the game root.
+Ignore the outdated MBON hint about `archives/`. For a recognized container hash, check that the mod folder now contains `<mod>/XX/HASH.bin`.
 
-**Mark clean** accepts the current files without repacking. **Verify** rebuilds a package in memory and compares it with the game file.
+Keep the game folder unchanged.
+
+On MBON, **Mark clean** accepts the current files without repacking. **Verify** compares the rebuilt SHA-256 with the original hash saved in the package manifest, when available.
 
 ## Single file
 
 **MBON Single FHM** and **GVS Single FHM2D** unpack one game archive into a package folder, or repack one package.
+
+Unpack the new file with the matching tool into another empty folder. Compare the changed entry with your working copy before keeping the output.
 
 ## Sidebar
 

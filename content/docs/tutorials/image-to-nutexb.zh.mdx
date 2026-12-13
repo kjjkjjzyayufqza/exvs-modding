@@ -1,0 +1,24 @@
+---
+title: "把原創 PNG 轉為 NUTEXB"
+description: "在空白資料夾寫入一張測試貼圖，再用 Nutexb 介面重新開啟。"
+---
+
+## 轉換一張圖
+
+1. 另存 [workshop-grid.png](/fixtures/workshop-grid.png)，以便核對本例的四個色塊。另建一個空白輸出資料夾。
+2. 在 **Misc Tools** 點 **打开图像转 Nutexb**。將 **输出目录** 設為該空白資料夾。
+3. 點 **浏览文件**，選取 `workshop-grid.png`。
+4. 將 **图像格式（应用于全部文件）** 設為 **Rgba8UnormSrgb**。將 **生成 Mipmaps** 關閉。
+5. 點 **全部转换为 Nutexb**。確認輸出資料夾出現 `workshop-grid.nutexb`。
+
+![實際轉檔視窗中選好的原創 PNG、輸出資料夾和 sRGB 格式](/shots/zh/nutexb-original-convert.webp)
+
+## 重新開啟貼圖
+
+1. 關閉轉檔視窗。在 **Misc Tools** 點 **打开 Nutexb 视图**。
+2. 點 **打开文件夹**，選輸出資料夾。從樹狀清單選取 `workshop-grid.nutexb`。
+3. 核對四個色塊、`64 x 64 x 1`、**格式: R8G8B8A8Srgb** 和 **Mips 1**。
+
+![Nutexb 介面讀回寫出的檔案，顯示色塊、尺寸和格式](/shots/zh/nutexb-original-preview.webp)
+
+讀回只驗證這個檔案能在編輯器開啟。更換現有貼圖時，格式與 mip 層數要符合目標，不能直接套用本例。

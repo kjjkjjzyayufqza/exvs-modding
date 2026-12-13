@@ -1,0 +1,26 @@
+---
+title: "Preview a unit motion"
+description: "Load a NUANMB and inspect a specific pose without changing the model pack."
+---
+
+Open a local copy of an extracted unit in the [Unit Model Editor](../editors/unit-model.mdx). Use a clip made for that model's NUSKTB skeleton.
+
+## Choose a clip
+
+1. In **Details**, click **Motion** > **Source**. Choose the body under **Target model**.
+2. Click **Open .nuanmb** for one clip, or **Open folder** to search several clips under **Active clip**. The example selects `workshop-lift.nuanmb`.
+3. Check the compatibility line before playing. The Workshop example has two animated bones that match its three-bone skeleton.
+
+![The selected Workshop clip and its skeleton match, with the model at rest after T-pose](/shots/en/motion-source.webp)
+
+## Inspect a pose
+
+1. Click **Play**, then **Pause playback**. Drag the playhead or enter a frame under **Go to** to inspect that pose.
+2. Click **Range**, go to the start frame and click **Set In**. Go to the end frame and click **Set Out**, then turn on **Range Play**.
+3. Click **Bones** and choose one joint. **Prev Key** and **Next Key** jump between sampled keys, and the transform values are read-only.
+
+![The Workshop timeline at frame 30 with a playback range and sampled NODE transform](/shots/en/motion-range-bones.webp)
+
+**Clear Range** removes the limits, **T-pose** resets the pose, and **Clear** removes the clip. Playback speed and range do not write a new clip.
+
+In the verification run, the animated mesh did not render reliably during playback. The timeline and bone values were verified separately.

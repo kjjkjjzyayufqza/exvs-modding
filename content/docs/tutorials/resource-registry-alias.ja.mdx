@@ -1,0 +1,26 @@
+---
+title: "ワークスペースのリソース別名を保存して移す"
+description: "テスト用のシードに名前を付け、別のワークスペースで同じ対応を確認する。"
+---
+
+## 別名を一つ追加する
+
+1. **Resource Registry** を開き、空の **Workspace folder** を選ぶ。**Source** を **Workspace** にする。
+2. **New** を押す。**Category** は `stage`、**Slot** は `fileName` にする。
+3. **Seed** に `workshop_stage_marker`、**Display name (optional)** に `Workshop Stage Marker` を入力する。プレビューのハッシュは `0x8F1FB219`。
+4. **Save target** を **Workspace registry** にする。**Save** を押してから **Reload** を押し、同じシードとハッシュの行を確認する。
+
+![ハッシュが表示されたワークスペース登録画面](/shots/en/registry-alias-add.webp)
+
+エディターは選んだワークスペースに `resource_registry.json` を保存する。別名はハッシュに名前を付けるだけで、素材の取り込みやゲームファイルの変更は行わない。
+
+## ワークスペースの項目だけを移す
+
+1. **Source** は **Workspace** のままにする。二つのワークスペースの外に、`{}` だけを含む使い捨ての `workshop-aliases.json` を用意する。
+2. **Export** を押し、そのファイルを選ぶ。ワークスペースの項目で上書きされる。
+3. 二つ目の空の **Workspace folder** を選ぶ。**Import JSON** で書き出したファイルを選ぶ。
+4. **Reload** を押す。ワークスペースの印と同じ名前、シード、ハッシュを確認する。最初のワークスペースは変わらない。
+
+![二つ目のワークスペースで読み込んだ別名](/shots/en/registry-alias-imported.webp)
+
+ワークスペースの別名には **Global registry** や **Promote to global** を使わない。範囲は[その他のツール](../editors/more.mdx)を参照。

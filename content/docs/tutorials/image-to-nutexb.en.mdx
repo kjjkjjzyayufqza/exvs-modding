@@ -1,0 +1,24 @@
+---
+title: "Convert an original PNG to NUTEXB"
+description: "Write a single test texture to an empty folder and reopen it in Nutexb View."
+---
+
+## Convert one image
+
+1. Save [workshop-grid.png](/fixtures/workshop-grid.png) to follow the four-color example. Create a separate empty output folder.
+2. In **Misc Tools**, click **Open Image to Nutexb**. Set **Output Directory** to that empty folder.
+3. Click **Browse Files** and choose `workshop-grid.png`.
+4. Set **Image Format (applied to all files)** to **Rgba8UnormSrgb**. Turn off **Generate Mipmaps** for this example.
+5. Click **Convert All to Nutexb**. Check for `workshop-grid.nutexb` in the output folder.
+
+![Image to Nutexb with the source PNG, output folder and sRGB format selected](/shots/en/nutexb-original-convert.webp)
+
+## Reopen the texture
+
+1. Close the converter. In **Misc Tools**, click **Open Nutexb View**.
+2. Click **Open folder** and choose the output folder. Select `workshop-grid.nutexb` in the tree.
+3. Check the four colored squares, `64 x 64 x 1`, **Format: R8G8B8A8Srgb**, and **Mips 1**.
+
+![Nutexb View reading the written texture with all four colors and its dimensions](/shots/en/nutexb-original-preview.webp)
+
+The readback checks this file in the editor only. For a replacement, use a format and mip count appropriate to the target rather than copying the example settings.

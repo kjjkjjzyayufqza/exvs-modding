@@ -1,0 +1,30 @@
+---
+title: "編輯角色費用與 HP"
+description: "修改一筆可用角色資料，重新載入後核對。"
+---
+
+請在解包後的角色費用包副本操作。這張表與 [Character param](./edit-model-tables.mdx) 不同。
+
+## 開啟正確的表
+
+1. 開啟 [EXVS2 Workspace](../workflow/workspace.mdx)，選 CHARACTER > **Cost**。
+2. 表尚未解包時，在 [FHM2D Init](../workflow/init.mdx) 解出角色費用包，或點分頁內的 **初始化 pack**。
+3. 可操作機體選 **可用角色**。**Boss**、**杂兵** 各自開啟另一張表。
+4. 用 **角色 ID** 搜尋並選取對應列。修改前核對所選的 ID 和載入的檔案。
+
+## 修改並重新載入
+
+1. 在十進位欄位修改 **HP**。Workshop 自製範例把 ID `9001002` 的 HP 從 `620` 改為 `660`；**费用** 維持 `2500`。
+
+![原生角色費用編輯器，可用角色的 HP 已改為 660](/shots/zh/workspace-character-cost-edit.webp)
+
+2. 確認開著正確的表，再點 **保存文件**。
+3. 點 **重新加载**，再選同一列。核對 HP 為 `660`，ID 和費用都未改變。
+
+![從磁碟重新讀取同一列，HP 為 660，費用為 2500](/shots/zh/workspace-character-cost-reopen.webp)
+
+**Cost** 旁的黃點表示編輯尚未儲存。**重新打包更改** 上的黃點表示有包已變更，不代表已打包。
+
+**导入 JSON** 會取代目前表內所有列。只改一個值時不要使用它。
+
+截圖驗證的是已寫入的檔案，不是遊戲內的 HP 變化。

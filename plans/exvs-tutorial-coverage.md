@@ -44,4 +44,6 @@ The inventory considers all sidebar routes and the header actions listed in the 
 
 Initial execution: four feature lanes plus Evidence Retrofit are active, with a separate reviewer. Initial subjects are paired material profiles, motion preview and FBX exchange, character cost, resource aliases and NUTEXB, plus native proof for the existing static and repack tutorials and stale setup references. Work in progress does not change baseline status.
 
+First release: [material mapping](../content/docs/tutorials/edit-material-mapping.en.mdx), [unit motion preview](../content/docs/tutorials/preview-unit-motion.en.mdx), [character HP](../content/docs/tutorials/edit-character-cost.en.mdx), [registry aliases](../content/docs/tutorials/resource-registry-alias.en.mdx), and [PNG to NUTEXB](../content/docs/tutorials/image-to-nutexb.en.mdx). The ledger keeps the baseline and delivery state in separate columns. Setup, Init, Workspace navigation and PS4 output guidance were also corrected.
+
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

@@ -14,13 +14,22 @@ Open **Options** in the top bar, then **Settings**. Language offers English and 
 
 Open **Config** in the sidebar, fill the paths, then click **Save paths**.
 
-![Config page](/shots/en/config.webp)
+![Config paths for VS2, GVS and MBON in an isolated editor profile](/shots/en/config.webp)
+
+### VS2 · Over Boost
 
 | Field | Set it to |
 | --- | --- |
+| Workspace folder | The root used by the EXVS2 editors and Extract to Workspace. |
 | OB dplcache_release directory | The game's `dplcache_release` folder. The editor only reads it. |
 | OB mod directory | The folder that receives repacked `.fhm2d` files. |
 | Extract output path | Optional second extract folder for the Character ID table. |
 | Character ID debug MSC output root | Optional folder for the Character ID table's MSC debug extract. |
 
-**Raw settings** below the paths shows every saved key as JSON. The EXVS2 Workspace folder is set on its own page: [FHM2D Init](../workflow/init.mdx).
+### GVS and MBON
+
+Set each game's **Workspace folder**, **Game folder**, and **Mod folder** separately. Keep the workspace and mod folders outside the read-only game folder.
+
+Before confirming **Repack changes**, check its **Mod output folder**. For recognized hash-named PS4 containers, both games write `XX/HASH.bin` inside that folder in v0.1.18. MBON help text in **Config** and the batch repack dialog still mentions `archives/XX/HASH.bin`. Check the output file under your chosen folder after repacking.
+
+**Raw settings** shows the saved keys as JSON. [FHM2D Init](../workflow/init.mdx) uses the same EXVS2 Workspace folder.

@@ -1,0 +1,29 @@
+---
+title: "モデルのマテリアル割り当てを変更する"
+description: "NUMDLB のメッシュ行に既存の NUMATB マテリアルを割り当て、保存後に確認します。"
+---
+
+展開済み OB モデルフォルダーのコピーを、対応する構造 JSON と一緒に [Unit Model Editor](../editors/unit-model.mdx) で開きます。画面例の `workshop_core` は自作サンプルで、ゲーム素材は使用していません。
+
+## 両方のマテリアルプロファイルを確認する
+
+1. **Structure** の **Package root** → **models** → 対象モデルを展開し、その `__maya__.numatb` を開きます。
+2. **Maya Profile** と **Nust Profile** を順に選び、使う各プロファイルに対象のマテリアルラベルがあることを確認します。
+3. サンプルでは `FrameMat` と `PanelMat` の両方が見つかります。マテリアルエディターは保存せずに閉じます。
+
+![実際の NUMATB エディターの Nust Profile に FrameMat と PanelMat が表示されている](/shots/en/material-profile-verify.webp)
+
+プロファイルが空か、ラベルが見つからない場合は割り当てを変更せずに確認してください。候補欄には片方のプロファイルだけにあるラベルも表示されます。
+
+## メッシュの 1 行だけを変更する
+
+1. 同じ **Structure** の枝から `workshop_core.numdlb` を開き、モデル、メッシュ、スケルトン、マテリアルのファイル名を確認します。
+2. **Mesh object** が `Panel`、**Subindex** が `0` の行を見つけ、その **Material label** を `PanelMat` から `FrameMat` に変更します。
+3. `Frame` のサブインデックス `0` は `FrameMat` のままにします。1 行だけを変更する場合は **Replace all material labels** や **Auto apply** を使いません。
+4. **Save** を押してウィンドウを閉じ、**Structure** から同じ `.numdlb` を開き直します。両方の行が `FrameMat` で、ファイル名とサブインデックスが元のままか確認します。
+
+![実際の NUMDLB エディターで開き直すと、サブインデックス 0 の Frame と Panel が両方とも FrameMat になっている](/shots/en/material-mapping-reloaded.webp)
+
+変更したのは割り当てであり、マテリアル自体ではありません。NUMATB はどちらも保存し直す必要がなく、未使用になった `PanelMat` は残ります。
+
+**Validate for repack** を実行した後、[再パックしたモデルを開き直して](./verify-repacked-model.mdx)確認します。メッシュやスケルトンを取り替える場合は、代わりに [FBX からの置換](./replace-model-fbx.mdx)を使ってください。

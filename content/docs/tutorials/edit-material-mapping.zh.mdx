@@ -1,0 +1,29 @@
+---
+title: "更改模型的材質指派"
+description: "將現有 NUMATB 材質指派給 NUMDLB 的一列網格，儲存後重新開啟核對。"
+---
+
+在 [Unit Model Editor](../editors/unit-model.mdx) 開啟已解包的 OB 模型資料夾副本，並保留對應的結構 JSON。本例使用自製的 `workshop_core`，畫面不含遊戲資產。
+
+## 檢查兩份材質設定
+
+1. 在 **结构** 展開 **Package root** → **models** → 目標模型，點開它的 `__maya__.numatb`。
+2. 依序點 **Maya Profile** 和 **Nust Profile**，確認使用的每份設定都有目標材質標籤。
+3. 本例兩份設定都包含 `FrameMat` 和 `PanelMat`。檢查完直接關閉材質編輯器，不用儲存。
+
+![實際 NUMATB 編輯器的 Nust Profile 顯示 FrameMat 和 PanelMat](/shots/zh/material-profile-verify.webp)
+
+如果某份設定是空的或缺少標籤，先不要改對應。下拉建議也可能列出只存在於其中一份設定的材質。
+
+## 只改一列網格
+
+1. 在同一個 **结构** 分支點開 `workshop_core.numdlb`，核對模型、網格、骨架和材質檔名。
+2. 找到 **Mesh object** 為 `Panel`、**Subindex** 為 `0` 的列，把該列的 **Material label** 從 `PanelMat` 改為 `FrameMat`。
+3. 保留 `Frame` 子索引 `0` 的 `FrameMat` 指派不變。只改一列時，不要使用 **Replace all material labels** 或 **Auto apply**。
+4. 點 **保存**，關閉視窗，再從 **结构** 重新開啟同一個 `.numdlb`。確認兩列都是 `FrameMat`，檔名和子索引與原先一致。
+
+![重新開啟實際 NUMDLB 編輯器後，子索引 0 的 Frame 和 Panel 都指派到 FrameMat](/shots/zh/material-mapping-reloaded.webp)
+
+這裡改的是材質指派，不是材質內容。不必重寫任何一份 NUMATB，原來的 `PanelMat` 仍可使用。
+
+執行 **验证是否可重新打包**（重打包驗證），並[重新開啟重打包的模型](./verify-repacked-model.mdx)檢查輸出。若要換網格或骨架，請改用 [FBX 替換流程](./replace-model-fbx.mdx)。

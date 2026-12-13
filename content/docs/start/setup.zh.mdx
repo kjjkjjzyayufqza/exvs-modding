@@ -14,13 +14,22 @@ title: "設定"
 
 在側欄開 **Config**，填好路徑後點 **保存路径**。
 
-![Config 頁面](/shots/zh/config.webp)
+![隔離測試設定中的 VS2、GVS 和 MBON 路徑欄](/shots/zh/config.webp)
+
+### VS2 · Over Boost
 
 | 欄位 | 填什麼 |
 | --- | --- |
+| 工作区文件夹 | EXVS2 編輯器和提取到工作區使用的根資料夾。 |
 | OB dplcache_release 目录 | 遊戲的 `dplcache_release` 資料夾。編輯器只讀取，不會改它。 |
 | OB mod 目录 | 接收重新打包 `.fhm2d` 的資料夾。 |
 | 解包输出路径 | 選填。Character ID 表的第二個解包資料夾。 |
 | Character ID 调试 MSC 输出根目录 | 選填。Character ID 表 MSC 除錯解包的資料夾。 |
 
-路徑下方的 **原始设置** 以 JSON 顯示所有已存設定。EXVS2 工作區資料夾在另一頁設定：[FHM2D Init](../workflow/init.mdx)。
+### GVS 與 MBON
+
+分開設定各版本的 **工作区文件夹**、**游戏文件夹** 和 **Mod 文件夹**。工作區和 Mod 目錄應設在唯讀的遊戲資料夾外。
+
+確認 **重打包改动** 前，先看對話框的 **Mod 输出文件夹**。對於可辨識的雜湊檔名 PS4 容器，v0.1.18 的 GVS 與 MBON 都會在該資料夾內寫出 `XX/HASH.bin`。**Config** 和批次打包對話框的 MBON 說明仍寫著 `archives/XX/HASH.bin`；打包後請到指定資料夾查實際產物。
+
+**原始设置** 以 JSON 顯示已存設定。[FHM2D Init](../workflow/init.mdx) 使用同一個 EXVS2 工作區資料夾。

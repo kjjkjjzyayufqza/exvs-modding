@@ -1,0 +1,30 @@
+---
+title: "キャラクターのコストと HP を編集する"
+description: "使用可能キャラクターの行を 1 件変更し、再読み込みして確認する。"
+---
+
+展開した Character Cost パックのコピーで作業する。[Character param](./edit-model-tables.mdx) とは別のテーブル。
+
+## 対象のテーブルを開く
+
+1. [EXVS2 Workspace](../workflow/workspace.mdx) を開き、CHARACTER > **Cost** を選ぶ。
+2. テーブルがまだない場合は、[FHM2D Init](../workflow/init.mdx) で Character Cost を展開するか、タブの **Init pack** を押す。
+3. プレイヤーが使える機体は **Playable**（使用可能） を選ぶ。**Boss**（ボス） と **Zako**（ザコ） は別のテーブル。
+4. **Character ID** で検索し、一致する行を選ぶ。編集前に ID と読み込んだファイルを確認する。
+
+## 編集して再読み込みする
+
+1. 10 進数の欄で **HP** を変更する。作例用の Workshop データでは、ID `9001002` の HP を `620` から `660` に変更し、**Cost** は `2500` のままにする。
+
+![ネイティブ版の編集画面で、使用可能キャラクターの HP を 660 に変更](/shots/en/workspace-character-cost-edit.webp)
+
+2. 対象のテーブルを開いた状態で **Save File** を押す。
+3. **Reload** を押し、同じ行を選び直す。HP が `660` で、ID とコストが変わっていないことを確認する。
+
+![ディスクから読み直した同じ行。HP は 660、コストは 2500](/shots/en/workspace-character-cost-reopen.webp)
+
+**Cost** の横にある黄色い点は未保存の編集を示す。**Repack changes** の点はパックが変更された印で、再パック済みではない。
+
+**Import JSON** は、開いているテーブルの全行を置き換える。値を 1 つ変えるだけなら使わない。
+
+画面はファイル保存の確認であり、ゲーム内の HP 変化を確認したものではない。

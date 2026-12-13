@@ -2,5 +2,5 @@
   "title": "Tutorials",
   "icon": "GraduationCap",
   "defaultOpen": true,
-  "pages": ["weapon-ammo", "recolor", "stage-object", "model-round-trip", "verify-repacked-model", "register-model-shell", "replace-model-fbx", "edit-model-tables"]
+  "pages": ["weapon-ammo", "recolor", "stage-object", "model-round-trip", "verify-repacked-model", "register-model-shell", "replace-model-fbx", "edit-model-tables", "edit-character-cost", "resource-registry-alias", "image-to-nutexb", "edit-material-mapping", "preview-unit-motion"]
 }

@@ -1,0 +1,24 @@
+---
+title: "自作 PNG を NUTEXB に変換する"
+description: "空のフォルダにテスト画像を出力し、Nutexb View で開き直す。"
+---
+
+## 画像を一枚変換する
+
+1. 四つの色を確認できるよう、[workshop-grid.png](/fixtures/workshop-grid.png) を保存する。別に空の出力フォルダを作る。
+2. **Misc Tools** の **Open Image to Nutexb** を押す。**Output Directory** にその空のフォルダを指定する。
+3. **Browse Files** を押して `workshop-grid.png` を選ぶ。
+4. **Image Format (applied to all files)** を **Rgba8UnormSrgb** にする。この例では **Generate Mipmaps** をオフにする。
+5. **Convert All to Nutexb** を押す。出力フォルダの `workshop-grid.nutexb` を確認する。
+
+![PNG、出力先、sRGB 形式を指定した変換画面](/shots/en/nutexb-original-convert.webp)
+
+## テクスチャを開き直す
+
+1. 変換画面を閉じる。**Misc Tools** の **Open Nutexb View** を押す。
+2. **Open folder** で出力フォルダを選ぶ。ツリーで `workshop-grid.nutexb` を選ぶ。
+3. 四つの色と `64 x 64 x 1`、**Format: R8G8B8A8Srgb**、**Mips 1** を確認する。
+
+![Nutexb View に読み直した色と寸法](/shots/en/nutexb-original-preview.webp)
+
+確認したのはエディターでこのファイルを読めることだけ。既存のテクスチャを差し替える際は、例をコピーせず対象に合わせて形式とミップ数を決める。

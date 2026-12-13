@@ -1,0 +1,30 @@
+---
+title: "Edit Character Cost and HP"
+description: "Change one Playable entry and confirm it after reloading."
+---
+
+Use a copy of the extracted Character Cost pack. This table is separate from [Character param](./edit-model-tables.mdx).
+
+## Open the right table
+
+1. Open [EXVS2 Workspace](../workflow/workspace.mdx) and select CHARACTER > **Cost**.
+2. If the table is missing, run [FHM2D Init](../workflow/init.mdx) for **Character Cost**, or click **Init pack** on the tab.
+3. Choose **Playable** for a playable unit. **Boss** and **Zako** open separate tables.
+4. Search by **Character ID** and select the matching row. Check the selected ID and the loaded file before editing.
+
+## Edit and reload
+
+1. Change **HP** in the decimal box. In the synthetic Workshop example, ID `9001002` goes from `620` to `660`; **Cost** stays at `2500`.
+
+![The native Character Cost editor with the Playable HP field changed to 660](/shots/en/workspace-character-cost-edit.webp)
+
+2. Click **Save File** while the correct table is open.
+3. Click **Reload** and select the same row again. Check that HP is `660` and that the ID and Cost are unchanged.
+
+![The same row read from disk, with HP 660 and Cost 2500](/shots/en/workspace-character-cost-reopen.webp)
+
+The amber dot beside **Cost** marks an unsaved edit. The dot on **Repack changes** marks a changed pack, not a repacked file.
+
+**Import JSON** replaces all rows in the active table. Do not use it to change one value.
+
+These screenshots verify the saved file, not an in-game HP change.

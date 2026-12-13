@@ -1,0 +1,29 @@
+---
+title: "Change a model's material assignment"
+description: "Assign an existing NUMATB material to one NUMDLB mesh row, then reopen the file to verify it."
+---
+
+Use the [Unit Model Editor](../editors/unit-model.mdx) on a copy of an extracted OB model folder with its matching structure JSON. This example uses the original `workshop_core` sample; no game assets are shown.
+
+## Check both material profiles
+
+1. In **Structure**, expand **Package root** → **models** → the target model. Open its `__maya__.numatb` file.
+2. Select **Maya Profile**, then **Nust Profile**. Confirm that the material label you want exists in each profile you use.
+3. In the sample, both profiles contain `FrameMat` and `PanelMat`. Close the material editor without saving any changes.
+
+![The Nust Profile tab in the native NUMATB editor shows FrameMat and PanelMat](/shots/en/material-profile-verify.webp)
+
+If a profile is empty or missing the label, stop before changing the mapping. The label suggestions can include materials present in only one profile.
+
+## Change one mesh row
+
+1. In the same **Structure** branch, open `workshop_core.numdlb`. Check its model name and linked mesh, skeleton, and material file names.
+2. Find the row for **Mesh object** `Panel` with **Subindex** `0`. Use that row's **Material label** to change `PanelMat` to `FrameMat`.
+3. Leave `Frame` at subindex `0` on `FrameMat`. Do not use **Replace all material labels** or **Auto apply** for a one-row change.
+4. Click **Save**, close the editor, and reopen the same `.numdlb` from **Structure**. Confirm that both rows now show `FrameMat` and the filenames and subindices match the original.
+
+![The reopened native NUMDLB editor shows Frame and Panel at subindex 0, both assigned FrameMat](/shots/en/material-mapping-reloaded.webp)
+
+This changes an assignment, not the material itself. Neither NUMATB needs to be rewritten and the unused `PanelMat` remains available.
+
+Run **Validate for repack** and [reopen the repacked model](./verify-repacked-model.mdx) before using the output. If you need new geometry or a different skeleton, use [FBX replacement](./replace-model-fbx.mdx) instead.

@@ -4,25 +4,32 @@ title: "MBON と GVS"
 
 MBON と GVS は PS4 版。サイドバーにそれぞれ Workspace、Single file、Modding のページがある。
 
+GVS には **GVS Unit Model Editor** もある。
+
 ## Workspace
 
 1. **MBON Workspace** か **GVS Workspace** を開く。
 2. mod ファイル用のワークスペースフォルダを選ぶ。ゲームフォルダは不可。
 3. **Data init** を押し、ゲームフォルダを選び、要るテーブルを展開する。
-4. ツリーからパッケージを開く。エントリーを選ぶと、プレビュー、差し替え、削除ができる。
-5. **Repack changes** を押し、次に **Repack N packages** を押す。
+4. 項目を差し替えたり削除したりする前に、作業中のパッケージをバックアップする。ゲームとワークスペースの外に空の mod 出力フォルダを指定する。
+5. ツリーからパッケージを開く。編集前に対象の項目をプレビューする。
+6. **Repack changes** を押す。出力先を確かめてから **Repack N packages** を押す。
 
 ![MBON Workspace のツールバー](/shots/en/mbon.webp)
 
 ![MBON data init](/shots/en/mbon-init.webp)
 
-パックは mod 出力フォルダに `archives/XX/HASH.bin` で書かれる。その `archives` フォルダをゲームのルートに上書きする。
+MBON の `archives/` に関する古い出力案内には従わない。コンテナのハッシュを認識できる場合は、mod フォルダに `<mod>/XX/HASH.bin` ができたことを確認する。
 
-**Mark clean** は再パックせずに今のファイルを基準にする。**Verify** はメモリ上で再構築し、ゲームのファイルと比べる。
+ゲームフォルダには変更を加えない。
+
+MBON の **Mark clean** は再パックせずに現在のファイルを基準にする。**Verify** は、元のハッシュがマニフェストに保存されていれば、再構築したファイルの SHA-256 と比較する。
 
 ## 単体ファイル
 
 **MBON Single FHM** と **GVS Single FHM2D** は、ゲームのアーカイブ一つをパッケージフォルダに展開するか、パッケージ一つを再パックする。
+
+新しい出力ファイルを対応するゲームのツールで別の空フォルダに展開する。変更した項目が作業用コピーと一致する出力だけを残す。
 
 ## サイドバー
 
