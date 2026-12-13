@@ -1,6 +1,6 @@
 ---
 title: "Replace a unit model from a prepared SSBH folder"
-description: "Use a prepared SSBH donor to replace the contents of one OB model slot without converting an FBX."
+description: "Choose a full SSBH folder or a four-file mesh and material donor for one OB model slot, without FBX conversion."
 ---
 
 Make a working copy of the extracted OB model folder and its matching `<Name>_structure.json`. The native screenshots use the original workshop sample.
@@ -23,7 +23,7 @@ Use a donor prepared for the target rig and keep it separate from the package co
 
 ![Native preview lists three matching bone names, two copied textures, and the expected donor-to-target name warning](/shots/en/prepared-full-preview.webp)
 
-## Reopen and check the replacement
+## Reopen the full replacement
 
 Reopen the same package folder. Confirm the target name and order, the untouched sibling and Shell slots, and the replacement geometry and materials.
 
@@ -33,4 +33,20 @@ The sample keeps the slot name `workshop_core` even though some imported files s
 
 **Full SSBH folder** keeps the target NUHLPB but regenerates JNTTBL in the donor skeleton's bone order. Donor or target joint aliases do not carry over, so [check the joint mappings](./edit-model-tables.mdx) before relying on them.
 
-If you only need geometry and material changes, **Mesh and materials** offers a separate four-file folder picker that keeps the target skeleton and joints. This example verifies the full-folder route; [run the repack checks](./verify-repacked-model.mdx) separately.
+## Replace only the mesh and materials
+
+Use a separate working copy to keep the target skeleton, JNTTBL and helper. This path starts with prepared files, not the **Convert FBX / DAE** button.
+
+1. Open **Replace model…** on the target, select **Mesh and materials**, then click **Choose folder with NUMSHB, NUMDLB, and both NUMATB files**. All four donor files must describe the same mesh set.
+2. Under **In-place overwrite**, confirm the four target paths, then review **Mesh objects vs current NUMDLB**. The sample keeps both `Frame#0` and `Panel#0`.
+3. Review **Skin bones vs target NUSKTB** and stop if any required bone is missing, even if confirmation is available. The incoming materials must reference textures already in the target's pool.
+
+Matching bone names does not verify the bind pose or weights. Compare both against the target skeleton before committing.
+
+![Native mesh-folder preview lists the four overwrite destinations and both retained mesh objects](/shots/en/prepared-mesh-preview.webp)
+
+4. Click **Replace mesh and materials**, reopen the same package, and check the new mesh and materials. Verify there is no change to the skeleton, JNTTBL, NUHLPB, Shell, texture pool, or structure JSON.
+
+![Actual reopened workshop_core after mesh-folder replacement, with the same sibling and two Shell rows](/shots/en/prepared-mesh-reopened.webp)
+
+The example's edited `Panel#0` uses `PanelEditedMat`, while both textures already in the package are retained. [Repack and reopen the archive](./verify-repacked-model.mdx) as a separate check.

@@ -1,0 +1,32 @@
+---
+title: "從資料夾產生範本 data.json"
+description: "掃描專案的 data 資料夾，核對預設樹選到哪些路徑，再開啟寫出的 JSON。"
+---
+
+使用 EXVS Mod Project v0.1.18。將 [workshop-template-input.zip](/fixtures/template/workshop-template-input.zip) 解壓到新的資料夾。檔案內容只有練習用純文字，用來核對路徑，不可當作模型或貼圖匯入。
+
+## 選專案根目錄
+
+1. 開 **Misc Tools** > **打开模板 JSON 生成器**。
+2. 點 **选择文件夹**，選包含 `data` 的 `WorkshopTemplate`。不要直接選 `data`。
+3. **模板结构** 應顯示 **文件: 9**。展開 **Textures Folder 1** 和 **Textures Folder 2**。選 `00-workshop-settings.BIN`，在屬性中核對路徑尾端為 `data/core/00-workshop-settings.BIN`。
+
+![原生模板 JSON 生成器顯示掃描數量、預設樹及巢狀檔案路徑](/shots/zh/template-json-tree.webp)
+
+## 產生並讀回 JSON
+
+1. 點 **生成 JSON**。程式會在 `data` 旁寫出 `WorkshopTemplate/data.json`。檔名固定，寫入會取代同名檔案；專案已有 `data.json` 時，用副本練習。
+2. 關閉成功提示，用文字編輯器打開寫出的 `data.json`。本例在 `SubFileData` 裡有 7 個不重複的 `fileUrl`。同一張 `.nutexb` 在兩個貼圖資料夾各有一筆引用，所以 `SubFileStructure` 的項目引用有 8 筆。
+
+![實際成功提示指向與 data 資料夾並排的 data.json](/shots/zh/template-json-written.webp)
+
+## 為什麼掃到 9 個檔案，只輸出 7 個路徑？
+
+| 練習檔 | 處理方式 |
+| --- | --- |
+| `notes-only.txt` | `.txt` 不是支援的副檔名，沒有掃入。 |
+| `outside-data.bin` | 不在 `data` 下，沒有掃入。 |
+| `99-secondary-settings.bin` | 有掃入，但預設樹只選第一個 `.bin`。 |
+| `03-extra.numatb` | 有掃入，但預設樹只選前兩個 `.numatb`。 |
+
+掃描會進入 `data` 下的子資料夾，依 `.bin`、`.nusktb`、`.numatb`、`.numshb`、`.numdlb`、`.nutexb` 副檔名選檔，不分大小寫，也不驗證內容。若有 `Example*` 佔位項或本機路徑，先核對再重用。這份 JSON 是範本，不是已驗證的 FHM2D 結構檔，也不能直接當成可載入的 Mod。

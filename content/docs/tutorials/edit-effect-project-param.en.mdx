@@ -1,0 +1,32 @@
+---
+title: "Edit an Effect project Param table"
+description: "Open the named table in Param, change one test value, and verify it after Reload."
+---
+
+Use a working copy in a separate Over Boost workspace. The screenshots use an original test table with no game assets.
+
+## Choose the right editor
+
+In [EXVS2 Workspace](../workflow/workspace.mdx), PACK > **Effect** takes an extracted effect folder. The steps below edit one named table in **Param**, not an EFXBN block.
+
+![PACK Effect asks for a folder, not an individual Param file](/shots/en/workspace-effect-project-pack.webp)
+
+1. Open PARAM > **Param**. Under **Table type**, select **Effect project** (`effect_project_*.bin`).
+2. Use **File** to pick the table, `effect_project_workshop.bin` in the example. Check the loaded name below the picker.
+
+The editor checks the file name itself, not its enclosing folder. If it rejects the name, select the correct table rather than renaming a different file.
+
+![Param rejects a different file name even though the folder has effect_project in its name](/shots/en/workspace-effect-project-filename.webp)
+
+## Save and reopen one test value
+
+1. Select entry `0x0000A522` and filter for `field00Param`. Confirm that it is marked **f32**.
+2. In this test copy, change its decimal value from `1` to `1.25`. Do not change the entry ID or other fields.
+
+![The named Effect project table with one f32 value edited before Save](/shots/en/workspace-effect-project-edit.webp)
+
+3. Click **Save**, then **Reload**. Reselect `0x0000A522` and check that `field00Param` reads `1.25`.
+
+![The same entry after Reload, showing the saved value 1.25](/shots/en/workspace-effect-project-reload.webp)
+
+`field00Param` is a placeholder name. The test verifies a disk value, not what that field changes in the game.

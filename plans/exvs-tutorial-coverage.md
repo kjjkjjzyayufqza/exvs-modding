@@ -52,4 +52,6 @@ Third release: [add a unit from FBX](../content/docs/tutorials/add-unit-model-fr
 
 Fourth release: [prepared SSBH folder](../content/docs/tutorials/replace-model-from-folder.en.mdx), [Striker slot](../content/docs/tutorials/edit-striker-slot.en.mdx), [trim and retime motion](../content/docs/tutorials/trim-retime-unit-motion.en.mdx), [standalone NUMATB](../content/docs/tutorials/edit-standalone-numatb.en.mdx), [FHM2D parser and structure selection](../content/docs/tutorials/match-fhm2d-structure.en.mdx). See the ledger for exact scope, fixture limitations and remaining branches.
 
+Fifth release: [prepared-model-folder mesh route](../content/docs/tutorials/replace-model-from-folder.en.mdx), [FBX name-map export](../content/docs/tutorials/export-fbx-name-map.en.mdx), [template JSON generation](../content/docs/tutorials/generate-template-json.en.mdx), [unit motion playback](../content/docs/tutorials/control-unit-motion-playback.en.mdx), [Effect project Param file](../content/docs/tutorials/edit-effect-project-param.en.mdx). The standalone FBX tool saves JSON mappings but cannot rewrite FBX nodes in this release.
+
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

@@ -1,0 +1,37 @@
+---
+title: "匯出 FBX 名稱對照表"
+description: "把新名稱儲存到 JSON，不改動 FBX 或重新命名其中的節點。"
+---
+
+**FBX 项目重命名** 會寫出獨立的名稱對照表。選擇 `.fbx` 副檔名只會複製原檔，不會改名。
+
+## 讀取名稱
+
+1. 把可編輯的 FBX 複製到測試資料夾。在 [Misc Tools](../editors/more.mdx) 點 **打开 FBX 项目重命名**，再點 **选择 FBX 文件**。
+2. 開啟副本。核對 **FBX 项目重命名** 視窗中的來源路徑與項目數。
+
+![編輯器列出 HingeGray 和 PanelBlue，顯示兩個網格項目、零根骨骼](/shots/zh/fbx-map-before.webp)
+
+在這個雙網格範例中，`mesh` 列出各網格唯一的材質標籤，不是物件名稱。由於範例沒有骨架，`bone` 陣列為空。
+
+## 儲存對照表
+
+1. 保留兩個陣列顯示的原有順序。只把 `mesh` 中引號內的 `PanelBlue` 改成 `PanelCobalt`。
+2. 名稱須保留引號。如果 **保存 FBX 或映射** 無法點選，先修正 JSON 下方顯示的錯誤。
+
+![mesh 陣列中的數字被拒絕，儲存按鈕無法點選](/shots/zh/fbx-map-invalid.webp)
+
+3. 點 **保存 FBX 或映射**。在檔案對話框輸入以 `.json` 結尾的新檔名，例如 `workshop-name-map.json`。
+
+![對照表將 PanelBlue 改寫為 PanelCobalt，HingeGray 不變](/shots/zh/fbx-map-edit.webp)
+
+4. 用文字編輯器開啟寫出的 JSON。在 `modifiedItems.mesh` 確認 `HingeGray` 不變，第二個名稱是 `PanelCobalt`。對照表含來源檔案路徑，分享前請先檢查。
+
+## 核對 FBX 副本
+
+1. 若要驗證另一種輸出，再點 **保存 FBX 或映射**，選新的 `.fbx` 檔名。不要覆寫來源。
+2. 用 **加载另一个 FBX** 開啟新檔案。路徑應已改為新檔，但畫面仍會顯示原先的 `HingeGray` 和 `PanelBlue`。
+
+![重開 workshop-byte-copy.fbx 後仍顯示原先的材質名稱](/shots/zh/fbx-map-copy.webp)
+
+測試中的兩個 FBX 檔案有相同的 SHA-256。若要修改實際的節點名稱，請在 3D 編輯器重新命名後另行匯出 FBX。

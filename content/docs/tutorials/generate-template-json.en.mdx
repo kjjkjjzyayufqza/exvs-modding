@@ -1,0 +1,32 @@
+---
+title: "Generate a template data.json from a folder"
+description: "Scan a project’s data folder, inspect which paths the default tree uses, and check the written JSON."
+---
+
+Use EXVS Mod Project v0.1.18. Extract [workshop-template-input.zip](/fixtures/template/workshop-template-input.zip) into a fresh folder. The supplied files are inert text with practice filenames. They are useful for checking paths, not for importing as models or textures.
+
+## Select the project root
+
+1. Open **Misc Tools** > **Open Template JSON Generator**.
+2. Click **Select Folder** and choose `WorkshopTemplate`, the folder containing `data`. Do not select `data` itself.
+3. In **Template Structure**, expect **Files: 9**. Expand **Textures Folder 1** and **Textures Folder 2**. Select `00-workshop-settings.BIN` to check its path ends in `data/core/00-workshop-settings.BIN`.
+
+![Native Template JSON Generator showing the scanned count, default tree and selected nested file path](/shots/en/template-json-tree.webp)
+
+## Generate and look at the file
+
+1. Click **Generate JSON**. The app writes `WorkshopTemplate/data.json`, next to `data`. It writes to that fixed filename, so use a copy to avoid replacing an existing `data.json`.
+2. Dismiss the success message and open the written `data.json` with a text editor. In this example, `SubFileData` holds seven unique `fileUrl` values. `SubFileStructure` has eight item references because the same `.nutexb` appears in both texture folders.
+
+![Actual success message pointing to data.json beside the selected data folder](/shots/en/template-json-written.webp)
+
+## Why nine scanned files yield seven paths
+
+| File in the example | What happens |
+| --- | --- |
+| `notes-only.txt` | Skipped because `.txt` is not a supported extension. |
+| `outside-data.bin` | Skipped because it is outside `data`. |
+| `99-secondary-settings.bin` | Scanned, but the default tree picks only its first `.bin`. |
+| `03-extra.numatb` | Scanned, but the default tree picks only the first two `.numatb` files. |
+
+The scan reads subfolders under `data` and checks `.bin`, `.nusktb`, `.numatb`, `.numshb`, `.numdlb`, and `.nutexb` extensions, regardless of case. It does not validate the file contents. Review any `Example*` placeholders and local paths before reusing the JSON. The generator writes a template, not a checked FHM2D structure or a ready-to-load mod.

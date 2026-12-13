@@ -1,6 +1,6 @@
 ---
 title: "用意済みの SSBH フォルダーで機体モデルを置き換える"
-description: "FBX を変換せず、用意済みの SSBH 一式で OB のモデルスロットを置き換えます。"
+description: "FBX を変換せず、SSBH 一式またはメッシュとマテリアルの 4 ファイルで OB のモデルスロットを置き換えます。"
 ---
 
 展開済み OB モデルフォルダーと対応する `<名前>_structure.json` を一緒にコピーして作業します。実際の画面には自作の workshop サンプルを使います。
@@ -23,7 +23,7 @@ description: "FBX を変換せず、用意済みの SSBH 一式で OB のモデ�
 
 ![実際のプレビューに一致するボーン名 3 件、コピーするテクスチャ 2 件、対象名への置換警告を表示](/shots/en/prepared-full-preview.webp)
 
-## 開き直して確認する
+## 全体を置き換えた後に開き直す
 
 同じパッケージフォルダーを開き直します。対象の名前と順番、他のモデルと Shell スロット、置き換えた形状とマテリアルを確認します。
 
@@ -33,4 +33,20 @@ description: "FBX を変換せず、用意済みの SSBH 一式で OB のモデ�
 
 **Full SSBH folder** は対象の NUHLPB を保持しますが、置き換え元のボーン順から JNTTBL を作り直します。元と対象の関節別名は引き継がれないので、必要なら[ジョイントの割り当て](./edit-model-tables.mdx)を確認します。
 
-形状とマテリアルだけを変更する場合は、**Mesh and materials** に対象のスケルトンとジョイントを保持する 4 ファイルの選択肢があります。この例はフォルダー全体の置換を検証したもので、[再パックの確認](./verify-repacked-model.mdx)は別に行います。
+## メッシュとマテリアルだけを置き換える
+
+対象のスケルトン、JNTTBL、補助ファイルを残す場合は別の作業コピーを開きます。使うのは用意済みのファイルで、**Convert FBX / DAE** は押しません。
+
+1. 対象の **Replace model…** で **Mesh and materials** を選び、**Choose folder with NUMSHB, NUMDLB, and both NUMATB files** を押します。4 ファイルは同じメッシュ一式に対応している必要があります。
+2. **In-place overwrite** で 4 つの書き込み先を照合し、**Mesh objects vs current NUMDLB** を確認します。例では `Frame#0` と `Panel#0` を残します。
+3. **Skin bones vs target NUSKTB** を見て、必要なボーンがなければ確認ボタンを押さずに止めます。テクスチャ参照は対象の共有プールで解決できる必要があります。
+
+ボーン名が一致しても、バインドポーズやウェイトまでは確認できません。確定前に対象のスケルトンと照合します。
+
+![実際のプレビューで、上書き先 4 件と残すメッシュオブジェクト 2 件を確認](/shots/en/prepared-mesh-preview.webp)
+
+4. **Replace mesh and materials** を押して同じパッケージを開き直し、変更したメッシュとマテリアルを確認します。スケルトン、JNTTBL、NUHLPB、Shell、テクスチャプール、構造 JSON は変わっていないか確認します。
+
+![メッシュ置換後の実際の workshop_core を開き直し、他のモデルと Shell 2 件を確認](/shots/en/prepared-mesh-reopened.webp)
+
+例では編集した `Panel#0` に `PanelEditedMat` を割り当て、共有プールの 2 枚はそのまま使います。[再パックとアーカイブの開き直し](./verify-repacked-model.mdx)は別に行います。

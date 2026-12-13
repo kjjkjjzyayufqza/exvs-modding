@@ -1,6 +1,6 @@
 ---
 title: "用已備好的 SSBH 資料夾替換模型"
-description: "不轉換 FBX，直接用備好的 SSBH 檔案替換 OB 套件中指定槽位的內容。"
+description: "不轉換 FBX，使用完整 SSBH 資料夾或網格與材質四檔組替換 OB 模型槽位。"
 ---
 
 複製已解包的 OB 模型資料夾，並在同一層保留對應的 `<名稱>_structure.json`。實際 App 畫面採用自製 workshop 範例。
@@ -23,7 +23,7 @@ description: "不轉換 FBX，直接用備好的 SSBH 檔案替換 OB 套件中�
 
 ![實際預覽顯示三個相符骨名、兩張會複製的貼圖，以及預期的來源到目標名稱警告](/shots/zh/prepared-full-preview.webp)
 
-## 重新開啟並驗證
+## 重新開啟並驗證完整替換
 
 重新開啟同一個套件資料夾。核對目標名稱與順序、原有的其他模型及 Shell 槽位，以及替換後的網格和材質。
 
@@ -33,4 +33,20 @@ description: "不轉換 FBX，直接用備好的 SSBH 檔案替換 OB 套件中�
 
 **完整 SSBH 文件夹** 保留目標 NUHLPB，並依來源骨架的順序重新產生 JNTTBL。來源和目標的關節別名都不會帶過去，如有需要，請先[檢查關節對應](./edit-model-tables.mdx)。
 
-只想改網格和材質時，**仅网格和材质球** 有獨立的四檔資料夾選項，會保留目標骨架和關節表。本例實測完整資料夾流程，[重打包仍須另做驗證](./verify-repacked-model.mdx)。
+## 只替換網格和材質
+
+另開一個工作副本，以保留目標骨架、JNTTBL 和輔助檔。這條路徑使用已備好的檔案，不點 **转换 FBX / DAE**。
+
+1. 在目標的 **替换模型…** 選 **仅网格和材质球**，再點 **选择含 NUMSHB、NUMDLB 和两个 NUMATB 的文件夹**。四份來源檔必須對應同一組網格。
+2. 在 **原位覆盖** 核對四個目的路徑，再看 **网格对象与当前 NUMDLB 对比**。本例保留 `Frame#0` 和 `Panel#0`。
+3. 檢查 **蒙皮骨骼与目标 NUSKTB 对比**，如需用的骨骼不存在，即使可確認也應停止。新材質只能引用目標貼圖池裡已有的貼圖。
+
+骨名全數相符仍不能證明綁定姿勢和權重正確。確認前請與目標骨架比對。
+
+![實際網格資料夾預覽列出四個覆蓋目的地，並顯示兩個保留的網格物件](/shots/zh/prepared-mesh-preview.webp)
+
+4. 點 **替换网格和材质球**，重新開啟同一套件，檢查更新的網格和材質。確認骨架、JNTTBL、NUHLPB、Shell、貼圖池及結構 JSON 未變更。
+
+![實際 App 重新開啟只替換網格的 workshop_core，仍保留原有的其他模型和兩筆 Shell](/shots/zh/prepared-mesh-reopened.webp)
+
+本例調整過的 `Panel#0` 用 `PanelEditedMat`，兩張原有貼圖仍留在套件內。[重打包後重新開啟歸檔](./verify-repacked-model.mdx)須另行驗證。

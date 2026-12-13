@@ -1,0 +1,33 @@
+---
+title: "ユニットのモーション再生を操作する"
+description: "フレーム移動、再生速度、ループ、表示状態をファイルに書き込まず確認します。"
+---
+
+EXVS2 の Unit Model Editor で[対応するモーションを開きます](./preview-unit-motion.mdx)。Workshop の例では、フレーム 0〜240 のローカルファイル `workshop-transport.nuanmb` を使います。
+
+## フレームを指定する
+
+1. **Go to** に `80` を入力して Enter を押します。**Previous frame** と **Next frame** は、再生を一時停止して 1 フレームずつ移動します。
+2. **Jump to start** と **Jump to end** で両端へ移動できます。フレーム送りは端を越えず、**Range Play** がオンなら指定範囲の端で止まります。
+3. タイムラインをクリックすると再生位置が移動します。再生中なら、新しい位置から再生が続きます。
+
+![実際の Workshop の再生操作パネル。フレーム 80 で停止中](/shots/en/motion-playback-stepping.webp)
+
+## 速度とループを調整する
+
+1. `0.25x`、`0.5x`、`1x`、`1.5x`、`2x` から速度を選びます。**Reset speed to 1x** で等速に戻せます。
+2. **Loop** がオフなら再生は終端で止まります。オンなら先頭に戻り、再生が続きます。
+3. **Pause playback** と **Stop playback** は、どちらも現在のフレームで止まります。先頭には戻りません。
+
+![実際の Workshop プレビューを 0.5x でループ再生中](/shots/en/motion-playback-loop.webp)
+
+## 同じフレームで表示を比べる
+
+1. Workshop のフレーム `80` で一時停止します。**Force Visible** をオフにすると、元の Visibility トラックで剛体パーツの `Panel` が非表示になり、下の `Frame` は残ります。
+2. フレームを変えずに **Force Visible** をオンにします。フレーム 80 で Panel が再び表示され、オフに戻すと元の表示状態を確認できます。
+
+![フレーム 80 で Force Visible をオフ。下の Frame が表示される](/shots/en/motion-visibility-off.webp)
+
+![フレーム 80 で Force Visible をオン。Frame の上に Panel が表示される](/shots/en/motion-visibility-on.webp)
+
+これらの操作はプレビュー専用で、NUANMB やモデルファイルには書き込みません。この例で確認したのは再生ヘッドと剛体パーツの表示で、スキン変形やゲーム内のタイミングは未検証です。

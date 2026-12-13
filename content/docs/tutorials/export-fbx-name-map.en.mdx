@@ -1,0 +1,37 @@
+---
+title: "Export an FBX name map"
+description: "Save proposed names to JSON without changing or renaming nodes in the FBX."
+---
+
+**FBX Item Rename** writes a separate name map. Saving with the `.fbx` extension makes an unchanged copy, not a renamed FBX.
+
+## Read the names
+
+1. Copy an editable FBX into a test folder. In [Misc Tools](../editors/more.mdx), click **Open FBX Item Rename**, then **Select FBX File**.
+2. Open the copy. Check the source path and the counts under **FBX Item Rename**.
+
+![The editor lists HingeGray and PanelBlue, with two mesh entries and no bones](/shots/en/fbx-map-before.webp)
+
+In this two-mesh example, `mesh` lists the meshes' single material labels, not the object names. The `bone` list is empty because the example has no skeleton.
+
+## Save the mapping
+
+1. Leave the two arrays in the displayed order. Change only the quoted string `PanelBlue` to `PanelCobalt` in `mesh`.
+2. Keep names in quotes. If **Save FBX or Mapping** is disabled, fix the error below the JSON.
+
+![A number in the mesh array is rejected and Save is disabled](/shots/en/fbx-map-invalid.webp)
+
+3. Click **Save FBX or Mapping**. In the file dialog, use a new name ending in `.json`, such as `workshop-name-map.json`.
+
+![The proposed mapping changes PanelBlue to PanelCobalt and keeps HingeGray](/shots/en/fbx-map-edit.webp)
+
+4. Open the saved JSON in a text editor. Under `modifiedItems.mesh`, confirm `HingeGray` is unchanged and the second name is `PanelCobalt`. The map includes the source file's path, so check it before sharing.
+
+## Check an FBX copy
+
+1. To verify what the other save option does, click **Save FBX or Mapping** again and choose a new `.fbx` filename. Keep the source untouched.
+2. Use **Load Another FBX** to open the new file. Check that the path is new and the original names, `HingeGray` and `PanelBlue`, are still shown.
+
+![Reopening workshop-byte-copy.fbx shows the original material names](/shots/en/fbx-map-copy.webp)
+
+The two FBX files in this test had identical SHA-256 hashes. To change the real nodes, rename them in a 3D editor and export a new FBX.

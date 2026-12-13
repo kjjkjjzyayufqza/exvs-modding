@@ -1,0 +1,37 @@
+---
+title: "FBX の名前対応表を書き出す"
+description: "FBX 本体のノード名は変えず、新しい名前の候補を JSON に保存する。"
+---
+
+**FBX Item Rename** は名前の対応表を別のファイルに書き出す。`.fbx` で保存しても、元のファイルがそのまま複製されるだけで名前は変わらない。
+
+## 名前を読み込む
+
+1. 編集できる FBX をテスト用フォルダにコピーする。[Misc Tools](../editors/more.mdx) の **Open FBX Item Rename** から **Select FBX File** を開く。
+2. コピーを選ぶ。**FBX Item Rename** に表示される入力元のパスと件数を確認する。
+
+![エディターに HingeGray、PanelBlue のメッシュ項目が二つあり、ボーンはゼロ](/shots/en/fbx-map-before.webp)
+
+メッシュ二つの例では、`mesh` に出るのは各メッシュに一つずつ割り当てられたマテリアルの名前で、オブジェクト名ではない。骨格がないため、`bone` は空。
+
+## 対応表を保存する
+
+1. 二つの配列の順番を保つ。`mesh` にある引用符付きの `PanelBlue` だけを `PanelCobalt` に変える。
+2. 名前の前後の引用符は残す。**Save FBX or Mapping** を押せない場合は、JSON の下に表示されるエラーを直す。
+
+![mesh の配列に数値を入れるとエラーが出て保存できない](/shots/en/fbx-map-invalid.webp)
+
+3. **Save FBX or Mapping** を押す。ファイルダイアログでは `workshop-name-map.json` のような `.json` で終わる新しい名前を指定する。
+
+![PanelBlue だけを PanelCobalt に変更し、HingeGray はそのまま](/shots/en/fbx-map-edit.webp)
+
+4. 保存先の JSON をテキストエディターで開く。`modifiedItems.mesh` の `HingeGray` が変わらず、二つ目が `PanelCobalt` になっていることを確かめる。元ファイルのパスも保存されるため、共有する前に中身を確認する。
+
+## FBX のコピーを確認する
+
+1. もう一方の保存方法を確認するには、再び **Save FBX or Mapping** を押して新しい `.fbx` の名前で保存する。入力ファイルは上書きしない。
+2. **Load Another FBX** から新しいファイルを開く。パスが変わっても、元の `HingeGray` と `PanelBlue` が表示されることを確かめる。
+
+![workshop-byte-copy.fbx を開き直すと元のマテリアル名が表示される](/shots/en/fbx-map-copy.webp)
+
+このテストで二つの FBX の SHA-256 は同じだった。ノード名を実際に変えるには、3D エディターで名前を変えて新しい FBX を出力する。

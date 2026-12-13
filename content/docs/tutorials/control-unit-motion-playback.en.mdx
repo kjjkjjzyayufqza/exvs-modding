@@ -1,0 +1,33 @@
+---
+title: "Control unit motion playback"
+description: "Step to an exact frame and compare preview speed, looping, and visibility without writing a clip."
+---
+
+[Load a compatible motion](./preview-unit-motion.mdx) in the EXVS2 Unit Model Editor. The Workshop example uses a local `workshop-transport.nuanmb` with frames 0 through 240.
+
+## Find an exact frame
+
+1. Enter `80` under **Go to** and press Enter. **Previous frame** and **Next frame** step by one and pause playback.
+2. Use **Jump to start** or **Jump to end** to reach a boundary. A step beyond the boundary stays there; with **Range Play** on, the selected range supplies the boundaries.
+3. Click the timeline to move the playhead. If the clip was playing before the click, playback continues from the new position.
+
+![The native transport paused at frame 80 of the Workshop clip](/shots/en/motion-playback-stepping.webp)
+
+## Change speed and looping
+
+1. Select `0.25x`, `0.5x`, `1x`, `1.5x`, or `2x`. Choose **Reset speed to 1x** to return to normal speed.
+2. With **Loop** off, playback stops at the end. Turn **Loop** on to wrap back and keep playing.
+3. Click **Pause playback** or **Stop playback** to hold the current frame. Neither sends you back to the start.
+
+![Actual Workshop playback continuing with Loop enabled at 0.5x](/shots/en/motion-playback-loop.webp)
+
+## Check visibility at the same frame
+
+1. Pause on frame `80` in the Workshop preview. With **Force Visible** off, the source Visibility track hides the rigid `Panel`; the lower `Frame` remains visible.
+2. Turn **Force Visible** on without changing frames. The Panel becomes visible at frame 80; turn it off again to inspect the clip's visibility.
+
+![Force Visible off at frame 80. The lower Frame is visible without the upper Panel.](/shots/en/motion-visibility-off.webp)
+
+![Force Visible on at frame 80. The upper Panel is now visible on the lower Frame.](/shots/en/motion-visibility-on.webp)
+
+These controls change the preview, not the NUANMB or model files. This example checks the playhead and rigid part visibility in the editor, not skin deformation or game timing.

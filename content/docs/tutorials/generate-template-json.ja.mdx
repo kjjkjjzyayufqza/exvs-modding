@@ -1,0 +1,32 @@
+---
+title: "フォルダからテンプレート data.json を作る"
+description: "data フォルダを読み取り、既定のツリーに入るパスと出力した JSON を確認する。"
+---
+
+EXVS Mod Project v0.1.18 を使う。[workshop-template-input.zip](/fixtures/template/workshop-template-input.zip) を新しいフォルダに展開する。同梱ファイルはパスの練習用のテキストで、モデルやテクスチャとしては使えない。
+
+## プロジェクトのルートを選ぶ
+
+1. **Misc Tools** > **Open Template JSON Generator** を開く。
+2. **Select Folder** を押し、`data` が入っている `WorkshopTemplate` を選ぶ。`data` 自体ではない。
+3. **Template Structure** に **Files: 9** が表示される。**Textures Folder 1** と **Textures Folder 2** を展開する。`00-workshop-settings.BIN` を選び、プロパティのパスの末尾が `data/core/00-workshop-settings.BIN` であることを確認する。
+
+![実際のテンプレート生成画面に表示した件数、既定ツリー、選択ファイルのパス](/shots/en/template-json-tree.webp)
+
+## JSON を生成して開く
+
+1. **Generate JSON** を押す。`data` と同じ階層に `WorkshopTemplate/data.json` が書かれる。ファイル名は固定で既存の同名ファイルは置き換わるため、すでに `data.json` がある場合はコピーで試す。
+2. 完了通知を閉じ、書き出した `data.json` をテキストエディターで開く。この例の `SubFileData` には異なる `fileUrl` が七件ある。同じ `.nutexb` を二つのテクスチャフォルダから参照するので、`SubFileStructure` の項目参照は八件ある。
+
+![data フォルダの横に書き出した data.json の実際の完了通知](/shots/en/template-json-written.webp)
+
+## 九件を読み取って七件になる理由
+
+| サンプルのファイル | 処理 |
+| --- | --- |
+| `notes-only.txt` | `.txt` は対象外の拡張子。 |
+| `outside-data.bin` | `data` の外にあるため対象外。 |
+| `99-secondary-settings.bin` | 読み取るが、既定のツリーは先頭の `.bin` だけを選ぶ。 |
+| `03-extra.numatb` | 読み取るが、既定のツリーは先頭二件の `.numatb` だけを選ぶ。 |
+
+`data` のサブフォルダも含めて、`.bin`、`.nusktb`、`.numatb`、`.numshb`、`.numdlb`、`.nutexb` を大文字と小文字を区別せずに探すが、ファイルの中身は検証しない。`Example*` の仮項目やローカルパスは再利用前に確認する。出力はテンプレートであり、検証済みの FHM2D 構造ファイルやそのままゲームに入れられる Mod ではない。

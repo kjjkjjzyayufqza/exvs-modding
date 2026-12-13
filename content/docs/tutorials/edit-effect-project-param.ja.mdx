@@ -1,0 +1,32 @@
+---
+title: "Effect project の Param テーブルを編集する"
+description: "Param で所定の名前のテーブルを開き、テスト値を 1 つ変えて再読み込みする。"
+---
+
+Over Boost のワークスペースのコピーで作業する。画面にはゲームアセットのない作例用テーブルを使う。
+
+## エディターを選ぶ
+
+[EXVS2 Workspace](../workflow/workspace.mdx) の PACK > **Effect** では展開済みのエフェクトフォルダーを指定する。この手順では **Param** で名前の付いたテーブルを編集し、EFXBN ブロックは扱わない。
+
+![PACK Effect は単体の Param ファイルではなくフォルダーを指定する](/shots/en/workspace-effect-project-pack.webp)
+
+1. PARAM > **Param** を開く。**Table type** は **Effect project**（`effect_project_*.bin`）を選ぶ。
+2. **File** でテーブルを選ぶ。作例では `effect_project_workshop.bin` を選び、欄の下に表示されたファイル名を確認する。
+
+エディターが確認するのは、フォルダー名ではなくファイル名。拒否された場合は、別のファイルを名前だけ変えず、正しいテーブルを選ぶ。
+
+![フォルダー名に effect_project があっても、Param は異なるファイル名を拒否する](/shots/en/workspace-effect-project-filename.webp)
+
+## テスト値を 1 つ保存して読み直す
+
+1. `0x0000A522` の行を選び、`field00Param` を検索する。表示が **f32** であることを確認する。
+2. 作業用コピーで、10 進数の値を `1` から `1.25` に変える。行の ID と他のフィールドは変更しない。
+
+![Effect project のテーブルで、保存前に f32 の値を 1 つ変更した状態](/shots/en/workspace-effect-project-edit.webp)
+
+3. **Save**、**Reload** の順に押す。`0x0000A522` を選び直し、`field00Param` が `1.25` であることを確かめる。
+
+![再読み込み後、同じ行に保存した値 1.25 が表示される](/shots/en/workspace-effect-project-reload.webp)
+
+`field00Param` は仮の名前。この作例はディスクに保存した値だけを確認し、ゲーム内の効果は確認しない。

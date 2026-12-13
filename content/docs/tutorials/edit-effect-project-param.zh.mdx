@@ -1,0 +1,32 @@
+---
+title: "編輯 Effect project 參數表"
+description: "在 Param 開啟指定名稱的表，修改一個測試值，重新載入後核對。"
+---
+
+請使用獨立的 Over Boost 工作區副本。截圖使用自製測試表，不含遊戲資產。
+
+## 選對編輯器
+
+在 [EXVS2 Workspace](../workflow/workspace.mdx)，PACK > **Effect** 要指定解包後的特效資料夾。下列步驟在 **Param** 編輯單一指定名稱的表，不是 EFXBN 區塊。
+
+![PACK Effect 要求選資料夾，不是單一的 Param 檔案](/shots/zh/workspace-effect-project-pack.webp)
+
+1. 開啟 PARAM > **Param**。在 **Table type** 選 **Effect project**（`effect_project_*.bin`）。
+2. 用 **File** 選表，範例為 `effect_project_workshop.bin`。核對選擇欄下方顯示的檔名。
+
+編輯器檢查檔案本身的名稱，不是上層資料夾。若檔名不符，應改選正確的表，不要把別的檔案重新命名充數。
+
+![即使上層資料夾名含 effect_project，Param 仍拒絕不相符的檔名](/shots/zh/workspace-effect-project-filename.webp)
+
+## 儲存並重新載入一個測試值
+
+1. 選取 `0x0000A522`，篩選 `field00Param`。確認它標為 **f32**。
+2. 在測試副本中，把這個十進位值由 `1` 改成 `1.25`。不要更動條目 ID 或其他欄位。
+
+![指定名稱的 Effect project 表，已修改一個 f32 值，尚未儲存](/shots/zh/workspace-effect-project-edit.webp)
+
+3. 點 **Save**，再點 **Reload**。重新選取 `0x0000A522`，確認 `field00Param` 讀回 `1.25`。
+
+![重新載入同一條目，顯示已儲存的 1.25](/shots/zh/workspace-effect-project-reload.webp)
+
+`field00Param` 是暫用名稱。這項測試只驗證磁碟上的值，不代表知道它會改變哪些遊戲內效果。
