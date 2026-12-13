@@ -1,0 +1,47 @@
+---
+title: 修改系列名稱並保留原圖示
+description: 檢查系列圖片列表的引用，只儲存一個系列名稱，重新開啟後核對兩者。
+icon: Tags
+---
+
+使用同時含有系列列表和系列圖片列表的解包工作區副本。本例使用自製的測試名稱和貼圖。
+
+## 核對引用的圖片
+
+開啟 **EXVS2 Workspace → CHARACTER → Series**，按 **Series ID** 選取資料列。本例的列表是 `012list/series_list/series_list.bin`，預覽圖在 `009gui/ser_ms/__convert`。
+
+![系列 514201 的列索引為 0、iconFileIndex 為 1，預覽為 ser_ms_903.png](/shots/zh/series-label-before.webp)
+
+資料列的「索引」不是 `iconFileIndex`。本例的第 0 列引用圖片槽位 1，也就是圖片結構第一個資料夾的第二個項目。
+
+按 **图片**，查看 **目标 Nutexb（按 iconFileIndex）**。確認目標是 `ser_ms_903.nutexb` 且預覽相符，不選 PNG，直接按 **取消**。
+
+![系列圖片對話框顯示原預覽與目標 ser_ms_903.nutexb，未選擇替換圖](/shots/zh/series-label-reference.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+工作區使用具名結構檔時，對話框仍可能顯示 `0xA0253AA0_structure.json`。本例實際從 `009gui/ser_ms_structure.json` 正確解析目標。
+</KnownIssue>
+
+## 只儲存名稱
+
+將 **系列名称** 從 `Workshop Prism Series` 改為 `Workshop Flare Series`。保留 **Series ID**、`iconFileIndex` 和其他欄位。
+
+![表單已輸入新名稱，但左側資料列仍顯示舊名稱](/shots/zh/series-label-draft.webp)
+
+將右側詳情捲到最下方，按 **保存更改**。左側列表顯示新名稱，但這一步尚未寫入檔案。
+
+![第一次儲存前，右側最下方的「保存更改」已可按](/shots/zh/series-label-form-save.webp)
+
+![左側資料列已顯示 Workshop Flare Series，上方「保存文件」可按](/shots/zh/series-label-applied.webp)
+
+按工具列的 **保存文件**，確認出現 **已保存 series_list.bin**。本次測試也產生了與原檔位元組相同的 `series_list_bak.bin`。
+
+![原生應用程式顯示已保存 series_list.bin](/shots/zh/series-label-saved.webp)
+
+## 重開同一份副本
+
+關閉編輯器後，重開同一個工作區。確認 ID `514201` 顯示新名稱，`iconFileIndex` 仍為 `1`，圖示也不變。
+
+![重新開啟後仍顯示新名稱，圖示引用和相鄰列均不變](/shots/zh/series-label-reopened.webp)
+
+本次測試的相鄰列和圖片檔案均未變更。未執行圖片替換、重新打包或遊戲內測試。

@@ -1,0 +1,49 @@
+---
+title: "Edit a row in the Scene Placement table"
+description: "Match a placement row to its model, try reversible row actions, and save one position to an OB Scene folder."
+---
+
+In [Scene Edit](../editors/scene.mdx), use **File** → **Open Stage Folder** to open a disposable copy of an extracted OB stage. This original synthetic Workshop example has two placements for the same `companion` model.
+
+## Match the row to its model
+
+Open **Details** → **Placement** on the right and select row `1`, named `Workshop copy`. Its **Object index** is `0 · companion`: row `1` is a placement, and object `0` is the model it uses.
+
+![The native Placement table distinguishes row 1 from its model, object index 0](/shots/en/stage-placement-object-index.webp)
+
+## Try reset, add, and remove without writing
+
+1. In **Transform**, change **Trans** Y to `2.5`. Use **Reset row to loaded state** in the selected row header to bring it back to `0.2`.
+
+![The native row reset control appears beside Workshop copy while its Y value is 2.5](/shots/en/stage-placement-reset.webp)
+
+2. Open **Add placement row** with the plus button and choose **Object**. The new temporary row is `2` in this sample; confirm its **Object index** is still `0 · companion`.
+
+![The native Add placement row menu offers the Object row type](/shots/en/stage-placement-add.webp)
+
+![The native table shows three rows after adding a temporary instance of the existing model](/shots/en/stage-placement-temporary.webp)
+
+3. In the temporary row’s header, click **Delete placement row** and confirm only the first two rows remain. These controls are still working edits; the sample did not save the added row or delete a model folder.
+
+## Save one field and reopen
+
+1. Select `Workshop copy` again and set **Trans** Y to `1.25`, keeping **Object index** at `0 · companion`. This edits `VDK_POSITION_Y` for row `1` only.
+2. Click **Save as Folder** and check that the preview lists `placement.csv` and no model add or delete. Click **Save to Folder**.
+
+![The native Save preview lists the placement CSV update without a model addition or deletion](/shots/en/stage-placement-save.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+After a successful save, the app can display `success.folderSaved` instead of a translated notification. Check that the result says **Complete**, then reopen the stage to verify the value.
+
+</KnownIssue>
+
+3. Open the same folder in a fresh Scene Edit session and return to **Placement**. Select row `1` and check Y `1.25`, object index `0`, and the original row `0` still present.
+
+![The reopened native Placement table shows Y 1.25 for Workshop copy and both original rows](/shots/en/stage-placement-reopened.webp)
+
+Only the placement CSV changed among the original files. The editor also wrote a structure JSON next to the stage folder.
+
+If saving fails, keep the original untouched and reset or discard only the copy. The native Linux captures used the same fixture-only test adapter described under [saving a new scene object](./save-new-scene-object.mdx).
+
+This example does not test other row types, raw-key editing, Havok, repacking, or game behavior.

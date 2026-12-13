@@ -1,0 +1,47 @@
+---
+title: アイコンを変えずにシリーズ名を編集する
+description: シリーズ画像の参照を確認し、名前だけを保存して開き直す。
+icon: Tags
+---
+
+シリーズ一覧とシリーズ画像一覧の両方を含む、展開済みワークスペースのコピーを使う。この例では自作の名前とテクスチャを使う。
+
+## 参照先の画像を確認する
+
+**EXVS2 Workspace → CHARACTER → Series** を開き、**Series ID** で行を選ぶ。この例の一覧は `012list/series_list/series_list.bin`、プレビューは `009gui/ser_ms/__convert` にある。
+
+![Series ID 514201 の行 Index は 0、iconFileIndex は 1、プレビューは ser_ms_903.png](/shots/en/series-label-before.webp)
+
+行の **Index** と `iconFileIndex` は別の値。この例の行 0 は画像スロット 1、つまり画像構造の最初のフォルダーの 2 番目を参照する。
+
+**Image** を開き、**Target Nutexb (by iconFileIndex)** を見る。`ser_ms_903.nutexb` とプレビューが対応していることを確認し、PNG を選ばず **Cancel** を押す。
+
+![シリーズ画像ダイアログに現在のプレビューと ser_ms_903.nutexb が表示されている](/shots/en/series-label-reference.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+ワークスペースが別名の構造ファイルを使っていても、ダイアログに `0xA0253AA0_structure.json` が表示されることがある。この例の実際の参照元は `009gui/ser_ms_structure.json` で、画像は正しく解決されている。
+</KnownIssue>
+
+## 名前だけを保存する
+
+**Series Name** を `Workshop Prism Series` から `Workshop Flare Series` に変更する。**Series ID**、`iconFileIndex` など他の項目は変えない。
+
+![入力欄は新しい名前、左側の行はまだ元の名前を表示している](/shots/en/series-label-draft.webp)
+
+詳細ペインの最下部までスクロールし、**Save Changes** を押す。一覧には新しい名前が出るが、この段階ではまだファイルに書き込まれない。
+
+![最初の保存前に詳細ペイン下の Save Changes が有効になっている](/shots/en/series-label-form-save.webp)
+
+![一覧に Workshop Flare Series が出て、ツールバーの Save File が有効になっている](/shots/en/series-label-applied.webp)
+
+ツールバーの **Save File** を押し、**Saved series_list.bin** を確認する。このテストでは元の内容と同じ `series_list_bak.bin` も作成された。
+
+![ネイティブアプリに Saved series_list.bin と表示されている](/shots/en/series-label-saved.webp)
+
+## 同じコピーを開き直す
+
+エディターを閉じてから、同じワークスペースを開く。ID `514201` が新しい名前になり、`iconFileIndex` の `1` とアイコンが変わっていないことを確かめる。
+
+![開き直した後も新しい名前、同じ画像参照、変更していない隣の行が表示される](/shots/en/series-label-reopened.webp)
+
+このテストでは隣の行と画像ファイルは変わらなかった。画像の置換、再パック、ゲーム内の確認は行っていない。

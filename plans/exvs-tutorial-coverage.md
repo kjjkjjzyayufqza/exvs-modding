@@ -70,4 +70,6 @@ Twelfth release: [preview separate GVS archive motion members](../content/docs/t
 
 Thirteenth release: [search a Motion Folder inventory](../content/docs/tutorials/inspect-motion-folder-inventory.en.mdx), [replace one Card Icon](../content/docs/tutorials/replace-one-card-icon.en.mdx), [transfer one Param entry as JSON](../content/docs/tutorials/transfer-param-entry-json.en.mdx), [verify, mark clean or repack an MBON package](../content/docs/tutorials/mbon-verify-mark-clean-repack.en.mdx), [save and reopen an added Scene object](../content/docs/tutorials/save-new-scene-object.en.mdx). See the ledger for editor-native scope and remaining branches.
 
+Fourteenth release: [overwrite one single motion clip deliberately](../content/docs/tutorials/overwrite-single-motion-clip.en.mdx), [edit a Series name and check its icon](../content/docs/tutorials/edit-series-name-and-check-icon.en.mdx), [edit a Bullet Param visual scale](../content/docs/tutorials/edit-bullet-visual-scale.en.mdx), [open a GVS model, skeleton and texture](../content/docs/tutorials/gvs-open-model-package.en.mdx), [edit one existing Scene placement](../content/docs/tutorials/edit-stage-placement-row.en.mdx). See the ledger for editor-native scope and remaining branches.
+
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

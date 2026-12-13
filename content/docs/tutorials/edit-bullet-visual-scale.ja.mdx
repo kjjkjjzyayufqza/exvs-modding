@@ -1,0 +1,42 @@
+---
+title: "Bullet Param の visualScale を編集する"
+description: "Bullet param の作業用コピーで F32 値を一つ変更し、対応する描画 ID を読み取り専用で確認します。"
+---
+
+Over Boost の破棄できるワークスペースを使い、元の `bulletparam.bin` は変更しません。画面は自作データのため、ご自身の作業用コピーでは対応する行を選びます。
+
+## 対応する Bullet テーブルを開く
+
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)で PARAM > **Param** を開き、**Table type** で **Bullet param** を選び、**File** から `bulletparam.bin` を開きます。
+2. `param command kind mismatch` が出たら作業を止め、選んだ型とフィールド形式にファイルが合うか確かめます。同名でも、互換性があるとは限りません。
+
+![同名のテストファイルを、フィールドの型が異なるためネイティブの Bullet param が拒否する](/shots/en/workspace-bullet-visual-scale-schema.webp)
+
+## 値を一つだけ変更して再読み込みする
+
+1. 対象行を選びます。この例は `0x00004D11` で、**Filter field…** に `visualScale` と入力し、別の `modelScale` ではなく **F32** と表示された欄を確認します。
+2. 作業用コピーの 10 進数欄で `visualScale` を `1` から `1.25` に変更します。行の ID、`modelScale`、`projectileDepictionId` はそのままにします。
+
+![隔離した Bullet 行の visualScale に保存前の F32 値 1.25 が表示される](/shots/en/workspace-bullet-visual-scale-edit.webp)
+
+3. **Save** の後に **Reload** を押します。同じ行を選び直し、`visualScale` で絞り込んで `1.25` を確認します。
+
+![ネイティブの Reload 後も同じ行の visualScale は 1.25 で未保存の変更がない](/shots/en/workspace-bullet-visual-scale-reload.webp)
+
+## 任意: 描画 ID を変更せずに探す
+
+1. 同じ Bullet 行を `projectileDepictionId` で絞り込み、表示値を控えます。この例の `50978` は、16 進数の行 ID `0x0000C722` です。
+
+![保存後も Bullet 行の projectileDepictionId は変更されていない](/shots/en/workspace-bullet-visual-scale-reference-id.webp)
+
+2. **Projectile depiction table** を選び、対応する `projectile_depiction_table.bin` を開いて行一覧でその ID を検索します。表示された行自体の ID が一致することを確認し、描画テーブルは変更しません。
+
+![ネイティブの描画テーブルで正確に一致する 0x0000C722 が見つかる](/shots/en/workspace-bullet-visual-scale-reference-found.webp)
+
+何も見つからない場合は、開いた表でその ID が確認できないという意味です。ID と描画テーブルを再確認し、検索結果を出すためだけに参照を変えないでください。
+
+詳細欄には直前に選んだ行が残ることがあるため、左側の検索結果を確認してください。
+
+![ネイティブの描画テーブルでは自作の対照 ID 0x0000C733 が見つからない](/shots/en/workspace-bullet-visual-scale-reference-missing.webp)
+
+確認したのは保存値と ID の照合のみで、プレビュー、再パック、ゲーム内の外観は未確認です。効果と描画行を複製する方法は[投射物の描画効果をコピーする](./copy-projectile-depiction.mdx)を参照してください。

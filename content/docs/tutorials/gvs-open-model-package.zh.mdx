@@ -1,0 +1,29 @@
+---
+title: "開啟 GVS 機體模型包並檢查網格、骨架與貼圖"
+description: "從 GVS PS4 封包提取模型，或開啟已提取的資料夾，再檢查模型、骨架與貼圖。"
+---
+
+使用 EXVS Mod Project v0.1.18，下載原創練習包 [A4E76373.bin](/fixtures/ps4/A4E76373.bin)。請保留檔名，不需要安裝遊戲。
+
+## 首次提取，之後直接開啟資料夾
+
+1. 在 **GVS · PS4** 下開啟 **GVS Unit Model Editor**。點 **文件** > **将 PS4 .bin 提取到文件夹**，選 `A4E76373.bin`，再選來源資料夾以外的新空資料夾 `Workshop-GVS`。編輯器會自動載入模型包；如果目的地已有檔案，會拒絕提取，不會覆寫。
+2. 之後用 **文件** > **打开模型文件夹**，直接選 `Workshop-GVS`，不要選裡面的 `models/workshop_core`。把 `Workshop-GVS_structure.json` 留在模型包資料夾旁。重新開啟不會再次提取或覆寫檔案。
+
+![GVS 原生 Unit Model Editor 的文件選單，分別提供開啟模型資料夾與提取 PS4 封包](/shots/zh/gvs-model-file-menu.webp)
+
+## 檢查網格、骨架與貼圖
+
+1. 在 **层级** 展開 `models` > `workshop_core`。確認有 `.numdlb` 模型與 `.numshb` 網格；視窗會顯示由兩個網格物件組成的練習模型。若模型不在畫面中，點 **重置视图**。
+
+![重新開啟模型資料夾後，GVS 原生畫面顯示檔案層級與練習模型](/shots/zh/gvs-model-opened.webp)
+
+2. 選 `workshop_core.nusktb`，在 **检查** 裡點 **Edit mesh / skeleton data** 載入原生骨架資料。可以查看 `ROOT`、`NODE`、`ATH_MARKER`。不要改動文字；儲存按鈕會保持停用。
+
+![原生 GVS 檢查器載入選定的 NUSKTB 骨架資料，沒有改動可儲存](/shots/zh/gvs-model-skeleton.webp)
+
+3. 切到 **纹理**，點 `workshop_checker.nutexb` 的 **预览**。這張 48 × 48 方格圖是獨立貼圖，沒有套用在練習模型上。
+
+![GVS 原生貼圖預覽顯示已解碼的 Workshop 方格圖](/shots/zh/gvs-model-texture.webp)
+
+本篇只驗證編輯器內的預覽，不會重打包，也沒有進遊戲驗證。動畫另見 [GVS 動作預覽](./preview-gvs-motion-members.mdx)。

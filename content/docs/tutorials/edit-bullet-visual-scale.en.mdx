@@ -1,0 +1,42 @@
+---
+title: "Edit visualScale in Bullet Param"
+description: "Change one stored F32 value in a Bullet param copy and check the associated depiction ID without editing it."
+---
+
+Use a disposable Over Boost workspace and keep the original `bulletparam.bin` untouched. The screenshots use an original synthetic example, so substitute the corresponding row from your own test copy.
+
+## Open the matching Bullet table
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open PARAM > **Param**, choose **Bullet param** under **Table type**, and use **File** to open `bulletparam.bin`.
+2. If you see `param command kind mismatch`, stop and check that the file matches the chosen table type and field schema. A matching filename does not make an incompatible table valid.
+
+![The native Bullet param editor refuses a same-name test file with a mismatched field type](/shots/en/workspace-bullet-visual-scale-schema.webp)
+
+## Change and reload the one value
+
+1. Select the intended row, `0x00004D11` here, and enter `visualScale` in **Filter field…**. Make sure the field is marked **F32**, not the separate `modelScale` field.
+2. In the decimal input, change `visualScale` from `1` to `1.25` in this copy. Leave the entry ID, `modelScale`, and `projectileDepictionId` alone.
+
+![The isolated Bullet row shows visualScale 1.25 as an unsaved F32 edit](/shots/en/workspace-bullet-visual-scale-edit.webp)
+
+3. Click **Save**, then **Reload**. Reselect the same row and filter for `visualScale` again to confirm that `1.25` was saved.
+
+![After native Reload the same Bullet row shows visualScale 1.25 with no unsaved edit](/shots/en/workspace-bullet-visual-scale-reload.webp)
+
+## Optional: look up the depiction ID without editing it
+
+1. In the same Bullet row, filter for `projectileDepictionId` and record the value. The example value `50978` is the hexadecimal row ID `0x0000C722`.
+
+![The saved Bullet row still has the original projectileDepictionId](/shots/en/workspace-bullet-visual-scale-reference-id.webp)
+
+2. Choose **Projectile depiction table**, open the corresponding `projectile_depiction_table.bin`, and search its entry list for that ID. Confirm the row ID itself matches, then leave the companion file unchanged.
+
+![The native depiction table search finds the exact ID 0x0000C722](/shots/en/workspace-bullet-visual-scale-reference-found.webp)
+
+If the list has no matches, it does not locate that ID in the file you opened. Recheck the ID and companion table; do not replace the reference just to clear an empty result.
+
+The detail pane can still show the previous selection, so check the left-hand result list.
+
+![The native depiction table has no match for the synthetic control ID 0x0000C733](/shots/en/workspace-bullet-visual-scale-reference-missing.webp)
+
+This verifies the stored value and the ID lookup only, not preview, repacking, or in-game appearance. To copy a depiction with its effect, see [Copy a projectile depiction](./copy-projectile-depiction.mdx).

@@ -1,0 +1,30 @@
+---
+title: "Add ダイアログで単一のクリップを上書きする"
+description: "重複保護を見分け、NUANMB と登録済みエントリーを明示的に差し替え、割り当て済みのアクション ID を残します。"
+---
+
+展開済みパックと同じ階層の `<pack>_structure.json` をバックアップし、コピーで作業します。[Motion Folder](./inspect-motion-folder-inventory.mdx) で登録済みの `workshop-sweep.nuanmb` を選び、パスと割り当て済みの ID を確認します。
+
+## 差し替え対象を確認する
+
+1. PACK > **Motion** で **Add** > **Single .nuanmb** を開き、別フォルダーにある修正版を選びます。パックに登録済みのファイル自体をソースにしないでください。
+2. 同じエントリーを指定するには **Parent folder** を `0\0`、**Name** を拡張子なしの `workshop-sweep` にします。例では **unk1** に同じ LE のアクション ID `78563412` を入力し、**unk2** は登録済みの `00000000` のままにします。
+3. **Output targets** に **EXISTS** と表示され、**Replace existing** がオフなら **Add motion** は押せません。登録済みファイルとエントリーの差し替えが目的でなければ、**Cancel** を押します。
+
+![既存ファイルの警告が出ており、差し替えを許可するまでは Add motion が無効](/shots/en/motion-single-overwrite-guard.webp)
+
+Cancel ではテスト用コピーは変わりませんでした。キャンセルした場合は **Add** を開き直し、同じ対象を入力してから続けます。
+
+## 明示的に許可して、保存後に確認する
+
+1. 対象が正しくバックアップもあるなら **Replace existing** をオンにします。ボタンが **Replace motion** に変わり、押すと修正版がコピーされて対応する構造エントリーも保存されます。
+
+![上書き許可が選択され、Replace motion が有効になっている](/shots/en/motion-single-overwrite-optin.webp)
+
+2. エディターを終了して開き直し、同じパックのコピーを読み込みます。`workshop-sweep.nuanmb` を選び、同じパスとアクション ID（LE `78563412`、BE `12345678`）を確認します。
+
+![開き直した後も、クリップのパスと LE／BE のアクション ID が一致している](/shots/en/motion-single-overwrite-reopened.webp)
+
+保存したクリップは修正版とバイト単位で一致しました。もう一方のクリップと同じ階層の構造 JSON は変わりませんでした。
+
+確認対象は展開済みフォルダーで、再パック、クリップ再生、ゲーム内動作は試していません。

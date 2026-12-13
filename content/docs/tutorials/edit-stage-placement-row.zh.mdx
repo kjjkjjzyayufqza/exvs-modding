@@ -1,0 +1,49 @@
+---
+title: "編輯場景放置表的一列"
+description: "找出放置列對應的模型，試用可還原的列操作，並將一項位置數值儲存到 OB 場景資料夾。"
+---
+
+在[場景編輯器](../editors/scene.mdx)選 **文件** → **打开场景文件夹**，開啟可捨棄的 OB 場景解包副本。這份原創合成的 Workshop 場景有兩個放置項目，共用 `companion` 模型。
+
+## 找出放置列對應的模型
+
+開啟右側 **详情** → **放置**，選取名為 `Workshop copy` 的第 `1` 列。**Object index** 顯示 `0 · companion`：`1` 是放置列的編號，`0` 才是它引用的模型編號。
+
+![實際放置表顯示第 1 列引用物件編號 0，而非編號 1](/shots/zh/stage-placement-object-index.webp)
+
+## 試用重置、新增和刪除，不寫入磁碟
+
+1. 在 **变换** 把 **平移** 的 Y 改成 `2.5`。用所選列標題上的 **将行重置为已加载状态**，把它還原為 `0.2`。
+
+![實際畫面顯示 Workshop copy 的 Y 是 2.5，所選列標題上有重置按鈕](/shots/zh/stage-placement-reset.webp)
+
+2. 按加號開啟 **添加放置行**，選 **对象**。本例的暫時列是第 `2` 列，確認 **Object index** 仍是 `0 · companion`。
+
+![實際的添加放置行選單提供对象類型](/shots/zh/stage-placement-add.webp)
+
+![實際放置表新增既有模型的一個暫時項目後共有三列](/shots/zh/stage-placement-temporary.webp)
+
+3. 在暫時列的標題按 **删除放置行**，確認只剩原來兩列。這些還是工作中的編輯；本例沒有儲存新增列，也沒有刪除模型資料夾。
+
+## 儲存一項數值，再重新開啟
+
+1. 再選 `Workshop copy`，把 **平移** 的 Y 改成 `1.25`，並讓 **Object index** 保持 `0 · companion`。這只改動第 `1` 列的 `VDK_POSITION_Y`。
+2. 按 **保存为文件夹**，確認預覽列出 `placement.csv`，沒有新增或刪除模型。按 **保存到文件夹**。
+
+![實際儲存預覽只列出放置 CSV 更新，沒有新增或刪除模型](/shots/zh/stage-placement-save.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+儲存成功後，編輯器有時會顯示 `success.folderSaved`，而不是翻譯後的通知。請確認結果顯示 **Complete**，再重新開啟場景驗證數值。
+
+</KnownIssue>
+
+3. 在新的 Scene Edit 工作階段開啟同一份資料夾，再回到 **放置**。選第 `1` 列，確認 Y 是 `1.25`、模型編號是 `0`，原來的第 `0` 列仍在。
+
+![重新開啟的實際放置表顯示 Workshop copy 的 Y 是 1.25，保留原來兩列](/shots/zh/stage-placement-reopened.webp)
+
+原有檔案中只有放置 CSV 改變。編輯器另外在場景資料夾旁寫出了結構 JSON。
+
+若儲存失敗，請保留原檔，只重置或捨棄工作副本。Linux 原生截圖使用的是[儲存新加入的場景物件](./save-new-scene-object.mdx)提到的測試專用路徑調整。
+
+本例未驗證其他列類型、原始欄位鍵編輯、Havok、重新封包或遊戲行為。

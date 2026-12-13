@@ -1,0 +1,30 @@
+---
+title: "Overwrite one clip from the Add dialog"
+description: "Recognize duplicate protection, explicitly replace one NUANMB and its entry, and keep its assigned action ID."
+---
+
+Back up the extracted motion pack and its sibling `<pack>_structure.json` before working on a copy. In [Motion Folder](./inspect-motion-folder-inventory.mdx), choose the existing `workshop-sweep.nuanmb` to check its path and assigned IDs.
+
+## Check what will be replaced
+
+1. In PACK > **Motion**, click **Add** > **Single .nuanmb**, then choose the revised source file from a separate folder. The source is not the file already bound in the pack.
+2. To target the existing entry, keep **Parent folder** as `0\0` and **Name** as `workshop-sweep` without the extension. Enter the same LE action ID in **unk1**, `78563412`, and keep the existing **unk2** `00000000` for this example.
+3. **Output targets** reports **EXISTS**, and **Add motion** is disabled while **Replace existing** is off. Click **Cancel** if you did not intend to replace the existing file and entry.
+
+![The existing-file warning is visible and Add motion is disabled before replacement is allowed](/shots/en/motion-single-overwrite-guard.webp)
+
+Cancel left the test copy unchanged. If you cancelled, reopen **Add** and enter the same target fields before continuing.
+
+## Opt in, then check the saved entry
+
+1. If the target is correct and a backup exists, enable **Replace existing**. The button becomes **Replace motion**; click it to copy the revised clip and save the matching structure entry.
+
+![The explicit replacement checkbox is selected and the Replace motion button is enabled](/shots/en/motion-single-overwrite-optin.webp)
+
+2. Close and reopen the editor, then load the same pack copy. Select `workshop-sweep.nuanmb` and confirm the same path and action ID: LE `78563412`, BE `12345678`.
+
+![The freshly reopened Motion Folder shows the same bound clip path and matching LE and BE action ID](/shots/en/motion-single-overwrite-reopened.webp)
+
+The revised bound file matched its source byte-for-byte. The other clip and the sibling structure JSON were unchanged.
+
+This checked the extracted folder, not a repack, clip playback, or in-game behavior.

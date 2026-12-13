@@ -1,0 +1,29 @@
+---
+title: "Open and inspect a GVS unit model package"
+description: "Extract a GVS PS4 archive or reopen its extracted folder, then inspect the model, skeleton, and texture."
+---
+
+Use EXVS Mod Project v0.1.18 and download the original practice archive [A4E76373.bin](/fixtures/ps4/A4E76373.bin). Keep the filename intact. No game installation is needed.
+
+## Extract once, reopen the folder later
+
+1. Under **GVS · PS4**, open **GVS Unit Model Editor**. Choose **File** > **Extract PS4 .bin to folder**, select `A4E76373.bin`, and choose a new empty `Workshop-GVS` folder outside the input folder. The editor loads the extracted package automatically. It refuses a non-empty destination rather than overwriting it.
+2. For later sessions, choose **File** > **Open model folder** and select `Workshop-GVS` itself, not `models/workshop_core`. Keep `Workshop-GVS_structure.json` beside that folder. Reopening does not extract or overwrite the files again.
+
+![Actual GVS Unit Model Editor File menu with the separate folder-open and PS4 archive extraction choices](/shots/en/gvs-model-file-menu.webp)
+
+## Check the mesh, skeleton, and texture
+
+1. In **Hierarchy**, expand `models` > `workshop_core`. Look for the `.numdlb` model and `.numshb` mesh. The preview shows the practice model with two mesh objects. Use **Reset view** if the mesh is off-screen.
+
+![Actual GVS editor after reopening the extracted folder; the file hierarchy and rendered Workshop geometry are visible](/shots/en/gvs-model-opened.webp)
+
+2. Select `workshop_core.nusktb`. In **Inspect**, choose **Edit mesh / skeleton data** to load the native document. The rig contains `ROOT`, `NODE`, and `ATH_MARKER`. Leave the text unchanged; the save button stays disabled.
+
+![Actual GVS skeleton document loaded from the selected NUSKTB entry, with no edits to save](/shots/en/gvs-model-skeleton.webp)
+
+3. Open **Textures** and click **Preview** on `workshop_checker.nutexb`. The 48 × 48 checker is a standalone texture, not a material applied to this mesh.
+
+![The real GVS texture dialog displays the decoded workshop checker](/shots/en/gvs-model-texture.webp)
+
+These checks are for the editor only. No archive was repacked and the practice model was not run in the game. For animation members, see [GVS motion preview](./preview-gvs-motion-members.mdx).

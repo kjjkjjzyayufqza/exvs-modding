@@ -1,0 +1,29 @@
+---
+title: "GVS の機体モデルパッケージを開いて確認する"
+description: "GVS の PS4 アーカイブを展開するか展開済みフォルダを開き、モデル、骨格、テクスチャを確認します。"
+---
+
+EXVS Mod Project v0.1.18 と、オリジナルの練習用アーカイブ [A4E76373.bin](/fixtures/ps4/A4E76373.bin) を使います。ファイル名は変更しないでください。ゲームのインストールは不要です。
+
+## 最初に展開し、次回はフォルダを開く
+
+1. **GVS · PS4** の **GVS Unit Model Editor** を開きます。**File** > **Extract PS4 .bin to folder** で `A4E76373.bin` を選び、入力フォルダとは別の空フォルダ `Workshop-GVS` を指定します。展開したパッケージは自動で開きます。展開先にファイルがある場合は、上書きせずに停止します。
+2. 次回は **File** > **Open model folder** から `Workshop-GVS` 自体を選びます。`models/workshop_core` ではありません。`Workshop-GVS_structure.json` はフォルダと同じ階層に置いたままにします。開き直すだけでは展開や上書きは行われません。
+
+![フォルダを開く項目と PS4 アーカイブを展開する項目が並ぶ GVS エディターの実際の File メニュー](/shots/en/gvs-model-file-menu.webp)
+
+## メッシュ、骨格、テクスチャを確認する
+
+1. **Hierarchy** で `models` > `workshop_core` を展開し、`.numdlb` モデルと `.numshb` メッシュを確認します。練習用モデルは2つのメッシュで構成されています。見切れる場合は **Reset view** を押します。
+
+![展開済みフォルダを開き直した実際の GVS エディター。階層と練習用モデルが表示される](/shots/en/gvs-model-opened.webp)
+
+2. `workshop_core.nusktb` を選び、**Inspect** の **Edit mesh / skeleton data** で骨格データを読み込みます。`ROOT`、`NODE`、`ATH_MARKER` を確認できます。値を変更しない限り、保存ボタンは無効です。
+
+![GVS の実画面で NUSKTB の骨格データを読み込み、未編集のため保存が無効になっている](/shots/en/gvs-model-skeleton.webp)
+
+3. **Textures** で `workshop_checker.nutexb` の **Preview** を押します。48 × 48 の市松模様は確認用の単独テクスチャで、このモデルの材質には割り当てられていません。
+
+![実際の GVS ダイアログにデコードされた練習用の市松模様が表示される](/shots/en/gvs-model-texture.webp)
+
+確認はエディター内で完結します。再梱包やゲームでの確認は行いません。アニメーションは [GVS のモーションプレビュー](./preview-gvs-motion-members.mdx) を参照してください。

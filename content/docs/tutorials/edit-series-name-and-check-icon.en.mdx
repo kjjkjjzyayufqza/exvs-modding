@@ -1,0 +1,47 @@
+---
+title: Edit a series name without changing its icon
+description: Check the Series Image List reference, save one Series Name, and verify both after reopening.
+icon: Tags
+---
+
+Use a copy of the extracted workspace with both Series List and Series Image List present. This example uses original test labels and textures.
+
+## Check the linked image
+
+Open **EXVS2 Workspace → CHARACTER → Series** and select the row by **Series ID**. In this copy, the table is `012list/series_list/series_list.bin` and the previews are in `009gui/ser_ms/__convert`.
+
+![Series ID 514201 has list Index 0, iconFileIndex 1, and preview ser_ms_903.png](/shots/en/series-label-before.webp)
+
+The row's **Index** is not its `iconFileIndex`. Here row 0 uses image slot 1, the second item in the first folder of the image structure.
+
+Click **Image** and read **Target Nutexb (by iconFileIndex)**. Confirm `ser_ms_903.nutexb` and the matching preview, then click **Cancel** without selecting a PNG.
+
+![Current series preview and target ser_ms_903.nutexb; no replacement selected](/shots/en/series-label-reference.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+The dialog can show `0xA0253AA0_structure.json` even when the workspace uses a named structure file. This example resolves the correct target from `009gui/ser_ms_structure.json`.
+</KnownIssue>
+
+## Save only the label
+
+Change **Series Name** from `Workshop Prism Series` to `Workshop Flare Series`. Leave **Series ID**, `iconFileIndex`, and all other fields unchanged.
+
+![The new Series Name is typed in the form, but the row still has the old name](/shots/en/series-label-draft.webp)
+
+Scroll to the bottom of the details pane and click **Save Changes**. The list shows the new name, but this step has not written the file.
+
+![Save Changes is enabled at the bottom of the details pane before the first save](/shots/en/series-label-form-save.webp)
+
+![The row shows Workshop Flare Series and Save File is enabled in the toolbar](/shots/en/series-label-applied.webp)
+
+Click **Save File** in the toolbar and look for **Saved series_list.bin**. The test also produced `series_list_bak.bin` with the original bytes.
+
+![Save File finished with the native Saved series_list.bin message](/shots/en/series-label-saved.webp)
+
+## Reopen the same copy
+
+Close the editor and reopen the same workspace. Check that ID `514201` has the new name, `iconFileIndex` is still `1`, and the same icon is shown.
+
+![Fresh Series List shows the renamed row, unchanged icon reference and unchanged neighboring row](/shots/en/series-label-reopened.webp)
+
+The neighboring row and image files stayed unchanged in this test. No image replacement, repack, or in-game check was performed.

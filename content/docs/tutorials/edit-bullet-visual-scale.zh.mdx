@@ -1,0 +1,42 @@
+---
+title: "編輯 Bullet Param 的 visualScale"
+description: "在 Bullet param 副本中修改一個 F32 數值，並唯讀核對對應的外觀 ID。"
+---
+
+請使用可丟棄的 Over Boost 工作區副本，保留原本的 `bulletparam.bin` 不動。截圖使用自製資料，實際操作請選自己測試副本中的對應條目。
+
+## 開啟相符的 Bullet 表
+
+1. 在 [EXVS2 工作區](../workflow/workspace.mdx) 開啟 PARAM > **Param**，在 **Table type** 選 **Bullet param**，再用 **File** 開啟 `bulletparam.bin`。
+2. 如果出現 `param command kind mismatch`，先停下來，核對檔案是否符合所選類型及欄位格式。檔名相同不代表表格相容。
+
+![相同檔名的測試檔因欄位類型不符，被原生 Bullet param 編輯器拒絕](/shots/zh/workspace-bullet-visual-scale-schema.webp)
+
+## 只改一個數值，再重載核對
+
+1. 選擇要改的條目，本例為 `0x00004D11`，在 **筛选字段…** 輸入 `visualScale`。確認欄位標示 **F32**，不要選到另一欄 `modelScale`。
+2. 在副本的十進位輸入框中，將 `visualScale` 由 `1` 改為 `1.25`。不要改動條目 ID、`modelScale` 或 `projectileDepictionId`。
+
+![在隔離副本中，該 Bullet 條目的 visualScale 已改為 F32 的 1.25，尚未儲存](/shots/zh/workspace-bullet-visual-scale-edit.webp)
+
+3. 按 **Save**，再按 **Reload**。重新選取同一筆並篩選 `visualScale`，確認讀回值是 `1.25`。
+
+![原生 Reload 後，同一筆 Bullet 條目保留 visualScale 1.25，沒有未儲存變更](/shots/zh/workspace-bullet-visual-scale-reload.webp)
+
+## 選用：唯讀查找外觀 ID
+
+1. 在同一筆 Bullet 條目篩選 `projectileDepictionId`，記下數值。本例的 `50978` 就是十六進位條目 ID `0x0000C722`。
+
+![已儲存的 Bullet 條目仍保留原本的 projectileDepictionId](/shots/zh/workspace-bullet-visual-scale-reference-id.webp)
+
+2. 選 **Projectile depiction table**，開啟對應的 `projectile_depiction_table.bin`，在左側條目清單搜尋該 ID。核對條目 ID 本身相符，不要更動外觀表。
+
+![原生外觀表的搜尋清單找到完全相符的 ID 0x0000C722](/shots/zh/workspace-bullet-visual-scale-reference-found.webp)
+
+清單沒有結果，只代表在所開啟的表中找不到該 ID。請先核對 ID 與外觀表，不要為了消除空白搜尋結果就替換參照。
+
+右側詳情可能仍顯示上一筆選取，請以左側搜尋結果為準。
+
+![原生外觀表找不到特意不在表內的自製對照 ID 0x0000C733](/shots/zh/workspace-bullet-visual-scale-reference-missing.webp)
+
+這只驗證儲存值與 ID 查找，不涵蓋預覽、重新打包或遊戲內外觀。若要連同效果複製外觀，參考[複製投射物的外觀效果](./copy-projectile-depiction.mdx)。
