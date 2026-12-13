@@ -1,0 +1,40 @@
+---
+title: "Move and save a Scene spawn marker"
+description: "Preview an OB spawn plan, change one marker coordinate, and check it after reopening the stage folder."
+---
+
+In [Scene Edit](../editors/scene.mdx), open a disposable copy of an extracted OB stage with `info/plan_param.spbin`. The original synthetic Workshop sample has one spawn pair, two markers, one respawn and a limit of `120`.
+
+## Show the spawn plan without saving
+
+Open **Details** → **Placement** → **Spawn plan**. Use the toolbar’s **Spawn positions** switch to show or hide the points and the **Limit** ring.
+
+![The actual Scene viewport and Spawn plan before enabling the overlay](/shots/en/spawn-plan-overlay-off.webp)
+
+![The native viewport overlay shows the Limit ring, colored point labels and the separate Border file section](/shots/en/spawn-plan-overlay-on.webp)
+
+The switch only changes the preview. The ring shows the spawn plan’s limit, not collision from `border_hit.hkt`, which this sample does not contain.
+
+## Change and save one marker
+
+1. In **Markers**, select `marker:0`. Change its Y from `12` to `28`, keeping X `-37`, Z `52` and the displayed `w 0.75` unchanged.
+
+![The actual marker row shows the edited Y value and unchanged marker parameter](/shots/en/spawn-plan-marker-draft.webp)
+
+2. Click **Save as Folder** and confirm the preview lists `plan_param.spbin`. **Cancel** leaves the file unchanged; **Save to Folder** writes the edit.
+
+![The native Save preview lists plan_param.spbin](/shots/en/spawn-plan-save-preview.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+Successful saving can show `success.folderSaved` instead of a translated notification. Check the **Complete** result and reopen the stage to verify the marker rather than relying on the notification.
+
+</KnownIssue>
+
+3. Open the same folder in a fresh Scene Edit session and return to **Spawn plan**. Check that `marker:0` is now `(-37, 28, 52)` and **Limit** remains `120`.
+
+![The reopened native Spawn plan shows marker:0 at the saved coordinates](/shots/en/spawn-plan-reopened.webp)
+
+Only the selected marker’s Y changed in the plan. The sample did not change the limit, rotate a marker, generate a border, repack or run the game.
+
+The native Linux captures used the fixture-only path adapter described under [saving a new scene object](./save-new-scene-object.mdx).

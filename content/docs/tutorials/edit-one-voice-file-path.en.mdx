@@ -1,0 +1,39 @@
+---
+title: Change one voice file path without changing its key
+description: Edit one Path row, save the lookup files together, and verify the original stream key and neighboring row.
+icon: Route
+---
+
+Use a copy of the extracted `raw_path_id` workspace pack. This example changes an original test reference and contains no audio files.
+
+## Find the existing row
+
+Open **EXVS2 Workspace → SOUND → Path**. Keep **Voice** selected and choose the existing entry, `VO_2110_P66_7` in this example.
+
+![The native Path tab shows the selected voice, old Audio file, Hash, and current JSON and Index paths](/shots/en/path-source-before.webp)
+
+Use **All** to see entries outside the voice filter. Switch back to **Voice** before editing the target row.
+
+![All shows the test control entry in addition to the two existing voice rows](/shots/en/path-source-all.webp)
+
+## Change only Audio file
+
+In **Audio file**, use the intended relative `.nus3audio` path for your project. Here only the filename changes from `LAB_A.nus3audio` to `LAB_B.nus3audio`.
+
+Check **Hashed path** updates and **Hash** remains `0xE6C4F488`. The rail above the fields reads saved files, so it can still show the old path before saving.
+
+![The draft shows LAB_B.nus3audio and a different Hashed path, while the stream Hash is unchanged](/shots/en/path-source-draft.webp)
+
+Click **Save File** and check for **Saved**. This writes `raw_path_id_release.json` and `raw_path_id_release.vgsht1`; the first save in this test kept their original bytes in separate `.orig` files.
+
+![The Path editor confirms both lookup files were saved](/shots/en/path-source-saved.webp)
+
+## Reopen and check
+
+Close the editor and reopen the same workspace and Path entry. Confirm the new **Audio file** and **Hashed path**, and the same **Hash** and **Kind**.
+
+![The changed source and its derived path remain after a fresh reopen](/shots/en/path-source-reopened.webp)
+
+Select the neighboring entry and verify its own path is unchanged. Saving the mapping does not create or move audio, edit the Slot table, or repack the game files.
+
+![The neighboring voice still points to CONTROL_KEEP.nus3audio with its original Hash and Hashed path](/shots/en/path-source-neighbor.webp)

@@ -1,0 +1,39 @@
+---
+title: "Associate one Navi costume with existing artwork"
+description: "Change one Navi costume's 009gui reference while preserving the original artwork and the other entries."
+---
+
+Work on a disposable Over Boost workspace copy and keep a separate copy of `navi_list.bin`. The example uses original synthetic artwork already extracted under `009gui`, with each pack's sibling `_structure.json` intact.
+
+## Find the exact costume row
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open CHARACTER > **Navi** and check the loaded `navi_list.bin` path. Select the intended row by name, then verify **Entry ID**, **Navi Unique ID**, and **Costume Index** under **Identity**.
+2. Here `Aster Loom Alt` is Entry ID `7206012`, Navi Unique ID `5211`, Costume Index `1`. The base costume shares Unique ID `5211`, so do not select a row by that ID alone.
+
+![The native Navi editor identifies the exact alternate costume and its stable IDs](/shots/en/workspace-navi-art-identity.webp)
+
+## Inspect the old pack and select an existing one
+
+1. Scroll to **Costume resource hashes** and use **Open 009gui pack picker** beside **Costume Resource Hash A**. Check the current **Selected** pack and its preview.
+
+![The current Navi costume is still associated with the original cyan artwork pack](/shots/en/workspace-navi-art-before.webp)
+
+2. Use **Filter by name or hash...** to find the intended compatible pack. If the list says **No results.**, leave **Selected** unchanged and check the pack name or the matching workspace extract.
+
+![A missing artwork name produces no results and retains the previous selection](/shots/en/workspace-navi-art-no-match.webp)
+
+3. Match the new pack's name, HashName, and preview before clicking it. In this example `navi_bt_s_workshop_glow` is `0x5CA3A179`, not the original `0x5CA3A010`.
+
+![The picker distinguishes the original selection from the amber candidate by preview and hash](/shots/en/workspace-navi-art-candidate.webp)
+
+## Save and confirm the same row
+
+1. Confirm the new preview on **Costume Resource Hash A** and leave **Costume Resource Hash B** and the shared fields alone. Click **Save File** only after checking the target row.
+
+![The new artwork is staged on one costume field before Save File](/shots/en/workspace-navi-art-staged.webp)
+
+2. Click **Reload**, reselect the same entry and costume, and recheck the picker. Confirm the other costume still uses the original pack.
+
+![A fresh native editor session confirms the saved alternate artwork on the same costume](/shots/en/workspace-navi-art-fresh-reopen.webp)
+
+This changes one local table reference, not artwork files. It does not cover adding rows, cloning a GUI set, voice links, repacking, or game behavior.

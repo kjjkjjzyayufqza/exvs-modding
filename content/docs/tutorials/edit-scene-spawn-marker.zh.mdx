@@ -1,0 +1,40 @@
+---
+title: "移動並儲存場景的出生點標記"
+description: "預覽 OB 場景的出生點規劃，修改一個標記座標，再重新開啟場景資料夾確認。"
+---
+
+在[場景編輯器](../editors/scene.mdx)開啟可捨棄的 OB 場景副本，其中須有 `info/plan_param.spbin`。這份原創合成的 Workshop 範例有一組出生點、兩個標記、一個重生點，範圍是 `120`。
+
+## 顯示出生點規劃，不寫入檔案
+
+開啟 **详情** → **放置** → **出生点**。用工具列的 **生成位置** 開關顯示或隱藏各個點及 **范围** 圓環。
+
+![尚未開啟預覽覆蓋層時，實際場景視窗和出生點面板的畫面](/shots/zh/spawn-plan-overlay-off.webp)
+
+![實際視窗顯示範圍圓環、各色位置標籤及獨立的邊界檔案區塊](/shots/zh/spawn-plan-overlay-on.webp)
+
+這個開關只影響預覽。圓環代表出生點規劃的範圍，不是 `border_hit.hkt` 的碰撞邊界；本例沒有這個邊界檔。
+
+## 修改並儲存一個標記
+
+1. 在 **标记** 中選取 `marker:0`。把 Y 從 `12` 改為 `28`，保留 X `-37`、Z `52` 和畫面顯示的 `w 0.75`。
+
+![實際標記列顯示修改後的 Y 和不變的標記參數](/shots/zh/spawn-plan-marker-draft.webp)
+
+2. 按 **保存为文件夹**，確認預覽列出 `plan_param.spbin`。**取消** 不會改動檔案；**保存到文件夹** 才會寫入變更。
+
+![實際儲存預覽列出 plan_param.spbin](/shots/zh/spawn-plan-save-preview.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+儲存成功時，通知可能顯示 `success.folderSaved`，而不是翻譯後的訊息。請確認結果有 **Complete**，並重新開啟場景核對標記，不要只看通知。
+
+</KnownIssue>
+
+3. 在新的 Scene Edit 工作階段開啟同一份資料夾，回到 **出生点**。確認 `marker:0` 是 `(-37, 28, 52)`，**范围** 仍是 `120`。
+
+![重新開啟後的實際出生點面板顯示已儲存的 marker:0 座標](/shots/zh/spawn-plan-reopened.webp)
+
+規劃檔案中只改動所選標記的 Y。本例未調整範圍、旋轉標記、生成邊界、重新封包或在遊戲中測試。
+
+Linux 原生截圖使用的是[儲存新加入的場景物件](./save-new-scene-object.mdx)提到的測試專用路徑調整。

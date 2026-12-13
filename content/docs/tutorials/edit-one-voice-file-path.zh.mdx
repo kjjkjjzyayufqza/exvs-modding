@@ -1,0 +1,39 @@
+---
+title: 只修改一個語音檔案路徑並保留原識別碼
+description: 修改 Path 的一列，同步儲存兩個查找檔，再確認原 Hash 與相鄰列不變。
+icon: Route
+---
+
+使用已解包的 `raw_path_id` 工作區副本。本例只修改自製測試引用，不包含音訊檔案。
+
+## 找到既有資料列
+
+開啟 **EXVS2 Workspace → SOUND → Path**。維持 **Voice** 篩選，選取既有資料列，本例為 `VO_2110_P66_7`。
+
+![原生 Path 頁面顯示選取的語音、原音頻文件路徑、Hash，以及 JSON 和 Index 的位置](/shots/zh/path-source-before.webp)
+
+按 **全部** 可看到不在 Voice 篩選內的資料列。切回 **Voice** 再修改目標列。
+
+![按全部後，除了兩個語音列也顯示額外的測試控制列](/shots/zh/path-source-all.webp)
+
+## 只修改音訊檔案路徑
+
+在 **音频文件** 輸入專案中要引用的相對 `.nus3audio` 路徑。本例只把檔名由 `LAB_A.nus3audio` 改為 `LAB_B.nus3audio`。
+
+確認 **Hashed path** 更新，**Hash** 仍是 `0xE6C4F488`。上方狀態列讀的是已儲存檔案，所以儲存前仍可能顯示舊路徑。
+
+![草稿顯示 LAB_B.nus3audio 與新的 Hashed path，但 Hash 維持原值](/shots/zh/path-source-draft.webp)
+
+按 **保存文件** 並確認顯示 **已保存**。這會寫入 `raw_path_id_release.json` 和 `raw_path_id_release.vgsht1`；本例首次儲存時，兩個原檔各自備份成 `.orig`。
+
+![原生 Path 編輯器顯示已儲存兩個查找檔](/shots/zh/path-source-saved.webp)
+
+## 重開並核對
+
+關閉編輯器後，重開同一工作區和 Path 資料列。確認 **音频文件** 與 **Hashed path** 是新值，**Hash** 和 **Kind** 保持原值。
+
+![重開後仍顯示新的來源檔案路徑及對應的 Hashed path](/shots/zh/path-source-reopened.webp)
+
+另選相鄰語音列，確認其路徑未變。儲存此對應不會建立或移動音訊、修改 Slot 表，或重新打包遊戲檔案。
+
+![相鄰的語音仍指向 CONTROL_KEEP.nus3audio，Hash 和 Hashed path 均不變](/shots/zh/path-source-neighbor.webp)

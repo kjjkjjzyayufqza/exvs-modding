@@ -1,0 +1,29 @@
+---
+title: "GVS の Stage list で1件の名前を変更する"
+description: "分離した GVS ワークスペースでステージ名だけを変更し、アイコンや参照を変えずに読み直します。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの [GVS Stage List 練習用 ZIP](/fixtures/ps4/gvs-stage-init-fixture.zip) を使います。[GVS Data init](./gvs-data-init-select.mdx) に従い、新しい空のワークスペース `GVS-Stage-Edit` を使って **Stage List**（`CE74091E`）の **Open** まで進みます。
+
+## ラベルではなく名前を変更する
+
+1. **GVS Workspace** で **STAGE** > **Stages** を選びます。**Stage list** の対象が `012list/stage_list/stage_list.bin` であることを確かめ、行 ID `120` の **Workshop Pier** を選択します。
+2. **Search fields** に `name` と入力し、名前のフィールドだけを表示します。
+
+![GVS の実際の Stage list に練習用の2行と行120の元の名前が表示される](/shots/en/gvs-stage-name-before.webp)
+
+3. `name` を `Workshop Quay` に変更します。行 ID は `120`、別フィールドの `label` は `WORKSHOP_STAGE_1` のままにします。
+
+![実際の GVS 画面で Workshop Quay が入力され、Save file が有効になった状態](/shots/en/gvs-stage-name-draft.webp)
+
+## 保存して読み直す
+
+1. **Save file**、**Reload** の順に押します。同じワークスペースの **Stages** を開き直し、行 `120` の名前が `Workshop Quay` であることを確かめます。**Search fields** に `Workshop` と入力すると、保存した名前と元のラベルを両方確認できます。
+
+![読み直した GVS の Stage list に保存済みの名前と変えていないラベルが表示される](/shots/en/gvs-stage-name-reopened.webp)
+
+2. 行 `240` を選び、`Workshop Gate` と `WORKSHOP_STAGE_2` が残っていることを確認します。元のアーカイブ、構造マニフェスト、ステージやアイコンの参照は変更していません。
+
+![変更していない行240を確認する GVS の実画面](/shots/en/gvs-stage-name-control.webp)
+
+変更するのはワークスペース内の1項目だけです。**Card icons**、**Stage icons**、再梱包、ゲーム内の動作は今回の対象外です。

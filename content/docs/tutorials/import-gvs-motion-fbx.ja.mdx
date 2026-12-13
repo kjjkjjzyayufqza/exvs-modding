@@ -1,0 +1,34 @@
+---
+title: "選んだ GVS モーションメンバーに FBX を読み込む"
+description: "展開済み GVS の作業用コピーでモーションを 1 つ差し替え、開き直して時間とボーンの値を確認します。"
+---
+
+モデル専用の練習データではなく、[モーション入りの展開済み GVS パッケージ](./preview-gvs-motion-members.mdx)のコピーを使います。元のアーカイブ、または展開フォルダー全体と同階層の構造 JSON のバックアップを残してください。
+
+対象スケルトンと同じボーン名と階層を持つアニメーション FBX を使います。オリジナルの Workshop 例では、スタック 1 つと `workshop_core` スケルトンを使います。
+
+## 選んだメンバーだけを差し替える
+
+1. **GVS Unit Model Editor** の **Hierarchy** を **Motion** で絞り、`workshop_clip_b.nuanmb` を選びます。一時停止し、**Target model** が `workshop_core`、**Active clip** が B であることを確認します。
+
+![読み込み前の Workshop B はフレーム 30 / 96 で、NODE の Y は 1.5000](/shots/en/gvs-fbx-motion-original.webp)
+
+2. **Motion** > **Convert** で **Choose FBX** を押し、`workshop-motion.fbx` を選びます。ボタン上の対象パスを確認してから **Import into selected motion** を押します。
+
+![GVS の Convert タブで、Workshop B が選択されている](/shots/en/gvs-fbx-motion-convert-tab.webp)
+
+![FBX を選ぶと、実際の Import into selected motion ボタンが有効になる](/shots/en/gvs-fbx-motion-import-ready.webp)
+
+作業フォルダー内の該当 `.nuanmb` が置き換わります。メンバーの追加や元のアーカイブの変更は行われません。
+
+## 開き直して比べる
+
+再展開せず、**File** > **Open model folder** で保存後のフォルダーを開き直します。B を選び直して一時停止し、**Go to** でフレーム `30` に移動して **Bones** の `NODE` を確認します。
+
+![新しいアプリセッションで開き直すと B の終点は 60 で、フレーム 30 の NODE の Y は 1.6000](/shots/en/gvs-fbx-motion-reopened.webp)
+
+B はフレーム 0 を含む 97 個のサンプル位置から 61 個になり、60 FPS で `1.600 秒` から `1.000 秒` になりました。フレーム `30` の Y は `1.5000` から `1.6000` に変わりました。
+
+**ROOT** のスケールと向きは別途確認します。この例では書き込み後のフレーム `30` の ROOT スケールが `100` で、ボーン名が一致していても元の大きさを保つとは限りません。
+
+A、モデルファイル、構造 JSON、2 つの入力ファイルは変更されませんでした。対象への書き込みと再読込の値を確認したもので、トリム、速度変更、書き出し、スキン変形、ゲーム内再生は検証していません。

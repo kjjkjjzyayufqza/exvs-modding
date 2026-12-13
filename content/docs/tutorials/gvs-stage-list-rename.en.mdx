@@ -1,0 +1,29 @@
+---
+title: "Rename one entry in the GVS Stage list"
+description: "Change a stage name in an isolated GVS workspace and read the saved record back without editing any icons or archive references."
+---
+
+Use EXVS Mod Project v0.1.18 and the original [GVS Stage List practice ZIP](/fixtures/ps4/gvs-stage-init-fixture.zip). Follow [GVS Data init](./gvs-data-init-select.mdx) through **Open** on **Stage List** (`CE74091E`), using a new empty `GVS-Stage-Edit` workspace.
+
+## Edit the name, not the label
+
+1. In **GVS Workspace**, choose **STAGE** > **Stages**. Verify the **Stage list** points to `012list/stage_list/stage_list.bin`. Select row `120`, **Workshop Pier**.
+2. Type `name` in **Search fields**. This leaves the `name` field visible.
+
+![Actual GVS Stage list shows the two practice rows and the original name in row 120](/shots/en/gvs-stage-name-before.webp)
+
+3. Change `name` to `Workshop Quay`. Leave the row ID at `120` and the separate `label` field at `WORKSHOP_STAGE_1`.
+
+![Actual GVS Stage List draft shows Workshop Quay and Save file enabled](/shots/en/gvs-stage-name-draft.webp)
+
+## Save and read back
+
+1. Click **Save file**, then **Reload**. Reopen **Stages** in the same workspace and select row `120`. Check that its name is `Workshop Quay`. Searching fields for `Workshop` shows both the saved name and the unchanged label.
+
+![Actual GVS Stage List after reopening displays the saved name and the original label](/shots/en/gvs-stage-name-reopened.webp)
+
+2. Select row `240`. It should still show `Workshop Gate` and `WORKSHOP_STAGE_2`. The source archive, structure manifest, and stage and icon archive references were not changed.
+
+![Actual GVS Stage List shows the untouched row 240 as a control](/shots/en/gvs-stage-name-control.webp)
+
+This changes one table value in the workspace. **Card icons**, **Stage icons**, repacking, and game behavior are outside this test.

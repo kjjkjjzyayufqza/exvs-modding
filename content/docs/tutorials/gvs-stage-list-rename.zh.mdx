@@ -1,0 +1,29 @@
+---
+title: "在 GVS 關卡列表更改一筆名稱"
+description: "在獨立 GVS 工作區修改一筆關卡名稱並重新讀取，不改圖示或封包引用。"
+---
+
+使用 EXVS Mod Project v0.1.18 與原創 [GVS Stage List 練習 ZIP](/fixtures/ps4/gvs-stage-init-fixture.zip)。照 [GVS 資料初始化](./gvs-data-init-select.mdx) 的步驟，使用新的空工作區 `GVS-Stage-Edit`，直到在 **Stage List**（`CE74091E`）點 **打开**。
+
+## 只改名稱欄
+
+1. 在 **GVS Workspace** 選 **STAGE** > **Stages**。確認 **关卡列表** 指向 `012list/stage_list/stage_list.bin`，選 ID `120` 的 **Workshop Pier**。
+2. 在 **搜索字段** 輸入 `name`，只顯示要修改的 `name` 欄位。
+
+![GVS 原生關卡列表顯示兩筆練習資料與 ID 120 的原始名稱](/shots/zh/gvs-stage-name-before.webp)
+
+3. 把 `name` 改成 `Workshop Quay`。列 ID 保持 `120`，另一個欄位 `label` 保持 `WORKSHOP_STAGE_1`。
+
+![GVS 原生關卡列表顯示 Workshop Quay 草稿及可用的儲存按鈕](/shots/zh/gvs-stage-name-draft.webp)
+
+## 儲存後重新讀取
+
+1. 點 **保存文件**，再點 **重新加载**。在原工作區重新開啟 **Stages**，選 ID `120`，確認名稱是 `Workshop Quay`。在 **搜索字段** 輸入 `Workshop`，可同時看到新名稱與未更動的 `label`。
+
+![重新開啟 GVS 原生關卡列表後，顯示已儲存名稱與原始標籤](/shots/zh/gvs-stage-name-reopened.webp)
+
+2. 切到 ID `240`，應仍顯示 `Workshop Gate` 與 `WORKSHOP_STAGE_2`。來源封包、結構清單、關卡封包引用和圖示封包引用都沒被修改。
+
+![GVS 原生關卡列表顯示未修改的 ID 240 作為對照](/shots/zh/gvs-stage-name-control.webp)
+
+本篇只更改工作區裡的一個表格值。**Card icons**、**Stage icons**、重打包及遊戲內行為不在本次驗證範圍。

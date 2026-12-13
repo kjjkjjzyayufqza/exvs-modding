@@ -1,0 +1,40 @@
+---
+title: "シーンのスポーンマーカーを移動して保存する"
+description: "OB のスポーン計画をプレビューし、マーカーの座標を 1 項目変えてからステージを開き直します。"
+---
+
+[Scene Edit](../editors/scene.mdx) で `info/plan_param.spbin` がある OB ステージの作業用コピーを開きます。自作の Workshop サンプルには、スポーン位置のペアが 1 組、マーカーが 2 件、リスポーン位置が 1 件あり、範囲は `120` です。
+
+## 保存せずにスポーン計画を表示する
+
+**詳細** → **配置** → **Spawn plan** を開きます。ツールバーの **出現位置** を使うと、点と **Limit** のリングを表示・非表示にできます。
+
+![オーバーレイを表示する前の実際の Scene ビューポートと Spawn plan](/shots/en/spawn-plan-overlay-off.webp)
+
+![実際のビューポートに Limit のリングと各点が表示され、Border file は別の項目になっている](/shots/en/spawn-plan-overlay-on.webp)
+
+この切り替えはプレビューだけに作用します。リングは計画の範囲であり、このサンプルに含まれない `border_hit.hkt` の当たり判定ではありません。
+
+## マーカーを 1 件変更して保存する
+
+1. **Markers** で `marker:0` を選びます。Y を `12` から `28` に変更し、X の `-37`、Z の `52`、表示上の `w 0.75` は変えません。
+
+![実際のマーカー行に変更した Y と変更していないパラメーターが表示される](/shots/en/spawn-plan-marker-draft.webp)
+
+2. **フォルダーとして保存** を押し、プレビューに `plan_param.spbin` があることを確認します。キャンセルではファイルが変わらず、**フォルダーに保存** で変更を書き込みます。
+
+![実際の保存プレビューに plan_param.spbin が表示される](/shots/en/spawn-plan-save-preview.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+保存が成功しても、翻訳された通知ではなく `success.folderSaved` が表示されることがあります。通知だけに頼らず **Complete** を確認し、ステージを開き直してマーカーを確認します。
+
+</KnownIssue>
+
+3. 新しい Scene Edit セッションで同じフォルダーを開き直し、**Spawn plan** に戻ります。`marker:0` が `(-37, 28, 52)` で、**Limit** が `120` のままであることを確認します。
+
+![開き直した実際の Spawn plan に marker:0 の保存済み座標が表示される](/shots/en/spawn-plan-reopened.webp)
+
+計画データで変えたのは選択したマーカーの Y だけです。この例では範囲の変更、マーカーの回転、境界の生成、リパック、ゲーム内の動作を検証していません。
+
+Linux の実画面には、[追加したシーンオブジェクトを保存する](./save-new-scene-object.mdx)に記載した検証用のパス調整を使いました。

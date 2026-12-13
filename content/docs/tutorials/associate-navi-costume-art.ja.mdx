@@ -1,0 +1,39 @@
+---
+title: "既存の画像パックを一つの Navi 衣装に割り当てる"
+description: "元画像と他の行を維持したまま、一つの Navi 衣装の 009gui 参照を変更します。"
+---
+
+Over Boost の作業用コピーを使い、元の `navi_list.bin` を別に保存します。この例は `009gui` に展開済みの自作画像を使い、各パックと同じ階層の `_structure.json` は変更しません。
+
+## 対象の衣装行を選ぶ
+
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)で CHARACTER > **Navi** を開き、読み込まれた `navi_list.bin` のパスを確認します。名前で選び、**Identity** にある **Entry ID**、**Navi Unique ID**、**Costume Index** を照合します。
+2. この例の `Aster Loom Alt` は Entry ID `7206012`、Navi Unique ID `5211`、Costume Index `1` です。基本衣装も Unique ID `5211` を使うので、その ID だけで判断しません。
+
+![ネイティブの Navi 編集画面に対象の別衣装と変更しない ID が表示される](/shots/en/workspace-navi-art-identity.webp)
+
+## 元のパックを確かめ、既存の候補を選ぶ
+
+1. **Costume resource hashes** までスクロールし、**Costume Resource Hash A** の横の **Open 009gui pack picker** を押します。現在の **Selected** のパックと画像を確認します。
+
+![現在の Navi 衣装に割り当てられた水色の画像パックが表示される](/shots/en/workspace-navi-art-before.webp)
+
+2. **Filter by name or hash...** で対応するパックを探します。**No results.** の場合は **Selected** を変えず、名前か、作業用コピーの展開済みパックを確認します。
+
+![存在しないパックを検索しても現在の選択は変わらない](/shots/en/workspace-navi-art-no-match.webp)
+
+3. 新しいパックの名前、HashName、プレビューが一致したら選びます。この例の `navi_bt_s_workshop_glow` は `0x5CA3A179` で、元は `0x5CA3A010` です。
+
+![選択画面で元の画像と琥珀色の候補をプレビューとハッシュで区別できる](/shots/en/workspace-navi-art-candidate.webp)
+
+## 保存し、同じ衣装を確認する
+
+1. **Costume Resource Hash A** に新しい画像が表示され、**Costume Resource Hash B** と共通フィールドは変えていないことを確認します。対象行を確認した後で **Save File** を押します。
+
+![保存前の変更として一つの衣装欄だけに新しい画像が表示される](/shots/en/workspace-navi-art-staged.webp)
+
+2. **Reload** を押し、同じ行と衣装を選び直してパックの選択を確認します。もう一方の衣装で元のパックが維持されていることも確認します。
+
+![別に起動したネイティブエディターでも同じ衣装に新しいパックが表示される](/shots/en/workspace-navi-art-fresh-reopen.webp)
+
+変更するのはローカルの表の参照一つで、画像そのものではありません。行の追加、GUI セットの複製、音声リンク、再パック、ゲーム内の動作は対象外です。

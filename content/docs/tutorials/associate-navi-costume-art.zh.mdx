@@ -1,0 +1,39 @@
+---
+title: "將現有圖像資源綁到一筆 Navi 服裝"
+description: "只修改一筆 Navi 服裝的 009gui 參照，保留原圖與其他條目。"
+---
+
+請在可丟棄的 Over Boost 工作區副本操作，並另外備份 `navi_list.bin`。本例的自製圖像資源已解包到 `009gui`，每個資源包的同層 `_structure.json` 都保留不動。
+
+## 選對服裝條目
+
+1. 在 [EXVS2 工作區](../workflow/workspace.mdx) 開啟 CHARACTER > **Navi**，核對已載入的 `navi_list.bin` 路徑。依名稱選取後，在 **Identity** 核對 **Entry ID**、**Navi Unique ID** 與 **Costume Index**。
+2. 本例 `Aster Loom Alt` 的 Entry ID 是 `7206012`、Navi Unique ID 是 `5211`、Costume Index 是 `1`。基礎服裝也共用 Unique ID `5211`，選取時不能只看這個 ID。
+
+![原生 Navi 編輯器顯示目標替換服裝與未變更的各項 ID](/shots/zh/workspace-navi-art-identity.webp)
+
+## 核對原包，選取現有的替代資源
+
+1. 捲到 **Costume resource hashes**，在 **Costume Resource Hash A** 旁按 **Open 009gui pack picker**。先看 **Selected** 目前所指的包與實際預覽。
+
+![原生選擇器顯示原本選取的青色圖像包](/shots/zh/workspace-navi-art-before.webp)
+
+2. 用 **Filter by name or hash...** 找到相容的包。假如清單顯示 **No results.**，保留 **Selected**，先核對包名稱與工作區中相符的解包資料。
+
+![搜尋不存在的圖像包時沒有結果，原本選取項目仍在](/shots/zh/workspace-navi-art-no-match.webp)
+
+3. 確認新包的名稱、HashName 和預覽都相符，才選取它。本例 `navi_bt_s_workshop_glow` 的 HashName 是 `0x5CA3A179`，舊包是 `0x5CA3A010`。
+
+![選擇器顯示原包與琥珀色候選包，用預覽和雜湊區分](/shots/zh/workspace-navi-art-candidate.webp)
+
+## 儲存後核對同一筆
+
+1. 確認 **Costume Resource Hash A** 顯示新預覽，保留 **Costume Resource Hash B** 和共用欄位不動。確認目標條目無誤後，再按 **保存文件**。
+
+![僅此服裝欄位已選取新圖，畫面仍在儲存前的暫存狀態](/shots/zh/workspace-navi-art-staged.webp)
+
+2. 按 **重新加载**，選回同一條目與服裝，重新檢查選擇器。確認另一筆服裝仍使用原來的包。
+
+![重新開啟原生編輯器後，同一服裝仍保留新圖像包](/shots/zh/workspace-navi-art-fresh-reopen.webp)
+
+這只修改一筆本機表格參照，不改圖像檔案，不涵蓋新增條目、複製整套 GUI、語音連結、重新打包或遊戲內行為。

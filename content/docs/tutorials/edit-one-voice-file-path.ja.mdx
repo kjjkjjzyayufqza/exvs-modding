@@ -1,0 +1,39 @@
+---
+title: キーを変えずにボイスファイルの参照先をひとつ変更する
+description: Path の 1 行を編集して参照用ファイルを保存し、元のキーと隣の行を確認する。
+icon: Route
+---
+
+展開済みの `raw_path_id` ワークスペースパックのコピーを使う。この例は自作のテスト参照のみを使い、音声ファイルは含まない。
+
+## 対象の行を探す
+
+**EXVS2 Workspace → SOUND → Path** を開く。**Voice** を選んだまま、対象の行を選ぶ。この例では `VO_2110_P66_7` を使う。
+
+![ネイティブの Path タブに対象ボイス、元の Audio file、Hash、JSON と Index のパスが出ている](/shots/en/path-source-before.webp)
+
+**All** に切り替えるとボイス以外の行も表示される。対象を編集する前に **Voice** に戻す。
+
+![All にするとボイス 2 行に加えて検証用の行が表示される](/shots/en/path-source-all.webp)
+
+## Audio file だけを変更する
+
+**Audio file** に、プロジェクトで参照する相対 `.nus3audio` パスを入力する。この例ではファイル名だけを `LAB_A.nus3audio` から `LAB_B.nus3audio` に変える。
+
+**Hashed path** が変わり、**Hash** が `0xE6C4F488` のままであることを確認する。入力欄上のステータスは保存済みファイルを読むため、保存前は元のパスが出ることがある。
+
+![編集中は LAB_B.nus3audio と新しい Hashed path が出るが Hash は変わらない](/shots/en/path-source-draft.webp)
+
+**Save File** を押して **Saved** を確認する。`raw_path_id_release.json` と `raw_path_id_release.vgsht1` が書き込まれ、この例の初回保存では元の内容が個別の `.orig` ファイルに残る。
+
+![保存完了がネイティブの Path エディターに表示される](/shots/en/path-source-saved.webp)
+
+## 開き直して確認する
+
+エディターを閉じてから、同じワークスペースと Path の行を開く。**Audio file** と **Hashed path** は新しい値、**Hash** と **Kind** は元の値であることを確認する。
+
+![開き直した後も変更後の参照先とその Hashed path が表示される](/shots/en/path-source-reopened.webp)
+
+隣の行を選び、参照先が変わっていないことを確認する。この対応表を保存しても、音声ファイルの作成や移動、Slot テーブルの編集、ゲームファイルの再パックは行われない。
+
+![隣のボイスは引き続き CONTROL_KEEP.nus3audio を参照し、Hash と Hashed path も変わっていない](/shots/en/path-source-neighbor.webp)
