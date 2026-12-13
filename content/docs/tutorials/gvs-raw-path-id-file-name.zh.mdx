@@ -1,0 +1,30 @@
+---
+title: "在 GVS Workspace 修改一筆 Raw Path ID 檔名"
+description: "只修改原創 GVS 練習表裡的一筆檔名引用，不建立或重新命名媒體檔。"
+---
+
+使用 EXVS Mod Project v0.1.18 與原創 [GVS Raw Path ID 練習 ZIP](/fixtures/ps4/gvs-raw-path-id-fixture.zip)。包內只有兩筆虛構的檔名引用，沒有圖片或音訊檔；這不是 Over Boost 的路徑編輯流程。
+
+## 開啟 GVS 表格
+
+1. 在 **GVS Workspace** > **数据初始化**，選解壓後包含 `archives` 的 `GVS-Raw-Path-Workshop` 作為來源。工作區選另一個空資料夾 `GVS-Raw-Path-Working`，不要勾選 **覆盖已有工作包**。
+2. 搜尋 `264D1CA7`，在 **Raw Path ID** 那列點 **解包**，再點 **打开**。
+3. 在 **SOUND** 選 **Path**。在 **文件路径表** 保持選中 **Raw path ID**，不要切到 **Intro movie table**。選 ID `11001`（`0x00002AF9`）那筆。
+
+![GVS 原生 Path 頁的選單，顯示已選中的 Raw path ID 及獨立的 Intro movie table 選項](/shots/zh/gvs-raw-path-before.webp)
+
+## 只儲存一筆檔名引用
+
+1. 在 **搜索字段** 輸入 `file_name`。把 ID `11001` 的值改成 `8e2f181f1957907a7b36c7c72b8fcf8e21c4224f.png`。列 ID 和其他欄位都保持不變。
+
+![GVS 原生 Raw Path ID 顯示尚未儲存的新檔名文字](/shots/zh/gvs-raw-path-draft.webp)
+
+2. 點 **保存文件**，再點 **重新加载**。在原工作區重新開啟 **Path** 並選 ID `11001`，確認新引用已保留。這只會儲存表格，不會建立或重新命名 PNG。
+
+![GVS 原生表格重新讀回新檔名，列 ID 維持原值](/shots/zh/gvs-raw-path-readback.webp)
+
+3. 選 ID `11002`，確認檔名仍是 `67546e3b0af08e5fdf4665c438ee198ee53a0692.png`。原始封包和結構清單也沒有改動。
+
+![GVS 原生表格顯示未更動的 ID 11002 對照記錄](/shots/zh/gvs-raw-path-control.webp)
+
+本篇不會開啟 Intro movies、Voice slots、BGM 或音訊庫，也不重打包或驗證遊戲內媒體載入。

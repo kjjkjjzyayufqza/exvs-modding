@@ -1,0 +1,43 @@
+---
+title: "Over Boost の Triad コース名を変更する"
+description: "既存コースのバリアントを確認して表示名を変更し、書き込みプレビューと再読み込みで確認します。"
+---
+
+[EXVS2 Workspace](../workflow/workspace.mdx) のコピーで作業し、**Triad Battle List**、**Scene ID Table**、**Mission Briefings** を展開しておきます。バックアップには各フォルダーと対応する `_structure.json` を一緒に残します。
+
+## 対象のバリアントを開く
+
+1. 必要に応じて **EDITORS** を展開し、**MISSION > Triad** を開いてから、**Routes** をコース名またはコース ID で絞り込みます。
+2. `Aurora Relay` の **Course 9619**、**Variant 1** を開きます。`Cinder Relay` は同じコース ID の **Variant 2** なので、編集しません。
+
+![Triad エディターに Course 9619 の二つのバリアントと Variant 1 の変更前の名前が表示される](/shots/en/workspace-triad-course-course-before.webp)
+
+**Name** はコース全体の項目です。ステージごとのロード画面はミッションスクリプトとは別で、スクリプトが未展開でも設定を確認できます。
+
+![Stage 2 のロード画面設定と、ミッションスクリプトが未展開であることを示す画面](/shots/en/workspace-triad-course-briefing.webp)
+
+## 名前を変えて下書きをチェックする
+
+1. コース欄の **Name** だけを `Aurora Grove` に変更します。空欄や ASCII 以外の文字は使えません。
+2. **Re-check** を押してから **Checks** を展開します。書き込みを妨げるエラーは先に修正し、照合できなかった参照先は **Not every check ran** で確認します。
+
+![コース名を空欄にすると、アプリのチェックが書き込みを止める](/shots/en/workspace-triad-course-blocked-name.webp)
+
+![名前を変更したコースが実行可能なチェックを通過し、未確認の参照先が表示される](/shots/en/workspace-triad-course-checks.webp)
+
+## 書き込みプレビューと再読み込み
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+**Name** だけを変更しても、独自のコース並び順の値がコース ID に置き換わります。変更項目まではプレビューに表示されないため、その値を残す必要がある場合は書き込みを確定しないでください。
+</KnownIssue>
+
+1. **Write to workspace** を押します。この例ではコーステーブル一つが **replaced**、三つのロード画面は **unchanged** と表示されます。
+2. 想定外の置換があればキャンセルして作業コピーを確認します。問題がなければ **Write these files** を押すと、置換前のテーブルが同じフォルダーに `.bak` として残ります。
+
+![書き込みプレビューにコーステーブル一つの置換と三つのロード画面の変更なしが表示される](/shots/en/workspace-triad-course-preview.webp)
+
+3. Triad タブを閉じて開き直します。**Course 9619** の **Variant 1** が `Aurora Grove`、**Variant 2** が `Cinder Relay` のままであることを確認します。
+
+![アプリを起動し直しても Aurora Grove が表示され、別バリアントの Cinder Relay は変わらない](/shots/en/workspace-triad-course-cold-reopen.webp)
+
+この例で確認したのはコーステーブルの編集です。ロード画面、シーンの対応表、スクリプトは変更せず、再パックやゲームでの動作確認も行っていません。

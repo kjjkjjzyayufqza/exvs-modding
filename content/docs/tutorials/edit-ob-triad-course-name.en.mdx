@@ -1,0 +1,43 @@
+---
+title: "Rename an Over Boost Triad course"
+description: "Find one existing course variant, change its display name, check the write preview, and reopen the saved workspace."
+---
+
+Work in a copy of your [EXVS2 Workspace](../workflow/workspace.mdx), with **Triad Battle List**, **Scene ID Table**, and **Mission Briefings** already unpacked. Keep their folders and matching `_structure.json` files together in the backup.
+
+## Open the right course variant
+
+1. Expand **EDITORS** if needed and open **MISSION > Triad**. Under **Routes**, filter by name or course ID.
+2. Open `Aurora Relay`, **Course 9619**, **Variant 1**. `Cinder Relay` has the same course ID but is **Variant 2**, so leave that row alone.
+
+![The native Triad editor shows two variants of Course 9619 and the original name of Variant 1](/shots/en/workspace-triad-course-course-before.webp)
+
+**Name** belongs to the whole course row. A stage's loading screen and mission script are separate; the loading-screen settings can still be viewed even when the script has not been unpacked.
+
+![The native Stage 2 loading screen is separate from the mission script, which is not unpacked](/shots/en/workspace-triad-course-briefing.webp)
+
+## Rename and check the draft
+
+1. Change only **Name** to `Aurora Grove` in the course section. The name must be non-empty ASCII, so do not leave it blank.
+2. Click **Re-check**, then expand **Checks**. Fix any blocking issue before writing; **Not every check ran** lists references the editor could not verify.
+
+![The editor blocks writing when the course name is empty](/shots/en/workspace-triad-course-blocked-name.webp)
+
+![Available native checks pass for the renamed course, and the skipped reference lists are shown](/shots/en/workspace-triad-course-checks.webp)
+
+## Preview the write and reopen
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+Changing only **Name** also resets a custom course sort-order value to the Course ID. If you need to preserve that value, do not confirm the write; the preview shows changes by file, not by field.
+</KnownIssue>
+
+1. Click **Write to workspace**. In this example, the preview lists a replacement for the course table and marks all three stage loading screens **unchanged**.
+2. If you see any unexpected replacement, cancel and review your copy. Otherwise click **Write these files**; the replaced table gets a `.bak` sibling.
+
+![The native write preview shows one replaced course table and three unchanged loading screens](/shots/en/workspace-triad-course-preview.webp)
+
+3. Close and reopen the Triad tab. Select **Course 9619**, **Variant 1** again and confirm `Aurora Grove`; check that **Variant 2** still says `Cinder Relay`.
+
+![A fresh native app reopens the saved Aurora Grove row beside the unchanged Cinder Relay row](/shots/en/workspace-triad-course-cold-reopen.webp)
+
+This example verified the course table only. No briefing, scene mapping, or script was changed, and nothing was repacked or run in game.

@@ -1,0 +1,30 @@
+---
+title: "Edit one Raw Path ID filename in GVS Workspace"
+description: "Change a single filename reference in an original GVS practice table without creating or renaming a media file."
+---
+
+Use EXVS Mod Project v0.1.18 and the original [GVS Raw Path ID practice ZIP](/fixtures/ps4/gvs-raw-path-id-fixture.zip). It contains two invented filename references and no image or audio files. The Over Boost path editor is a separate workflow.
+
+## Open the GVS table
+
+1. In **GVS Workspace** > **Data init**, choose the unzipped `GVS-Raw-Path-Workshop` folder that contains `archives` as the source. Use a separate empty `GVS-Raw-Path-Working` workspace. Leave **Overwrite existing packages** off.
+2. Search for `264D1CA7`. On **Raw Path ID**, click **Extract**, then **Open**.
+3. Under **SOUND**, select **Path**. In **File path table**, keep **Raw path ID** selected, not **Intro movie table**. Open row `11001` (`0x00002AF9`).
+
+![Actual GVS Workspace Path tab shows Raw path ID selected and the separate Intro movie table option](/shots/en/gvs-raw-path-before.webp)
+
+## Save one filename reference
+
+1. In **Search fields**, enter `file_name`. Replace the name in row `11001` with `8e2f181f1957907a7b36c7c72b8fcf8e21c4224f.png`. Keep the row ID and all other fields unchanged.
+
+![Native GVS Raw Path ID draft shows the new filename text before Save file](/shots/en/gvs-raw-path-draft.webp)
+
+2. Click **Save file**, then **Reload**. Reopen **Path** in the same workspace and select row `11001` to check the edited reference. This saves the table only; no PNG file is created or renamed.
+
+![Actual GVS Raw Path ID table reads back the new filename and unchanged row ID](/shots/en/gvs-raw-path-readback.webp)
+
+3. Select row `11002`. Its value should still be `67546e3b0af08e5fdf4665c438ee198ee53a0692.png`. The input archive and structure manifest stay unchanged.
+
+![Actual GVS Raw Path ID table shows the unchanged row 11002 as a control](/shots/en/gvs-raw-path-control.webp)
+
+This exercise does not open Intro movies, Voice slots, BGM, or audio banks. It does not repack or test media loading in the game.

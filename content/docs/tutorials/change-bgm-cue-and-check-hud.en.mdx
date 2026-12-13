@@ -1,0 +1,41 @@
+---
+title: Change a BGM cue and check its HUD reference
+description: Update one existing BGM cue label without changing its record ID or breaking its existing HUD link.
+icon: Music2
+---
+
+Use a copy of an extracted workspace that already contains the target BGM row and its HUD title. Get the exact name of the existing cue to use in the same bank.
+
+## Identify the existing row
+
+Open **EXVS2 Workspace → SOUND → BGM** and select the target row. Note its `cueHash (entryId)`, **Bank group**, `cueLabelCrc`, and `routeSelector`.
+
+![Native BGM table shows the existing cue CRC and the linked Workshop Lantern HUD title](/shots/en/bgm-cue-before.webp)
+
+Editing the cue name takes `routeSelector` from the first other row in the same bank group. Check that this row has the route you want to keep.
+
+## Set the new cue reference
+
+Enter the exact cue name in **Cue name** and press **Tab** to leave the field. In this example, `WORKSHOP_S06_LANTERN_B` changes `cueLabelCrc` from `0xB5263868` to `0x2C2F69D2`.
+
+![Native draft shows the new cue name and derived CRC, with the original cueHash, bank group, and route](/shots/en/bgm-cue-draft.webp)
+
+Check the new CRC. Do not save if `cueHash (entryId)`, **Bank group**, or `routeSelector` no longer match the values you intend to keep.
+
+Click **Save File**. It writes `bgm_table.vgsht2` without a confirmation dialog.
+
+![Native editor shows Saved and the new cue-label CRC](/shots/en/bgm-cue-saved.webp)
+
+In this test, `bgm_table.vgsht2.orig` kept the original bytes. **Cue name** clears after saving because the table stores the CRC, not the typed name.
+
+## Reopen and check the HUD link
+
+Close the editor and reopen the same workspace and BGM row. Check that the new `cueLabelCrc` and the original `cueHash (entryId)` are still shown.
+
+![A fresh native editor process shows the saved CRC on the original row](/shots/en/bgm-cue-reopened.webp)
+
+With that row selected, click **HUD** in the right-hand workflow rail. Check that **BGM list** selects the expected title with the same `cueHash`.
+
+![The native HUD link opens Workshop Lantern with the unchanged cueHash](/shots/en/bgm-cue-hud.webp)
+
+This test used original metadata only. It did not change audio or a bank, repack a file, or verify playback in the game.

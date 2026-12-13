@@ -1,0 +1,33 @@
+---
+title: "PNG からシーンテクスチャを追加しマテリアルに指定する"
+description: "PNG をシーンテクスチャとして保存し、Nust マテリアル 1 つに割り当てて開き直します。"
+---
+
+展開済みステージの作業用コピーを使います。Workshop の `base` は **Asset Config** に **No asset config for this object** と出るので、シーンの **Textures** 一覧とモデルの[プロパティ](./edit-scene-model-properties.mdx)を使います。
+
+![実際のアプリで Workshop base を選ぶと、アセット設定がないと表示される](/shots/en/scene-asset-config-unavailable.webp)
+
+## PNG を追加してテクスチャを書き込む
+
+1. シーンの **Textures** で **Add texture** を押します。オリジナル例の `workshop_swatch.png` のように未使用のベース名を持つ PNG を選び、**Confirm & Convert (1)** を押します。
+
+![実際のテクスチャ追加画面でオリジナル PNG が 1 枚選ばれている](/shots/en/scene-asset-add-png.webp)
+
+2. **Save as Folder** > **Save to Folder** を実行します。この保存前は追加が保留され、保存後に共有テクスチャフォルダーへ 16 × 16 の `workshop_swatch.nutexb` が書き込まれました。
+
+![実際の保存確認で、追加したテクスチャをステージフォルダーへ書き込む](/shots/en/scene-asset-save-folder.webp)
+
+同じ **Save as Folder** 操作の既知の完了通知については、[スポーンマーカーのガイド](./edit-scene-spawn-marker.mdx)を参照してください。上の画像は保存前の確認画面です。
+
+## Nust のスロット 1 つに指定する
+
+1. **Outliner** の `base` を右クリックし、**Properties** > **Material** > **Nust Profile** を開きます。`PanelEditedMat` を選び、1 プロファイルだけを編集するため **Mirror texture paths (Maya ↔ Nust)** はオフにします。
+2. **BaseColorMap** の候補から保存した `workshop_swatch` を選び、**Material** タブの **Save** を押します。PNG の追加だけではマテリアルのパスは変わりません。
+
+![実際の BaseColorMap の候補に workshop_swatch が表示された](/shots/en/scene-asset-pick-slot.webp)
+
+同じステージフォルダーを開き直して、同じマテリアルを確認します。Nust のスロットは `workshop_swatch` のままで、Maya プロファイル、companion モデル、元の PNG は変わりませんでした。
+
+![新しいアプリセッションで開き直したあとも、Nust の BaseColorMap に workshop_swatch がある](/shots/en/scene-asset-reopened.webp)
+
+保存したテクスチャとマテリアル参照 1 件を確認しました。複製への継承、ゲーム内表示、再パックは検証していません。

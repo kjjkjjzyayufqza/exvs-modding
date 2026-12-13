@@ -1,0 +1,33 @@
+---
+title: "Add a scene texture from PNG and assign one material path"
+description: "Save one PNG as a stage texture, point one Nust material to it, and verify the same folder after reopening."
+---
+
+Work in a copy of an extracted stage. The selected Workshop `base` reported **No asset config for this object** in **Asset Config**, so this example uses the stage’s **Textures** list and the model’s [Properties](./edit-scene-model-properties.mdx) instead.
+
+![In the original app, the selected Workshop base reports no asset config](/shots/en/scene-asset-config-unavailable.webp)
+
+## Add the PNG and write the texture
+
+1. Open the stage’s **Textures** tab and use **Add texture**. Select a PNG with a new basename, such as the original `workshop_swatch.png`, and confirm with **Confirm & Convert (1)**.
+
+![The actual texture add dialog shows one selected original PNG for conversion](/shots/en/scene-asset-add-png.webp)
+
+2. Use **Save as Folder** > **Save to Folder**. The added texture was still pending before that save; afterwards the shared texture folder contained the 16 × 16 `workshop_swatch.nutexb`.
+
+![The app offers to save the pending texture change to the stage folder](/shots/en/scene-asset-save-folder.webp)
+
+For the known completion-notice label on the same **Save as Folder** action, see [the spawn-marker guide](./edit-scene-spawn-marker.mdx). The screenshot above shows the confirmation before saving.
+
+## Assign only one Nust slot
+
+1. In **Outliner**, right-click `base` and open **Properties** > **Material** > **Nust Profile**. Select `PanelEditedMat` and leave **Mirror texture paths (Maya ↔ Nust)** off for this one-profile edit.
+2. In **BaseColorMap**, select the saved `workshop_swatch` from the texture suggestions, then click the Material tab’s **Save**. Adding the PNG alone does not set this material path.
+
+![The actual BaseColorMap picker offers the new workshop_swatch texture](/shots/en/scene-asset-pick-slot.webp)
+
+Reopen the same stage folder and inspect that material again. The Nust slot retained `workshop_swatch`; the Maya profile, companion model, and source PNGs stayed unchanged.
+
+![After opening the same stage in a fresh app, the Nust BaseColorMap still reads workshop_swatch](/shots/en/scene-asset-reopened.webp)
+
+This verifies a saved texture and one saved material reference. It does not verify clone inheritance, in-game rendering, or repacking.

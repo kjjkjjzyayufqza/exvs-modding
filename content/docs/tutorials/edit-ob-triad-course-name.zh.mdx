@@ -1,0 +1,43 @@
+---
+title: "更改 Over Boost Triad 路線名稱"
+description: "找到現有路線的正確變體，修改顯示名稱，核對寫入預覽，再重新開啟工作區驗證。"
+---
+
+請使用 [EXVS2 工作區](../workflow/workspace.mdx)的副本，先備妥已解包的 **Triad Battle List**、**Scene ID Table** 和 **Mission Briefings**。備份時，把資料夾和各自的 `_structure.json` 一起保留。
+
+## 開啟正確的路線變體
+
+1. 如有需要，先展開 **编辑器** 再開啟 **MISSION > Triad**。在 **路线** 裡依名稱或 Course ID 篩選。
+2. 選擇 `Aurora Relay`，核對 **Course 9619**、**变体 1**。`Cinder Relay` 也使用同一個 Course ID，但它是 **变体 2**，請勿修改這一列。
+
+![原生 Triad 編輯器顯示 Course 9619 的兩個變體，變體 1 仍為原本的名稱](/shots/zh/workspace-triad-course-course-before.webp)
+
+**名称** 屬於整條路線。每一關的載入畫面和 Mission 腳本分開處理；腳本尚未解包時，仍可查看該關的載入畫面設定。
+
+![第 2 關的原生載入畫面設定與尚未解包的 Mission 腳本各自獨立](/shots/zh/workspace-triad-course-briefing.webp)
+
+## 改名並檢查草稿
+
+1. 只把路線區段的 **名称** 改成 `Aurora Grove`。欄位不得留空，也只能用 ASCII 字元。
+2. 點 **重新检查**，再展開 **检查**。先修正阻止寫入的問題；**并非所有检查都跑了** 會列出此次無法核對的參照資料。
+
+![路線名稱留空時，原生編輯器阻止寫入](/shots/zh/workspace-triad-course-blocked-name.webp)
+
+![已改名的路線通過可執行的原生檢查，畫面也列出未核對的參照資料](/shots/zh/workspace-triad-course-checks.webp)
+
+## 預覽寫入並重開驗證
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+只改 **名称**，也會把自訂的路線排序值重設為 Course ID。如果要保留自訂排序，請勿確認寫入；預覽只標示哪些檔案有變更，不會列出變動欄位。
+</KnownIssue>
+
+1. 點 **写入工作区**。本例預覽只有 Course 表顯示 **覆盖**，三個關卡的載入畫面都是 **无变化**。
+2. 如果有非預期檔案要被覆蓋，請取消並檢查副本。確認後點 **写入这些文件**，被覆蓋的資料表旁會保留 `.bak` 備份。
+
+![原生寫入預覽顯示只覆蓋一張 Course 表，三個關卡的載入畫面均不變](/shots/zh/workspace-triad-course-preview.webp)
+
+3. 關閉再開啟 Triad 分頁。重新選擇 **Course 9619**、**变体 1**，確認名稱為 `Aurora Grove`，再確認 **变体 2** 仍是 `Cinder Relay`。
+
+![全新啟動的原生 App 重新讀出 Aurora Grove，旁邊保留未更動的 Cinder Relay](/shots/zh/workspace-triad-course-cold-reopen.webp)
+
+本例只驗證 Course 表變更。載入畫面、場景對應及腳本均未改動，也未重新打包或進遊戲測試。

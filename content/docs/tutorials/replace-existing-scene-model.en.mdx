@@ -1,0 +1,45 @@
+---
+title: "Replace an existing Scene model with an FBX"
+description: "Preview a replacement for one existing OB submodel, save it to a stage copy, and check the original placement after reopening."
+---
+
+In [Scene Edit](../editors/scene.mdx), open a disposable copy of an extracted OB stage. This original Workshop sample replaces `companion`, leaving the separate `base` model and the existing placement alone.
+
+## Choose the existing slot and preview the conversion
+
+1. In **Outliner**, right-click the `companion` model row, not the placement beneath it. Choose **Replace Model...** and select the replacement FBX.
+2. Under **Convert SSBH**, leave **Out-of-scene conversion** and **Generate HKT Collision** off. Set **Model folder name** to match the selected row, `companion`.
+
+![The real Outliner menu offers Replace Model for the existing companion model](/shots/en/scene-replace-model-context.webp)
+
+3. Set the geometry, texture reference, and both profiles as in [static mesh conversion](./import-static-scene-mesh.mdx). The sample maps `Offline_Test_Panel` to `WorkshopPlate`, backed by the already shared `spare_panel` texture.
+4. For this FBX, set **Scale** to `0.01`: the original mesh spans about `2.48` units on X, and the converted part spans `2.60`. For other FBXs, compare the preview’s size and origin with the original before saving instead of reusing this factor.
+5. Click **Convert to SSBH**, then use [Properties](./edit-scene-model-properties.mdx) to check `companion`. The new mesh appears in memory, but the folder has not been written yet.
+
+![Actual conversion controls for the companion replacement FBX](/shots/en/scene-replace-model-convert.webp)
+
+## Save only the replacement and verify the same placement
+
+1. Click **Save as Folder** and check the preview lists one replacement, `companion`. **Cancel** keeps the stage files unchanged; reopen the preview and choose **Save to Folder** to write it.
+
+![The actual native Save preview lists the one affected model](/shots/en/scene-replace-model-save.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+A successful folder save can show `success.folderSaved` instead of a translated notification. Check **Complete** and reopen the stage copy to verify the replacement.
+
+</KnownIssue>
+
+2. Restart the editor and open the same stage copy. Check that `companion` has the new mesh and that its [placement](./edit-stage-placement-row.mdx) remains object `#0`, at XYZ `(-3.3, 0.65, 1.4)` in this sample.
+
+![The actual reopened companion shows the replacement mesh and mapped material](/shots/en/scene-replace-model-reopened.webp)
+
+![The actual reopened scene preserves the original companion placement](/shots/en/scene-replace-model-placement.webp)
+
+Five `companion` files changed, with a separate structure JSON created beside the stage. Placement CSV, `base`, and shared texture source files stayed unchanged.
+
+Both material profile files were written, but the saved NUMDLB names the Nust profile.
+
+This is an in-scene FBX replacement of an existing secondary model. Direct-to-disk conversion, DAE, replacing `base`, collision, archive repack, and game behavior were not tested.
+
+The Linux capture harness included the fixture-only path safeguard described under [saving a newly added scene object](./save-new-scene-object.mdx).

@@ -1,0 +1,45 @@
+---
+title: "用 FBX 替换已有的场景模型"
+description: "在 OB 场景副本中预览并保存一个子模型替换，重新打开后确认原有放置。"
+---
+
+在[场景编辑器](../editors/scene.mdx)打开一份可丢弃的已解包 OB 场景副本。本原创 Workshop 示例替换 `companion`，不动独立的 `base` 模型和原有放置。
+
+## 选中原有模型并预览转换
+
+1. 在**大纲**中右键点击 `companion` 模型那一行，而不是下方的放置实例。选择**替换模型…**，再选替换用的 FBX。
+2. 在 **Convert SSBH** 中保持 **Out-of-scene conversion** 和 **Generate HKT Collision** 关闭。将**模型文件夹名称**设为已选中的 `companion`。
+
+![真实大纲的菜单为已有 companion 模型提供替换模型选项](/shots/zh/scene-replace-model-context.webp)
+
+3. 参照[静态网格转换](./import-static-scene-mesh.mdx)配置几何体、纹理引用及两套材质。本例将 `Offline_Test_Panel` 映射到 `WorkshopPlate`，引用已经共享的 `spare_panel`。
+4. 本例 FBX 的**缩放**设为 `0.01`，X 轴宽度由原模型的约 `2.48` 单位变为 `2.60`。换其他 FBX 时，先在预览中对照原模型的大小和原点，不要直接套用这个数值。
+5. 点击 **Convert to SSBH**，再在[属性](./edit-scene-model-properties.mdx)中检查 `companion`。新网格此时只出现在预览里，还没有写入文件夹。
+
+![原生界面显示 companion 替换用 FBX 的转换设置](/shots/zh/scene-replace-model-convert.webp)
+
+## 只保存这次替换，并核对原有放置
+
+1. 点击**保存为文件夹**，确认预览只列出一个替换项 `companion`。点击**取消**时场景文件不变；要写入时，重新打开预览，点击**保存到文件夹**。
+
+![实际保存预览只列出一个受影响的模型](/shots/zh/scene-replace-model-save.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+文件夹保存成功时，提示可能显示原始键 `success.folderSaved`，而不是翻译后的消息。请看 **Complete**，并重新打开场景副本核对替换结果。
+
+</KnownIssue>
+
+2. 重启编辑器，再打开同一副本。确认 `companion` 使用了新网格，它的[放置](./edit-stage-placement-row.mdx)仍指向对象 `#0`，本例坐标仍是 `(-3.3, 0.65, 1.4)`。
+
+![实际重新打开的 companion 显示替换后的网格和映射材质](/shots/zh/scene-replace-model-reopened.webp)
+
+![实际重新打开的场景保留了 companion 原有的放置](/shots/zh/scene-replace-model-placement.webp)
+
+保存只改动了 `companion` 的五个文件，另外在场景文件夹旁生成结构 JSON。原来的放置 CSV、`base` 及共享纹理源文件均未变化。
+
+两套材质配置文件都已写出，但保存的 NUMDLB 只引用 Nust 配置。
+
+这是在场景内用 FBX 替换一个已有子模型。本例未验证直接写盘、DAE、替换 `base`、碰撞、资源包重打包或游戏内运行。
+
+Linux 截图的测试环境包含[保存新场景对象](./save-new-scene-object.mdx)中说明的、仅用于样本的路径保护。

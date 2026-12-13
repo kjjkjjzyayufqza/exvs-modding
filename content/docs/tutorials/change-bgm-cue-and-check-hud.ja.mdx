@@ -1,0 +1,41 @@
+---
+title: BGM キューを変更して HUD の参照先を確認する
+description: 既存レコードの ID と HUD からの参照を維持したまま、BGM キューラベルを変更する。
+icon: Music2
+---
+
+対象の BGM 行と対応する HUD タイトルが入った、展開済みワークスペースのコピーを使う。同じバンク内に既にある、参照したいキューの正確な名前を調べておく。
+
+## 既存の行を確認する
+
+**EXVS2 Workspace → SOUND → BGM** を開き、対象の行を選ぶ。`cueHash (entryId)`、**Bank group**、`cueLabelCrc`、`routeSelector` を控える。
+
+![実際の BGM テーブルに既存のキュー CRC と紐付いた Workshop Lantern の HUD タイトルが表示されている](/shots/en/bgm-cue-before.webp)
+
+キュー名を編集すると、同じバンクグループ内で対象以外の先頭行から `routeSelector` が取得される。その行の値が維持したいルートと一致することを確認する。
+
+## 新しいキュー参照を設定する
+
+**Cue name** に正確なキュー名を入力し、**Tab** キーで欄から移動する。この例では `WORKSHOP_S06_LANTERN_B` を入力すると、`cueLabelCrc` が `0xB5263868` から `0x2C2F69D2` に変わる。
+
+![実際の編集画面に新しい名前と再計算した CRC が表示され、cueHash、バンクグループ、ルートは変更されていない](/shots/en/bgm-cue-draft.webp)
+
+新しい CRC を確認する。`cueHash (entryId)`、**Bank group**、`routeSelector` が保持したい値と異なる場合は保存しない。
+
+**Save File** を押す。確認ダイアログを表示せずに `bgm_table.vgsht2` を書き込む。
+
+![実際のエディターに Saved と新しいキューラベル CRC が表示されている](/shots/en/bgm-cue-saved.webp)
+
+このテストでは `bgm_table.vgsht2.orig` に元の内容が残った。テーブルには入力した名前ではなく CRC が保存されるため、保存後に **Cue name** が空欄になる。
+
+## 開き直して HUD の参照を確認する
+
+エディターを閉じ、同じワークスペースと同じ BGM 行を開く。新しい `cueLabelCrc` と元の `cueHash (entryId)` が表示されていることを確認する。
+
+![新しく起動したエディターで元の行に保存済みの CRC が表示されている](/shots/en/bgm-cue-reopened.webp)
+
+その行を選んだまま、右側のワークフローにある **HUD** を押す。**BGM list** に目的のタイトルと同じ `cueHash` が表示されていることを確認する。
+
+![実際の HUD リンクから Workshop Lantern を開き、cueHash が元の値のままであることを確認できる](/shots/en/bgm-cue-hud.webp)
+
+このテストでは自作のメタデータのみを使用した。音声とバンクの変更、再パック、ゲーム内での再生確認は行っていない。

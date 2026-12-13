@@ -1,0 +1,30 @@
+---
+title: "GVS Workspace の Raw Path ID で1つのファイル名を変更する"
+description: "練習用の GVS テーブルでファイル名の参照を1つ変更し、メディアファイル自体は変更しません。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの [GVS Raw Path ID 練習用 ZIP](/fixtures/ps4/gvs-raw-path-id-fixture.zip) を使います。架空のファイル名参照2件だけが入っており、画像や音声ファイルはありません。Over Boost のパス編集とは別の手順です。
+
+## GVS のテーブルを開く
+
+1. **GVS Workspace** > **Data init** で、`archives` のある展開済みの `GVS-Raw-Path-Workshop` を入力先に選びます。作業先は別の空フォルダ `GVS-Raw-Path-Working` とし、**Overwrite existing packages** はオフにします。
+2. `264D1CA7` を検索し、**Raw Path ID** の行で **Extract**、続けて **Open** を押します。
+3. **SOUND** > **Path** を選びます。**File path table** では **Raw path ID** を選び、**Intro movie table** には切り替えません。行 ID `11001`（`0x00002AF9`）を開きます。
+
+![実際の GVS Path タブで Raw path ID と別の Intro movie table の選択肢が表示される](/shots/en/gvs-raw-path-before.webp)
+
+## ファイル名参照を1件だけ保存する
+
+1. **Search fields** に `file_name` と入力します。行 `11001` の値を `8e2f181f1957907a7b36c7c72b8fcf8e21c4224f.png` に変更し、行 ID とほかの値は変えません。
+
+![未保存の新しいファイル名を表示した GVS の実画面](/shots/en/gvs-raw-path-draft.webp)
+
+2. **Save file**、**Reload** の順に押します。同じ作業先で **Path** を開き直して `11001` を選び、参照が保存されていることを確認します。テーブルだけが保存され、PNG の作成や改名は行われません。
+
+![保存したファイル名と変更されていない行 ID を読み直した GVS の実画面](/shots/en/gvs-raw-path-readback.webp)
+
+3. 行 `11002` を選び、ファイル名が `67546e3b0af08e5fdf4665c438ee198ee53a0692.png` のままか確認します。元のアーカイブと構造マニフェストは変更されません。
+
+![対照用の行11002が変更されていないことを確認する GVS の実画面](/shots/en/gvs-raw-path-control.webp)
+
+Intro movies、Voice slots、BGM、音声バンクは開きません。再梱包とゲーム内でのメディア読み込みも対象外です。

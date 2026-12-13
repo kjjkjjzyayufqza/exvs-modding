@@ -1,0 +1,45 @@
+---
+title: "既存のシーンモデルを FBX で置き換える"
+description: "OB ステージのコピーで既存のサブモデルを差し替え、保存後に元の配置が残っていることを確認します。"
+---
+
+[シーンエディター](../editors/scene.mdx)で、展開済みの OB ステージの作業用コピーを開きます。オリジナルの Workshop サンプルでは `companion` だけを差し替え、別の `base` モデルと既存の配置は変更しません。
+
+## 既存のスロットを選んで変換をプレビューする
+
+1. **Outliner** で、下の配置インスタンスではなく `companion` のモデル行を右クリックします。**Replace Model...** を選び、差し替え用の FBX を指定します。
+2. **Convert SSBH** で **Out-of-scene conversion** と **Generate HKT Collision** はオフのままにします。**Model folder name** には選択済みの行に合わせて `companion` を指定します。
+
+![実際の Outliner に表示された既存 companion モデルの置き換えメニュー](/shots/en/scene-replace-model-context.webp)
+
+3. [静的メッシュの変換](./import-static-scene-mesh.mdx)に従い、ジオメトリ、テクスチャ参照、両方のマテリアルプロファイルを確認します。この例では `Offline_Test_Panel` を `WorkshopPlate` に割り当て、既存の共有テクスチャ `spare_panel` を参照します。
+4. この FBX の **Scale** は `0.01` です。X 方向の幅は元の約 `2.48` から `2.60` 単位になり、別の FBX ではこの値を流用せず、保存前にプレビューで大きさと原点を比較します。
+5. **Convert to SSBH** をクリックし、[Properties](./edit-scene-model-properties.mdx)で `companion` を確認します。新しいメッシュはプレビューに表示されますが、まだ保存されていません。
+
+![companion を差し替える FBX の実際の変換設定](/shots/en/scene-replace-model-convert.webp)
+
+## 差し替えだけを保存して元の配置を確認する
+
+1. **Save as Folder** の確認画面に `companion` 一件だけが置き換えとして表示されていることを確認します。**Cancel** ではファイルを変更せず、書き込む場合は再度開いて **Save to Folder** を選びます。
+
+![実際の保存確認画面では置き換え対象は一件のみ](/shots/en/scene-replace-model-save.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+フォルダーの保存が成功しても、翻訳済み通知の代わりに `success.folderSaved` と表示されることがあります。**Complete** を確認し、ステージのコピーを開き直して差し替え結果を確認します。
+
+</KnownIssue>
+
+2. エディターを再起動し、同じステージコピーを開きます。`companion` に新しいメッシュが表示され、[配置](./edit-stage-placement-row.mdx)が引き続きオブジェクト `#0`、座標 `(-3.3, 0.65, 1.4)` であることを確認します。
+
+![開き直した実際の companion で差し替えメッシュとマテリアル割り当てを確認した画面](/shots/en/scene-replace-model-reopened.webp)
+
+![開き直した実際のシーンで、companion の元の配置が維持されている](/shots/en/scene-replace-model-placement.webp)
+
+保存で `companion` の 5 ファイルが更新され、ステージの隣に別途構造 JSON が生成されました。元の配置 CSV、`base`、共有テクスチャの元ファイルは変わりませんでした。
+
+両方のプロファイルファイルが保存されますが、保存された NUMDLB は Nust プロファイルを参照します。
+
+ここではシーン内で既存のサブモデルを FBX で置き換えました。直接書き込み、DAE、`base` の置き換え、コリジョン、アーカイブの再パック、ゲーム内動作は未検証です。
+
+Linux での撮影環境には、[新しいシーンオブジェクトの保存](./save-new-scene-object.mdx)で説明したテスト用のパス補正が含まれます。

@@ -1,0 +1,41 @@
+---
+title: 更改 BGM cue 並核對 HUD 引用
+description: 更新一筆既有的 BGM cue 標籤，保留該筆記錄 ID 與既有 HUD 引用。
+icon: Music2
+---
+
+使用已包含目標 BGM 記錄與其 HUD 標題的解包工作區副本。先確認要引用的既有 cue 在同一個 bank 中的完整名稱。
+
+## 確認既有記錄
+
+開啟 **EXVS2 Workspace → SOUND → BGM**，選取目標列。記下 `cueHash (entryId)`、**Bank group**、`cueLabelCrc` 和 `routeSelector`。
+
+![原生 BGM 表顯示既有的 cue CRC 與對應的 Workshop Lantern HUD 標題](/shots/zh/bgm-cue-before.webp)
+
+編輯 cue 名稱時，編輯器會從同一 bank group 的第一筆其他記錄取得 `routeSelector`。確認該筆記錄使用的是你要保留的路由值。
+
+## 設定新的 cue 引用
+
+在 **Cue name** 輸入完整 cue 名稱，然後按 **Tab** 離開欄位。本例的 `WORKSHOP_S06_LANTERN_B` 令 `cueLabelCrc` 從 `0xB5263868` 變為 `0x2C2F69D2`。
+
+![原生草稿顯示新名稱和重新計算的 CRC，原本的 cueHash、bank group 和路由值不變](/shots/zh/bgm-cue-draft.webp)
+
+核對新 CRC。若 `cueHash (entryId)`、**Bank group** 或 `routeSelector` 不符合要保留的值，不要儲存。
+
+按 **保存文件**。編輯器會直接寫入 `bgm_table.vgsht2`，不會跳出確認視窗。
+
+![原生編輯器顯示已保存，並保留新的 cue 標籤 CRC](/shots/zh/bgm-cue-saved.webp)
+
+本次測試的 `bgm_table.vgsht2.orig` 保留了原始內容。因為表格只存 CRC，不存輸入的名稱，儲存後 **Cue name** 會清空。
+
+## 重開並核對 HUD 引用
+
+關閉編輯器後，重開同一個工作區和同一筆 BGM 記錄。確認新的 `cueLabelCrc` 和原本的 `cueHash (entryId)` 都仍然顯示。
+
+![新開的原生編輯器在原本的目標列顯示已儲存的 CRC](/shots/zh/bgm-cue-reopened.webp)
+
+保持該列選取，在右側流程列按 **HUD**。確認 **BGM 列表** 選中的標題正確，且 `cueHash` 相同。
+
+![原生 HUD 連結開啟 Workshop Lantern，其 cueHash 不變](/shots/zh/bgm-cue-hud.webp)
+
+本次測試只使用自製的中繼資料，未更動音訊或 bank，未重新打包，也未驗證遊戲內播放。

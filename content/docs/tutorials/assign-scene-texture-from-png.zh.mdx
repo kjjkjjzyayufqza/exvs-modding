@@ -1,0 +1,33 @@
+---
+title: "從 PNG 新增場景貼圖並指定單一材質路徑"
+description: "將 PNG 儲存為場景貼圖，指定給一個 Nust 材質，再重開同一資料夾驗證。"
+---
+
+請使用已解包場景的副本。原創 Workshop 範例選取 `base` 時，**资产配置** 顯示此物件沒有資源配置，因此改用場景的 **纹理** 清單和模型的[屬性](./edit-scene-model-properties.mdx)。
+
+![原生介面選取 Workshop base 時顯示此物件沒有資源配置](/shots/zh/scene-asset-config-unavailable.webp)
+
+## 新增 PNG 並寫入貼圖
+
+1. 在場景左側切到 **纹理**，點 **添加纹理**。選取檔名未被使用的 PNG，例如原創的 `workshop_swatch.png`，再點 **确认并转换（1）**。
+
+![原生添加紋理對話框選中一個原創 PNG 等待轉換](/shots/zh/scene-asset-add-png.webp)
+
+2. 點 **保存为文件夹** > **保存到文件夹**。新增貼圖在這之前尚未寫入場景；這一步後，共用貼圖資料夾有 16 × 16 的 `workshop_swatch.nutexb`。
+
+![原生介面準備將新增貼圖的變更儲存到場景資料夾](/shots/zh/scene-asset-save-folder.webp)
+
+相同 **保存为文件夹** 操作的已知完成通知問題，請見[出生點教程](./edit-scene-spawn-marker.mdx)。上圖是儲存前的確認畫面。
+
+## 只指定一個 Nust 貼圖槽
+
+1. 在 **大纲** 右鍵點 `base`，開啟 **属性** > **材质** > **Nust Profile**。選 `PanelEditedMat`，並關閉 **Mirror texture paths (Maya ↔ Nust)**，這次只改一份配置。
+2. 在 **BaseColorMap** 的建議清單選已儲存的 `workshop_swatch`，再點 **材质** 分頁的 **保存**。新增 PNG 不會自動改動這個材質路徑。
+
+![實際的 BaseColorMap 建議選單已列出新的 workshop_swatch](/shots/zh/scene-asset-pick-slot.webp)
+
+重開同一場景資料夾，再檢查同一材質。Nust 貼圖槽仍是 `workshop_swatch`，Maya 配置、companion 模型與來源 PNG 都未變更。
+
+![新啟動的原生 App 重開同一場景後，Nust 的 BaseColorMap 仍為 workshop_swatch](/shots/zh/scene-asset-reopened.webp)
+
+本例驗證一份已儲存的貼圖及一個材質參照。未驗證複製物件的繼承、遊戲內顯示或重打包。
