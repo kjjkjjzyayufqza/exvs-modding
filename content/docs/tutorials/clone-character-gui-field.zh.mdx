@@ -1,0 +1,53 @@
+---
+title: "複製並綁定一個機體 GUI 資源包"
+description: "複製一個已解包的 009gui 資源，只把副本綁到機體列表的一個欄位。"
+---
+
+請在可丟棄的 Over Boost 工作區副本操作。複製前另外備份來源資料夾、同層的 `_structure.json` 及目標 `character_list.bin`。
+
+## 從一個欄位複製其現有資源包
+
+1. 在 [EXVS2 工作區](../workflow/workspace.mdx) 開啟 CHARACTER > **List**，用 **Character ID** 選取目標。在表單的 **MS Properties** 找到 **MS IGH R**。
+2. 確認此欄位指向想複製的來源。請按欄位旁的 **Clone 009gui pack**，不要按清單工具列的 **Clone GUI**。
+
+![原生 MS IGH R 欄位顯示來源資源包及自製預覽](/shots/zh/workspace-character-gui-clone-donor.webp)
+
+本例使用 `009gui` 裡已解包的來源，以及一個已建立的暫用 OB dplcache 目錄。不需要已安裝的遊戲資料。
+
+3. 一次貼上完整的新 **Name**，例如 `ms_igh_r_workshop_lumen`。如果視窗顯示資料夾已存在，先停下來換一個名稱。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+逐字輸入 Name 時，底線可能被吃掉。請一次貼上完整名稱，並確認底線仍在。
+
+![在原生 Name 欄位逐字輸入來源名稱時，底線不見了](/shots/zh/workspace-character-gui-clone-typed-name.webp)
+
+</KnownIssue>
+
+![原生複製視窗對重複使用來源資料夾名稱提出警告](/shots/zh/workspace-character-gui-clone-duplicate.webp)
+
+![單欄資源複製視窗預覽新資料夾與候選 HashName](/shots/zh/workspace-character-gui-clone-preview.webp)
+
+4. 按 **Clone pack**。確認 `009gui` 中多出一個解包資料夾及同層的 `_structure.json`，而 **MS IGH R** 還是指向原包。
+
+![原生複製成功，顯示實際 HashName，欄位尚未改動](/shots/zh/workspace-character-gui-clone-cloned-unbound.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+視窗預覽的 HashName 可能已被其他包使用。App 會給副本另一個 HashName，請以複製結果或選擇器為準，不要照填預覽雜湊。
+
+</KnownIssue>
+
+## 綁定實際副本，再核對儲存的條目
+
+1. 在同一欄位按 **Open 009gui pack picker**。搜尋新資料夾名稱，確認找到的是真正分配給副本的 HashName，再選取它。
+
+![選擇器同時顯示原本所選與帶有效 HashName 的新副本](/shots/zh/workspace-character-gui-clone-choose-clone.webp)
+
+2. 確認只改了目標條目的這個欄位，再按 **保存文件**。只複製資料夾不會修改機體列表。
+
+![僅目標欄位選了新的包，尚未按下保存文件](/shots/zh/workspace-character-gui-clone-staged-binding.webp)
+
+3. 按 **重新加载**，選回同一個 **Character ID**，再核對欄位中的選取項目。本例共用來源的另一個機體仍使用原包。
+
+![重新開啟原生編輯器後，目標欄位仍選取新的資源包](/shots/zh/workspace-character-gui-clone-fresh-reopen.webp)
+
+這裡只驗證一個本機資源包與一個欄位，不涵蓋整套 GUI、Navi 修改、材質替換、重新打包或遊戲內行為。

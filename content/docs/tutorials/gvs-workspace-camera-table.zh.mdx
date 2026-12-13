@@ -1,0 +1,33 @@
+---
+title: "在 GVS Workspace 編輯一個鏡頭表欄位"
+description: "開啟指定的 GVS PS4 鏡頭封包，只儲存一個欄位，不改其他成員。"
+---
+
+使用 EXVS Mod Project v0.1.18 與原創 [GVS Workspace 鏡頭表練習 ZIP](/fixtures/ps4/gvs-workspace-camera-fixture.zip)。這是 **GVS Workspace** 的表格，不是 EXVS2 Workspace 的鏡頭片段編輯器，也不是 **GVS Unit Model Editor** 的動作頁。
+
+## 提取練習封包
+
+1. 解壓下載檔。到 **GVS Workspace** > **数据初始化**，選包含 `archives` 的 `GVS-Camera-Workshop`，並指定另一個空工作區 `GVS-Camera-Working`。
+2. 搜尋 `CB665375`。在 **EXVS Common Camera** 該列點 **解包**，接著點 **打开**。不要勾選 **覆盖已有工作包**。
+
+![GVS 原生資料初始化畫面顯示原創鏡頭封包及獨立練習工作區](/shots/zh/gvs-camera-extract.webp)
+
+## 修改一個欄位並重新讀取
+
+1. 到 **PACK** 選 **Camera**。在 **镜头表** 選 `27.bin`。下拉選單中的另外三個成員，各是獨立的表格。
+
+![GVS 原生鏡頭表選單，顯示含 27.bin 的四個成員](/shots/zh/gvs-camera-choose.webp)
+
+2. 選 `Workshop arc 27`（列 ID `0x0000C112`）。把 `START_FOV` 從 `48` 改成 `52.5`，保留 `END_FOV = 56` 和 `FRAME = 40`。
+
+![GVS 原生鏡頭表顯示 START_FOV 草稿值 52.5，儲存按鈕可用](/shots/zh/gvs-camera-draft.webp)
+
+3. 點 **保存文件**，再點 **重新加载**。重新開啟 **Camera** 並選同一列，確認 `52.5` 還在。
+
+![GVS 原生鏡頭表從已儲存的 27.bin 讀回 52.5](/shots/zh/gvs-camera-readback.webp)
+
+4. 切到 `28.bin` 的 `Workshop arc 28`，確認它的 `START_FOV` 仍是 `52`。其餘鏡頭成員、結構清單與輸入封包都沒被修改。
+
+![GVS 原生鏡頭表顯示未修改的 28.bin 對照值](/shots/zh/gvs-camera-control.webp)
+
+本篇只驗證原創練習檔的一個表格欄位，不會預覽鏡頭片段、重打包或在遊戲內驗證。

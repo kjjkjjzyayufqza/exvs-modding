@@ -1,0 +1,49 @@
+---
+title: Change one voice order cue and export the table
+description: Update one cue reference in VOT, save and reopen the loose table, and export its JSON.
+icon: ListMusic
+---
+
+Use an extracted workspace copy with the Pilot Voice Table and the selected voice's loose `0.vot`. This example uses original identifiers and contains no voice bank or audio.
+
+## Find the voice and situation
+
+Open **EXVS2 Workspace → SOUND → VOT**. Select the voice on the left, `VO_2112_P78_8` in this example.
+
+![The native VOT tab lists two voices and their separate VOT package IDs](/shots/en/vot-cue-slots.webp)
+
+Check **File** points to the intended `090sound/vot/<package>/0.vot`. Select the situation on the right and note the cue to change, its `cueId`, and the neighboring cue.
+
+![Situation 0x2066B001 contains the target cue 0x99CCD33E and the neighboring cue 0x16FA4CAD](/shots/en/vot-cue-before.webp)
+
+## Change one reference and save
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+At 1600 × 1050 with the sidebar open, the VOT detail pane squeezes **Cue name** and clips the **Remove cue** button. Widen the window until both controls are fully visible.
+</KnownIssue>
+
+![The narrow VOT pane clips the cue name field and the remove button](/shots/en/vot-cue-clipped.webp)
+
+For your own workspace, use a known cue from that voice’s bank, not the example name.
+
+Enter the intended cue's name in **Cue name** for that row, then move focus out of the field. In this test, typing `WORKSHOP_B` changes the first `cueId` to `0x00C58284`.
+
+![After leaving Cue name, the first cueId changes and Save File becomes available](/shots/en/vot-cue-draft.webp)
+
+Do not change the situation ID, the cue's **Defer** setting, or any other cue. Click **Save File** and check for **Saved voice order table**.
+
+![The native VOT editor confirms the loose table was saved](/shots/en/vot-cue-saved.webp)
+
+## Reopen and export
+
+Close the editor and reopen the same workspace, voice and situation. Check that `cueId` is still `0x00C58284` and the neighboring cue is unchanged.
+
+![The new hashed cueId and its unchanged neighbor are visible after a fresh reopen](/shots/en/vot-cue-reopened.webp)
+
+The **Cue name** field clears on reopen because the table stores the ID, not the typed name. The first save in this example kept the old table as `0.vot.orig`.
+
+Click **Export JSON**, choose a new file, and check the reported output path. Without a voice bank, the exported cue references appear as hexadecimal IDs.
+
+![The app reports the exported JSON path for the reopened voice order table](/shots/en/vot-cue-exported.webp)
+
+The export matched the saved table in this test. No audio was changed or played, and no package was repacked.

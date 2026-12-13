@@ -1,0 +1,718 @@
+{
+  "gate": "PASS_SCOPED",
+  "sourcePin": "bfa501ad9b49e449606a7f27e405e5a41ba29dac",
+  "verifiedUTC": "2026-12-13T09:12:31.796051+00:00",
+  "files": 81,
+  "aggregateSha256": "d94d3a98aa9acccb3fb70e7a94466f64b1ca818d16e69f5c03c0b0e8d020e797",
+  "manifestRule": "SHA-256 of lexically sorted repository path, TAB, actual Git blob SHA1, LF, UTF-8. Directly hashed final files.",
+  "scope": "Original fixtures only. Editor UI and relevant disk or preview state verified. No stock data, asset release, gameplay, push, or deployment.",
+  "checks": {
+    "nativeCaptureCropsMatched": 60,
+    "uniqueScreenshotBytes": 60,
+    "languagePages": 15,
+    "maxBodyLines": 48,
+    "orderedSidebarEntries": 88,
+    "exportedHTML": 15,
+    "exportedShotRefs": 90,
+    "internalLinks": 1590,
+    "missingLinks": 0,
+    "ledgerRows": 185,
+    "articleLinks": 15,
+    "knownIssues": {
+      "totalVisibleAcrossLocales": 96,
+      "previouslyVerifiedAcrossLocales": 81,
+      "newAcrossLocales": 15,
+      "perLocale": {
+        "en": {
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "zh": {
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "ja": {
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        }
+      },
+      "version": "0.1.18",
+      "title": {
+        "en": "Known issue in v0.1.18",
+        "zh": "v0.1.18 已知缺陷",
+        "ja": "v0.1.18 の既知の不具合"
+      },
+      "status": {
+        "en": "Planned fix: next version.",
+        "zh": "預計於下一版修復。",
+        "ja": "次のバージョンで修正予定。"
+      },
+      "rootBrowserComputedStyles": {
+        "pages": 30,
+        "blocks": 48,
+        "contrast": 11.39245122890002
+      },
+      "independentlyCheckedScreenshotPixels": {
+        "light": {
+          "rgb": [
+            255,
+            243,
+            191
+          ],
+          "observedPixels": 68161,
+          "totalPixels": 77751,
+          "sourceSha256": "d12b2f2ea9ec76715039d75d5269d922b8254ec305002f00748b2b984d0784a2"
+        },
+        "dark": {
+          "rgb": [
+            59,
+            44,
+            0
+          ],
+          "observedPixels": 68161,
+          "totalPixels": 77751,
+          "sourceSha256": "ff2d2f3c57ec1e28844e225c7fd2438ee0c57997117699a05f88aae5b0115b17"
+        }
+      },
+      "scope": "Five localized scope groups: SC02 successful extraction action untranslated; C07 typed separators and misleading hash preview, not intentional allocator/guard; S04 reproducible narrow native cues; MOT30 exact-end paused Bones Loop readout only, not file sample or playback. Other expected guards unmarked. Nothing implies a released fix."
+    },
+    "rootGuideBrowser": {
+      "pages": 108,
+      "links": 270,
+      "sidebar": 30,
+      "actualScreens": 540
+    },
+    "staticBuildPages": 615,
+    "ledgerStatuses": {
+      "PL35": "partial: gvs-workspace-camera-table native GVS Workspace Data init, Camera member, one START_FOV save and reload; Effect and Motion tabs not verified",
+      "SC02": "partial: native original FHM2D Stage List initialize, map and geometry hash lookup and direct Open of an existing prepared scene folder; geometry Extract & open and repack unverified",
+      "C07": "partial: native Character List one 009gui pack clone, explicit one-field association and exact reopened row readback; whole GUI set and Navi branch not verified",
+      "S04": "published: native original Voice Order Table read, one cue change, fresh reopen and checked JSON export; narrow native layout defect marked yellow, no audio or runtime claim",
+      "MOT-30": "partial: native GVS one End frame, Write motion clip and fresh same-root readback with exact target-only payload; authored tracks unchanged, standalone replace/export untested"
+    },
+    "originalFixture": {
+      "path": "public/fixtures/ps4/gvs-workspace-camera-fixture.zip",
+      "size": 922,
+      "sha256": "dcef7d061baa57c7ad76732dea754304cd4fdaab78c50434cc32f607dd6199c5",
+      "gitBlob": "2fc13037e28f4f90b3f977b16cbbe79c1c28f6f0",
+      "newOriginalZipOnly": true
+    }
+  },
+  "slugs": {
+    "gvs-workspace-camera-table": {
+      "gate": "PASS_SCOPED",
+      "ledger": [
+        "PL35"
+      ],
+      "observation": "Partial GVS Workspace camera table only. Independent original 922 B ZIP safety and 31-member 66,352 B archive (27 synthetic inert markers and four original 177 B typed tables), native isolated Data init, actual same-workspace tab reopen, 27.bin 0xC112 START_FOV 48→52.5 only byte 106; untouched other member/row/sidecar/source, no clip/Effect/Motion/game/repack.",
+      "nativeShots": 10,
+      "sha256OfPathBlobPairs": "5d11913ffd3c59606aa9c15929d5caec470424b33a6131aa3c417b1ee6cb33dd",
+      "files": [
+        {
+          "path": "content/docs/tutorials/gvs-workspace-camera-table.en.mdx",
+          "blob": "29262c88ef2194e941066f7e4e0a5fb6d7524589",
+          "sha256": "578ba7d7bd1fe4c78f13e07a875a03374c0a4f3202d176d815b7403ebe845f1e",
+          "size": 2055
+        },
+        {
+          "path": "content/docs/tutorials/gvs-workspace-camera-table.ja.mdx",
+          "blob": "918205a5c2b9bb2cd19329636d757952e01bc11e",
+          "sha256": "bc25e9de6246c77d2b12cd7c4a46f3ae5c39b8c72640ff2c8fe6c19e20f34c61",
+          "size": 2505
+        },
+        {
+          "path": "content/docs/tutorials/gvs-workspace-camera-table.zh.mdx",
+          "blob": "e8cf6c2beba223084110be0307808dc185376688",
+          "sha256": "e14f6697c7799a6e4e4cd1ceca71c52656d0307325a4a9d3bac02c1a3fc36a19",
+          "size": 1969
+        },
+        {
+          "path": "public/fixtures/ps4/gvs-workspace-camera-fixture.zip",
+          "blob": "2fc13037e28f4f90b3f977b16cbbe79c1c28f6f0",
+          "sha256": "dcef7d061baa57c7ad76732dea754304cd4fdaab78c50434cc32f607dd6199c5",
+          "size": 922
+        },
+        {
+          "path": "public/shots/en/gvs-camera-choose.webp",
+          "blob": "6926e18f5dce6cb1de42f7ba53e98cdf3e7e91c7",
+          "sha256": "631e9f73df11840375b1e7d995afb7a30ace348fdfd0b8e5a6b6526aa5b0a015",
+          "size": 61084
+        },
+        {
+          "path": "public/shots/en/gvs-camera-control.webp",
+          "blob": "ed2f390d9802ebf08c19f4a802dd2877dc14b3ef",
+          "sha256": "eccd91dd6a06fa780b0f5b033f947686fa58b75f98e903be101d2c4d39b3f967",
+          "size": 28092
+        },
+        {
+          "path": "public/shots/en/gvs-camera-draft.webp",
+          "blob": "32be7647031db058930100499ffd621754e8ef6d",
+          "sha256": "4d693c4d1269c4875b50d7882eaad8504c3a4a6da04a4a1224dc33b225c3c733",
+          "size": 28232
+        },
+        {
+          "path": "public/shots/en/gvs-camera-extract.webp",
+          "blob": "a2b2ed2c093f4b59070d5edd52d659b11453b78f",
+          "sha256": "7d169795c5d4c35a2ad9fb3610195f29ff58e9cee3705f0ff18fae6edaef0a87",
+          "size": 25382
+        },
+        {
+          "path": "public/shots/en/gvs-camera-readback.webp",
+          "blob": "5e3717d2ae45d1344cd8b09e8e087be6c963f147",
+          "sha256": "e3483eb118c72ebebca606753c33c4028379f151e18964ea384a82238365e47e",
+          "size": 27532
+        },
+        {
+          "path": "public/shots/zh/gvs-camera-choose.webp",
+          "blob": "8e43961ec5229375ff1b674072d15013c431b576",
+          "sha256": "c27f5a94076edf740738f406cc1ccef2ce782dcb521372cd96fa2f95c411c84e",
+          "size": 60676
+        },
+        {
+          "path": "public/shots/zh/gvs-camera-control.webp",
+          "blob": "ed76e6a028b6eb19e9b66feda042de4792d2fce5",
+          "sha256": "a36fe910a561f378fdfce8bf6afb955f8c51035423d1df5227d0dada445d4111",
+          "size": 28166
+        },
+        {
+          "path": "public/shots/zh/gvs-camera-draft.webp",
+          "blob": "f28543cb2a927e4081d0539c8d96574d638aeb87",
+          "sha256": "7c8bc749902bf552ca431f66341eb041cb935f56c47d343765486984b17e09d0",
+          "size": 28182
+        },
+        {
+          "path": "public/shots/zh/gvs-camera-extract.webp",
+          "blob": "195b6c9908716b47b5f7b6e87ed34631a493864d",
+          "sha256": "2c0297f392546870787e34979cdb43a130b20c6d56764606fe2a5bdf306b2be6",
+          "size": 26198
+        },
+        {
+          "path": "public/shots/zh/gvs-camera-readback.webp",
+          "blob": "b1799cbf2e677c29e3f1913966dbd2b815638a9f",
+          "sha256": "7edf8aa1666ddf9889a0e7eb4c5d1fbf3a2e9b0a43f9c1b75f0fe9ecb1df0565",
+          "size": 28026
+        }
+      ]
+    },
+    "open-stage-from-map-library": {
+      "gate": "PASS_SCOPED",
+      "ledger": [
+        "SC02"
+      ],
+      "observation": "Partial OB Scene. Independent original 371 B FHM2D deflate decode to two Stage List typed rows in 500 B file, only table/sidecar output and 16 original geometry bytes unchanged, four routine generated texture caches enumerated. Searches by map or geometry hash, absent/no-match controls and actual prepared folder Open streaming two parts. Literal actions.openFolder on successful Init yellow, not wrong archive guard. Isolated Linux fixture adapter disclosed; geometry Extract & open/runtime not proved.",
+      "nativeShots": 12,
+      "sha256OfPathBlobPairs": "7586ab749a92e43836436103b5906eae38ed3aea07c31ea6fa01b5b8d1a7eb08",
+      "files": [
+        {
+          "path": "content/docs/tutorials/open-stage-from-map-library.en.mdx",
+          "blob": "7378c7311d70422828b9b9d839bb521239fe94ab",
+          "sha256": "9460a423fbc20aafa10105835b6e4752f06d796596bb31f6ede10e0cc7d25ed5",
+          "size": 3086
+        },
+        {
+          "path": "content/docs/tutorials/open-stage-from-map-library.ja.mdx",
+          "blob": "95c819df3894262d596cd9c7c78f1b37cfdb6b64",
+          "sha256": "76dab943ae0f2393aa36c15cc1c9f988601084301f6b6a010baa456095f26756",
+          "size": 4016
+        },
+        {
+          "path": "content/docs/tutorials/open-stage-from-map-library.zh.mdx",
+          "blob": "63249ed113820affd8730b7479a59d545c0dcd27",
+          "sha256": "53fa3df066d92b50735dde2887269c5028db39544e820a7a4d85c28a55c0aa60",
+          "size": 2936
+        },
+        {
+          "path": "public/shots/en/map-library-before-init.webp",
+          "blob": "12bac7dc8319b3f837ed29dd2cc572d5664383fe",
+          "sha256": "37e395d8cee5023a9337489401c442a72cfd67ace6fd95f8ae987a003c0c2590",
+          "size": 7506
+        },
+        {
+          "path": "public/shots/en/map-library-geometry.webp",
+          "blob": "750b9191cc455564a859a18963a7c3612ef38043",
+          "sha256": "9489cacfa849e2e41a954088f1ea8f91d4aacf4bce2bc9b6943315013713a4f3",
+          "size": 7938
+        },
+        {
+          "path": "public/shots/en/map-library-init.webp",
+          "blob": "34ec81eddf02e2aedde6b408e4a3cc652fee9fa2",
+          "sha256": "4a35e0692ecaf3d877533f9a73c2d5316ce0c757379f8cb6a31ee2ac958c91be",
+          "size": 19178
+        },
+        {
+          "path": "public/shots/en/map-library-missing.webp",
+          "blob": "3631fb399ee64d3b1e4af50f0168293d9aeae2c6",
+          "sha256": "0f71bbf9abe0bbf16993c692ef6ca4039c5de8c898dc985d234fc9c72774150a",
+          "size": 7890
+        },
+        {
+          "path": "public/shots/en/map-library-opened.webp",
+          "blob": "87bb72be95f33a4cfe7a1d7063015c32c5e9812e",
+          "sha256": "11f81ffa55da97eaf13047f4506ef0c57c899b4f2b5b0002ec6dd806ab94c0a7",
+          "size": 65822
+        },
+        {
+          "path": "public/shots/en/map-library-ready.webp",
+          "blob": "e8ff701fdd5feec3e60c485b68db4ea43f013170",
+          "sha256": "b648f56ff41fbcaa9c0c6caa56581ef055ca4a6502d954beddca6a360b0fe337",
+          "size": 9466
+        },
+        {
+          "path": "public/shots/zh/map-library-before-init.webp",
+          "blob": "8da15e10c143845bbdf18c336f023f9452b916a8",
+          "sha256": "081fa7df001852e682073610f5df794f9e6ae54ffd9ea80af739a19822e076c4",
+          "size": 9478
+        },
+        {
+          "path": "public/shots/zh/map-library-geometry.webp",
+          "blob": "309710f81c1d6700b4222e7024d3726208a5cebc",
+          "sha256": "a72a9fd5f3053d0481c809ad54339e2aca397079a5936d1ed6e5a0012f8e873b",
+          "size": 8270
+        },
+        {
+          "path": "public/shots/zh/map-library-init.webp",
+          "blob": "0a54bcd3f9ff579d550a7ca08bc71b3b545d0ab4",
+          "sha256": "f1d50dfb35ed8cd705be40d777fd030623f1f2bd2cfbe507ac0ce4569053f364",
+          "size": 20200
+        },
+        {
+          "path": "public/shots/zh/map-library-missing.webp",
+          "blob": "3aa8bcf2bca9a5deac874d0ea4f33cc4f9866fed",
+          "sha256": "5caa04cac2cb395c3cfcb6cfd9a2f4c9b951ee7c23a06e9cdf306df425088c23",
+          "size": 8382
+        },
+        {
+          "path": "public/shots/zh/map-library-opened.webp",
+          "blob": "45d6462e67bc11656e22f93d8fcda8dc4dba14ab",
+          "sha256": "e6a9dff1fce5bd7dbb59ce49e719603eadc3d17d6cf87e10e5e51b9158436605",
+          "size": 134364
+        },
+        {
+          "path": "public/shots/zh/map-library-ready.webp",
+          "blob": "cb1107cc7c23f294469e066d62205ceb11ec4e4c",
+          "sha256": "e332e6d574519cf2ab159b4b2178e27a523126c32af3127d5bea81c3cf3bfd9c",
+          "size": 10352
+        }
+      ]
+    },
+    "clone-character-gui-field": {
+      "gate": "PASS_SCOPED",
+      "ledger": [
+        "C07"
+      ],
+      "observation": "Partial OB Character List one MS IGH R local clone and explicit one-field binding only. Direct four-byte offset 368–371 in 451 B layout: 9406012 target to 0x0E6FBF80, 9406011, adjacent field and old 24 originals and backup exact. Two confirmed UI issues: typing separators strips them but paste preserves whole Name; occupied pre-allocation 0x59EF6CB0 is presented as actual HashName while correctly collision-resolved clone 0x0E6FBF80 verified in sidecar, picker and fresh profile. Allocation and no-overwrite intentional. No full-set, Navi, replacement/repack/runtime.",
+      "nativeShots": 16,
+      "sha256OfPathBlobPairs": "92a4b1e4f3c565dd6935739f14f5f228a81eda785d26866537311a716cdbd7ed",
+      "files": [
+        {
+          "path": "content/docs/tutorials/clone-character-gui-field.en.mdx",
+          "blob": "3a20b83786408a5da3febafa487d7803d1550fb2",
+          "sha256": "a7b884607eaf53615ce650ffceaa38e315d67c7171904fefda50ae3de707c2c4",
+          "size": 3424
+        },
+        {
+          "path": "content/docs/tutorials/clone-character-gui-field.ja.mdx",
+          "blob": "0cd495db4a5e131b8ef010e73f7d88d04045a727",
+          "sha256": "0b8de89a4755effc65dca91d9319b2ff7c56ec055dbc0d2847ac1e7b37f942cc",
+          "size": 4195
+        },
+        {
+          "path": "content/docs/tutorials/clone-character-gui-field.zh.mdx",
+          "blob": "ea8549225f41d0d30e308b496a8d51561bfe77b3",
+          "sha256": "8eddaaafe02aff9c8bf8d0a67e9e1f620cbc88768a62fcd8bdaabe70f82860e8",
+          "size": 3165
+        },
+        {
+          "path": "public/shots/en/workspace-character-gui-clone-choose-clone.webp",
+          "blob": "d6e6ecce5e38d88fcca217f3e89001ee5cac7473",
+          "sha256": "3da90787d426a50929600d497175c5e7f2f0c3101bbaaf8da94b29ec21a25f09",
+          "size": 34332
+        },
+        {
+          "path": "public/shots/en/workspace-character-gui-clone-cloned-unbound.webp",
+          "blob": "1ffc8b5610a5d7bf26de1b1f2e497cc498291785",
+          "sha256": "22d2ee1abdb32086dc0a7a470e9e1aca7ac1138441d70e5c66c8a09d0ff41386",
+          "size": 40106
+        },
+        {
+          "path": "public/shots/en/workspace-character-gui-clone-donor.webp",
+          "blob": "a6604a31a5501782ac2523aafbba65adc4cc8fa2",
+          "sha256": "ac23d5b099feaa6ab496345a9758980e906a22d3d7cf86bdc8ca0e4d41f330db",
+          "size": 36228
+        },
+        {
+          "path": "public/shots/en/workspace-character-gui-clone-duplicate.webp",
+          "blob": "dce72ee2bf42fdee12009e7fad260056dbd9d6e2",
+          "sha256": "8684e09b719832ab3af4a48f089dad384e060eabbbbc55c95efc8e0d82a893ea",
+          "size": 54548
+        },
+        {
+          "path": "public/shots/en/workspace-character-gui-clone-fresh-reopen.webp",
+          "blob": "8650a2d67a7ab08c6cbbe4e24513cb2567311fe4",
+          "sha256": "b97952a69825b093c0566307a3c06f2b93710f5b8b319f48319d7690194de250",
+          "size": 34480
+        },
+        {
+          "path": "public/shots/en/workspace-character-gui-clone-preview.webp",
+          "blob": "3ca5325eccad7e45ca16ad4995239521b97eae2d",
+          "sha256": "ae7792512e334f0d9be81735769ccb07617f713b34d2cc8e15d60c84c9e196ba",
+          "size": 35292
+        },
+        {
+          "path": "public/shots/en/workspace-character-gui-clone-staged-binding.webp",
+          "blob": "423e10dd779c758dcc1de61bd8c78553e753d6fe",
+          "sha256": "b77762c7b42a7ce83d57e1748687fd73f4313eaacb343c4d1eda942fab4c1964",
+          "size": 34532
+        },
+        {
+          "path": "public/shots/en/workspace-character-gui-clone-typed-name.webp",
+          "blob": "2723a740d3afed76d055033c1459ad716078ba4f",
+          "sha256": "ffcba214a37800e2b7a1265f3fd10ac7f521f068f4bc9b1e73188d0fcecfafed",
+          "size": 35076
+        },
+        {
+          "path": "public/shots/zh/workspace-character-gui-clone-choose-clone.webp",
+          "blob": "adafff8595e23e8ec16e561f62cbb498923f6af6",
+          "sha256": "895076d08a41ef75f82a82ddb3920bcc780a9ec352ae949b203128ad94fe37d5",
+          "size": 52666
+        },
+        {
+          "path": "public/shots/zh/workspace-character-gui-clone-cloned-unbound.webp",
+          "blob": "e0ab171b0551005911f60d5051ffad8af32afc7e",
+          "sha256": "0afb5d810353db58c330d58acfabee19799e22004a741764147055541d0f86ad",
+          "size": 40424
+        },
+        {
+          "path": "public/shots/zh/workspace-character-gui-clone-donor.webp",
+          "blob": "39a8bb8e53c746750919d7701391feac05df9c41",
+          "sha256": "d6ec2ffa54ffab44ca7a93bcd14f4bfce361cf7a9e2ad2edf080545b46e8f965",
+          "size": 36500
+        },
+        {
+          "path": "public/shots/zh/workspace-character-gui-clone-duplicate.webp",
+          "blob": "d25cc7298f53d320ac7bc1a73602e4c0f6ede64f",
+          "sha256": "f44c232724445ffc8a0200284339fe460cd7424df1e91bfc5e1a2f2c0ab6f156",
+          "size": 54262
+        },
+        {
+          "path": "public/shots/zh/workspace-character-gui-clone-fresh-reopen.webp",
+          "blob": "20f588adae6247955b9e1bcdbf55e0d01a23bb76",
+          "sha256": "006d6a78cf6615fd3584796d1271420bb018d31416754a7cb6b5920afc0cad41",
+          "size": 34584
+        },
+        {
+          "path": "public/shots/zh/workspace-character-gui-clone-preview.webp",
+          "blob": "cf3b3d23142e7a2f8cb88c887c2f659e7bfe371a",
+          "sha256": "8991cbe75cb7a73f456fa34962f9537a83f2ce4cb60d3a745b12b7619a8dd40e",
+          "size": 35346
+        },
+        {
+          "path": "public/shots/zh/workspace-character-gui-clone-staged-binding.webp",
+          "blob": "50fcb2c78792572ac20be891bbbed1e3378023b0",
+          "sha256": "6d1e05321f6094577546d8f004146827e39dcfba003e320cec0001c70660af2f",
+          "size": 34770
+        },
+        {
+          "path": "public/shots/zh/workspace-character-gui-clone-typed-name.webp",
+          "blob": "af462e024b9a6446820e5d16dce560436065c0d9",
+          "sha256": "f8aec03ff25542c2c6caa4ffc23a1b1168d4e6c995609f9c0cab678be2003946",
+          "size": 35032
+        }
+      ]
+    },
+    "edit-voice-order-cue-and-export": {
+      "gate": "PASS_SCOPED",
+      "ledger": [
+        "S04"
+      ],
+      "observation": "OB SOUND VOT original loose audio-free table. Direct 288 B VOT bits (only cue old 0x99CCD33E→0x00C58284, offsets 160–163), backup exact, neighbor cue, condition and dialogue/defer unchanged across native cold profiles; 1,198 B JSON output exact independent parser/writer representation checked. Verified narrow 1600×1050 unusable cues and clipped Remove, cleared by width 2240, one measured native layout yellow. No audio playback, config bank validity, pack or game.",
+      "nativeShots": 14,
+      "sha256OfPathBlobPairs": "a38c08555c94546a1d63a95004f828511a5b1eb6e3da1dc1486e9e2b00ccff89",
+      "files": [
+        {
+          "path": "content/docs/tutorials/edit-voice-order-cue-and-export.en.mdx",
+          "blob": "89fab44bdd69e88acbdc251905c201833ca17519",
+          "sha256": "2914b09b2d46eb467f19dc595afb1643c0c569e503f339cf3c51e23714e4155a",
+          "size": 2741
+        },
+        {
+          "path": "content/docs/tutorials/edit-voice-order-cue-and-export.ja.mdx",
+          "blob": "a8208ba7668c4f41ab4f75687e457e724d36dfb1",
+          "sha256": "2089f396e44397a96e6f512d57306dd180f2157593d58cf81b043c1e842f8faa",
+          "size": 3267
+        },
+        {
+          "path": "content/docs/tutorials/edit-voice-order-cue-and-export.zh.mdx",
+          "blob": "8ab47d01f429599c3405f4562429908884de314d",
+          "sha256": "f05194bc34516291d586195b2d44ca90d0af876a18c80ed413285168af5f65a1",
+          "size": 2527
+        },
+        {
+          "path": "public/shots/en/vot-cue-before.webp",
+          "blob": "ed0a6b42d08d4aaf99758848589f76cb468b1cdf",
+          "sha256": "c0dab2260b256253c38a3f23d0f096ffaa8a7cd87b889529e57a5c86b13bf67b",
+          "size": 28540
+        },
+        {
+          "path": "public/shots/en/vot-cue-clipped.webp",
+          "blob": "f018947d57b06d4a20ffd0da2196ffc504ef4e78",
+          "sha256": "7abbd7fc35b582cb7bdbe04fcc8cd37c6534de286a90b9f477a8d045548b3bd4",
+          "size": 41144
+        },
+        {
+          "path": "public/shots/en/vot-cue-draft.webp",
+          "blob": "5741ebab028e70f4805934c7a897cdc0a20d300c",
+          "sha256": "93251da814a4dd4c058ac4064fa78a84de8918f3cf663ec69cd7578f3a92a8ee",
+          "size": 26388
+        },
+        {
+          "path": "public/shots/en/vot-cue-exported.webp",
+          "blob": "e2d0edb33fd0b26db03fba71a9789d3eaa0cd64b",
+          "sha256": "bdcb7520d3630699f1d4f49e5ea962caea31fcfca26d8a8b88934ef7d662032b",
+          "size": 54740
+        },
+        {
+          "path": "public/shots/en/vot-cue-reopened.webp",
+          "blob": "6465c53beef7ac0fdaa9a577cc7ab5e4a8bf4db9",
+          "sha256": "c903613983fb7baee5db473665bd406b5a23d829063cc777d3aa7a6d246884ac",
+          "size": 28532
+        },
+        {
+          "path": "public/shots/en/vot-cue-saved.webp",
+          "blob": "6ba0d400d905756a4888f12717b0bea364d6f81e",
+          "sha256": "ff8f983900c19ca90e6698cd33c569d7dc3965b42fe45e65bf9e61fc0fcefec0",
+          "size": 27488
+        },
+        {
+          "path": "public/shots/en/vot-cue-slots.webp",
+          "blob": "25affc53a19effbca6fbb75858dbf21ad4ca5bb0",
+          "sha256": "5592988119b287e54c8d0ef14ef8fc7198c9955a858ee86bb8f706f0c6835a5d",
+          "size": 30994
+        },
+        {
+          "path": "public/shots/zh/vot-cue-before.webp",
+          "blob": "e4bea2886d7d5a7d502cf68530503bb47ed8c4bc",
+          "sha256": "95ad8548f6616fabab53fc6628a36959da00df9478694996e89a502cb124b60b",
+          "size": 32790
+        },
+        {
+          "path": "public/shots/zh/vot-cue-clipped.webp",
+          "blob": "5b6d575f83f7346deeeb93588abb6efdedeb1262",
+          "sha256": "ba5aa15b86dfb7dc6231b1614939873e160ff6771985384cf33b2972a99bf40b",
+          "size": 44298
+        },
+        {
+          "path": "public/shots/zh/vot-cue-draft.webp",
+          "blob": "07cd7b99448267963a6072e6f839b61598960be3",
+          "sha256": "90f0ca495d2e2e7a14ef8ab1a19d595bc98929ac103741abe597ced4c83c5d15",
+          "size": 32904
+        },
+        {
+          "path": "public/shots/zh/vot-cue-exported.webp",
+          "blob": "ee2293aff8fcdebeae4cca4c650af0fda0d4afa9",
+          "sha256": "51c69d3c9a75b921d0faa8ec1820641ad8faee8c5274d5c9456b4754552cb8a6",
+          "size": 59754
+        },
+        {
+          "path": "public/shots/zh/vot-cue-reopened.webp",
+          "blob": "80938bb4ea1f01ef50ff5827597ed29916ffb117",
+          "sha256": "58375ef9defb0c1b0598e5355fff0a1d4e68650116cab56920f5a147e0cb6238",
+          "size": 32784
+        },
+        {
+          "path": "public/shots/zh/vot-cue-saved.webp",
+          "blob": "44587e8fe6e4f7586904245764883059bdf4845e",
+          "sha256": "75dfc9c459d2ecb2f2448c4469ecf60ecbb258ab9f80e090c553f61081258da1",
+          "size": 34034
+        },
+        {
+          "path": "public/shots/zh/vot-cue-slots.webp",
+          "blob": "a860f268a1402f5e4f46b82f908aee3a8df660f0",
+          "sha256": "2ee2d74bc32d2aa62e3db9a0535b2526f8b049fac2d5b4ee5c99784302192d15",
+          "size": 33598
+        }
+      ]
+    },
+    "write-gvs-motion-end-frame": {
+      "gate": "PASS_SCOPED",
+      "ledger": [
+        "MOT-30"
+      ],
+      "observation": "Partial GVS Motion one original legacy v1.2 member. Both exact native writes and fresh same-root opens preserve every existing stored transform sample and original archive, sibling 96, structure, and models; header 60→36, 61→37 exposed timeline sample positions, 1.000→0.600. At exact paused 36 Loop on yields visible Bones Y .5000 from f0, off 1.2133, same underlying exact stored/native sampled Y 1.2132924 and no new writes; scoped readout yellow with source modulo distinction. No standalone replace, export, deformation, repack or game.",
+      "nativeShots": 8,
+      "sha256OfPathBlobPairs": "1cbc05e6c751b301e145e512d42553bb6ef7c53f81f609260d33df6bff73ecc2",
+      "files": [
+        {
+          "path": "content/docs/tutorials/write-gvs-motion-end-frame.en.mdx",
+          "blob": "0bb7a8113258e9d84cf3cdc6980e7ac56ace78dc",
+          "sha256": "beac324a687fa77fbc7685400f64bfd571cb79feb749aca42e88eb7907dbdca4",
+          "size": 2645
+        },
+        {
+          "path": "content/docs/tutorials/write-gvs-motion-end-frame.ja.mdx",
+          "blob": "f4001ae1cfd5a3bb463db0a9c6c72de21eb56d16",
+          "sha256": "66980d8dfe72adb2c4f438c99282b9343b35b447f7106c2156a6744d6a4877d2",
+          "size": 3393
+        },
+        {
+          "path": "content/docs/tutorials/write-gvs-motion-end-frame.zh.mdx",
+          "blob": "97e6638073ede9a8666e0b8a2171e654bbeeb20e",
+          "sha256": "6858161eb169de21f03ae703732d95e918988d3ea32fa389d1f7609861cf44aa",
+          "size": 2525
+        },
+        {
+          "path": "public/shots/en/gvs-end-frame-loop-wrap.webp",
+          "blob": "63fd0aae5b0881ff028bd7258b349ea24ceec3bc",
+          "sha256": "b061f9bc0f5119fa0012c03df147728295eae875b033a30184798a8ae98dd5f3",
+          "size": 59214
+        },
+        {
+          "path": "public/shots/en/gvs-end-frame-reopened-inspect.webp",
+          "blob": "27a48b1dc84a3fb4a3ec78fe88f6248ead8755b7",
+          "sha256": "720aa79923173140dbbb3de1e6f0bbfc1c43f956f747e63a605382e53764a3f8",
+          "size": 5112
+        },
+        {
+          "path": "public/shots/en/gvs-end-frame-reopened.webp",
+          "blob": "46acdcfe39311e13e0c306cf2351ea647dae58ca",
+          "sha256": "98d0aa8a5de0ecd413cdaac19b57643ea193a75c2fea9b66a11405839d3db023",
+          "size": 58386
+        },
+        {
+          "path": "public/shots/en/gvs-end-frame-write.webp",
+          "blob": "1ed0a7efbcd5e8170a39938d7e177272ab5993cc",
+          "sha256": "c47b6cf94629a5596bceb5722e98c22452b6baa03efc5eb7539eb5f243a65b03",
+          "size": 5488
+        },
+        {
+          "path": "public/shots/zh/gvs-end-frame-loop-wrap.webp",
+          "blob": "ac0881efa4adbf1e306d31f0a94dfd3fbd7120f0",
+          "sha256": "3d6bc510b52adfd9a44bbf449880961ad5cbc52306aa2010caec8adc750edc16",
+          "size": 61082
+        },
+        {
+          "path": "public/shots/zh/gvs-end-frame-reopened-inspect.webp",
+          "blob": "24c406b6f2b3c727f3489d3c4de3c0f495aa4e99",
+          "sha256": "ae9fded04b5690000d722a2b0201f73dfc3cd804aab732f09136338a53867cf4",
+          "size": 5110
+        },
+        {
+          "path": "public/shots/zh/gvs-end-frame-reopened.webp",
+          "blob": "31eb7dc61904160889753b5fa9ef83ec503b7d85",
+          "sha256": "90945ea2d35809804938953fd4c3b127e710969789ea3996d009e7d0917cc755",
+          "size": 61350
+        },
+        {
+          "path": "public/shots/zh/gvs-end-frame-write.webp",
+          "blob": "fdb38448de1f5d952880c2c642505911f07cc10d",
+          "sha256": "c5c364ebf7fb4c9878d072ffd4606d5cebd094b792cf0757e6e38f536d88439e",
+          "size": 5706
+        }
+      ]
+    }
+  },
+  "integration": [
+    {
+      "path": "content/docs/tutorials/meta.ja.json",
+      "blob": "a9fb6b0799d05fef92082ad5704f77f03f646809",
+      "sha256": "b810637e7aa8d144c2611e656af189a4efa406159540c1be7a36dc7dad8a8ab0",
+      "size": 2464
+    },
+    {
+      "path": "content/docs/tutorials/meta.json",
+      "blob": "e2e0523ce2e903bc6c29bc643fca76e45466b1b6",
+      "sha256": "598660adfa99b061b3841667dda11f631db6983d7a6cf3903369b91a4ee53127",
+      "size": 2452
+    },
+    {
+      "path": "content/docs/tutorials/meta.zh.json",
+      "blob": "0e8bdb2f9f91ad492905b3a91843a1bebbd39477",
+      "sha256": "9514fcfd0d37ac04592c30f4ac0cc96c3915b86d642773541a7ffbc9e81d8b93",
+      "size": 2449
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.md",
+      "blob": "5f96cfec9d57c4513c919b90f949f7ee973c741f",
+      "sha256": "7e0465e8af147f932a0554b39cd5a4daf48f8fbffd8caf93993024ddab818a3c",
+      "size": 14151
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.tsv",
+      "blob": "48d6ae28a55c9b1a48b4799f342eebe48b8b4d3c",
+      "sha256": "d9a8230358a70c90c1ad95cc32f8af2697e5afba335d5eddf480f7dcf815f677",
+      "size": 121313
+    }
+  ]
+}

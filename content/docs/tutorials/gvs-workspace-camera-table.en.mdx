@@ -1,0 +1,33 @@
+---
+title: "Edit one GVS Workspace camera table field"
+description: "Open the selected GVS PS4 camera package and save one field without changing another member."
+---
+
+Use EXVS Mod Project v0.1.18 and the original [GVS Workspace Camera practice ZIP](/fixtures/ps4/gvs-workspace-camera-fixture.zip). This is the table in **GVS Workspace**, not the EXVS2 Workspace camera clip editor or **GVS Unit Model Editor** > **Motion**.
+
+## Bring in the practice package
+
+1. Unzip the download. In **GVS Workspace** > **Data init**, select the `GVS-Camera-Workshop` folder that contains `archives`. Choose a separate empty `GVS-Camera-Working` workspace.
+2. Search for `CB665375`. On the **EXVS Common Camera** row, choose **Extract**, then **Open**. Leave **Overwrite existing packages** off.
+
+![Actual GVS Data init selects the original practice archive in a separate scratch workspace](/shots/en/gvs-camera-extract.webp)
+
+## Change one field and reopen it
+
+1. Under **PACK**, select **Camera**. In **Camera table**, choose `27.bin`. The other three members in the selector are separate tables.
+
+![Real GVS Camera table member selector with four members, including 27.bin](/shots/en/gvs-camera-choose.webp)
+
+2. Select `Workshop arc 27` (row `0x0000C112`). Change `START_FOV` from `48` to `52.5`. Keep `END_FOV` at `56` and `FRAME` at `40`.
+
+![Native GVS START_FOV draft at 52.5, with Save file available](/shots/en/gvs-camera-draft.webp)
+
+3. Click **Save file**, then **Reload**. Reopen the Camera tab and select the same row to confirm `52.5` persisted.
+
+![Native GVS Camera table reads 52.5 from the saved 27.bin member](/shots/en/gvs-camera-readback.webp)
+
+4. Switch to `28.bin` and select `Workshop arc 28`. Its `START_FOV` remains `52`. The other camera members, structure manifest and input archive were not changed.
+
+![Real GVS Camera table shows the unchanged control member 28.bin](/shots/en/gvs-camera-control.webp)
+
+This checks one table field on original practice data. It does not preview a camera clip, repack the archive, or verify in-game behavior.

@@ -1,0 +1,53 @@
+---
+title: "機体 GUI パックを一つ複製して割り当てる"
+description: "展開済みの 009gui パックを複製し、機体リストの一つのフィールドだけに割り当てます。"
+---
+
+Over Boost の破棄できる作業用コピーを使います。複製の前に、元フォルダー、同じ階層の `_structure.json`、対象の `character_list.bin` を別に保存します。
+
+## 一つのフィールドが使うパックを複製する
+
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx) で CHARACTER > **List** を開き、**Character ID** で対象行を選びます。フォームの **MS Properties** から **MS IGH R** を探します。
+2. そのフィールドが複製したい元パックを指していることを確認します。一覧上部の **Clone GUI** ではなく、欄の **Clone 009gui pack** を使います。
+
+![ネイティブの MS IGH R 欄に元のパックと自作画像が表示される](/shots/en/workspace-character-gui-clone-donor.webp)
+
+この例は `009gui` の展開済みパックと、作業用の既存 OB dplcache フォルダーを使います。インストール済みのゲームデータは使っていません。
+
+3. `ms_igh_r_workshop_lumen` など、新しい **Name** をまとめて貼り付けます。フォルダーがすでに存在すると表示された場合は作業を止め、別の名前にします。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+Name を一文字ずつ入力するとアンダースコアが消える場合があります。名前全体を貼り付けて、区切りが残っていることを確認してください。
+
+![ネイティブの Name 欄に元の名前を一文字ずつ入力すると区切りが消える](/shots/en/workspace-character-gui-clone-typed-name.webp)
+
+</KnownIssue>
+
+![同じフォルダー名に対してネイティブの複製画面が警告を表示する](/shots/en/workspace-character-gui-clone-duplicate.webp)
+
+![単一フィールドの複製画面に新しいフォルダーと HashName の候補が表示される](/shots/en/workspace-character-gui-clone-preview.webp)
+
+4. **Clone pack** を押します。`009gui` に新しい展開フォルダーと同じ階層の `_structure.json` ができ、**MS IGH R** は元のままであることを確認します。
+
+![ネイティブで複製後の HashName が通知され、フィールドはまだ変更されない](/shots/en/workspace-character-gui-clone-cloned-unbound.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+画面に使用済みの HashName が候補として表示される場合があります。実際の複製には別の HashName が付くため、候補ではなく結果の通知か選択画面の値を使います。
+
+</KnownIssue>
+
+## 実際に作られた複製を選び、保存を確認する
+
+1. 同じ欄の **Open 009gui pack picker** を開きます。新しいフォルダー名で絞り込み、実際に割り当てられた HashName を確認して選びます。
+
+![選択画面に現在の元パックと実際の HashName が付いた複製が表示される](/shots/en/workspace-character-gui-clone-choose-clone.webp)
+
+2. 対象行の意図した欄だけが変わったことを確認し、**Save File** を押します。フォルダーを複製しただけでは、機体リストは変わりません。
+
+![対象行の一つの欄だけで新パックが選ばれ、まだ Save File 前の状態](/shots/en/workspace-character-gui-clone-staged-binding.webp)
+
+3. **Reload** を押し、同じ **Character ID** を選び直してパックを確認します。この例では、元パックを共有していた別の機体は元のままです。
+
+![別に起動したネイティブエディターでも複製が対象欄に割り当てられている](/shots/en/workspace-character-gui-clone-fresh-reopen.webp)
+
+確認したのはローカルの一つのパックと一つの参照です。GUI セット全体、Navi の編集、テクスチャ差し替え、再パック、ゲーム内の動作は未検証です。

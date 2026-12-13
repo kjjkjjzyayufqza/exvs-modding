@@ -1,0 +1,47 @@
+---
+title: "マップライブラリでステージを検索して開く"
+description: "OB の Stage List を初期化し、マップハッシュとモデルパッケージを区別して、作業用のステージフォルダーを開きます。"
+---
+
+カタログには EXVS2 Workspace のルートを、参照するアーカイブには **OB dplcache** フォルダーを使います。ワークスペースはゲームの mod フォルダーと分けておきます。
+
+この例では 2 行の自作 Workshop Stage List と作業用ステージフォルダーを使います。ゲームの資産やステージモデルのアーカイブは含まれていません。
+
+## Stage List を初期化する
+
+[Scene Edit](../editors/scene.mdx) の **ファイル** → **マップライブラリから開く…** には、初期化済みの Stage List が必要です。Stage List が初期化されていないワークスペースでは、**ステージリストを読み込めません** と表示されることがあります。
+
+![初期化前の実際の Map Library にステージリストがないことが表示される](/shots/en/map-library-before-init.webp)
+
+1. **FHM2D Init** を開き、**Source Folder** と **EXVS2 Workspace Folder** が目的のフォルダーを指していることを確認します。
+2. `0xCE74091E` を検索し、**Stage List** の **Extract** を押します。既定のワークスペースに `012list/stage_list/stage_list.bin` と構造 JSON が作られますが、これはカタログでありステージモデルではありません。
+
+![実際の FHM2D Init に利用可能な Stage List と Extract ボタンが表示される](/shots/en/map-library-init.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+Stage List の展開が成功しても、通知の操作名が翻訳されず `actions.openFolder` と表示されました。ラベルだけで判断せず、**マップライブラリ** を開き直して読み込みを確認します。
+
+</KnownIssue>
+
+## モデルパッケージを検索してフォルダーを開く
+
+1. **FHM2D Init** を閉じ、もう一度 **ファイル** → **マップライブラリから開く…** を選びます。この例では Workshop の 2 行が表示されます。
+
+![初期化後の実際の Map Library に自作 Workshop の 2 行が表示される](/shots/en/map-library-ready.webp)
+
+2. モデルパッケージのハッシュ `0x631F41A7` を検索し、**Workshop Arc Stage** を見つけます。**マップハッシュ** の `0x417B20A1` でも同じ行を検索できますが、モデルアーカイブのファイル名ではありません。
+
+![完全なパッケージハッシュで絞り込んだ行には別のマップハッシュが表示される](/shots/en/map-library-geometry.webp)
+
+3. **開く** を押します。**パッケージなし** はアーカイブの状態で、この例ではワークスペースの既定 `001stage` に用意したステージフォルダーを開けます。
+
+![実際の Scene Edit で Workshop の作業用フォルダーが開き、Outliner に base と companion が表示される](/shots/en/map-library-opened.webp)
+
+カタログに行があっても、アーカイブとフォルダーがどちらもない場合は両方の操作が無効です。一致するカタログ行がない場合は **該当するステージがありません** と表示されます。
+
+![一致するカタログ行は見つかっているが、パッケージとフォルダーがないため操作はどちらも無効](/shots/en/map-library-missing.webp)
+
+この例で展開したのは Stage List だけです。ステージモデルの **展開して開く**、リパック、ゲーム内の動作は検証していません。
+
+Linux の実画面には、[追加したシーンオブジェクトを保存する](./save-new-scene-object.mdx)に記載した検証用のパス調整を使いました。

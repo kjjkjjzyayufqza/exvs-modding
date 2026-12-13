@@ -1,0 +1,49 @@
+---
+title: 修改一個語音順序表 cue 並匯出
+description: 在 VOT 修改一個 cue 引用，儲存並重開獨立表檔案，再匯出 JSON。
+icon: ListMusic
+---
+
+使用含有 Pilot Voice Table 及所選語音的獨立 `0.vot` 的解包工作區副本。本例僅使用自製識別碼，不包含語音 bank 或音訊。
+
+## 找到語音與情境
+
+開啟 **EXVS2 Workspace → SOUND → VOT**。在左側選取語音，本例為 `VO_2112_P78_8`。
+
+![原生 VOT 頁面列出兩個語音及各自的 VOT 包 ID](/shots/zh/vot-cue-slots.webp)
+
+確認「文件」指向對應的 `090sound/vot/<package>/0.vot`。在右側選取情境，記下要修改的列、`cueId` 和相鄰的 cue。
+
+![情境 0x2066B001 包含目標 cue 0x99CCD33E 與相鄰 cue 0x16FA4CAD](/shots/zh/vot-cue-before.webp)
+
+## 只修改一個引用並儲存
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+在 1600 × 1050 且側邊欄開啟時，VOT 詳情面板會擠窄 **Cue 名**，且 **移除 cue** 按鈕超出右側。加寬視窗，直到兩個控制項都完整顯示。
+</KnownIssue>
+
+![較窄的 VOT 面板裁切了 Cue 名欄位和移除 cue 按鈕](/shots/zh/vot-cue-clipped.webp)
+
+在自己的工作區使用該語音 bank 裡已知的 cue，不要照填測試名稱。
+
+在目標列的 **Cue 名** 輸入所需 cue 的名稱，再移開焦點。本例輸入 `WORKSHOP_B`，將第一列的 `cueId` 改為 `0x00C58284`。
+
+![離開 Cue 名欄位後，第一個 cueId 已更新且保存文件可按](/shots/zh/vot-cue-draft.webp)
+
+不修改情境 ID、此 cue 的「延后」設定或其他 cue。按 **保存文件** 並確認 **已保存语音顺序表**。
+
+![原生 VOT 編輯器顯示已儲存獨立語音順序表](/shots/zh/vot-cue-saved.webp)
+
+## 重開並匯出
+
+關閉編輯器後，重開同一工作區、語音和情境。確認 `cueId` 仍是 `0x00C58284`，且相鄰的 cue 不變。
+
+![重開後仍顯示新的 cueId，相鄰的 cue 也不變](/shots/zh/vot-cue-reopened.webp)
+
+重開後 **Cue 名** 欄位會清空，因為表儲存的是 ID，而不是輸入的名稱。本例首次儲存時，舊表保留為 `0.vot.orig`。
+
+按 **导出 JSON**，選擇新檔名並確認回報的輸出路徑。沒有語音 bank 時，匯出的 cue 引用會顯示為十六進位 ID。
+
+![原生應用程式顯示重開後的語音順序表 JSON 匯出路徑](/shots/zh/vot-cue-exported.webp)
+
+本次驗證中，匯出內容與儲存後的表相同。未變更或播放音訊，也未重新打包。

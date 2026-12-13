@@ -1,0 +1,53 @@
+---
+title: "Clone and bind one Character GUI pack"
+description: "Clone one extracted 009gui pack, then bind the copy to only one Character List field."
+---
+
+Use a disposable Over Boost workspace. Before cloning, keep an untouched copy of the donor folder, its sibling `_structure.json`, and the target `character_list.bin`.
+
+## Clone the pack used by one field
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open CHARACTER > **List** and select the target by its **Character ID**. Open **MS Properties** in the form and find **MS IGH R**.
+2. Confirm that this field points to the intended donor. Use the field's **Clone 009gui pack** button, not the list toolbar's **Clone GUI**.
+
+![The native MS IGH R field shows the original pack and its preview](/shots/en/workspace-character-gui-clone-donor.webp)
+
+The example has an already extracted donor under `009gui` and an existing scratch OB dplcache directory. No installed game data is needed for this example.
+
+3. Paste the full new **Name**, such as `ms_igh_r_workshop_lumen`. If the dialog says the folder already exists, stop and choose a different name.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+Typing a Name character by character can drop underscores. Paste the whole Name at once, then check that the separators are still there.
+
+![The native Name field strips the separators while typing the same donor name](/shots/en/workspace-character-gui-clone-typed-name.webp)
+
+</KnownIssue>
+
+![The native clone dialog warns about the original donor folder name](/shots/en/workspace-character-gui-clone-duplicate.webp)
+
+![The single-field clone dialog previews a new folder and a candidate HashName](/shots/en/workspace-character-gui-clone-preview.webp)
+
+4. Click **Clone pack**. Check that a new extracted folder and its sibling `_structure.json` appear under `009gui`, while **MS IGH R** still points to the original.
+
+![The native clone succeeded and reports its actual HashName without changing the field](/shots/en/workspace-character-gui-clone-cloned-unbound.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+The dialog can preview a HashName that is already taken. The saved clone gets a different HashName, so use the actual result or the picker, not the previewed hash.
+
+</KnownIssue>
+
+## Bind the actual clone and verify the saved row
+
+1. Click **Open 009gui pack picker** beside the same field. Filter by the new folder name and confirm the result has the actual HashName, then choose it.
+
+![The picker shows the original selection and newly cloned pack with its actual HashName](/shots/en/workspace-character-gui-clone-choose-clone.webp)
+
+2. Check that only the intended field on the target has changed, then click **Save File**. A cloned folder alone does not change the Character List.
+
+![The new pack is staged for the one target field before Save File](/shots/en/workspace-character-gui-clone-staged-binding.webp)
+
+3. Click **Reload**, reselect the same **Character ID**, and check the field's selected pack again. In the example the other character using the original still points to its donor.
+
+![A fresh native session shows the clone still selected on the intended field](/shots/en/workspace-character-gui-clone-fresh-reopen.webp)
+
+This covers one local pack and one reference. It does not verify a full GUI set, Navi edits, texture replacement, repacking, or game behavior.

@@ -1,0 +1,49 @@
+---
+title: ボイス順序表の cue をひとつ変更して書き出す
+description: VOT で cue の参照をひとつ変更し、単独ファイルを保存して開き直し、JSON を書き出す。
+icon: ListMusic
+---
+
+Pilot Voice Table と対象ボイスの単独 `0.vot` を含む、展開済みワークスペースのコピーを使う。この例は自作の識別子を使い、ボイスバンクや音声は含まない。
+
+## ボイスと状況を探す
+
+**EXVS2 Workspace → SOUND → VOT** を開く。左側でボイスを選ぶ。この例では `VO_2112_P78_8` を使う。
+
+![ネイティブの VOT タブに 2 つのボイスとそれぞれの VOT パッケージ ID が出ている](/shots/en/vot-cue-slots.webp)
+
+**File** が対象の `090sound/vot/<package>/0.vot` を指しているか確認する。右側で状況を選び、変更対象の行、`cueId` と隣の cue を確認する。
+
+![状況 0x2066B001 に対象の cue 0x99CCD33E と隣の cue 0x16FA4CAD がある](/shots/en/vot-cue-before.webp)
+
+## 参照をひとつだけ変更して保存する
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+サイドバーを開いたまま 1600 × 1050 にすると、VOT の詳細ペインで **Cue name** が狭くなり、右端の **Remove cue** が切れる。両方の操作が見えるまでウィンドウを広げる。
+</KnownIssue>
+
+![狭いウィンドウでは VOT の Cue name と Remove cue が右端で切れている](/shots/en/vot-cue-clipped.webp)
+
+自分のワークスペースでは、例の名前ではなく対象ボイスバンクにある cue 名を使う。
+
+対象行の **Cue name** に cue の名前を入力し、フィールドからフォーカスを外す。この例では `WORKSHOP_B` を入力し、最初の `cueId` を `0x00C58284` に変更する。
+
+![Cue name からフォーカスを外すと最初の cueId が変わり、Save File が有効になる](/shots/en/vot-cue-draft.webp)
+
+状況 ID、対象 cue の **Defer**、他の cue は変更しない。**Save File** を押し、**Saved voice order table** を確認する。
+
+![ネイティブの VOT エディターに保存の完了通知が表示される](/shots/en/vot-cue-saved.webp)
+
+## 開き直して書き出す
+
+エディターを閉じ、同じワークスペース、ボイス、状況を開く。`cueId` が `0x00C58284` のままで、隣の cue が変わっていないことを確かめる。
+
+![開き直しても新しい cueId と変更していない隣の cue が表示される](/shots/en/vot-cue-reopened.webp)
+
+表に保存されるのは ID なので、開き直すと **Cue name** の入力欄は空になる。この例では最初の保存時に元の表が `0.vot.orig` に残った。
+
+**Export JSON** を押し、新しいファイルを選んで通知の出力先を確認する。ボイスバンクがない場合は、書き出した cue 参照が 16 進数の ID になる。
+
+![開き直したボイス順序表の JSON 出力先がネイティブアプリに表示される](/shots/en/vot-cue-exported.webp)
+
+このテストでは書き出したテーブルと保存内容が一致した。音声の変更、再生、再パックは行っていない。

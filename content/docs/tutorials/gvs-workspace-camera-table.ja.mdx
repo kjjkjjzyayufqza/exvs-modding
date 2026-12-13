@@ -1,0 +1,33 @@
+---
+title: "GVS Workspace のカメラテーブルで1項目を編集する"
+description: "GVS のカメラパッケージを開き、ほかのメンバーを変えずに1項目を保存します。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの [GVS カメラテーブル練習用 ZIP](/fixtures/ps4/gvs-workspace-camera-fixture.zip) を使います。対象は **GVS Workspace** のテーブルです。EXVS2 Workspace のカメラクリップ編集画面や **GVS Unit Model Editor** の **Motion** は使いません。
+
+## 練習用パッケージを展開する
+
+1. ZIP を解凍します。**GVS Workspace** > **Data init** で `archives` を含む `GVS-Camera-Workshop` を指定し、展開先には別の空フォルダ `GVS-Camera-Working` を選びます。
+2. `CB665375` を検索します。**EXVS Common Camera** の行で **Extract**、続けて **Open** を押します。**Overwrite existing packages** はオフのままにします。
+
+![別の練習用ワークスペースに展開する元のアーカイブを選んだ GVS の実画面](/shots/en/gvs-camera-extract.webp)
+
+## 1項目を変更して読み直す
+
+1. **PACK** の **Camera** を選択します。**Camera table** のメニューで `27.bin` を選びます。ほかの3つは独立したテーブルです。
+
+![4つのメンバーが並ぶ GVS Camera table の実際の選択メニュー](/shots/en/gvs-camera-choose.webp)
+
+2. `Workshop arc 27`（行 ID `0x0000C112`）を選びます。`START_FOV` を `48` から `52.5` に変更し、`END_FOV` は `56`、`FRAME` は `40` のままにします。
+
+![GVS の実画面で START_FOV が 52.5 になり、Save file が使える状態](/shots/en/gvs-camera-draft.webp)
+
+3. **Save file**、**Reload** の順に押します。**Camera** タブを開き直して同じ行を選び、`52.5` が残っていることを確かめます。
+
+![保存した 27.bin の値 52.5 を読み直した GVS の実画面](/shots/en/gvs-camera-readback.webp)
+
+4. `28.bin` の `Workshop arc 28` に切り替えます。`START_FOV` が `52` のままであることを確認します。他のカメラメンバー、構造マニフェスト、元のアーカイブは変更されません。
+
+![対照用の 28.bin に変更がないことを表示した GVS の実画面](/shots/en/gvs-camera-control.webp)
+
+この手順で確認するのは、練習用データのテーブル1項目です。カメラクリップの再生、再梱包、ゲーム内の動作は対象外です。

@@ -1,0 +1,47 @@
+---
+title: "Find and open a stage in Map Library"
+description: "Initialize the OB Stage List, distinguish the map hash from the geometry pack, and open a prepared workspace stage folder."
+---
+
+Use the EXVS2 Workspace root for the catalog and the **OB dplcache** folder for source archives. Keep the workspace separate from the game’s mod folder.
+
+This example uses an original two-row Workshop Stage List and one prepared stage folder. No game assets or stage geometry archive are included.
+
+## Initialize the Stage List
+
+In [Scene Edit](../editors/scene.mdx), **File** → **Open from map library…** needs an initialized Stage List. A workspace without an initialized Stage List can report **Could not read the stage list**.
+
+![The actual Map Library reports that the stage list cannot be read before initialization](/shots/en/map-library-before-init.webp)
+
+1. Open **FHM2D Init** and confirm **Source Folder** and **EXVS2 Workspace Folder** point to the intended directories.
+2. Search for `0xCE74091E` and click **Extract** on **Stage List**. The default workspace gets `012list/stage_list/stage_list.bin` and a structure JSON; this is catalog data, not stage geometry.
+
+![The genuine FHM2D Init dialog shows the available Stage List resource and Extract button](/shots/en/map-library-init.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+After the Stage List extraction succeeded, the notification action showed `actions.openFolder` instead of a translated label. Reopen **Map Library** to confirm the list loaded rather than relying on that label.
+
+</KnownIssue>
+
+## Find the geometry pack and open its folder
+
+1. Close **FHM2D Init**, then choose **File** → **Open from map library…** again. The sample catalog now lists both Workshop rows.
+
+![The actual Map Library shows two original Workshop rows after initialization](/shots/en/map-library-ready.webp)
+
+2. Search for the full geometry pack hash `0x631F41A7` to find **Workshop Arc Stage**. Its **Map hash** is `0x417B20A1`; that also finds this row but is not the geometry archive’s filename.
+
+![The exact geometry hash selects one native row with a different map hash](/shots/en/map-library-geometry.webp)
+
+3. Click **Open**. **Pack missing** refers to the source archive; **Open** is still available because this sample has a prepared stage folder in the workspace’s default `001stage` route.
+
+![Scene Edit opens the prepared Workshop folder and shows base and companion in Outliner](/shots/en/map-library-opened.webp)
+
+A known catalog row without either its source archive or a prepared folder has both actions disabled. A hash that matches no catalog row reports **No stage matches the filter** instead.
+
+![The known missing row is found by hash, but both stage actions are disabled](/shots/en/map-library-missing.webp)
+
+Only the Stage List was extracted here. Geometry **Extract & open**, repacking and game behavior were not tested.
+
+The native Linux captures used the fixture-only path adapter described under [saving a new scene object](./save-new-scene-object.mdx).

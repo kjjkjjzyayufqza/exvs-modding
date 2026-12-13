@@ -1,0 +1,37 @@
+---
+title: "Write a GVS motion member's last frame"
+description: "Change one GVS clip's playback endpoint in an extracted copy, then reopen the same folder and verify it."
+---
+
+In **GVS Unit Model Editor**, [find the motion members](./preview-gvs-motion-members.mdx) in an extracted GVS package that already contains animations. Use a disposable copy and keep an untouched archive or backup of the extracted folder and its sibling structure JSON.
+
+The model-only practice download has no motion members; the Workshop names below are from a separate test package.
+
+## Write the endpoint for one member
+
+1. In **Hierarchy**, filter to **Motion** and select `workshop_clip_a.nuanmb`. The tree selection starts preview playback; pause it, then open the right-hand **Inspect** tab.
+2. Check the relative member path before editing. For this Workshop clip, change **Last frame** from `60` to `36` and click **Write motion clip**.
+
+![The selected Workshop A member has a draft last frame of 36 and Write motion clip is enabled](/shots/en/gvs-end-frame-write.webp)
+
+This writes the selected file in the extracted folder, not the source archive. In this example, the 60 FPS endpoint changed from `1.000 s` to `0.600 s`; the stored transform samples were not trimmed or resampled.
+
+## Reopen the same folder
+
+1. Reopen the saved working folder with **File** > **Open model folder**, not by extracting the archive again. Reselect `workshop_clip_a.nuanmb` and verify **Last frame** is `36` in **Inspect**.
+
+![The same member shows a saved last frame of 36 after a fresh editor launch](/shots/en/gvs-end-frame-reopened-inspect.webp)
+
+2. Pause playback, open **Motion**, and use **Go to** to reach frame `36`. Select `NODE` in **Bones** and turn **Loop** off: the editor shows `36 / 36` and Translation Y `1.2133`, with 37 sampled positions including frame 0.
+
+![The reopened preview for Workshop A is paused at frame 36 of 36 with Loop off and NODE Y 1.2133](/shots/en/gvs-end-frame-reopened.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+At the exact final frame, **Bones** can display the first frame's values while **Loop** is on, even with playback paused. In this example Y shows `0.5000`; turn **Loop** off to inspect the final value without changing the saved clip.
+
+![With Loop on, the timeline still reads 36 of 36 but NODE Y shows the first frame's 0.5000](/shots/en/gvs-end-frame-loop-wrap.webp)
+
+</KnownIssue>
+
+Workshop B still ended at frame `96`, and its file, the model files, the structure JSON, and the archive all stayed unchanged. This verifies the editor workflow, not repacking or game behavior.
