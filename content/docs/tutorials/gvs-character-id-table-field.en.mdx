@@ -1,0 +1,34 @@
+---
+title: "Change one field in the GVS Character ID table"
+description: "Edit one synthetic effect_archive value, save the working table, then reload and check both rows."
+---
+
+Use EXVS Mod Project v0.1.18 and the [GVS Character ID practice set](/fixtures/ps4/gvs-character-id-fixture.zip). The IDs and archive values are invented test placeholders, not playable units or real game archive references.
+
+## Open the GVS table
+
+1. In **GVS Workspace** > **Data init**, choose the unzipped `GVS-Character-ID-Workshop` as **Game folder**. Choose a separate, empty **Workspace folder**. Follow [the GVS Data init setup](./gvs-data-init-select.mdx) if you need help distinguishing the paths.
+2. Search `036B9E67` and click **Extract** on **Character ID Table**, with **Overwrite existing packages** off. After extraction, click **Open**. In the **CHARACTER** group, choose **ID table** and confirm the **Character ID table** heading in the workspace with the **GVS** badge.
+3. The practice rows show **(no name)**. Select by ID: row `91001` has `61` in `chara_archive`, `41` in `effect_archive` and `93` in `sound_archive`.
+
+![Native GVS Character ID table on row 91001 before any edit](/shots/en/gvs-character-id-before.webp)
+
+## Save one change
+
+1. Replace `41` with decimal `73` in **effect_archive** on row `91001`. Leave the row ID and other two fields unchanged. **Save file** becomes enabled; the value is still only a draft.
+
+![Actual native editor draft with effect_archive set to 73 and Save file enabled](/shots/en/gvs-character-id-draft.webp)
+
+2. Click **Save file**. This writes the extracted working table at `800etcetera/characteridtable/characteridtable.bin`. It does not rebuild the source archive.
+
+## Reload and check both rows
+
+1. Click **Reload**, then leave and reopen **GVS Workspace** > **ID table** to check the saved value. Use the same workspace and do not extract again. Row `91001` should now read `61, 73, 93`.
+
+![Actual GVS table reopened from the saved working file, showing the new value](/shots/en/gvs-character-id-reopened.webp)
+
+2. Select row `91002`. Verify it still reads `62, 42, 94`. In this practice run only one byte of the table changed, and the source archive and workspace structure file remained unchanged.
+
+![Actual GVS control row with all three original values unchanged](/shots/en/gvs-character-id-control.webp)
+
+This is the GVS Character ID table only. It does not cover the EXVS2 table, Cost, Ammo, Striker, Character List, Series or Navi, or verify game use.

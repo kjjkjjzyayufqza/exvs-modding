@@ -1,0 +1,34 @@
+---
+title: "在 GVS 角色 ID 表修改一個欄位"
+description: "改動一個測試用 effect_archive 數值，儲存工作表格、重新載入，再核對兩筆記錄。"
+---
+
+使用 EXVS Mod Project v0.1.18 和 [GVS 角色 ID 練習包](/fixtures/ps4/gvs-character-id-fixture.zip)。ID 和封包數值都是虛構的測試代碼，不代表可玩的機體或真實遊戲封包。
+
+## 開啟 GVS 角色 ID 表
+
+1. 在 **GVS Workspace** > **数据初始化**，將解壓後的 `GVS-Character-ID-Workshop` 選作 **游戏文件夹**，另外選一個空的 **工作区文件夹**。需要核對路徑時，可看 [GVS 資料初始化設定](./gvs-data-init-select.mdx)。
+2. 搜尋 `036B9E67`。不要勾 **覆盖已有工作包**，在 **Character ID Table** 那一列點 **解包**，完成後點 **打开**。在 **CHARACTER** 群組選 **ID table**，確認工作區有 **GVS** 標記，標題是 **角色 ID 表**。
+3. 練習資料列顯示 **(无名称)**，請依 ID 選第 `91001` 筆。`chara_archive` 原值是 `61`、`effect_archive` 是 `41`、`sound_archive` 是 `93`。
+
+![GVS 原生角色 ID 表顯示尚未修改的 91001 記錄](/shots/zh/gvs-character-id-before.webp)
+
+## 只儲存一處變更
+
+1. 只將 `91001` 的 **effect_archive** 由 `41` 改為十進位的 `73`，不要改 ID 或其他兩個欄位。**保存文件** 變成可按時，畫面仍只是草稿。
+
+![GVS 原生草稿顯示 effect_archive 為 73，保存文件按鈕可用](/shots/zh/gvs-character-id-draft.webp)
+
+2. 點 **保存文件**。這會寫入工作區解包後的表格 `800etcetera/characteridtable/characteridtable.bin`，不會重打包來源。
+
+## 重新載入並核對兩筆記錄
+
+1. 點 **重新加载**，再離開並重開 **GVS Workspace** > **ID table**，核對儲存的值。使用同一個工作區，不要重新解包。`91001` 應顯示 `61、73、93`。
+
+![GVS 原生角色 ID 表從已儲存的工作檔案重開，顯示新值](/shots/zh/gvs-character-id-reopened.webp)
+
+2. 切到 `91002`，確認仍是 `62、42、94`。這個練習只改動表格中的一個位元組，來源封包和工作區的結構檔都沒有改動。
+
+![GVS 原生對照列的三個數值都維持不變](/shots/zh/gvs-character-id-control.webp)
+
+本練習只涵蓋 GVS 角色 ID 表，不涵蓋 EXVS2 同名表、Cost、Ammo、Striker、Character List、Series、Navi 或遊戲內載入。

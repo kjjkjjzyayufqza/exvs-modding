@@ -1,0 +1,52 @@
+---
+title: "檢查與編輯場景模型屬性"
+description: "檢查單一 OB 場景模型的網格、骨架與紋理，儲存並驗證一筆 NUMDLB 材質對應。"
+---
+
+在[場景編輯器](../editors/scene.mdx)選 **文件** → **打开场景文件夹**，開啟可捨棄的 OB 場景解包副本。這份原創合成的 Workshop 場景以 `base` 為目標，保留 `companion` 不動。
+
+## 開啟模型屬性
+
+在 **大纲** 對 `base` 按右鍵，選 **属性**。**SSBH 模型详情** 會先開啟 **模型**，列出 NUMDLB 的檔案引用和材質對應。
+
+![場景編輯器的大纲右鍵選單可開啟 base 的属性](/shots/zh/scene-model-properties-menu.webp)
+
+## 查看對應的網格、骨架和紋理
+
+- **网格** 唯讀。本例的 `Frame` 和 `Panel` 子索引都是 `0`，各有 16 個頂點與 28 個三角形。
+
+![實際网格分頁顯示 Frame 和 Panel，共 32 個頂點和 56 個三角形](/shots/zh/scene-model-properties-mesh.webp)
+
+- **骨骼** 唯讀。本例共有四根骨骼；[展開 `NODE` 就能看到它的子骨 `MARKER`](./inspect-scene-skeleton.mdx)。
+
+![實際骨骼分頁顯示四根骨骼，NODE 分支已展開](/shots/zh/scene-model-properties-skeleton.webp)
+
+- **纹理** 顯示這個模型已解析的引用，不是[整個場景的共用紋理池](./replace-shared-scene-texture.mdx)。本例成功解析 `spare_frame` 和 `spare_panel` 兩筆引用。
+
+![實際纹理分頁顯示兩筆已解析的引用](/shots/zh/scene-model-properties-textures.webp)
+
+## 儲存一筆材質對應
+
+1. 在 **材质** 裡確認要用的標籤同時存在於 **Maya Profile** 和 **Nust Profile**。本例兩個設定檔都有 `FrameMat`。
+2. 回到 **模型**，找到子索引 `0` 的 `Panel`，將 **Material Label** 從 `PanelEditedMat` 改為 `FrameMat`，不要改動 `Frame` 那一列。
+
+![實際模型分頁顯示 Panel 的未儲存材質對應和保存按鈕](/shots/zh/scene-model-properties-draft.webp)
+
+3. 未儲存就關閉 **属性** 會捨棄草稿。請按 **模型** 內的 **保存**，即可把 NUMDLB 寫回場景副本，不必另行儲存場景。
+4. 在新的 **Scene Edit** 工作階段重新開啟同一份場景副本，再開 `base` → **属性** → **模型**。確認 `Panel` 顯示 `FrameMat`，而且沒有未儲存提示。
+
+![重新開啟後的實際模型分頁顯示 Panel 對應 FrameMat，沒有未儲存提示](/shots/zh/scene-model-properties-reopened.webp)
+
+本例只改動目標 NUMDLB，未修改 NUMATB 或輔助骨骼，也未重新封包或在遊戲中測試。
+
+## 開啟特效的唯讀屬性
+
+在 **大纲** 對 `EFFECT` 那一列按右鍵並選 **属性**。這裡會開啟 **特效（只读）**，不會顯示模型分頁。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+本例的原創 `EFFECT#1` 放置項目在等待至少 30 秒後仍顯示 **正在加载特效数据…**，重新開啟後也一樣。特效詳情沒有顯示。
+
+</KnownIssue>
+
+![EFFECT#1 的實際唯讀属性視窗在 30 秒後仍顯示載入中](/shots/zh/scene-effect-properties-loading.webp)

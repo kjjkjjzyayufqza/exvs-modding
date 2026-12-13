@@ -1,0 +1,52 @@
+---
+title: "Inspect and edit a Scene model’s properties"
+description: "Read one OB Scene model’s mesh, skeleton, and textures, then save and verify one NUMDLB material assignment."
+---
+
+In [Scene Edit](../editors/scene.mdx), choose **File** → **Open Stage Folder** and open a disposable copy of an extracted OB stage. The original synthetic Workshop sample uses `base` as the target and leaves `companion` untouched.
+
+## Open the model’s properties
+
+In **Outliner**, right-click `base` and choose **Properties**. The **SSBH Model Detail View** opens on **Model**, which lists the NUMDLB file references and material assignments.
+
+![The native Outliner menu opens Properties for base](/shots/en/scene-model-properties-menu.webp)
+
+## Read the matching mesh, skeleton, and texture rows
+
+- **Mesh** is read-only. Here `Frame` and `Panel` both use subindex `0`, with 16 vertices and 28 triangles each.
+
+![The native Mesh tab shows Frame and Panel, for 32 vertices and 56 triangles in total](/shots/en/scene-model-properties-mesh.webp)
+
+- **Skeleton** is read-only. The sample has four bones; [expand `NODE` to see its child `MARKER`](./inspect-scene-skeleton.mdx).
+
+![The native Skeleton tab shows all four bones and the expanded NODE branch](/shots/en/scene-model-properties-skeleton.webp)
+
+- **Textures** lists this model’s resolved references, not the [stage’s shared pool](./replace-shared-scene-texture.mdx). The two resolved references are `spare_frame` and `spare_panel`.
+
+![The native Textures tab shows two resolved references](/shots/en/scene-model-properties-textures.webp)
+
+## Save one material assignment
+
+1. In **Material**, confirm that the label you intend to use exists in **Maya Profile** and **Nust Profile**. In this sample, both contain `FrameMat`.
+2. Return to **Model**. In **Material Label** for `Panel`, subindex `0`, select `FrameMat` instead of `PanelEditedMat`, leaving the `Frame` row alone.
+
+![The native Model tab marks the edited Panel row as an unsaved mapping and shows the Save button](/shots/en/scene-model-properties-draft.webp)
+
+3. Closing **Properties** without saving discards the draft. Click **Save** inside **Model** to write the NUMDLB in this stage copy; no separate stage save is needed for this change.
+4. Open the same stage copy in a fresh **Scene Edit** session and open `base` → **Properties** → **Model** again. `Panel` should now show `FrameMat` with no unsaved-change notice.
+
+![The newly opened native Model tab shows FrameMat on Panel with no unsaved warning](/shots/en/scene-model-properties-reopened.webp)
+
+Only the target NUMDLB changed in this sample. No NUMATB or Helper edit, stage repack, or game test was performed.
+
+## Open an effect’s read-only properties
+
+In **Outliner**, right-click an `EFFECT` row and choose **Properties**. This opens **Effect (View Only)** rather than the model tabs.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+For the synthetic `EFFECT#1` placement, the window stayed at **Loading effect data...** for at least 30 seconds and showed the same state after reopening. The effect details did not appear.
+
+</KnownIssue>
+
+![The native read-only Properties window for EFFECT#1 is still loading after 30 seconds](/shots/en/scene-effect-properties-loading.webp)

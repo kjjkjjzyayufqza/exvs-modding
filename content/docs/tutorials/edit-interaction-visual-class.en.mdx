@@ -1,0 +1,34 @@
+---
+title: "Edit one Interaction ID visual class"
+description: "Change a visual-category value and reload the file while keeping its paired references unchanged."
+---
+
+Back up both tables and work in a disposable Over Boost workspace. These are original synthetic rows, not suggested settings or evidence of a particular in-game effect.
+
+## Check the related Hit Group rows
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open PARAM > **Param** and select **Interaction ID** under **Table type**. Open `interactionid.bin` with **File**.
+2. Select `0x00004C27` and expand **Related Hit Group ID Def table**. Use **Paired Hit Group ID Def file** to open the matching `hitgroupiddef.bin`.
+3. Scroll within the panel to **Hitgroup rows using this interaction (1)** and verify that it lists `0x00004B11`.
+
+![The actual Interaction ID panel lists the Hit Group row referencing the selected entry](/shots/en/workspace-interaction-visual-class-linked.webp)
+
+A loaded companion can contain no reference to a selected entry. In this sample, `0x00004C22` shows **No hitgroup rows reference this interaction**.
+
+![The valid pair has no referencing Hit Group row for the other sample ID](/shots/en/workspace-interaction-visual-class-unreferenced.webp)
+
+## Edit only the visual class
+
+1. Reselect `0x00004C27`, collapse the related panel, and filter for `visualEffectClass`. Change the left decimal input from `1` to `2` without changing the entry ID, other fields, or the paired table.
+
+![The single visualEffectClass change is visible before Save](/shots/en/workspace-interaction-visual-class-edit.webp)
+
+2. Click **Save**, then **Reload**. Reselect `0x00004C27`, filter again, and verify `2`.
+
+![The reopened Interaction ID file retains visualEffectClass 2](/shots/en/workspace-interaction-visual-class-reload-value.webp)
+
+3. Reopen the related panel and verify it still lists `0x00004B11`. If necessary, reselect the same paired file.
+
+![The reverse-reference list is unchanged after the visual class is saved and reloaded](/shots/en/workspace-interaction-visual-class-reload-link.webp)
+
+This checks an offline value, not the rendered effect, hit behavior, or game runtime. Changing which Interaction ID a Hit Group row points to is a separate [Hit Group workflow](./repoint-hitgroup-reference.mdx).

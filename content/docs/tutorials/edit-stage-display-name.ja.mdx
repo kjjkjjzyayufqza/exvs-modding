@@ -1,0 +1,39 @@
+---
+title: "EXVS2 のステージ表示名を変える"
+description: "作業フォルダのコピーでステージ名を一つ変更し、保存後に新しい編集セッションで確かめる。"
+---
+
+## コピーした作業フォルダで開く
+
+1. 展開済みの作業フォルダをゲームフォルダの外にコピーする。**EXVS2 Workspace** でコピーを開く。
+2. **STAGE** の **Stages** を開き、ID で対象を選ぶ。例では ID `510001` の **Workshop Arc Stage** を編集する。
+3. 保存後に見比べられるよう、**Icon Index** とプレビューを控える。ステージカードの **Index** は一覧上の位置で、アイコンの番号ではない。
+
+操作は[ステージアイコンの組の確認](./look-up-stage-icon-pairs.mdx)を参照する。
+
+![ID 510001 の元の表示名は Workshop Arc Stage](/shots/en/stage-name-edit-before.webp)
+
+## 名前だけを変更する
+
+1. 対象ステージの **name** を **Workshop Bay Stage** にする。ID、ファイルの参照先、**Icon Index** はそのままにする。
+
+![編集した名前が表示され、Save File が使える状態](/shots/en/stage-name-edit-draft.webp)
+
+2. **Save File** を押し、**Saved stage_list.bin** と表示されることを確かめる。この確認では **Repack changes** は押さない。
+
+![エディターに stage_list.bin の保存結果が表示された画面](/shots/en/stage-name-edit-saved.webp)
+
+このテストでは一覧ファイルの隣に `stage_list_bak.bin` も作成された。このファイルだけに頼らず、先に作ったコピーは残しておく。
+
+## 開き直して同じ行を確かめる
+
+1. エディターを閉じて起動し直す。同じ作業フォルダのコピーを開き、**Stages** で ID `510001` を選び直す。
+2. **name** に **Workshop Bay Stage** が表示されることを確かめる。隣の **Workshop Cove Stage** は元の名前のままであることを確かめる。
+
+![起動し直したエディターに新しい名前と変更していない隣のステージが表示されている](/shots/en/stage-name-edit-reopened.webp)
+
+3. **Icon Index** の選択画面を開き、**Selected Index: 1** が元の画像の組を指していることを確かめる。ほかの項目を選ばずに閉じる。
+
+![保存したステージのインデックスが元の二つのアイコンを指している](/shots/en/stage-name-edit-unchanged-reference.webp)
+
+テスト用一覧では対象の名前だけが変わった。二つの画像パックは変わらず、再パックやゲーム内での確認は行っていない。

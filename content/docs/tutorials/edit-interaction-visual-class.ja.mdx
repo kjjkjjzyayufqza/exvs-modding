@@ -1,0 +1,34 @@
+---
+title: "Interaction ID の表示クラスを 1 件編集する"
+description: "表示用クラスの値を変更し、対応する参照を維持したまま再読み込みします。"
+---
+
+両方のテーブルをバックアップし、破棄できる Over Boost の作業用コピーを使います。この例は自作データで、推奨設定でも、ゲーム内の特定の演出を示すものでもありません。
+
+## 関連する Hit Group の行を確認する
+
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)の PARAM > **Param** を開き、**Table type** から **Interaction ID** を選びます。**File** で `interactionid.bin` を開きます。
+2. `0x00004C27` を選択し、**Related Hit Group ID Def table** を開きます。**Paired Hit Group ID Def file** で対応する `hitgroupiddef.bin` を開きます。
+3. パネル内で **Hitgroup rows using this interaction (1)** までスクロールし、`0x00004B11` が表示されることを確認します。
+
+![選んだ Interaction ID を参照する Hit Group 行をネイティブ画面に表示](/shots/en/workspace-interaction-visual-class-linked.webp)
+
+対応表を読み込んでも、選択行を参照する行がない場合があります。この例の `0x00004C22` では **No hitgroup rows reference this interaction** と表示されます。
+
+![同じ対応表の別のサンプル ID には参照元の行がない](/shots/en/workspace-interaction-visual-class-unreferenced.webp)
+
+## 表示クラスだけを変更する
+
+1. `0x00004C27` を選び直し、対応パネルを折りたたんで `visualEffectClass` で絞り込みます。左の 10 進数欄だけを `1` から `2` にし、行 ID、他のフィールド、対応表は変更しません。
+
+![Save 前に visualEffectClass の変更が表示された画面](/shots/en/workspace-interaction-visual-class-edit.webp)
+
+2. **Save** の後に **Reload** を押します。`0x00004C27` を選び直して再度絞り込み、値が `2` であることを確認します。
+
+![再読み込みした Interaction ID に visualEffectClass 2 が残っている](/shots/en/workspace-interaction-visual-class-reload-value.webp)
+
+3. 対応パネルを開き直し、`0x00004B11` が表示されたままであることを確認します。必要なら同じ対応ファイルを選び直します。
+
+![表示クラスの保存と再読み込みの後も参照元は変わらない](/shots/en/workspace-interaction-visual-class-reload-link.webp)
+
+確認したのはオフラインの値だけで、ゲーム内の表示や判定、実動作は未検証です。Hit Group 行が参照する Interaction ID 自体を変えるには、別の [Hit Group の手順](./repoint-hitgroup-reference.mdx)を使います。

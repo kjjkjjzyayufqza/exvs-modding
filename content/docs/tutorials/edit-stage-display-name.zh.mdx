@@ -1,0 +1,39 @@
+---
+title: "修改 EXVS2 關卡顯示名稱"
+description: "在工作區副本修改一筆關卡名稱，儲存後用全新編輯器工作階段核對。"
+---
+
+## 在工作區副本開啟關卡
+
+1. 在遊戲目錄之外另存已提取工作區的副本。用 **EXVS2 Workspace** 開啟副本。
+2. 在 **STAGE** 下開啟 **Stages**，按 ID 選取關卡。範例修改 ID `510001` 的 **Workshop Arc Stage**。
+3. 記下現在的 **Icon Index** 和預覽，儲存後可對照。關卡卡片上的 **Index** 是清單位置，不是圖示索引。
+
+選擇器的操作見[查找成對的關卡圖示](./look-up-stage-icon-pairs.mdx)。
+
+![ID 510001 的原始名稱是 Workshop Arc Stage](/shots/zh/stage-name-edit-before.webp)
+
+## 只改名稱
+
+1. 把所選關卡的 **name** 欄位改成 **Workshop Bay Stage**。不要改 ID、資源引用或 **Icon Index**。
+
+![草稿顯示新名稱，保存文件按鈕已可用](/shots/zh/stage-name-edit-draft.webp)
+
+2. 點 **保存文件**，確認出現 **已保存 stage_list.bin**。這次核對不要點 **重新打包更改**。
+
+![原生編輯器顯示已保存 stage_list.bin](/shots/zh/stage-name-edit-saved.webp)
+
+此次編輯器也在同一資料夾寫出 `stage_list_bak.bin`。請保留自己先做的副本，不要只靠這個備份。
+
+## 重開並核對同一筆
+
+1. 關閉並重新開啟編輯器。選回同一個工作區副本，在 **Stages** 再選 ID `510001`。
+2. 在 **name** 欄位核對 **Workshop Bay Stage**。旁邊的 **Workshop Cove Stage** 仍應是原名。
+
+![全新編輯器工作階段顯示已儲存名稱和未變動的相鄰關卡](/shots/zh/stage-name-edit-reopened.webp)
+
+3. 開啟 **Icon Index** 選擇器，確認 **已选索引：1** 仍是原本的一組圖示。直接關閉，不要點選其他項目。
+
+![已儲存關卡仍引用原本的兩張圖示](/shots/zh/stage-name-edit-unchanged-reference.webp)
+
+測試只改了目標關卡的名稱。兩組圖示包均未變動，也未重新打包或在遊戲中測試。

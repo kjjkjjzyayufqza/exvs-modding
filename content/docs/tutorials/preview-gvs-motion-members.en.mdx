@@ -1,0 +1,29 @@
+---
+title: "Preview motion members in a GVS package"
+description: "Choose an animation already in a GVS package, use the shared timeline, and clear or reload without rewriting files."
+---
+
+Open **GVS Unit Model Editor** in the [GVS section](../editors/mbon-gvs.mdx), not the EXVS2 Unit Model Editor. In **File**, use **Open model folder** for a previously extracted GVS package, or **Extract PS4 .bin to folder** to extract a GVS archive into a new empty folder.
+
+## Choose a package member
+
+1. Open **Motion** in the details panel and keep **Source** selected. Confirm the **Target model** is the intended model; here it is `workshop_core`.
+2. Open **Active clip** and choose a member of the loaded package. This GVS list is not the EXVS2 **Open folder** or loose FBX preview flow.
+
+![The GVS Active clip menu lists both original Workshop animation members](/shots/en/gvs-motion-member-selector.webp)
+
+## Compare two clips on the shared timeline
+
+1. Select `workshop_clip_a.nuanmb`, which ends at frame `60`. Open **Bones**, select `NODE`, and use **Go to** to reach frame `30`; its sampled Translation Y is `1.2500`.
+
+![GVS Clip A is selected; its timeline is at frame 30 of 60 and NODE Y is 1.2500](/shots/en/gvs-motion-clip-a.webp)
+
+2. Switch **Active clip** to `workshop_clip_b.nuanmb`. It starts paused at frame `0` and ends at `96`; at frame `30` the same bone reads Y `1.5000`.
+
+![GVS Clip B at frame 30 of 96 shows the different NODE Y sample, 1.5000](/shots/en/gvs-motion-clip-b.webp)
+
+Use **Play** and **Pause playback** under the preview to check the selected member. In **Source**, **Reload** reloads the current clip at frame `0`, while **Clear** unloads it without removing the package's clips from the selector.
+
+![GVS after Clear still offers the package member selector with no active clip](/shots/en/gvs-motion-source-clear.webp)
+
+The Workshop archive, extracted members, and structure JSON stayed unchanged during preview. This verifies editor playback and sampled values, not skin deformation, archive export, or in-game behavior.

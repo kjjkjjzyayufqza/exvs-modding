@@ -1,0 +1,52 @@
+---
+title: "シーンモデルのプロパティを確認・編集する"
+description: "OB のシーンモデルのメッシュ、スケルトン、テクスチャを確認し、NUMDLB のマテリアル割り当てを 1 件だけ保存します。"
+---
+
+[Scene Edit](../editors/scene.mdx) の **File** → **Open Stage Folder** から、展開済みの OB ステージの作業用コピーを開きます。自作の Workshop シーンでは `base` を編集し、`companion` は変更しません。
+
+## モデルのプロパティを開く
+
+**Outliner** で `base` を右クリックし、**Properties** を選びます。**SSBH Model Detail View** の **Model** には NUMDLB の参照ファイルとマテリアル割り当てが表示されます。
+
+![実際の Outliner メニューから base の Properties を開ける](/shots/en/scene-model-properties-menu.webp)
+
+## メッシュ、スケルトン、テクスチャを確認する
+
+- **Mesh** は読み取り専用です。この例の `Frame` と `Panel` はどちらもサブインデックス `0` で、各 16 頂点、28 三角形です。
+
+![実際の Mesh タブに Frame と Panel、合計 32 頂点と 56 三角形が表示される](/shots/en/scene-model-properties-mesh.webp)
+
+- **Skeleton** は読み取り専用です。この例には 4 本のボーンがあり、[`NODE` を展開すると子の `MARKER` が表示されます](./inspect-scene-skeleton.mdx)。
+
+![実際の Skeleton タブに 4 本のボーンと展開した NODE が表示される](/shots/en/scene-model-properties-skeleton.webp)
+
+- **Textures** はこのモデルの解決済み参照を確認する場所で、[シーンの共有テクスチャプール](./replace-shared-scene-texture.mdx)とは別です。この例では `spare_frame` と `spare_panel` の 2 件が解決済みです。
+
+![実際の Textures タブに解決済みの参照が 2 件表示される](/shots/en/scene-model-properties-textures.webp)
+
+## マテリアル割り当てを 1 件だけ保存する
+
+1. **Material** で、使うラベルが **Maya Profile** と **Nust Profile** の両方にあることを確認します。この例ではどちらにも `FrameMat` があります。
+2. **Model** に戻り、サブインデックス `0` の `Panel` の **Material Label** を `PanelEditedMat` から `FrameMat` に変えます。`Frame` 行は変更しません。
+
+![実際の Model タブに Panel の未保存の割り当てと Save ボタンが表示される](/shots/en/scene-model-properties-draft.webp)
+
+3. 保存せずに **Properties** を閉じると変更は破棄されます。**Model** の **Save** はステージのコピーに NUMDLB を直接書き込むため、ステージを別途保存する必要はありません。
+4. 新しい **Scene Edit** セッションで同じコピーを開き、再度 `base` → **Properties** → **Model** を開きます。`Panel` に `FrameMat` が表示され、未保存の通知がないことを確認します。
+
+![開き直した実際の Model タブで Panel は FrameMat に割り当てられている](/shots/en/scene-model-properties-reopened.webp)
+
+この例で変わるのは対象の NUMDLB だけです。NUMATB と補助ボーンの編集、ステージの再パック、ゲーム内のテストは行っていません。
+
+## エフェクトの読み取り専用プロパティを開く
+
+**Outliner** で `EFFECT` 行を右クリックし、**Properties** を選びます。モデルのタブではなく **Effect (View Only)** が開きます。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+自作の `EFFECT#1` 配置では、30 秒以上経っても **Loading effect data...** のままで、開き直しても同じでした。エフェクトの詳細は表示されませんでした。
+
+</KnownIssue>
+
+![EFFECT#1 の実際の読み取り専用 Properties は 30 秒経過しても読み込み中の表示](/shots/en/scene-effect-properties-loading.webp)

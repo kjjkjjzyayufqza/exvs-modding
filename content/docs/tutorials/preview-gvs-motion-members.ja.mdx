@@ -1,0 +1,29 @@
+---
+title: "GVS パッケージ内のモーションをプレビューする"
+description: "GVS パッケージ内のクリップを選び、ファイルを書き換えずに再生、再読み込み、解除を行います。"
+---
+
+[GVS セクション](../editors/mbon-gvs.mdx)から **GVS Unit Model Editor** を開きます。展開済みなら **File** > **Open model folder**、未展開なら **Extract PS4 .bin to folder** で新しい空のフォルダーに GVS アーカイブを展開します。
+
+## パッケージ内のクリップを選ぶ
+
+1. 詳細パネルで **Motion** を開き、**Source** を選んだ状態にします。**Target model** が対象のモデル（例では `workshop_core`）であることを確認します。
+2. **Active clip** を開き、読み込んだパッケージ内のクリップを選びます。EXVS2 の **Open folder** や、単体 FBX のプレビューとは別の操作です。
+
+![GVS の Active clip メニューに 2 つのオリジナル Workshop モーションが並んでいる](/shots/en/gvs-motion-member-selector.webp)
+
+## 共通タイムラインで比較する
+
+1. 最終フレームが `60` の `workshop_clip_a.nuanmb` を選びます。**Bones** を開いて `NODE` を選び、**Go to** でフレーム `30` に移動すると、Translation の Y は `1.2500` です。
+
+![GVS のクリップ A はフレーム 30。最終フレームは 60、NODE の Y は 1.2500](/shots/en/gvs-motion-clip-a.webp)
+
+2. **Active clip** で `workshop_clip_b.nuanmb` に切り替えると、フレーム `0` で一時停止します。最終フレームは `96` で、フレーム `30` での同じボーンの Y は `1.5000` です。
+
+![GVS のクリップ B はフレーム 30。最終フレームは 96、NODE の Y は 1.5000](/shots/en/gvs-motion-clip-b.webp)
+
+プレビュー下の **Play** と **Pause playback** で、選んだクリップを確認します。**Source** の **Reload** は現在のクリップをフレーム `0` から読み込み直し、**Clear** はプレビューだけを解除して候補を残します。
+
+![Clear 後の GVS。アクティブなクリップはなく、パッケージ内の候補を選べる](/shots/en/gvs-motion-source-clear.webp)
+
+プレビュー中、Workshop のアーカイブ、展開したメンバー、構造 JSON は変わりませんでした。エディターでの再生とサンプル値を確認したもので、スキン変形、アーカイブの書き出し、ゲーム内動作は検証していません。

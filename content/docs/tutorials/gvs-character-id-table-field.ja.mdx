@@ -1,0 +1,34 @@
+---
+title: "GVS Character ID table の1項目だけを変更する"
+description: "練習用の effect_archive を変更して保存し、読み直して2件を確認します。"
+---
+
+EXVS Mod Project v0.1.18 と [GVS Character ID 練習セット](/fixtures/ps4/gvs-character-id-fixture.zip) を使います。ID とアーカイブの数値は練習用の架空データであり、操作できる機体や実際のゲームアーカイブを指定する値ではありません。
+
+## GVS のテーブルを開く
+
+1. **GVS Workspace** > **Data init** を開き、展開した `GVS-Character-ID-Workshop` を **Game folder**、別の空フォルダを **Workspace folder** に指定します。入力先と出力先の区別は [GVS Data init の手順](./gvs-data-init-select.mdx) を参照してください。
+2. `036B9E67` を検索します。**Overwrite existing packages** はオフのまま、**Character ID Table** 行の **Extract** を押し、続けて **Open** を押します。**CHARACTER** グループの **ID table** を選び、**GVS** 表示と **Character ID table** の見出しを確認します。
+3. 練習用の行には **(no name)** と表示されます。ID で `91001` を選びます。`chara_archive` が `61`、`effect_archive` が `41`、`sound_archive` が `93` です。
+
+![変更前の 91001 行を表示した GVS Character ID table の実画面](/shots/en/gvs-character-id-before.webp)
+
+## 1項目だけ変更して保存する
+
+1. `91001` の **effect_archive** を `41` から10進数の `73` に変更します。行 ID とほかの2項目はそのままにします。**Save file** は有効になりますが、まだ編集中の値です。
+
+![effect_archive が 73 になり Save file が有効になった GVS の実画面](/shots/en/gvs-character-id-draft.webp)
+
+2. **Save file** を押します。書き込み先はワークスペース内の `800etcetera/characteridtable/characteridtable.bin` の作業ファイルであり、入力アーカイブは再梱包されません。
+
+## 読み直して2件を確認する
+
+1. **Reload** を押します。その後、いったんワークスペース画面を離れ、同じ作業先の **GVS Workspace** > **ID table** を開き直します。再展開はしません。`91001` は `61、73、93` と表示されます。
+
+![保存された作業ファイルを開き直して新しい値を表示した GVS の実画面](/shots/en/gvs-character-id-reopened.webp)
+
+2. `91002` を選び、`62、42、94` のままであることを確認します。この練習で変更されるのはテーブルの1バイトのみで、入力アーカイブと作業先の構造ファイルは変わりません。
+
+![別の行の3項目がそのまま残っている GVS の実画面](/shots/en/gvs-character-id-control.webp)
+
+対象は GVS の Character ID table のみです。EXVS2 の同名テーブル、Cost、Ammo、Striker、Character List、Series、Navi、ゲーム内動作は検証していません。

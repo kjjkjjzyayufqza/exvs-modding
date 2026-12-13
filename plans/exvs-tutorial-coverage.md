@@ -66,4 +66,6 @@ Tenth release: [add a body-first motion bundle](../content/docs/tutorials/add-mo
 
 Eleventh release: [edit a saved motion bundle](../content/docs/tutorials/edit-motion-bundle.en.mdx), [look up paired Stage Icons](../content/docs/tutorials/look-up-stage-icon-pairs.en.mdx), [edit one Hit Group reference](../content/docs/tutorials/repoint-hitgroup-reference.en.mdx), [initialize a selected GVS table](../content/docs/tutorials/gvs-data-init-select.en.mdx), [replace one shared Scene texture](../content/docs/tutorials/replace-shared-scene-texture.en.mdx). See the ledger for editor-native scope and remaining branches.
 
+Twelfth release: [preview separate GVS archive motion members](../content/docs/tutorials/preview-gvs-motion-members.en.mdx), [edit a stage display name](../content/docs/tutorials/edit-stage-display-name.en.mdx), [edit an Interaction ID visual class](../content/docs/tutorials/edit-interaction-visual-class.en.mdx), [edit a GVS Character ID field](../content/docs/tutorials/gvs-character-id-table-field.en.mdx), [inspect Scene Properties and edit one material mapping](../content/docs/tutorials/edit-scene-model-properties.en.mdx). See the ledger for editor-native scope and remaining branches.
+
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

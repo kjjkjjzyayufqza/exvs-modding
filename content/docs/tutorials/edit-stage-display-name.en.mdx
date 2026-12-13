@@ -1,0 +1,39 @@
+---
+title: "Edit an EXVS2 stage display name"
+description: "Change one Stage List label in a workspace copy, save it, and verify it in a fresh editor session."
+---
+
+## Open the stage in a working copy
+
+1. Make a separate copy of the extracted workspace outside the game folder. Open that copy in **EXVS2 Workspace**.
+2. Under **STAGE**, open **Stages** and select the row by its ID. The example edits ID `510001`, **Workshop Arc Stage**.
+3. Note the current **Icon Index** and previews so you can compare them after saving. The **Index** on the stage card is its list position, not its icon index.
+
+See [Look up paired stage icons](./look-up-stage-icon-pairs.mdx) for the picker.
+
+![The original Workshop Arc Stage name is visible for ID 510001](/shots/en/stage-name-edit-before.webp)
+
+## Change only the name
+
+1. In the selected stage's **name** field, enter **Workshop Bay Stage**. Leave the ID, file references, and **Icon Index** unchanged.
+
+![The new name appears as a draft and Save File is enabled](/shots/en/stage-name-edit-draft.webp)
+
+2. Click **Save File** and look for **Saved stage_list.bin**. Do not click **Repack changes** for this check.
+
+![The editor reports that stage_list.bin was saved](/shots/en/stage-name-edit-saved.webp)
+
+In this test the editor also wrote `stage_list_bak.bin` beside the list file. Keep your separate copy rather than relying on that backup.
+
+## Reopen and verify the same row
+
+1. Close and reopen the editor. Select the same workspace copy, open **Stages**, and select ID `510001` again.
+2. Check **Workshop Bay Stage** in the **name** field. The neighboring **Workshop Cove Stage** should still have its original name.
+
+![A fresh editor session shows the saved name and the unchanged neighboring stage](/shots/en/stage-name-edit-reopened.webp)
+
+3. Open the **Icon Index** picker and confirm the original pair at **Selected Index: 1**. Close it without selecting another entry.
+
+![The two original icon previews still match the saved stage's existing index](/shots/en/stage-name-edit-unchanged-reference.webp)
+
+Only the target name changed in the test list. The two image packs were unchanged; nothing was repacked or tested in-game.

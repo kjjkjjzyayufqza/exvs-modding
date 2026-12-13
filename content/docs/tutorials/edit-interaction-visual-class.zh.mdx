@@ -1,0 +1,34 @@
+---
+title: "編輯一筆 Interaction ID 視覺類別"
+description: "修改一個視覺類別數值並重載，保持配對參照不變。"
+---
+
+先備份兩張表，再在可丟棄的 Over Boost 工作區副本操作。這些是自製測試資料，不是建議設定，也不代表遊戲內會出現特定效果。
+
+## 檢查相關 Hit Group 條目
+
+1. 在 [EXVS2 工作區](../workflow/workspace.mdx) 開啟 PARAM > **Param**，從 **Table type** 選 **Interaction ID**。用 **File** 開啟 `interactionid.bin`。
+2. 選 `0x00004C27`，展開 **Related Hit Group ID Def table**。用 **Paired Hit Group ID Def file** 開啟配對的 `hitgroupiddef.bin`。
+3. 在面板內捲動到 **Hitgroup rows using this interaction (1)**，確認列出 `0x00004B11`。
+
+![原生 Interaction ID 面板列出參照所選條目的 Hit Group 行](/shots/zh/workspace-interaction-visual-class-linked.webp)
+
+配對表已載入，也可能沒有任何行參照所選條目。範例的 `0x00004C22` 顯示 **No hitgroup rows reference this interaction**。
+
+![同一張有效配對表沒有行參照另一個測試 ID](/shots/zh/workspace-interaction-visual-class-unreferenced.webp)
+
+## 只修改視覺類別
+
+1. 重選 `0x00004C27`，收合配對面板，再用 `visualEffectClass` 篩選。只把左側十進位輸入由 `1` 改為 `2`，不改條目 ID、其他欄位或配對表。
+
+![按 Save 前，畫面顯示只修改 visualEffectClass](/shots/zh/workspace-interaction-visual-class-edit.webp)
+
+2. 按 **Save**，再按 **Reload**。重選 `0x00004C27` 並重新篩選，確認仍為 `2`。
+
+![重新開啟的 Interaction ID 表保留 visualEffectClass 2](/shots/zh/workspace-interaction-visual-class-reload-value.webp)
+
+3. 再展開配對面板，確認仍列出 `0x00004B11`。如有需要，重選同一個配對檔。
+
+![儲存及重載視覺類別後，反向參照清單不變](/shots/zh/workspace-interaction-visual-class-reload-link.webp)
+
+這只驗證離線數值，不驗證遊戲內畫面、命中行為或執行結果。如果要改 Hit Group 行指向哪個 Interaction ID，請用獨立的 [Hit Group 流程](./repoint-hitgroup-reference.mdx)。
