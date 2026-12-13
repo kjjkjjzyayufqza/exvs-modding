@@ -1,0 +1,46 @@
+---
+title: "修改機體列表名稱並核對參照"
+description: "只修改一筆機體名稱，保留原本的 Character ID、系列、卡片圖示與配對 BGM 參照。"
+---
+
+請在可丟棄的 Over Boost 工作區副本操作，並另外保留一份未修改的 `character_list.bin`。下方使用自製測試資料，請換成自己副本中的 ID 和名稱。
+
+## 找到條目並核對現有參照
+
+1. 在 [EXVS2 工作區](../workflow/workspace.mdx) 開啟 CHARACTER > **List**，核對畫面載入的 `character_list.bin` 路徑。請使用設定好的工作區副本，不要在舊版唯讀檢視中編輯。
+2. 按 **Character ID** 查找並選取條目，本例為 `9406012`。在 **Basic Information** 記下該 ID、**Series ID** 與 **Card Icon Index**。
+
+![原生機體列表顯示選取的 ID、系列與卡片參照](/shots/zh/workspace-character-name-open.webp)
+
+3. 開啟 **Series ID** 與 **Card Icon Index** 旁的選擇器，核對 **Selected**。關閉選擇器，不另選其他條目。
+
+![系列選擇器顯示目前選取的 Workshop Prism Series](/shots/zh/workspace-character-name-series.webp)
+
+![卡片圖示選擇器顯示目前的索引 1 與自製預覽](/shots/zh/workspace-character-name-card.webp)
+
+4. 捲到 **Other Properties**，開啟 **Paired BGM Music ID Primary** 旁的選擇器。記下目前的 cue hash，保留主要與次要兩個數值。
+
+![BGM 選擇器顯示目前選取的自製 cue 0x6AFA5011](/shots/zh/workspace-character-name-bgm.webp)
+
+## 只修改名稱，再寫入檔案
+
+1. 捲到 **String Fields**，只改 **Character Name**，本例由 `Lumen Frame` 改為 `Lumen Grove`。不要更動 **Character ID** 或各變體、駕駛員的名稱。
+
+![原生表單與左側清單出現新名稱，尚未按下保存文件](/shots/zh/workspace-character-name-edit.webp)
+
+2. 按 **保存文件**。若出現 **Font Coverage Errors**，按 **Close**，換掉列出的字元後重試 **保存文件**，不要按 **Force Save**。
+
+![原生字型警告在寫入前指出不支援的測試字元](/shots/zh/workspace-character-name-glyph-warning.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+成功儲存後，提示可能只顯示未翻譯的 `success.saved`。本例的檔案仍正確寫入，請用 **重新加载** 核對名稱。
+
+![原生儲存提示顯示未翻譯的 success.saved](/shots/zh/workspace-character-name-saved-toast.webp)
+
+</KnownIssue>
+
+3. 按 **重新加载**，找到相同的 **Character ID**。確認新名稱已保留，並比對先前記下的系列、卡片及 BGM 數值。
+
+![重新開啟原生編輯器後，新名稱仍在原本的 ID 下](/shots/zh/workspace-character-name-fresh-reopen.webp)
+
+這只驗證離線改名及唯讀參照核對，不驗證遊戲內字型、重新打包或音訊播放。

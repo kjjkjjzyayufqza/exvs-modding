@@ -1,0 +1,31 @@
+---
+title: "GVS の機体モデルを検証して再梱包する"
+description: "GVS の機体アーカイブを検証し、別フォルダに保存して、出力を開き直して確認します。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの練習用ファイル [A4E76373.bin](/fixtures/ps4/A4E76373.bin) を使います。[GVS パッケージを開く手順](./gvs-open-model-package.mdx) に従い、空の `Working-GVS` に展開します。元のアーカイブは、展開時の場所に変更せず残します。
+
+## アーカイブ全体を検証する
+
+1. **GVS Unit Model Editor** の **Inspect** で **Validate GVS package** を押します。練習用の5ファイルが数えられ、**Validation passed** と表示されます。
+2. **Original files retained** を開きます。エディターは `workshop_core__maya__.numatb` を完全には解析できませんが、元のアーカイブとメンバーのバイト列を照合して、変更せずに保存できます。この通知はエラーではありません。**Validation blocked** の場合は、表示されたエラーを解決してから進みます。
+
+![GVS の実際の検証結果。5ファイルを確認し、元の材質ファイル1つを維持](/shots/en/gvs-pack-validation.webp)
+
+## 別のフォルダへ再梱包する
+
+1. 練習用のプロファイルで **Config** > **GVS** の **Mod folder** を空欄にしてから、ツールバーの **Repack unit model** を押します。保存画面では別の空フォルダ `offline-output` を選び、ファイル名 `A4E76373.bin` は変更しません。
+2. 確認画面で出力先が `offline-output/A4E76373.bin` であることを確かめます。元のアーカイブやゲームのフォルダは指定しません。キャンセルでは何も書き出されません。出力先が正しければ確定します。
+
+![実際の確認ダイアログに GVS アーカイブと書き込み先が表示される](/shots/en/gvs-pack-confirm.webp)
+
+3. **Validation** に表示される出力先と SHA-256 を確認します。この練習用パッケージは変更していないため、出力は元のアーカイブとバイト単位で一致します。
+
+![新しい出力アーカイブと SHA-256 を表示した GVS の実画面](/shots/en/gvs-pack-written.webp)
+
+## 出力したアーカイブを開き直す
+
+1. **File** > **Extract PS4 .bin to folder** を選び、`offline-output` のファイルを3つ目の空フォルダ `Readback-GVS` に展開します。
+2. モデルと5つのメンバーを確認し、**Validate GVS package** をもう一度実行します。元の材質ファイルも変更されず、この練習用の出力は検証を通過します。ゲーム内での動作は未検証です。
+
+![Readback-GVS を開き直して再検証した GVS の実画面](/shots/en/gvs-pack-readback.webp)

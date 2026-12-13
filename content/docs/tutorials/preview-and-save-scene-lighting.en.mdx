@@ -1,0 +1,48 @@
+---
+title: "Preview and save a Scene lighting parameter"
+description: "Compare the preview checkbox with a saved Graphic Param value in an OB Scene folder."
+---
+
+Open a disposable copy of an extracted OB stage in [Scene Edit](../editors/scene.mdx), then open **Details** → **Graphic**. This original synthetic Workshop example tests one supported key, `directional_lighting_intensity`.
+
+## Compare lighting without writing the file
+
+Toggle **Apply to preview** on **Directional Lighting Intensity**, without editing its value. The native viewport changes; the number and `graphic_param.csv` stay unchanged.
+
+![The saved Workshop value 6.28 is checked and used by the native viewport](/shots/en/scene-graphic-preview-on.webp)
+
+![The unchecked native preview changes the lighting but keeps the same value 6.28](/shots/en/scene-graphic-preview-off.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+On a separate copy with an existing **Directional Lighting Intensity** row, committing `0.35` → `5.5` opened an error screen: `Rendered more hooks than during the previous render.` The lighting CSV stayed unchanged; reopen the copy instead of continuing on that screen.
+
+</KnownIssue>
+
+![The actual editor error when committing an edit to the existing lighting row](/shots/en/scene-graphic-existing-error.webp)
+
+## Add and save a scalar that is absent
+
+The separate save example starts with no `directional_lighting_intensity` row. Do not add a duplicate to replace an existing row.
+
+1. In **Graphic Param**, choose **Add parameter** → **Scalar**. Enter `directional_lighting_intensity` as **Key** and `6.28` as **Value**, check the proposed key, and click **Add**.
+
+![The actual Add parameter form previews one supported Scalar key at 6.28](/shots/en/scene-graphic-add-scalar.webp)
+
+2. To discard this draft, use the section’s **Reset all graphic params** and confirm **Reset**. This restores all loaded graphic values, so only try it on the working copy.
+
+![The native section Reset dialog confirms that pending Graphic Param edits will be reverted](/shots/en/scene-graphic-reset.webp)
+
+3. Add the same scalar again, leave **Apply to preview** unchecked, and click **Save as Folder**. Confirm that the preview lists `graphic_param.csv`, then click **Save to Folder**.
+
+![The native Save preview lists graphic_param.csv as the file to update](/shots/en/scene-graphic-save.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+Successful Reset and Save can show `success.graphicParamsReverted` and `success.folderSaved` rather than translated notifications. Check the restored parameter list after Reset and the **Complete** result after Save.
+
+</KnownIssue>
+
+4. Reopen the same copy in a fresh Scene Edit session. The saved value is `6.28` and this supported lighting row is checked again by default, not because the previous checkbox was saved.
+
+The native Linux captures used the fixture-only path adapter described under [saving a new scene object](./save-new-scene-object.mdx). The example does not test fog, RGB sets, Havok, repacking, or game behavior.

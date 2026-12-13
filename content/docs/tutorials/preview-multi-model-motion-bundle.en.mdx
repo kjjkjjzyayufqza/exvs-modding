@@ -1,0 +1,29 @@
+---
+title: "Preview a multi-model motion bundle"
+description: "Bind the bundle's model IDs, check the missing-binding fallback, and compare both channels on the same frame."
+---
+
+Use [an extracted motion pack with a body-first bundle](./add-motion-bundle.mdx) and [two preview models](./attach-preview-models.mdx) in the EXVS2 Unit Model Editor. The original Workshop example has one bundle with clips `body_clip.nuanmb` and `addon_clip.nuanmb`.
+
+## Open the bundle with the required bindings
+
+1. In **Attachments**, select each preview model, enter its `modelId (8 hex)`, and click **Bind**: `111100c1` for `workshop_core` and `222200c1` for `workshop_addon`. This timing check does not connect bones or save a template.
+2. Select the body as the **Target model** and go to **Motion** > **Source** > **Open folder**. Choose the extracted `003motion/<pack>` folder beside its matching structure JSON, not the individual numbered action folder.
+
+If `workshop_addon` is loaded but its ID is not bound, the editor reports `222200c1` and lists clips on the current model instead of starting both channels. Bind the missing ID and open the motion folder again.
+
+![The actual app reports the missing model ID and falls back to a clip list on the current model](/shots/en/motion-bundle-preview-missing.webp)
+
+## Compare the same frame on both channels
+
+1. With both bindings present, the bundle starts the two preview channels. Press **Pause playback**, use **Go to** to reach frame `12`, then open **Bones** and select `NODE` on `workshop_core`; its sampled Translation Y is `0.7500`.
+
+![The body channel shows body_clip at frame 12 with the NODE Y sample of 0.7500](/shots/en/motion-bundle-preview-core.webp)
+
+2. Switch **Target model** to `workshop_addon` without selecting a different clip, then choose `ROOT` in **Bones**. It still shows frame `12`, with Translation Z `0.2500` in `addon_clip.nuanmb`.
+
+![The add-on channel shows addon_clip at the same frame 12 with the ROOT Z sample of 0.2500](/shots/en/motion-bundle-preview-addon.webp)
+
+On this equal-length pair, seeking to frame `18` from the add-on also moved the body to frame `18`. Shared play and pause worked in this test, which checks the timeline and sampled transforms, not visible skin deformation or in-game synchronization.
+
+No model, clip, or structure file was changed.

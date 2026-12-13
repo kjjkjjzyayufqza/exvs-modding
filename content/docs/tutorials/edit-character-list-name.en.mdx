@@ -1,0 +1,46 @@
+---
+title: "Edit a Character List name and confirm its references"
+description: "Rename one character entry while keeping its Character ID, series, card icon, and paired BGM references."
+---
+
+Use a disposable Over Boost workspace and save a separate copy of `character_list.bin` before editing. The example uses original test data, so substitute the ID and name from your own copy.
+
+## Find the entry and inspect its current links
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open CHARACTER > **List** and check the path to the loaded `character_list.bin`. Use the configured workspace copy, not a legacy read-only view.
+2. Search by **Character ID** and select the entry, `9406012` here. Record the ID and the current **Series ID** and **Card Icon Index** under **Basic Information**.
+
+![The native Character List shows the selected ID and basic series and card references](/shots/en/workspace-character-name-open.webp)
+
+3. Open the pickers beside **Series ID** and **Card Icon Index** and read **Selected**. Close each picker without choosing a different row.
+
+![The series picker lists the currently selected Workshop Prism Series](/shots/en/workspace-character-name-series.webp)
+
+![The card icon picker matches the selected index 1 and its original preview](/shots/en/workspace-character-name-card.webp)
+
+4. Scroll to **Other Properties** and open the picker beside **Paired BGM Music ID Primary**. Note its selected cue hash, and keep both primary and secondary values unchanged.
+
+![The BGM picker shows the currently selected synthetic cue 0x6AFA5011](/shots/en/workspace-character-name-bgm.webp)
+
+## Edit the name, then save it to disk
+
+1. Scroll to **String Fields** and change only **Character Name**, from `Lumen Frame` to `Lumen Grove` in the example. Do not change **Character ID** or the separate variant and pilot names.
+
+![The native form and list show the new name, still staged before Save File](/shots/en/workspace-character-name-edit.webp)
+
+2. Click **Save File**. If **Font Coverage Errors** appears, click **Close**, replace the listed characters, and retry **Save File** rather than using **Force Save**.
+
+![The native font warning identifies an unsupported test glyph before writing](/shots/en/workspace-character-name-glyph-warning.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+After a successful save, the toast can show the untranslated key `success.saved`. The example file still wrote correctly; use **Reload** to confirm the name.
+
+![The actual save notification shows the untranslated success.saved key](/shots/en/workspace-character-name-saved-toast.webp)
+
+</KnownIssue>
+
+3. Click **Reload** and find the same **Character ID**. Confirm the new name and compare the series, card, and BGM values with what you recorded.
+
+![A fresh native editor session shows the new name under the original ID](/shots/en/workspace-character-name-fresh-reopen.webp)
+
+This verifies an offline name edit and a read-only reference check. It does not validate in-game glyphs, repacking, or audio playback.

@@ -1,0 +1,29 @@
+---
+title: "預覽多模型動作組合"
+description: "綁定動作組合需要的模型 ID，辨認缺少綁定時的回退，並在同一幀比較兩個通道。"
+---
+
+在 EXVS2 機體模型編輯器使用[已解包的主體優先動作組合](./add-motion-bundle.mdx)與[兩個預覽模型](./attach-preview-models.mdx)。原創 Workshop 範例只有一個組合，其中包含 `body_clip.nuanmb` 與 `addon_clip.nuanmb`。
+
+## 綁定所需的模型 ID，再開啟組合
+
+1. 在 **附件** 逐一選取預覽模型、填寫 `modelId (8 hex)` 並點 **绑定**：`workshop_core` 為 `111100c1`，`workshop_addon` 為 `222200c1`。本例只測試時間軸，不連接骨骼，也不儲存模板。
+2. 把主體選為 **目标模型**，再進入 **动作** > **源文件** > **打开文件夹**。選取與結構 JSON 同層、已解包的 `003motion/<pack>` 資料夾，不要選單一動作的編號子資料夾。
+
+若 `workshop_addon` 已載入但未綁定 ID，編輯器會指出缺少 `222200c1`，只在目前模型列出片段，不會啟動兩個通道。補上缺少的 ID，再開一次動作資料夾。
+
+![原生介面指出缺少的模型 ID，改為在目前模型顯示片段清單](/shots/zh/motion-bundle-preview-missing.webp)
+
+## 在同一幀比較兩個通道
+
+1. 兩個 ID 都綁定後，組合會啟動兩個預覽通道。點 **暂停播放**，用 **跳转到** 前往第 `12` 幀，再於 **骨骼** 選取 `workshop_core` 的 `NODE`，位移 Y 的取樣值是 `0.7500`。
+
+![主體通道的 body_clip 在第 12 幀，NODE 的 Y 取樣值為 0.7500](/shots/zh/motion-bundle-preview-core.webp)
+
+2. 將 **目标模型** 切換為 `workshop_addon`，不要另外選片段，再於 **骨骼** 選 `ROOT`。時間軸仍在第 `12` 幀，`addon_clip.nuanmb` 的位移 Z 是 `0.2500`。
+
+![附加通道的 addon_clip 也在第 12 幀，ROOT 的 Z 取樣值為 0.2500](/shots/zh/motion-bundle-preview-addon.webp)
+
+這兩個等長片段中，從附加模型跳到第 `18` 幀，主體也會跳到第 `18` 幀。兩者能一起播放與暫停；本例驗證的是編輯器時間軸與取樣變換，不是可見的蒙皮變形或遊戲內同步。
+
+模型、片段與結構檔都未變更。

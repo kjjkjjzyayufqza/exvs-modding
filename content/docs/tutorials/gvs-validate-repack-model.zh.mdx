@@ -1,0 +1,31 @@
+---
+title: "驗證並重新打包 GVS 機體模型"
+description: "先檢查 GVS 機體封包，打包到獨立輸出資料夾，再重新提取確認結果。"
+---
+
+使用 EXVS Mod Project v0.1.18 與原創練習包 [A4E76373.bin](/fixtures/ps4/A4E76373.bin)。依照 [開啟 GVS 模型包](./gvs-open-model-package.mdx) 提取到新的空資料夾 `Working-GVS`。請保留原始封包及其提取時的路徑，不要修改來源檔。
+
+## 驗證完整封包
+
+1. 在 **GVS Unit Model Editor** 的 **检查** 點 **验证 GVS 包**。練習包會列出五個檔案，並顯示 **验证通过**。
+2. 展開 **原始文件已保留**。編輯器不能完整解析 `workshop_core__maya__.numatb`，但會核對原始封包及成員位元組，才允許原樣打包。這項提示不是錯誤。若顯示 **验证未通过**，先停止並處理列出的錯誤。
+
+![GVS 原生驗證報告顯示五個檔案、沒有錯誤，並保留一個原始材質](/shots/zh/gvs-pack-validation.webp)
+
+## 打包到獨立輸出資料夾
+
+1. 在可丟棄的練習設定中，把 **Config** > **GVS** 的 **Mod 文件夹** 留空。點工具列的 **重新打包机体模型**，在儲存視窗指定另一個空資料夾 `offline-output`，保留檔名 `A4E76373.bin`。
+2. 確認視窗應指向 `offline-output/A4E76373.bin`，不要選原始封包或遊戲資料夾。取消不會產生檔案；確認目的地正確後再送出。
+
+![原生確認視窗在寫入前顯示完整 GVS 封包與獨立輸出路徑](/shots/zh/gvs-pack-confirm.webp)
+
+3. 在 **验证** 查看編輯器回報的輸出路徑與 SHA-256。這個未更動的練習包重新打包後，與原始封包逐位元組一致。
+
+![GVS 原生編輯器回報獨立輸出封包及 SHA-256](/shots/zh/gvs-pack-written.webp)
+
+## 重新讀回輸出封包
+
+1. 點 **文件** > **将 PS4 .bin 提取到文件夹**，選 `offline-output` 裡的新檔，再選第三個空資料夾 `Readback-GVS`。
+2. 確認模型及五個成員都在，再按 **验证 GVS 包**。本例可重新讀取並通過驗證，原始材質也保持不變。這不代表已驗證遊戲內相容性。
+
+![GVS 原生畫面讀回 Readback-GVS 並驗證重新提取的封包](/shots/zh/gvs-pack-readback.webp)

@@ -1,0 +1,48 @@
+---
+title: "預覽並儲存場景光照參數"
+description: "比較 OB 場景的預覽勾選狀態，與真正儲存在圖形參數檔的數值。"
+---
+
+在[場景編輯器](../editors/scene.mdx)開啟可捨棄的 OB 場景解包副本，再開右側 **详情** → **图形**。這份原創合成的 Workshop 場景用 `directional_lighting_intensity` 示範。
+
+## 比較光照，不寫入檔案
+
+在 **Directional Lighting Intensity** 勾選或取消 **应用到预览**，不要修改數值。實際視窗的光照會變，但數值和 `graphic_param.csv` 不變。
+
+![重新開啟的 Workshop 在原生視窗勾選並套用已儲存的 6.28](/shots/zh/scene-graphic-preview-on.webp)
+
+![取消勾選後，實際視窗的光照改變但仍顯示 6.28](/shots/zh/scene-graphic-preview-off.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+在另一份已有 **Directional Lighting Intensity** 的副本中，把該列從 `0.35` 改成 `5.5` 並提交後，編輯器顯示錯誤：`Rendered more hooks than during the previous render.` 光照 CSV 沒有改動；請重新開啟副本，不要在該畫面繼續。
+
+</KnownIssue>
+
+![提交既有光照參數新數值後的實際編輯器錯誤畫面](/shots/zh/scene-graphic-existing-error.webp)
+
+## 新增並儲存原本不存在的標量
+
+另一份儲存範例原本沒有 `directional_lighting_intensity`。若場景已經有這一列，請勿利用新增功能建立重複列來替換。
+
+1. 在 **图形参数** 選 **添加参数** → **标量**。將 **键** 設為 `directional_lighting_intensity`、**值** 設為 `6.28`，確認要建立的鍵後按 **添加**。
+
+![實際的添加参数視窗預覽要建立的單一標量與數值 6.28](/shots/zh/scene-graphic-add-scalar.webp)
+
+2. 要捨棄這份草稿，用區塊的 **重置所有图形参数**，再確認 **重置**。這會還原所有已載入的圖形參數，只在工作副本試用。
+
+![實際區塊重置視窗要求確認捨棄待儲存的圖形參數變更](/shots/zh/scene-graphic-reset.webp)
+
+3. 重新新增同一個標量，讓 **应用到预览** 保持未勾選，再按 **保存为文件夹**。確認預覽列出 `graphic_param.csv`，然後按 **保存到文件夹**。
+
+![實際儲存預覽將 graphic_param.csv 列為要更新的檔案](/shots/zh/scene-graphic-save.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+重置和儲存成功後，通知有時直接顯示 `success.graphicParamsReverted` 和 `success.folderSaved`。請在重置後確認參數清單已還原，儲存後確認結果顯示 **Complete**。
+
+</KnownIssue>
+
+4. 在新的 Scene Edit 工作階段重新開啟同一份副本。數值仍是 `6.28`，支援的光照列會預設勾選，不是先前的勾選狀態被寫入檔案。
+
+Linux 原生截圖使用的是[儲存新加入的場景物件](./save-new-scene-object.mdx)提到的測試專用路徑調整。本例未驗證霧效、RGB 組、Havok、重新封包或遊戲行為。

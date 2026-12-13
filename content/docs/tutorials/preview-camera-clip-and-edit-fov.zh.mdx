@@ -1,0 +1,43 @@
+---
+title: 預覽鏡頭片段並修改起始視野角
+description: 確認 Camera 表、預覽各鏡，並只修改和儲存一個視野角數值。
+icon: Camera
+---
+
+使用已解包 EXVS common 鏡頭包的工作區副本。截圖使用自製測試鏡頭和編輯器內建的預覽物件。
+
+## 選擇鏡頭表
+
+開啟 **EXVS2 Workspace → PACK → Camera**。本例在 **表文件** 下拉選單選擇 **02winlose**。
+
+![原生鏡頭編輯器顯示包括 02winlose 的表檔案選單](/shots/zh/camera-fov-family.webp)
+
+開啟 **工作区文件**，確認「文件」路徑結尾為 `camera/parameters/02winlose.vgsht2`。選取第一鏡，本例的列 ID 為 `0x15005101`。
+
+![鏡頭編輯器顯示目前使用的 02winlose.vgsht2 路徑](/shots/zh/camera-fov-workspace-file.webp)
+
+## 先預覽再修改
+
+按 **播放** 檢查鏡頭移動。點擊時間軸後段，即可預覽第二鏡而不修改它。
+
+![播放頭已移到第二鏡，顯示編輯器內建預覽](/shots/zh/camera-fov-preview.webp)
+
+選取第 **01** 鏡，再按 **回到开头**。將 **镜头属性** 捲到 **FOV deg**，比對 **V0** 與預覽中的 **FOV**。
+
+![第一鏡在零刻時的 FOV V0 與預覽均為 48 度](/shots/zh/camera-fov-before.webp)
+
+## 只修改並儲存一個數值
+
+將 **FOV deg → V0** 從 `48` 改為 `64`，按 Enter。這是以度為單位的起始視野角，不是「距离」或只影響預覽的「视野」縮放。
+
+![第一鏡的 64 度預覽範圍變寬，保存文件可按](/shots/zh/camera-fov-draft.webp)
+
+保留 **V1**、其他通道和兩個列 ID。按 **保存文件**，確認顯示 **已保存**。
+
+![鏡頭編輯器寫入所選表檔案後顯示已保存](/shots/zh/camera-fov-saved.webp)
+
+關閉編輯器，再開啟同一工作區與鏡頭表。確認第 **01** 鏡開頭的 **FOV** 是 `64.0`，**DIST** 仍為 `85.0`。
+
+![重新開啟後讀到 64 度，距離不變](/shots/zh/camera-fov-reopened.webp)
+
+本次測試未改動第 **02** 鏡或 `00system` 表。只驗證編輯器預覽和儲存後的表，未測試重新打包或遊戲內播放。

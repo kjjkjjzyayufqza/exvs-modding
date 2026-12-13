@@ -1,0 +1,43 @@
+---
+title: カメラクリップをプレビューして開始画角を編集する
+description: Camera テーブルを確認し、ショットをプレビューして画角だけを変更する。
+icon: Camera
+---
+
+展開済みの EXVS common カメラパックを含むワークスペースのコピーを使う。画像は自作のテストショットとエディター内蔵のプレビュー用オブジェクトを使用している。
+
+## カメラテーブルを選ぶ
+
+**EXVS2 Workspace → PACK → Camera** を開く。この例では **Family** メニューの **02winlose** を選ぶ。
+
+![ネイティブの Camera エディターに 02winlose を含む Family メニューが表示される](/shots/en/camera-fov-family.webp)
+
+**Workspace files** を開き、**File** の末尾が `camera/parameters/02winlose.vgsht2` であることを確認する。最初のショット、この例では行 ID `0x15005101` を選ぶ。
+
+![Camera エディターに読み込まれた 02winlose.vgsht2 の実際のパス](/shots/en/camera-fov-workspace-file.webp)
+
+## 編集前にプレビューする
+
+**Play** で動きを確認する。タイムラインの後半をクリックすると、編集せずに 2 番目のショットをプレビューできる。
+
+![再生位置は 02 番のショットで、エディター内蔵のプレビューが表示されている](/shots/en/camera-fov-preview.webp)
+
+**01** 番のショットを選び、**Go to start** を押す。**Shot** ペイン内を **FOV deg** までスクロールし、**V0** とプレビューの **FOV** を確認する。
+
+![最初のショットの tick 0 で FOV V0 とプレビューがともに 48 度](/shots/en/camera-fov-before.webp)
+
+## ひとつの値だけを変更して保存する
+
+**FOV deg → V0** を `48` から `64` に変更し、Enter を押す。これは度で指定する開始画角で、**Distance** やプレビュー専用の **View** ズームとは別の値。
+
+![最初のショットのプレビュー画角が 64 度に広がり、Save File が有効になった](/shots/en/camera-fov-draft.webp)
+
+**V1**、他のチャンネル、両方の行 ID は変更しない。**Save File** を押して **Saved** を確認する。
+
+![選択中のテーブルへの書き込み後、Camera エディターに Saved と表示される](/shots/en/camera-fov-saved.webp)
+
+エディターを閉じて、同じワークスペースとテーブルを開き直す。ショット **01** の開始時点で **FOV** が `64.0`、**DIST** が `85.0` のままかを確かめる。
+
+![別プロセスで開き直した後も 64 度が読み込まれ、距離は変わっていない](/shots/en/camera-fov-reopened.webp)
+
+このテストではショット **02** と `00system` テーブルは変更していない。エディターのプレビューと保存したテーブルのみを確認し、再パックやゲーム内再生は検証していない。

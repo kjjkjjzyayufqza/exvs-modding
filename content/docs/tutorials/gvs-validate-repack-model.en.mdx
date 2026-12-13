@@ -1,0 +1,31 @@
+---
+title: "Validate and repack a GVS unit model"
+description: "Check a GVS character archive before packing it to a separate folder and re-open the output to verify it."
+---
+
+Use EXVS Mod Project v0.1.18 and [A4E76373.bin](/fixtures/ps4/A4E76373.bin), the original practice archive. Follow [Open and inspect a GVS package](./gvs-open-model-package.mdx) to extract it into an empty `Working-GVS` folder. Keep the original archive unchanged and available at the path used for extraction.
+
+## Validate the entire archive
+
+1. In **GVS Unit Model Editor** > **Inspect**, click **Validate GVS package**. This practice package lists five files and shows **Validation passed**.
+2. Expand **Original files retained**. The editor cannot fully parse `workshop_core__maya__.numatb`, but it verifies the original archive and the exact member bytes before allowing that file to be repacked unchanged. This note is not an error. If the report says **Validation blocked**, stop and resolve the listed errors.
+
+![Actual GVS validation report with five files, no errors, and one original material retained](/shots/en/gvs-pack-validation.webp)
+
+## Repack into a separate folder
+
+1. In a disposable practice profile with **Config** > **GVS** > **Mod folder** empty, click the toolbar’s **Repack unit model** control. In the save dialog, choose a different empty folder named `offline-output` and keep the filename `A4E76373.bin`.
+2. Check that the confirmation points to `offline-output/A4E76373.bin`, not the original archive or a game folder. Cancelling writes nothing. Confirm only when the destination is correct.
+
+![Native confirmation shows the complete GVS archive and its separate output path before writing](/shots/en/gvs-pack-confirm.webp)
+
+3. Under **Validation**, check the output path and SHA-256 the editor reports. For this unchanged practice package, the output is byte-for-byte identical to the original.
+
+![Actual GVS editor reports the isolated output archive and its SHA-256](/shots/en/gvs-pack-written.webp)
+
+## Read the output back
+
+1. Use **File** > **Extract PS4 .bin to folder**, select the new file from `offline-output`, and choose a third empty folder named `Readback-GVS`.
+2. Confirm the model and five members are present. Run **Validate GVS package** again. This example reopens and passes, including the unchanged original material. The check does not establish in-game compatibility.
+
+![Actual GVS readback opens Readback-GVS and validates the re-extracted package](/shots/en/gvs-pack-readback.webp)

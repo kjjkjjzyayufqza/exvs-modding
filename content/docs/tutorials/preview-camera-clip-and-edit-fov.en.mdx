@@ -1,0 +1,43 @@
+---
+title: Preview a camera clip and edit its starting FOV
+description: Check the Camera table, preview its shots, and save a single field of view change.
+icon: Camera
+---
+
+Use a copy of a workspace that already contains the extracted EXVS common camera pack. The screenshots use original test shots and the editor's built-in preview objects.
+
+## Choose the camera table
+
+Open **EXVS2 Workspace → PACK → Camera**. Choose **02winlose** in the **Family** menu for this example.
+
+![The native Camera editor shows the table family choices, including 02winlose](/shots/en/camera-fov-family.webp)
+
+Open **Workspace files** and check that **File** ends in `camera/parameters/02winlose.vgsht2`. Select the first shot, row `0x15005101` in this example.
+
+![The Camera editor shows the currently selected 02winlose.vgsht2 path](/shots/en/camera-fov-workspace-file.webp)
+
+## Preview before editing
+
+Press **Play** to check movement. Click the timeline near the end to preview the second shot without editing it.
+
+![The playhead is on shot 02 in the editor's built-in preview](/shots/en/camera-fov-preview.webp)
+
+Select shot **01** and press **Go to start**. Scroll down inside the **Shot** pane to **FOV deg** and check **V0** against the preview's **FOV** readout.
+
+![The first shot is at tick zero and its FOV V0 and preview both read 48 degrees](/shots/en/camera-fov-before.webp)
+
+## Change one value and save
+
+Change **FOV deg → V0** from `48` to `64` and press Enter. This is the starting angle in degrees, not **Distance** or the preview-only **View** zoom.
+
+![The first shot has a wider preview at 64 degrees and Save File is enabled](/shots/en/camera-fov-draft.webp)
+
+Leave **V1**, the other channels, and both row IDs unchanged. Click **Save File** and check for **Saved**.
+
+![Camera editor shows Saved after writing the selected table](/shots/en/camera-fov-saved.webp)
+
+Close the editor and reopen the same workspace and family. At the start of shot **01**, confirm **FOV** is `64.0` and **DIST** is still `85.0`.
+
+![A fresh editor session reads back 64 degrees and the unchanged distance](/shots/en/camera-fov-reopened.webp)
+
+Shot **02** and the `00system` table stayed unchanged in this test. This checks the editor preview and saved table, not repacking or in-game playback.

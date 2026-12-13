@@ -1,0 +1,46 @@
+---
+title: "機体リストの名前を変更し、参照を確認する"
+description: "Character ID、シリーズ、カードアイコン、BGM の参照を維持したまま、機体名を一つ変更します。"
+---
+
+Over Boost の破棄できる作業用コピーを使い、変更前の `character_list.bin` を別に保存します。以下は自作の例なので、ご自身のコピーでは対応する ID と名前を使います。
+
+## 対象行を選び、現在の参照を確認する
+
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)で CHARACTER > **List** を開き、読み込まれた `character_list.bin` のパスを確認します。旧形式の読み取り専用表示ではなく、設定済みの作業用コピーを使います。
+2. **Character ID** で対象行を探して選びます。この例は `9406012` で、**Basic Information** の ID、**Series ID**、**Card Icon Index** を控えます。
+
+![ネイティブの機体リストに選択 ID、シリーズ、カード参照が表示される](/shots/en/workspace-character-name-open.webp)
+
+3. **Series ID** と **Card Icon Index** の横にある選択画面を開き、**Selected** を確認します。別の行は選ばずに閉じます。
+
+![シリーズ選択画面に現在の Workshop Prism Series が表示される](/shots/en/workspace-character-name-series.webp)
+
+![カードアイコンの選択画面に現在のインデックス 1 と自作の画像が表示される](/shots/en/workspace-character-name-card.webp)
+
+4. **Other Properties** までスクロールし、**Paired BGM Music ID Primary** の横にある選択画面を開きます。現在のキューハッシュを控え、Primary と Secondary の値は変更しません。
+
+![BGM 選択画面に現在選択中の自作キュー 0x6AFA5011 が表示される](/shots/en/workspace-character-name-bgm.webp)
+
+## 機体名だけを変更し、ファイルに保存する
+
+1. **String Fields** で **Character Name** だけを変更します。この例では `Lumen Frame` を `Lumen Grove` に変え、**Character ID**、バリエーション名、パイロット名は維持します。
+
+![ネイティブのフォームと一覧に、Save File 前の新しい名前が表示される](/shots/en/workspace-character-name-edit.webp)
+
+2. **Save File** を押します。**Font Coverage Errors** が出たら **Force Save** は使わず、**Close** で閉じ、該当文字を置き換えてから **Save File** を押し直します。
+
+![ネイティブのフォント警告が書き込み前に未対応の文字を示す](/shots/en/workspace-character-name-glyph-warning.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+保存に成功しても、通知に未翻訳のキー `success.saved` が表示されることがあります。この例ではファイルに書き込まれたので、**Reload** で名前を確認してください。
+
+![実際の保存通知に未翻訳の success.saved キーが表示される](/shots/en/workspace-character-name-saved-toast.webp)
+
+</KnownIssue>
+
+3. **Reload** を押し、同じ **Character ID** を探します。新しい名前が残り、シリーズ、カード、BGM の値が控えた内容と一致することを確認します。
+
+![別のネイティブエディターの起動後も同じ ID に新しい名前が表示される](/shots/en/workspace-character-name-fresh-reopen.webp)
+
+確認したのはオフラインでの名前変更と、参照の読み取りのみです。ゲーム内の文字表示、再パック、音声再生は未検証です。

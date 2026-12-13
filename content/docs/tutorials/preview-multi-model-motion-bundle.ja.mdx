@@ -1,0 +1,29 @@
+---
+title: "複数モデルのモーションバンドルをプレビューする"
+description: "モデル ID を割り当て、未割り当て時の表示と同一フレームの各チャンネルを確認します。"
+---
+
+EXVS2 の Unit Model Editor で[展開済みの本体先頭のバンドル](./add-motion-bundle.mdx)と[2 つのプレビューモデル](./attach-preview-models.mdx)を使います。Workshop 例は、`body_clip.nuanmb` と `addon_clip.nuanmb` を含むバンドルが 1 つです。
+
+## 必要なモデル ID を割り当てる
+
+1. **Attachments** で各プレビューモデルを選び、`modelId (8 hex)` を入力して **Bind** を押します。`workshop_core` は `111100c1`、`workshop_addon` は `222200c1` で、ボーン接続やテンプレート保存は行いません。
+2. 本体を **Target model** にし、**Motion** > **Source** > **Open folder** を開きます。個別の番号付きアクションフォルダーではなく、対応する構造 JSON と同じ階層にある、展開済みの `003motion/<pack>` を選びます。
+
+`workshop_addon` を読み込んでいても、ID が未割り当てなら `222200c1` が不足と表示され、両方は再生されず現在のモデルにクリップ一覧が出ます。不足している ID を割り当て、モーションフォルダーを開き直します。
+
+![実際のエディターで不足しているモデル ID が表示され、現在のモデルのクリップ一覧に切り替わった](/shots/en/motion-bundle-preview-missing.webp)
+
+## 同じフレームの両チャンネルを比べる
+
+1. 両方を割り当てると、バンドルが 2 つのプレビューチャンネルを開始します。**Pause playback**、**Go to** でフレーム `12` に移動し、**Bones** で `workshop_core` の `NODE` を選ぶと、Translation Y は `0.7500` です。
+
+![本体チャンネルの body_clip はフレーム 12 で、NODE の Y サンプルが 0.7500](/shots/en/motion-bundle-preview-core.webp)
+
+2. クリップを選び直さず、**Target model** を `workshop_addon` に切り替え、**Bones** で `ROOT` を選びます。フレームは `12` のままで、`addon_clip.nuanmb` の Translation Z は `0.2500` です。
+
+![追加チャンネルの addon_clip もフレーム 12 で、ROOT の Z サンプルが 0.2500](/shots/en/motion-bundle-preview-addon.webp)
+
+同じ長さのこの例では、追加側でフレーム `18` に移動すると本体もフレーム `18` に移動しました。両方の再生・一時停止と変換サンプルを確認したもので、スキン変形の見え方やゲーム内同期は検証していません。
+
+モデル、クリップ、構造ファイルは変更されませんでした。
