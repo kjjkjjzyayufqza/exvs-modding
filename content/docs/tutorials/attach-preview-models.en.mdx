@@ -1,0 +1,34 @@
+---
+title: "Attach two models in the preview"
+description: "Bind two preview model IDs, connect their bones and reuse the attachment locally."
+---
+
+Use local copies of two SSBH models with NUSKTB skeletons. This example uses the original Workshop fixtures `workshop_core` and `workshop_addon`.
+
+## Bind each model
+
+1. In the [Unit Model Editor](../editors/unit-model.mdx), click **Open .numdlb** for the host, then **Add .numdlb** for the guest.
+2. Open **Attachments**. Under **Model ID bindings**, choose the host as the **Preview model**, enter `0000a001` in **modelId (8 hex)**, set **Role** to `body`, then click **Bind**.
+3. Choose the guest, set **Role** to `other`, and bind `0000a002`. These are example preview IDs, not changes to [Shell slots](./register-model-shell.mdx).
+
+![The Workshop core and add-on bound to two different preview IDs](/shots/en/attachment-bindings.webp)
+
+## Connect the bones
+
+1. Select the host ID and choose its `MARKER` bone. Select the guest ID and choose its `ROOT` bone.
+2. Click **Add edge**, then **Apply to viewport**. Check that there is one active edge.
+3. To compare without the attachment, clear the checkbox beside the edge and click **Apply to viewport** again. Enable it and apply again to restore the attachment.
+
+![An enabled attachment from the host MARKER to the guest ROOT](/shots/en/attachment-edge.webp)
+
+At rest, the host MARKER and guest ROOT both matched Y = 0.96 in the native scene. The attached mesh was not visible in this capture, so this verifies bone alignment, not visible deformation.
+
+## Reuse the attachment
+
+1. Enter a **Name** in **Template library** and click **Save template**. The template stays in the editor's local settings.
+2. After restarting the editor, load the same two files before opening **Attachments**. Find the saved template and click **Apply**.
+3. If a model cannot be resolved, load the matching file from the saved location and apply the template again.
+
+![The same saved Workshop template applied after restarting the editor](/shots/en/attachment-reused.webp)
+
+This changes the preview, not the model pack or the game.

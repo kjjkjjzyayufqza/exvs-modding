@@ -1,0 +1,29 @@
+---
+title: "Add a clip to a Motion Folder"
+description: "Copy a single NUANMB into an extracted motion pack, check its action ID, and verify an isolated repack."
+---
+
+Use a local copy of an extracted EXVS2 motion pack and keep the matching `<Name>_structure.json` beside it. The clip should already [preview on the intended skeleton](./preview-unit-motion.mdx).
+
+## Add one clip
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open PACK > **Motion**. Under **Motion folder**, click **Browse**, choose the extracted `003motion/<pack>` folder beside its structure JSON, and click **Load**.
+2. Click **Add** > **Single .nuanmb**, then select the source clip. Choose the correct **Parent folder** and confirm **Name** without the extension.
+3. Enter the assigned action ID in **unk1 (action ID, LE, required)**. For example, the Workshop test ID `0x12345678` is entered as `78563412`.
+4. Keep **unk2** as `00000000` for this single-file example. Check that **Output targets** shows a new file, then click **Add motion**.
+
+![The Add motion dialog shows the LE action ID and the single-file value for unk2](/shots/en/motion-folder-add.webp)
+
+**Add motion** copies the clip and saves its structure entry immediately. If the target already exists, cancel unless you intended to replace both the file and its entry.
+
+## Recheck and repack
+
+1. Select the new item and compare **LE** with **BE** in **Entry identity**. The toggle changes the displayed spelling, not the stored action ID.
+2. If correcting an assigned ID, edit **unk1**, then click **Apply**, **Save**, and **Refresh**. Reselect the item and check the saved value; the Workshop example changes it to `79563412` in LE.
+3. Temporarily point **OB mod directory** in [Config](../start/setup.mdx) at an empty test folder and click **Save paths**. Use **Repack changes** and leave only the test motion pack selected.
+4. Click **Repack**, then [unpack that output](../workflow/single-fhm2d.mdx) into a separate folder using **Motion** as the asset format. Reopen the folder and compare the clips and their assigned IDs.
+5. Restore the previous mod path and click **Save paths**.
+
+![The saved Workshop motion entry after Refresh with its LE and BE action ID shown](/shots/en/motion-folder-reloaded.webp)
+
+The native Motion extractor read both files and their action IDs in a separate folder. This was not another viewport preview or a test of an in-game action.

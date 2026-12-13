@@ -48,4 +48,6 @@ First release: [material mapping](../content/docs/tutorials/edit-material-mappin
 
 Second release: [static Scene import](../content/docs/tutorials/import-static-scene-mesh.en.mdx), [motion FBX exchange](../content/docs/tutorials/exchange-unit-motion-fbx.en.mdx), [Character ID links](../content/docs/tutorials/copy-character-id-links.en.mdx), [GVS archive round-trip](../content/docs/tutorials/gvs-archive-roundtrip.en.mdx) and [MBON archive round-trip](../content/docs/tutorials/mbon-archive-roundtrip.en.mdx). The existing static FBX and repack guides now have native proof. See the ledger for partial workflows and the blocked motion-template preservation branch.
 
+Third release: [add a unit from FBX](../content/docs/tutorials/add-unit-model-from-fbx.en.mdx), [Character Cost rows](../content/docs/tutorials/character-cost-row-lifecycle.en.mdx), [Motion Folder](../content/docs/tutorials/manage-motion-folder.en.mdx), [preview attachments](../content/docs/tutorials/attach-preview-models.en.mdx), [FHM2D Image View](../content/docs/tutorials/read-fhm2d-images.en.mdx). Partial branches remain visible in the feature ledger. Attachment alignment is not a visible deformation or game-runtime test.
+
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

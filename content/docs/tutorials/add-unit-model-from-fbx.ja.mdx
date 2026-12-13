@@ -1,0 +1,35 @@
+---
+title: "FBX から機体モデルを追加する"
+description: "Unit Model Editor で FBX を変換し、展開済みの OB パッケージにモデルを追加します。"
+---
+
+展開済み OB モデルフォルダーを、対応する `<名前>_structure.json` と一緒にコピーして作業します。画面例にはゲーム素材ではなく自作の workshop サンプルを使います。
+
+## FBX を追加用の画面で開く
+
+1. [Unit Model Editor](../editors/unit-model.mdx) で **File** → **Open model folder** を選び、コピーを開きます。**Models** の既存モデルの名前を確認します。
+2. **Models** の **Add** → **Import FBX / DAE** から FBX を選びます。ここでは FBX を検証しており、変換済みファイルを使う場合は **Add SSBH Folder** を選びます。
+3. **Import Unit Model** で **Add to Unit model package** を確認し、未使用の **Model folder name** を指定します。例では `workshop_core` を残して `workshop_spare` を追加します。
+
+![実際の Add Unit Model 画面に、メッシュ 2 個、ボーン 3 本、新規名 workshop_spare が表示されている](/shots/en/unit-add-fbx-config.webp)
+
+## メッシュとマテリアルを確認する
+
+1. 元の書き出し設定と **Scale**、**Up axis**、**Flip UV (V)** を照合します。Blender の軸補正が表示された場合は、さらに回転させる前に結果を確認します。
+2. **Include Geometries** で必要なパーツをすべて選択します。例では `Frame` と `Panel` を選びます。
+3. **NUMDLB Mapping** で `Frame#0` を `FrameMat`、`Panel#0` を `PanelMat` に割り当てます。用意済みの設定があれば、**Output Files** の **Import JSON** から Maya/Nust プロファイルとメッシュの割り当てを読み込めます。
+4. **NUMATB Profiles (Texture Data)** で必要なテクスチャ参照を解決します。例では `spare_frame.nutexb` と `spare_panel.nutexb` を FBX と同じフォルダーに置き、追加時に共有テクスチャへ登録します。
+
+![実際の画面で Frame と Panel が選択され、それぞれのマテリアル割り当てが表示されている](/shots/en/unit-add-fbx-geometries.webp)
+
+既存の共有テクスチャを再利用する場合を除き、新しいテクスチャには固有名を付けます。**Add Unit Model** を押せない場合は、選択漏れ、未割り当てのマテリアル、未解決のテクスチャ参照を確認します。
+
+## 開き直して確認する
+
+1. **Add Unit Model** を押します。**File** → **Open model folder** から同じフォルダーを開き直し、**Models** に両方の名前があることを確認します。
+2. **Structure** で新しいモデルを展開し、NUMDLB、NUMSHB、NUSKTB、両方の NUMATB、JNTTBL を確認します。別の NUHLPB の枝にも新規項目ができています。
+3. 生成された JNTTBL は新しいボーン順に対応し、生成された NUHLPB に制約はありません。既存の関節別名が必要なら、[ジョイントの割り当て](./edit-model-tables.mdx)を確認します。
+
+![開き直した実際の画面には 2 モデルと workshop_spare のファイルがあり、Shell 項目は 1 件のまま](/shots/en/unit-add-fbx-reopened.webp)
+
+**Add Unit Model** はモデルファイルと構造 JSON を更新しますが、通常機体の Shell ファイルは変更しません。Shell スロットが必要な追加パーツは、再パック前に[モデル ID を登録](./register-model-shell.mdx)して **Validate for repack** を実行します。

@@ -1,0 +1,31 @@
+---
+title: "Preview images inside an FHM2D"
+description: "Browse an original sample in memory, then unpack and reopen a texture only if you need a file on disk."
+---
+
+Use EXVS Mod Project v0.1.18 and save [0xF348679A.fhm2d](/fixtures/fhm2d/0xF348679A.fhm2d) without renaming it. The practice archive contains two original color patterns and one text entry. It is not game data.
+
+## Browse without extracting
+
+1. Open **Misc Tools** > **Open FHM2D Image View**. Leave **Format** on **all_nutexb (GUI / icons)** for this sample.
+2. Click **Choose FHM2D** and select the sample. Expect **2 images** and **1 other file**. Click `workshop-grid.nutexb` to see the four-color grid in **Preview**.
+
+![Native FHM2D Image View with two thumbnails and the selected four-color grid](/shots/en/fhm2d-image-view-browse.webp)
+
+3. Type `stripes` in the filter, then click `workshop-stripes.nutexb` if it is not already selected. Expect **1 image**, **0 other files**, and three vertical stripes.
+![Native viewer filtered to the striped texture and its full preview](/shots/en/fhm2d-image-view-filter.webp)
+
+4. Clear the filter to restore both images and the non-image entry. Close the viewer. The viewer does not extract files to disk and has no export button.
+
+## Get a texture file on disk
+
+1. Open **Single FHM2D** in the EXVS2 sidebar, not the GVS or MBON pages. On **Unpack**, choose the same **FHM2D file** and a new empty **Output folder**.
+2. Set **Extract name** to `workshop-textures`, keep **Create subfolder using name** on, and set **Asset format** to **All nutexb**. Leave **Write meta.bin** off for this example. Click **Unpack** and look for **Unpack complete**.
+
+![Native Single FHM2D with the sample, isolated output, and successful unpack](/shots/en/fhm2d-image-view-extract.webp)
+
+3. In **Misc Tools**, open **Nutexb View**. Click **Open folder** and select the folder containing the extracted textures. Open `workshop-stripes.nutexb`; the preview should match the stripes, and the metadata should show `96 x 64 x 1`, **R8G8B8A8Srgb**, and **Mips 1**.
+
+![Native Nutexb View reopening the extracted striped texture from disk](/shots/en/fhm2d-image-view-readback.webp)
+
+Keep the extracted folder next to its `workshop-textures_structure.json` if you plan to [repack in Single FHM2D](../workflow/single-fhm2d.mdx). The procedure does not modify the source archive or test it in a game.

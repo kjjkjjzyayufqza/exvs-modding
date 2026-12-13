@@ -1,0 +1,31 @@
+---
+title: "預覽 FHM2D 內的圖像"
+description: "先在記憶體預覽原創練習包，確定要取檔再解包並讀回貼圖。"
+---
+
+使用 EXVS Mod Project v0.1.18。另存 [0xF348679A.fhm2d](/fixtures/fhm2d/0xF348679A.fhm2d) 並保留檔名。這是原創練習包，內有兩張測試色圖與一個文字項目，不是遊戲資料。
+
+## 不解包，先預覽
+
+1. 開啟 **Misc Tools** > **打开 FHM2D 图像查看器**。本例的 **格式** 保持 **all_nutexb (GUI / icons)**。
+2. 點 **选择 FHM2D** 選練習包。應顯示 **2 张图像**、**1 个其他文件**。點 `workshop-grid.nutexb`，右側 **预览** 會顯示四色方格。
+
+![原生 FHM2D 圖像查看器顯示兩張縮圖與選中的四色方格](/shots/zh/fhm2d-image-view-browse.webp)
+
+3. 在篩選框輸入 `stripes`，若尚未選中，就點 `workshop-stripes.nutexb`。此時應有 **1 张图像**、**0 个其他文件**，預覽顯示三條直色帶。
+![原生查看器篩出色帶貼圖並顯示預覽](/shots/zh/fhm2d-image-view-filter.webp)
+
+4. 清空篩選框，兩張圖和非圖像項目會回到清單。關閉查看器。查看器不會把成員寫到磁碟，也沒有匯出按鈕。
+
+## 取出實際貼圖檔案
+
+1. 開 EXVS2 側欄的 **Single FHM2D**，不要選 GVS 或 MBON 的頁面。在 **解包** 頁選相同的 **FHM2D 文件**，並將 **输出文件夹** 指到新建的空資料夾。
+2. **解包名称** 填 `workshop-textures`，勾選 **使用名称创建子文件夹**，**资源格式** 選 **全部 nutexb**。本例不要勾 **写入 meta.bin**。點 **解包**，等待 **解包完成**。
+
+![原生 Single FHM2D 顯示練習包、獨立輸出位置及解包完成](/shots/zh/fhm2d-image-view-extract.webp)
+
+3. 回 **Misc Tools** 點 **打开 Nutexb 视图**。點 **打开文件夹**，選包含解出的貼圖的資料夾。打開 `workshop-stripes.nutexb`，核對色帶、`96 x 64 x 1`、**R8G8B8A8Srgb** 和 **Mips 1**。
+
+![原生 Nutexb 介面從磁碟讀回解出的色帶貼圖](/shots/zh/fhm2d-image-view-readback.webp)
+
+如果要[用 Single FHM2D 重新打包](../workflow/single-fhm2d.mdx)，請把解包資料夾與旁邊的 `workshop-textures_structure.json` 一起保留。這個流程不改原檔，也未測試遊戲內載入。

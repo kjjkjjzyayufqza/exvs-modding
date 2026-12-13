@@ -1,0 +1,34 @@
+---
+title: "プレビューで 2 つのモデルを取り付ける"
+description: "プレビュー用モデル ID とボーンを関連付け、取り付けをローカルで再利用します。"
+---
+
+NUSKTB スケルトンを持つ 2 つの SSBH モデルのローカルコピーを使います。例はオリジナルの Workshop 用モデル `workshop_core` と `workshop_addon` です。
+
+## それぞれのモデルを関連付ける
+
+1. [機体モデルエディター](../editors/unit-model.mdx)で **Open .numdlb** からホストを開き、**Add .numdlb** からゲストを加えます。
+2. **Attachments** を開きます。**Model ID bindings** の **Preview model** でホストを選び、**modelId (8 hex)** に `0000a001` を入力し、**Role** を `body` にして **Bind** を押します。
+3. ゲストを選び、**Role** を `other` にして `0000a002` を割り当てます。これはプレビュー用の例で、[Shell のスロット](./register-model-shell.mdx)を変更しません。
+
+![Workshop のコアと追加部品に異なるプレビュー ID が関連付けられている](/shots/en/attachment-bindings.webp)
+
+## ボーンを接続する
+
+1. ホストの ID を選び、その `MARKER` ボーンを指定します。ゲストの ID を選び、その `ROOT` ボーンを指定します。
+2. **Add edge**、**Apply to viewport** の順に押します。接続が 1 つ有効になったことを確認します。
+3. 取り付け前と比較するには、接続の横にあるチェックボックスをオフにして **Apply to viewport** を押します。再び有効にして適用すると取り付けが戻ります。
+
+![ホストの MARKER とゲストの ROOT を結ぶ有効な接続](/shots/en/attachment-edge.webp)
+
+実際のエディターでは、静止ポーズのホスト MARKER とゲスト ROOT はどちらも Y = 0.96 でした。このキャプチャーでは取り付け後のメッシュが表示されず、確認できたのはボーンの位置合わせだけです。
+
+## 取り付けを再利用する
+
+1. **Template library** の **Name** に名前を入れ、**Save template** を押します。テンプレートはエディターのローカル設定に保存されます。
+2. エディターを再起動したら同じ 2 ファイルを開いてから、**Attachments** に進みます。保存したテンプレートの **Apply** を押します。
+3. モデルを解決できない場合は保存時と同じ場所のファイルを開き、テンプレートを適用し直します。
+
+![再起動後に保存済みの Workshop テンプレートを適用した状態](/shots/en/attachment-reused.webp)
+
+この操作が変更するのはプレビューだけで、モデルパックやゲームは変更しません。

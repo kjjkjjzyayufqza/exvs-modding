@@ -1,0 +1,35 @@
+---
+title: "從 FBX 新增機體模型"
+description: "在 Unit Model Editor 轉換 FBX，將模型加入已解包的 OB 套件並保留原模型。"
+---
+
+使用已解包的 OB 模型資料夾副本，並在同一層保留對應的 `<名稱>_structure.json`。畫面為自製 workshop 範例，未使用遊戲模型。
+
+## 進入 FBX 新增流程
+
+1. 在 [Unit Model Editor](../editors/unit-model.mdx) 點 **文件** → **打开模型文件夹**，選取副本。先確認 **模型** 清單中的現有名稱。
+2. 在 **模型** 選 **添加** → **导入 FBX / DAE**，再選 FBX。本例實測的是 FBX；已轉換好的檔案應走 **添加 SSBH 文件夹**。
+3. 在 **Import Unit Model** 確認模式是 **Add to Unit model package**，並填入未使用的 **模型文件夹名称**。範例在 `workshop_core` 旁新增 `workshop_spare`。
+
+![實際 Add Unit Model 畫面顯示兩個網格、三根骨骼及新模型名稱 workshop_spare](/shots/zh/unit-add-fbx-config.webp)
+
+## 核對網格與材質
+
+1. 依照來源匯出設定核對 **缩放**、**上方向轴** 和 **翻转 UV（V）**。如果編輯器提示已校正 Blender 軸向，先看結果再決定是否需要額外旋轉。
+2. 在 **包含几何体** 勾選所有要保留的零件。本例同時勾選 `Frame` 和 `Panel`。
+3. 在 **NUMDLB 映射** 確認 `Frame#0` 指派到 `FrameMat`，`Panel#0` 指派到 `PanelMat`。若已備好對應資料，可用 **输出文件** 下的 **Import JSON** 載入 Maya、Nust 兩份設定及網格對應。
+4. 在 **NUMATB 配置文件（纹理数据）** 修正找不到的貼圖。本例的 `spare_frame.nutexb` 和 `spare_panel.nutexb` 放在 FBX 同一層，新增時會進入套件的共享貼圖池。
+
+![實際畫面勾選 Frame、Panel，並在下方顯示各列材質指派](/shots/zh/unit-add-fbx-geometries.webp)
+
+新的貼圖請用獨立名稱，除非故意沿用池中的同名貼圖。如果 **Add Unit Model** 無法點選，先檢查是否有網格漏選、材質未指派或貼圖名稱找不到。
+
+## 重新開啟並驗證
+
+1. 點 **Add Unit Model**。從 **文件** → **打开模型文件夹** 重新開啟同一個資料夾，確認 **模型** 清單保留原模型並出現新模型。
+2. 在 **结构** 展開新模型，核對 NUMDLB、NUMSHB、NUSKTB、兩份 NUMATB 和 JNTTBL。也要確認獨立的 NUHLPB 分支多了一筆。
+3. 產生的 JNTTBL 依新骨架順序建立，新的 NUHLPB 沒有約束。如果需要原本的關節別名，另做[關節對應檢查](./edit-model-tables.mdx)。
+
+![重新開啟後，實際 App 保留兩個模型和 workshop_spare 的檔案，此時仍只有一筆 Shell](/shots/zh/unit-add-fbx-reopened.webp)
+
+**Add Unit Model** 會更新模型檔與結構 JSON，但不會改動一般機體的 Shell 檔。需要 Shell 槽位的配件應先[登記模型 ID](./register-model-shell.mdx)，再執行一次 **验证是否可重新打包**。

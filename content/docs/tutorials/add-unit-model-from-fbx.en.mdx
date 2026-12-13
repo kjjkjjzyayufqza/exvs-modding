@@ -1,0 +1,35 @@
+---
+title: "Add a new unit model from FBX"
+description: "Convert an FBX in the Unit Model Editor and add it alongside the existing models in an extracted OB package."
+---
+
+Work on a copy of the extracted OB model folder and its matching `<Name>_structure.json`. The screenshots use the original workshop sample, not an in-game model.
+
+## Open the FBX in the Add workflow
+
+1. In the [Unit Model Editor](../editors/unit-model.mdx), choose **File** → **Open model folder** and select the package copy. Check the existing names under **Models**.
+2. In **Models**, choose **Add** → **Import FBX / DAE** and select your FBX. This walkthrough tests FBX; **Add SSBH Folder** is for files that are already converted.
+3. In **Import Unit Model**, verify **Add to Unit model package** and choose an unused **Model folder name**. The sample adds `workshop_spare` alongside `workshop_core`.
+
+![Native Add Unit Model import shows two meshes, three bones, and the new workshop_spare model name](/shots/en/unit-add-fbx-config.webp)
+
+## Check geometry and materials
+
+1. Compare **Scale**, **Up axis**, and **Flip UV (V)** with your source export. If the editor reports a Blender axis correction, inspect the result before applying another rotation.
+2. In **Include Geometries**, keep each part you want. The sample includes both `Frame` and `Panel`.
+3. In **NUMDLB Mapping**, check that `Frame#0` uses `FrameMat` and `Panel#0` uses `PanelMat`. If you have prepared matching profiles, **Import JSON** under **Output Files** can load the Maya/Nust pair and its mesh mappings.
+4. In **NUMATB Profiles (Texture Data)**, resolve every required texture reference. The sample's `spare_frame.nutexb` and `spare_panel.nutexb` sit beside the FBX and enter the package's shared texture pool.
+
+![Native geometry selection includes Frame and Panel, with their individual assignments below](/shots/en/unit-add-fbx-geometries.webp)
+
+Give new textures distinct names unless you intend to reuse existing pool entries. If **Add Unit Model** is unavailable, check for missing geometry, unmapped materials or unresolvable texture names before proceeding.
+
+## Reopen and verify
+
+1. Click **Add Unit Model**. Reopen the same folder with **File** → **Open model folder**, then confirm both names are still listed under **Models**.
+2. Expand the new group in **Structure**. Check its NUMDLB, NUMSHB, NUSKTB, both NUMATB profiles and JNTTBL, plus the new entry in the separate NUHLPB branch.
+3. The generated JNTTBL follows the new skeleton's order and the generated NUHLPB has no constraints. Check [joint mappings](./edit-model-tables.mdx) if the new model needs existing joint aliases.
+
+![The reopened native unit package shows both model names and workshop_spare files, but only one Shell entry](/shots/en/unit-add-fbx-reopened.webp)
+
+**Add Unit Model** updates the model files and structure JSON, but leaves the ordinary unit's Shell file unchanged. Before repacking an accessory that needs a Shell slot, [register the model ID](./register-model-shell.mdx) and run **Validate for repack** again.

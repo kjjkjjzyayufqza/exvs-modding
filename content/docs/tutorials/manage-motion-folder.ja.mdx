@@ -1,0 +1,29 @@
+---
+title: "モーションフォルダーにクリップを追加する"
+description: "展開済みモーションパックに NUANMB を追加し、アクション ID とテスト出力を確認します。"
+---
+
+展開済み EXVS2 モーションパックのローカルコピーを使い、対応する `<Name>_structure.json` をフォルダーの隣に置きます。クリップは先に[対象スケルトンでプレビュー](./preview-unit-motion.mdx)します。
+
+## クリップを 1 つ追加する
+
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)で PACK > **Motion** を開きます。**Motion folder** の **Browse** で構造 JSON の隣にある展開済みの `003motion/<pack>` フォルダーを選び、**Load** を押します。
+2. **Add** > **Single .nuanmb** を開き、元のクリップを選びます。**Parent folder** の位置と、拡張子を含まない **Name** を確認します。
+3. 割り当てたアクション ID を **unk1 (action ID, LE, required)** に入力します。Workshop のテスト ID `0x12345678` は `78563412` と入力します。
+4. この単一ファイルの例では **unk2** を `00000000` のままにします。**Output targets** が新規ファイルを示すことを確認し、**Add motion** を押します。
+
+![モーション追加画面に表示された LE のアクション ID と単一ファイルの unk2](/shots/en/motion-folder-add.webp)
+
+**Add motion** はクリップをコピーして構造の項目をその場で保存します。出力が既にある場合、ファイルと項目の両方を置き換えるつもりでなければキャンセルしてください。
+
+## 保存結果と再パックを確認する
+
+1. 新しい項目を選び、**Entry identity** にある **LE** と **BE** を比較します。切り替えは表記だけを変え、保存されたアクション ID は変わりません。
+2. 割り当てを修正する場合は **unk1** を編集し、**Apply**、**Save**、**Refresh** を押します。項目を選び直して確認します。Workshop の例では LE を `79563412` に変えます。
+3. [Config](../start/setup.mdx) の **OB mod directory** を一時的に空のテスト用フォルダーに変更し、**Save paths** を押します。**Repack changes** では対象のモーションパックだけを選びます。
+4. **Repack** を押し、アセット形式 **Motion** で[出力を別フォルダーに展開](../workflow/single-fhm2d.mdx)します。開き直してクリップと ID を照合します。
+5. 元の Mod パスに戻し、**Save paths** を押します。
+
+![Refresh 後の Workshop モーション項目に LE と BE のアクション ID が表示されている](/shots/en/motion-folder-reloaded.webp)
+
+ネイティブの Motion 展開で、別フォルダーに書き出した 2 つのクリップとアクション ID を確認しました。ビューポートでの再プレビューやゲーム内の動作確認はしていません。

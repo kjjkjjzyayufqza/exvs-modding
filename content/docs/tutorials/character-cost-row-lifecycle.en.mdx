@@ -1,0 +1,38 @@
+---
+title: "Add, copy and remove Character Cost rows"
+description: "Use an unused ID, save the active table, and verify it after reopening."
+---
+
+Use a disposable copy of the extracted Character Cost pack and its matching structure JSON. The screenshots use synthetic Over Boost data.
+
+## Copy an existing row
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open CHARACTER > **Cost**, then **Playable**. [Open the table](./edit-character-cost.mdx) first if it has not been unpacked.
+2. Search for the intended new **Character ID** and make sure it is unused. Clear the search and locate the source row.
+3. On the source row, click the two-page icon, **Copy as new**. The example copies `9104205`; the app suggests `9104206`.
+4. Set the draft's **Character ID** to the intended unused ID, `9104207` in the example. Check the copied **Cost** of `2500` and **HP** of `620`.
+
+![A new draft with unused ID 9104207 and the copied Cost and HP](/shots/en/workspace-cost-row-clone.webp)
+
+5. Click **Save File**, then **Reload**. Select the new ID again and check the copied values and the source row.
+
+![The cloned row after Reload, alongside the unchanged original rows](/shots/en/workspace-cost-row-reload.webp)
+
+## Add a blank row
+
+1. Click **Add** in the same table. The new row starts with zero for **Cost** and **HP**.
+2. Verify the proposed **Character ID** is unused and enter both values. The example uses `9104210` with Cost `1500` and HP `500`.
+
+![Unsaved Add row with an unused ID and both values filled in](/shots/en/workspace-cost-row-add.webp)
+
+3. Click **Save File**, then **Reload**. Find the new ID again and check both values.
+
+## Remove the test row
+
+1. Click the **Delete** icon beside the exact test ID, here `9104210`. The confirmation does not show the ID, so use **Cancel** if you are unsure which row you selected.
+
+![Native confirmation before removing the disposable test row](/shots/en/workspace-cost-row-delete.webp)
+
+2. Confirm **Delete**, then click **Save File** and **Reload**. Check that the test ID is gone and the cloned ID and original rows are still there.
+
+This changes the active Character Cost table only. It does not register a new playable character or verify the change in game.

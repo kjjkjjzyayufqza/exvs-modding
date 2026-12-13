@@ -1,0 +1,31 @@
+---
+title: "FHM2D 内の画像をプレビューする"
+description: "自作サンプルをメモリ上で確認し、必要なときだけ展開したテクスチャを開き直す。"
+---
+
+EXVS Mod Project v0.1.18 を使う。[0xF348679A.fhm2d](/fixtures/fhm2d/0xF348679A.fhm2d) をファイル名を変えずに保存する。サンプルは自作の色パターン二枚とテキスト一件で、ゲームの素材は含まない。
+
+## 展開せずにプレビューする
+
+1. **Misc Tools** > **Open FHM2D Image View** を開く。この例では **Format** を **all_nutexb (GUI / icons)** のままにする。
+2. **Choose FHM2D** でサンプルを選ぶ。**2 images** と **1 other file** が表示される。`workshop-grid.nutexb` を選び、**Preview** で四色の格子を確認する。
+
+![実際の FHM2D Image View に表示した二枚のサムネイルと四色のプレビュー](/shots/en/fhm2d-image-view-browse.webp)
+
+3. フィルター欄に `stripes` と入力する。未選択なら `workshop-stripes.nutexb` を選ぶ。**1 image** と **0 other files** になり、三本の縦縞が見える。
+![縦縞のテクスチャだけを絞り込んだ実際のプレビュー](/shots/en/fhm2d-image-view-filter.webp)
+
+4. フィルターを空にして全項目を表示し直す。確認したら閉じる。このビューはディスクに展開せず、書き出しボタンもない。
+
+## テクスチャをファイルとして取り出す
+
+1. EXVS2 の **Single FHM2D** を開く。GVS や MBON のページとは別。**Unpack** の **FHM2D file** に同じサンプルを選び、**Output folder** に新しい空のフォルダを指定する。
+2. **Extract name** を `workshop-textures` にする。**Create subfolder using name** はオン、**Asset format** は **All nutexb** にする。この例では **Write meta.bin** はオフにする。**Unpack** を押し、**Unpack complete** を確認する。
+
+![実際の Single FHM2D に表示したサンプル、展開先、完了通知](/shots/en/fhm2d-image-view-extract.webp)
+
+3. **Misc Tools** の **Nutexb View** で **Open folder** を押し、展開したテクスチャがあるフォルダを開く。`workshop-stripes.nutexb` の縦縞、`96 x 64 x 1`、**R8G8B8A8Srgb**、**Mips 1** を確認する。
+
+![展開した縦縞のテクスチャを実際に Nutexb View で開き直した状態](/shots/en/fhm2d-image-view-readback.webp)
+
+[Single FHM2D で再パック](../workflow/single-fhm2d.mdx)するなら、展開フォルダと横にある `workshop-textures_structure.json` を一緒に残す。この確認で元のアーカイブは変更せず、ゲーム内での読み込みは検証していない。
