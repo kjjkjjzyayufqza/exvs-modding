@@ -1,0 +1,46 @@
+---
+title: "編輯一個 NUMATB 浮點值並同步相符的貼圖欄位"
+description: "比較 Maya 與 Nust，先只儲存 Nust 浮點值，再把同名貼圖路徑同步至兩份設定。"
+---
+
+請使用已解包的 Over Boost 機體資料夾副本，保留同層的 `*_structure.json`，並在工作區外備份。本例使用原創 Workshop 材質和兩張既有貼圖。
+
+## 編輯前核對兩份設定
+
+1. 在 [Unit Model Editor](../editors/unit-model.mdx) 開啟 **结构 > Package root > models > workshop_core** 下的 `workshop_spare__maya__.numatb`。在兩個分頁都選 `PanelEditedMat`，保持 **Mirror texture paths (Maya ↔ Nust)** 開啟。
+
+2. 核對已有的 **Float** `CustomFloat4`：**Maya Profile** 是 `0.75`，**Nust Profile** 是 `1`。本例兩份設定的 **BaseColorMap** 都是 `spare_panel`，Maya 另外還有自己的 **DiffuseMap**。
+
+![實際 Maya 設定顯示原有浮點值、DiffuseMap 及已開啟的同步選項](/shots/zh/unit-paired-material-maya-before.webp)
+
+![獨立的 Nust 設定顯示 Float 為 1 以及共用的 BaseColorMap](/shots/zh/unit-paired-material-nust-before.webp)
+
+## 只修改 Nust 的浮點值
+
+1. 在 **Nust Profile** 將 `CustomFloat4` 改為 `1.25`，再點欄位外提交變更。確認 Maya 仍為 `0.75`；貼圖路徑的同步不會複製浮點值。
+
+![原生 Nust 編輯器已暫存 1.25，原有貼圖路徑未變](/shots/zh/unit-paired-material-scalar-draft.webp)
+
+2. 點底部 **保存**，不要點 **Save Template**。本例第一次存檔只有 Nust 材質檔的內容變更，兩邊貼圖路徑仍是原值。
+
+## 同步相符的貼圖欄位
+
+1. 回到 **Nust Profile**，在 **BaseColorMap** 的清單中選既有的 `spare_frame`。存檔前切到 Maya，確認 `PanelEditedMat` 的同名 **BaseColorMap** 已同步。
+
+![原生 Nust 的 BaseColorMap 清單顯示原創的共用貼圖，並保持同步開啟](/shots/zh/unit-paired-material-texture-picker.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+簡體中文介面的貼圖同步選項和說明仍顯示英文。請找 **Mirror texture paths (Maya ↔ Nust)** 核取方塊；同名貼圖欄位仍可正常同步。
+</KnownIssue>
+
+2. 確認 Maya 的 **DiffuseMap** 仍為 `spare_panel`，再點底部 **保存**。同步只比對同名材質與完全相同的參數名稱；不會把 **DiffuseMap** 換算成 **BaseColorMap**，也不會新增欄位。
+
+## 重開核對兩份設定
+
+重新啟動 App 並開啟相同的模型副本和材質。確認兩邊的 **BaseColorMap** 都是 `spare_frame`，Nust 的浮點值為 `1.25`、Maya 為 `0.75`，貼圖池的兩張原圖也都還在。
+
+![重開 Maya 後，原本的浮點值和獨立 DiffuseMap 仍保持不變](/shots/zh/unit-paired-material-cold-maya.webp)
+
+![重開 Nust 後，讀到已儲存的浮點值及同步的 BaseColorMap](/shots/zh/unit-paired-material-cold-nust.webp)
+
+若要只改一份設定，見[單一設定的貼圖編輯](./edit-unit-material-profile.mdx)；若要重複使用材質，見 [NUMATB 範本](./create-unit-numatb-template.mdx)。本例只檢查離線材質，未驗證著色器實際畫面、重打包或遊戲內結果。

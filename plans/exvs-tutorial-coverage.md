@@ -10,7 +10,7 @@
 
 [Open the feature inventory](./exvs-tutorial-coverage.tsv). Each row identifies the relevant UI, edition, documentation status, owner, implementation batch and exit check or blocker.
 
-**Current delivery status (after Wave 28):** 86 covered, 84 partial, 0 queued, 9 blocked, 6 excluded. A partial row links or names work that has shipped but still has unverified branches. See the final ledger column rather than the original baseline when selecting the next case.
+**Current delivery status (after Wave 29):** 86 covered, 84 partial, 0 queued, 9 blocked, 6 excluded. A partial row links or names work that has shipped but still has unverified branches. See the final ledger column rather than the original baseline when selecting the next case.
 
 **Original baseline for the 185 workflow rows:** 18 covered, 6 need native proof, 67 have only an overview, 81 are missing, 7 are blocked, and 6 are out of scope.
 
@@ -101,5 +101,7 @@ Twenty-sixth release: [organize two scene placements and undo one actual transfo
 Twenty-seventh release: [read local MBON diagnostics without writing the original inputs](../content/docs/tutorials/mbon-modding-probes.en.mdx), [inspect the MBON VBN skeleton and local attachment transforms](../content/docs/tutorials/inspect-mbon-vbn-attachment-bones.en.mdx), [inspect typed Grap Param and verify one local field](../content/docs/tutorials/edit-grap-param-field.en.mdx), [edit one verified local action-table field in Chr sys Param](../content/docs/tutorials/edit-chr-sys-param.en.mdx). See the ledger for editor-native scope and remaining branches.
 
 Twenty-eighth release: [run four original GVS Modding diagnostics without writing or executing assets](../content/docs/tutorials/gvs-modding-probes.en.mdx), [step through a simple original mission trace offline](../content/docs/tutorials/debug-linear-mission-phase-trace.en.mdx), [recompile an isolated original MSC practice copy and verify readback](../content/docs/tutorials/recompile-ob-msc-practice-copy.en.mdx), [migrate one original legacy unit model Name and HashName](../content/docs/tutorials/migrate-unit-model-metadata.en.mdx). See the ledger for editor-native scope and remaining branches.
+
+Twenty-ninth release: [copy a model pack and explicitly link the new Character ID](../content/docs/tutorials/copy-model-pack-to-new-character-id.en.mdx), [check Map Library geometry extraction under its actually verified conditions](../content/docs/tutorials/extract-stage-from-map-library.en.mdx), [run one genuine Unit Model DAE import with separate Shell registration](../content/docs/tutorials/add-unit-model-from-dae.en.mdx), [test fixed matched-label material edits across both unit profiles](../content/docs/tutorials/edit-paired-numatb-material.en.mdx), [add an original texture without binding it and verify a batch export](../content/docs/tutorials/add-and-export-unit-textures.en.mdx). See the ledger for editor-native scope and remaining branches.
 
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

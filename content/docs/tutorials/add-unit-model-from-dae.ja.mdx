@@ -1,0 +1,40 @@
+---
+title: "DAE から Unit モデルを追加する"
+description: "COLLADA メッシュを EXVS2OB の Unit モデルとして追加し、作業用パックを開き直して確認します。Shell の登録は別ガイドを参照します。"
+---
+
+展開したユニットフォルダーと、対応する `_structure.json` を両方コピーして作業します。この例では静的な `WorkshopWedge.dae` を `workshop_core` の横に追加し、既存モデルの置換や Scene Editor への読み込みは行いません。 分離した Linux 検証環境ではパスの区切り記号だけを正規化しました。未調整の Linux や Windows での動作は未確認です。
+
+## DAE を確認する
+
+1. [Unit Model Editor](../editors/unit-model.mdx) で **File** > **Open model folder** を選び、作業用のユニットフォルダーを開きます。
+2. **Models** の **Add** > **Import FBX / DAE** から `.dae` を選びます。
+3. **Source Analysis** で変換できることを確認します。この例はメッシュ 1 個、頂点 6 個で、ボーンはありません。
+
+![実際の Unit Model Editor：追加前の Workshop DAE の解析結果。](/shots/en/unit-dae-source.webp)
+
+**Cancel** で閉じると、モデルの追加も構造ファイルの保存も行われません。書き込む準備ができたらダイアログを開き直します。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+簡体字中国語の画面でも、タイトル **Import Unit Model**、モード **Add to Unit model package**、ボタン **Add Unit Model** は英語のままです。インポートは正常に動作します。
+
+</KnownIssue>
+
+## 変換したモデルを追加する
+
+1. **Model folder name** に未使用の名前を指定します。この例ではスケール `1`、**Y-up** とし、`Wedge` だけを選びます。
+2. **Output Files** の **Import JSON** で対応する NUMATB のマテリアルテンプレートを読み込みます。NUMDLB の割り当てが `Wedge` から `WorkshopBatch` を指し、両方のマテリアルプロファイルが `workshop_batch_color` を参照することを確認します。
+3. 必要な `.nutexb` は DAE の横に置くか、パックのテクスチャプールにある同名ファイルを使います。割り当てと参照を確認してから **Add Unit Model** を押します。
+
+![実際の取り込み設定：追加前に Wedge が WorkshopBatch に割り当てられている。](/shots/en/unit-dae-mapping.webp)
+
+## パックを開き直す
+
+**File** > **Open model folder** で同じ作業用フォルダーを開き直します。**Models** に `WorkshopWedge` と `workshop_core` が並ぶことを確認します。
+
+![実際の Unit Model Editor で開き直すと、WorkshopWedge と workshop_core が一覧に表示されます。](/shots/en/unit-dae-reopened.webp)
+
+この通常のユニットパックでは、モデルの追加で Shell は変更されませんでした。モデル ID が必要なパーツは、[Shell の登録手順](./register-model-shell.mdx)に沿って別途登録します。
+
+この静的メッシュは三角形 8 枚で、テクスチャは解決され、スケルトンと JNTTBL の関節数は 0 です。スキニング、アニメーション付き DAE、再パック、ゲーム内の動作は未検証です。

@@ -1,0 +1,51 @@
+---
+title: "Add a unit texture and batch export PNGs"
+description: "Add one new PNG to an extracted Over Boost unit texture pool without assigning it to a material, then export all available entries as PNGs."
+---
+
+Keep the original extracted OB unit folder and its matching `<Name>_structure.json`. Work on a separate copy of both. The screenshots show an original workshop example with two existing textures and a new 8×8 RGBA swatch.
+
+## Add one new texture
+
+1. In the [Unit Model Editor](../editors/unit-model.mdx), choose **File > Open model folder**, open the copy, and switch to **Textures**.
+2. Click **Add texture** (the **+** button) and pick one PNG. Use a basename that is not already in the pool. If the confirmation lists a name conflict or a replacement, click **Cancel** and pick a uniquely named image.
+
+![The real Add dialog shows an already-checked same-name replacement and the enabled Confirm & Replace button](/shots/en/unit-texture-add-conflict.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+A same-name conflict can arrive already checked after the file picker, even though you never checked the row. If you see **Confirm & Replace** or a replacement count, click **Cancel** instead. The tested cancellation did not change the existing texture.
+</KnownIssue>
+
+3. In the confirmation for a unique name, select **Rgba8UnormSrgb** in that image's format dropdown for this uncompressed RGBA test. Check that it lists one add and no replace, and click **Confirm & Convert (1)**.
+
+![The native confirmation lists one add and offers Rgba8UnormSrgb in the format menu for workshop_pool_swatch.png](/shots/en/unit-texture-add-confirm.webp)
+
+4. Look for `workshop_pool_swatch.nutexb` in the list. The app writes it into `textures/` and records it in the matching structure JSON immediately. **loose** means the file is listed in the structure JSON, but no structure item or material in the loaded model points to that entry. Adding it does not bind a material or repack the unit.
+
+![The real unit pool shows the new loose swatch and both existing textures](/shots/en/unit-texture-add-pool.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+After a successful Add, the app can say **Exported 1 texture(s)**. This was an add to the pool, not a PNG export. Check the new .nutexb row, then run Batch export PNG separately.
+</KnownIssue>
+
+![Actual Add action shows the misleading Exported 1 texture(s) notice](/shots/en/unit-texture-add-notice.webp)
+
+## Export the listed textures
+
+Export while all the intended rows are listed. A new, unbound texture may not stay listed when the model folder is reopened.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+In the tested OB copy, reopening the same folder removed the new loose row from its structure JSON. The .nutexb on disk was unchanged, but the panel listed it as an orphan instead of an exportable row.
+</KnownIssue>
+
+![After reopening, the real editor identifies the untouched new NUTEXB as an orphan and lists only the two existing entries](/shots/en/unit-texture-cold-orphan.webp)
+
+If this happens, check what is in `textures/` before using [the separate orphan-registration workflow](./remove-unused-unit-texture.mdx). That action registers all detected orphans, not just one. In the test, only our own swatch needed registration.
+
+1. With the new entry and both originals listed, click the download-arrow button **Batch export PNG** and select a new empty folder outside the model copy. This button exports all available supported pool textures, not just the selected row; do not use a folder with files you need to keep.
+
+![The real texture pool shows the three listed entries and the download-arrow batch control](/shots/en/unit-texture-batch-control.webp)
+
+2. Check the destination for `spare_frame.png`, `spare_panel.png` and `workshop_pool_swatch.png`. In this example the exported swatch preserves all 64 pixels, including alpha. This compares decoded RGBA, not the compressed PNG file bytes. This verifies this swatch and format only.
+
+The original textures and materials were unchanged. To assign an image separately, see [Edit material mapping](./edit-material-mapping.mdx).

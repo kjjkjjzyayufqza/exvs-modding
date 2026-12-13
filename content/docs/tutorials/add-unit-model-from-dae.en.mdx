@@ -1,0 +1,40 @@
+---
+title: "Add a DAE as a Unit model"
+description: "Convert one COLLADA mesh into a new EXVS2OB Unit model, reopen the offline pack, and find the separate Shell registration guide."
+---
+
+Work on a copy of the extracted unit folder and its matching `_structure.json`. This example adds the static `WorkshopWedge.dae` beside `workshop_core`; it does not replace a model or import into Scene Editor. The isolated Linux test normalized only directory separators. It does not establish behavior on unmodified Linux or Windows.
+
+## Review the DAE
+
+1. In [Unit Model Editor](../editors/unit-model.mdx), choose **File** > **Open model folder** and select the copied unit folder.
+2. In **Models**, choose **Add** > **Import FBX / DAE** and select the `.dae` file.
+3. In **Source Analysis**, check that conversion is allowed. The example has one mesh, six vertices and no bones.
+
+![Actual Unit Model Editor: source analysis for the Workshop DAE before Add.](/shots/en/unit-dae-source.webp)
+
+**Cancel** closes this dialog without adding the model or saving a new structure. Reopen the import when you are ready to write.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+In the Simplified Chinese interface, the title **Import Unit Model**, the import mode **Add to Unit model package**, and the **Add Unit Model** button remain in English. The import still works.
+
+</KnownIssue>
+
+## Add the converted model
+
+1. Keep a unique **Model folder name**. For this source, keep scale `1`, **Y-up** and only the checked `Wedge` geometry.
+2. In **Output Files**, choose **Import JSON** to load a compatible NUMATB material template. Check that the NUMDLB mapping assigns `Wedge` to `WorkshopBatch` and both material profiles refer to the `workshop_batch_color` texture.
+3. Keep any needed `.nutexb` beside the DAE or already in the pack texture pool. When the mapping and texture are ready, click **Add Unit Model**.
+
+![Actual import settings: Wedge is mapped to WorkshopBatch before committing the new Unit model.](/shots/en/unit-dae-mapping.webp)
+
+## Reopen the pack
+
+Reopen the same copied folder with **File** > **Open model folder**. Confirm that **Models** lists `WorkshopWedge` beside `workshop_core`.
+
+![Actual Unit Model Editor after a fresh open: WorkshopWedge and workshop_core are listed in the copied pack.](/shots/en/unit-dae-reopened.webp)
+
+Adding this model left the regular Unit pack's Shell unchanged. If your part needs a model ID, follow [Shell registration](./register-model-shell.mdx) as a separate operation.
+
+The static example has eight triangles, a resolved texture and zero joints in its skeleton and JNTTBL. Skinning, animated DAE files, repacking and in-game behavior were not tested.

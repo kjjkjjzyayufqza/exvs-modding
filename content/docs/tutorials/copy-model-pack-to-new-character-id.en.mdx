@@ -1,0 +1,42 @@
+---
+title: "Copy a Model pack to a new Character ID"
+description: "Create a separate Model pack from an extracted workspace copy, then link only its new hash to an unused Character ID."
+---
+
+Use a disposable Over Boost workspace copy with a Character ID table, the source Model folder, and its matching structure JSON. The screenshots use the original Workshop test pack.
+
+## Copy the Model pack without changing the source row
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open CHARACTER > **ID table** and select the source ID, `9103201` in the example. Confirm **Model** has a green **WS** badge, then open its ellipsis and choose **Copy as New**.
+
+![Source row and Model asset Copy as New action in the native app](/shots/en/character-model-copy-action.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+The **Open New Folder** prompt labels the seed and its preview `meta.bin`, and labels the existing source hash **Not configured**. Enter a seed string, not a file path. In the Simplified Chinese interface, the same menu still shows **Copy as New** and **Remove** in English.
+</KnownIssue>
+
+2. Enter an unused seed, `workshop_model_copy` here, and check the new hash is not already used. Record the two values shown, `0xE7130E00` and `-418181632`, then click **Open New Folder** to create the copy.
+
+![Native copy prompt previews the new hash and signed decimal value](/shots/en/character-model-copy-seed.webp)
+
+3. Check the copy confirmation and the new named folder plus its structure JSON. The source row still points to `0x46FE209F`; the copy does not create or update a Character ID row.
+
+![Native copy success and the original source row still selected](/shots/en/character-model-copy-source-unchanged.webp)
+
+## Link only the new Model hash
+
+1. Click **Add** and verify the new row has an unused ID and an empty **Model** field before typing. For `9103206` in this test, enter only the signed decimal value `-418181632` in the left **Model** box.
+
+![Only the new row's Model field is filled, with Save File still pending](/shots/en/character-model-copy-target-draft.webp)
+
+2. Click **Save File** and reopen the workspace table in a fresh session. On the new row, check the green **WS** badge and open the Model ellipsis and hover over the **Workspace (WS)** path to check the new folder; the source row should still resolve to the original.
+
+![Fresh editor session shows the new ID, its saved Model value, and a green Workspace badge](/shots/en/character-model-copy-cold.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+In a separate disposable native Linux test, **Remove** for this seed-named copy reported `Nothing to remove` with only the workspace selected. The copied folder, structure JSON, and table link remained; do not assume they were removed.
+</KnownIssue>
+
+This copies the extracted pack and changes its Character ID link, not a model's [Shell ID](./register-model-shell.mdx). See [copying Character ID links](./copy-character-id-links.mdx) if you only need to copy hash values.
+
+No archive repack or game runtime was tested.

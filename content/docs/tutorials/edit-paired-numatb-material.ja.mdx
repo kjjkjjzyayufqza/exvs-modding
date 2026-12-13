@@ -1,0 +1,46 @@
+---
+title: "NUMATB の Float を編集し、一致するテクスチャ枠を同期する"
+description: "Maya と Nust を比べ、Nust だけの Float を保存した後、同じ名前のテクスチャパスを同期します。"
+---
+
+展開済み Over Boost 機体のフォルダーと対応する `*_structure.json` をコピーし、作業領域の外へバックアップします。この例では自作 Workshop マテリアルと既存の二つの画像を使います。
+
+## 編集前に両プロファイルを確認する
+
+1. [Unit Model Editor](../editors/unit-model.mdx) の **Structure > Package root > models > workshop_core** から `workshop_spare__maya__.numatb` を開きます。両プロファイルで `PanelEditedMat` を選び、**Mirror texture paths (Maya ↔ Nust)** はオンのままにします。
+
+2. 既存の **Float** `CustomFloat4` が **Maya Profile** で `0.75`、**Nust Profile** で `1` であることを確認します。この練習では両方の **BaseColorMap** が `spare_panel` で、Maya には別に **DiffuseMap** もあります。
+
+![ミラーが有効な Maya プロファイルに元の Float と DiffuseMapが表示される](/shots/en/unit-paired-material-maya-before.webp)
+
+![元の Nust プロファイルに Float の 1 と共通 BaseColorMap が表示される](/shots/en/unit-paired-material-nust-before.webp)
+
+## Nust の Float だけを変更する
+
+1. **Nust Profile** で `CustomFloat4` を `1.25` にし、入力欄の外をクリックして確定します。Maya は `0.75` のままであり、テクスチャの同期は Float をコピーしません。
+
+![Nust の 1.25 が下書きに入り、元のテクスチャパスは変わらない](/shots/en/unit-paired-material-scalar-draft.webp)
+
+2. **Save Template** ではなく、下部の **Save** を押します。最初の保存で内容が変わるのは Nust のファイルだけで、両方のテクスチャパスは元のままです。
+
+## 名前が一致するテクスチャ枠を同期する
+
+1. **Nust Profile** の **BaseColorMap** で既存の `spare_frame` を選びます。保存の前に Maya を開き、`PanelEditedMat` の同じ **BaseColorMap** も変わったことを確認します。
+
+![ミラーをオンにした Nust の BaseColorMap の候補に自作の共有テクスチャが表示される](/shots/en/unit-paired-material-texture-picker.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+簡体字中国語の画面ではテクスチャ同期のチェックボックスと説明は英語のままです。**Mirror texture paths (Maya ↔ Nust)** が該当する項目です。同名のテクスチャ枠の同期は正常に動作します。
+</KnownIssue>
+
+2. Maya の **DiffuseMap** が `spare_panel` のままであることを確認してから、下部の **Save** を押します。同期は同じマテリアル名と完全に同じパラメーター名で働くので、**DiffuseMap** を **BaseColorMap** に読み替えたり、ない枠を新設したりしません。
+
+## 両プロファイルを開き直す
+
+アプリを再起動し、同じモデルのコピーとマテリアルを開き直します。両方の **BaseColorMap** は `spare_frame`、Float は Nust が `1.25`、Maya が `0.75` であり、元の画像二つが共有プールに残っていることを確認します。
+
+![開き直した Maya の Float と個別の DiffuseMap は変わらない](/shots/en/unit-paired-material-cold-maya.webp)
+
+![開き直した Nust に保存された Float と BaseColorMap が読み込まれる](/shots/en/unit-paired-material-cold-nust.webp)
+
+片方だけ変える場合は[単一プロファイルの編集](./edit-unit-material-profile.mdx)、再利用する場合は [NUMATB テンプレート](./create-unit-numatb-template.mdx)を参照してください。確認したのは保存したデータで、実際のシェーダー表示、再パック、ゲーム内の動作は未検証です。

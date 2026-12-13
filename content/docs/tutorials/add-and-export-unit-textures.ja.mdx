@@ -1,0 +1,51 @@
+---
+title: "機体テクスチャを追加し PNG を一括エクスポートする"
+description: "展開済み Over Boost 機体のテクスチャプールに PNG を1枚追加し、マテリアルには割り当てず、利用可能な画像をエクスポートします。"
+---
+
+展開済みの OB 機体フォルダと対応する `<Name>_structure.json` は残し、両方のコピーで作業します。英語版の実画面には自作の練習用サンプルを使用しました。既存テクスチャは2枚、新しい色見本は 8×8 RGBA です。
+
+## テクスチャを1枚追加する
+
+1. [Unit Model Editor](../editors/unit-model.mdx) で **File > Open model folder** を選び、作業コピーを開いて **Textures** に切り替えます。
+2. **Add texture**（**+**）を押し、PNG を1枚選びます。既存と重複しない名前を使います。競合や置換件数が表示されたら **Cancel** を押し、別名の画像を選びます。
+
+![実際の確認ダイアログでは同名の置換行が最初からチェック済みで Confirm & Replace が有効](/shots/en/unit-texture-add-conflict.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+ファイルを選ぶだけで、同名の行がチェック済みになる場合があります。**Confirm & Replace** や置換件数が出た場合は **Cancel** を押します。今回のテストでは既存テクスチャは変更されませんでした。
+</KnownIssue>
+
+3. 新しい名前を確認し、この非圧縮 RGBA の例では画像行の形式を **Rgba8UnormSrgb** にします。追加が1件、置換がないことを確認して **Confirm & Convert (1)** を押します。
+
+![実際の確認ダイアログに workshop_pool_swatch.png の追加1件が表示され、形式のメニューで Rgba8UnormSrgb を選べる](/shots/en/unit-texture-add-confirm.webp)
+
+4. 一覧に `workshop_pool_swatch.nutexb` があることを確認します。アプリは `textures/` に保存し、対応する構造 JSON にすぐ記録します。**loose** は、ファイルが構造 JSON に載っていても、読み込み中のパッケージ内の構造項目やマテリアルがその行を参照していないことを示します。追加だけではマテリアルの割り当てや再パックは行われません。
+
+![実際のテクスチャプールには未参照の新しい色見本と既存の2枚が並ぶ](/shots/en/unit-texture-add-pool.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+追加に成功すると **Exported 1 texture(s)** と表示される場合があります。これはプールへの追加であり、PNG 出力ではありません。.nutexb の行を確認し、別途 Batch export PNG を実行してください。
+</KnownIssue>
+
+![実際の追加操作で Exported 1 texture(s) と誤表示される](/shots/en/unit-texture-add-notice.webp)
+
+## 一覧にあるテクスチャをエクスポートする
+
+対象がすべて一覧にある状態でエクスポートしてください。追加した未参照のテクスチャは、モデルフォルダを開き直すと一覧から消えることがあります。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+同じ OB 作業コピーを開き直すと、新しく加えた未参照の行が構造 JSON から外れました。ディスク上の .nutexb は変わらず、一覧には出ずに孤立ファイルの警告が出ました。
+</KnownIssue>
+
+![開き直した実画面には既存の2枚のみ表示され、追加した NUTEXB の孤立ファイル警告がある](/shots/en/unit-texture-cold-orphan.webp)
+
+この場合は `textures/` の内容を確認してから、別ガイドの[孤立テクスチャを登録する手順](./remove-unused-unit-texture.mdx)を参照してください。検出したすべての孤立項目を登録する操作です。この例で対象は自作の色見本だけでした。
+
+1. 追加した1枚と既存の2枚が一覧にあることを確認し、ダウンロード矢印の **Batch export PNG** を押し、機体コピーの外にある新しい空フォルダを選びます。選択行だけでなく、利用可能で対応しているプール内の全テクスチャが対象です。保存したい既存ファイルがあるフォルダは使わないでください。
+
+![実画面に3枚のテクスチャと一括エクスポートのダウンロード矢印がある](/shots/en/unit-texture-batch-control.webp)
+
+2. 出力先に `spare_frame.png`、`spare_panel.png`、`workshop_pool_swatch.png` があることを確認します。この例の新しい色見本は、デコードした64画素がアルファを含めて一致しました。圧縮された PNG ファイル自体のバイト比較ではありません。検証範囲はこの色見本と形式に限ります。
+
+既存のテクスチャとマテリアルは変更していません。割り当ては[マテリアルの対応を編集する](./edit-material-mapping.mdx)を参照してください。

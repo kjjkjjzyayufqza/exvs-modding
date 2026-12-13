@@ -1,0 +1,40 @@
+---
+title: "從 DAE 新增 Unit 模型"
+description: "把 COLLADA 網格轉成 EXVS2OB Unit 模型，重開離線機體包，並查看另篇 Shell 登錄教學。"
+---
+
+先複製解包後的機體資料夾和配套的 `_structure.json`，只在副本工作。本例把靜態的 `WorkshopWedge.dae` 加到 `workshop_core` 旁邊，不替換原模型，也不進入場景編輯器。 本次隔離的 Linux 實測只做了路徑分隔符號正規化；未驗證未調整的 Linux 或 Windows 行為。
+
+## 檢查 DAE
+
+1. 在[機體模型編輯器](../editors/unit-model.mdx)中按 **文件** > **打开模型文件夹**，選擇機體資料夾副本。
+2. 在 **模型** 區按 **添加** > **导入 FBX / DAE**，選擇 `.dae` 檔。
+3. 在 **源文件分析** 確認可轉換。本例是一個網格、六個頂點、沒有骨骼。
+
+![原生機體模型編輯器：新增前的 Workshop DAE 來源分析。](/shots/zh/unit-dae-source.webp)
+
+按 **Cancel** 會關閉視窗，不新增模型，也不寫入結構檔。確認要寫入時再開啟匯入。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+簡體中文介面仍以英文顯示 **Import Unit Model** 視窗標題、**Add to Unit model package** 匯入模式及 **Add Unit Model** 按鈕。匯入功能正常。
+
+</KnownIssue>
+
+## 新增轉換後的模型
+
+1. 在 **模型文件夹名称** 填入未使用的名稱。本例保留縮放 `1`、**Y-up**，只勾選 `Wedge`。
+2. 在 **输出文件** 按 **Import JSON** 載入相容的 NUMATB 材質範本。核對 NUMDLB 對應把 `Wedge` 指到 `WorkshopBatch`，兩份材質設定都指到 `workshop_batch_color`。
+3. 將需要的 `.nutexb` 放在 DAE 旁，或使用模型包材質池中已有的同名紋理。確認對應和紋理無誤後，按 **Add Unit Model**。
+
+![原生匯入設定：寫入新模型前，Wedge 已對應 WorkshopBatch。](/shots/zh/unit-dae-mapping.webp)
+
+## 重新開啟機體包
+
+再次按 **文件** > **打开模型文件夹**，開啟同一份副本。確認 **模型** 中的 `WorkshopWedge` 和 `workshop_core` 都存在。
+
+![原生機體模型編輯器重新開啟副本後，模型清單顯示 WorkshopWedge 和 workshop_core。](/shots/zh/unit-dae-reopened.webp)
+
+新增模型不會修改本例普通機體包的 Shell。零件需要模型 ID 時，請另行按照 [Shell 登錄教學](./register-model-shell.mdx)操作。
+
+本例靜態網格有八個三角面，紋理能解析，骨架和 JNTTBL 都沒有關節。未驗證蒙皮、含動畫的 DAE、回包或遊戲內效果。

@@ -1,0 +1,46 @@
+---
+title: "Edit one NUMATB scalar and mirror a matching texture slot"
+description: "Compare Maya and Nust, save a Nust-only Float, then mirror one matching texture path in both profiles."
+---
+
+Use a copy of the extracted Over Boost unit folder with its matching `*_structure.json`, and keep a backup outside the workspace. This practice pair uses original Workshop materials and two existing images.
+
+## Check both profiles before editing
+
+1. In [Unit Model Editor](../editors/unit-model.mdx), open **Structure > Package root > models > workshop_core** and open `workshop_spare__maya__.numatb`. Choose `PanelEditedMat` in each profile and leave **Mirror texture paths (Maya ↔ Nust)** on.
+
+2. Verify the existing **Float** `CustomFloat4`: **Maya Profile** reads `0.75`; **Nust Profile** reads `1`. Both practice profiles have **BaseColorMap** set to `spare_panel`, while Maya also has its own **DiffuseMap**.
+
+![Maya’s original Float and visible DiffuseMap, with mirroring enabled](/shots/en/unit-paired-material-maya-before.webp)
+
+![The separate original Nust profile shows Float 1 and shared BaseColorMap](/shots/en/unit-paired-material-nust-before.webp)
+
+## Change the Nust Float only
+
+1. In **Nust Profile**, set `CustomFloat4` to `1.25`, then click outside the field to commit. Check that Maya still shows `0.75`; texture mirroring does not copy the Float.
+
+![The native Nust editor stages 1.25 without changing the authored texture path](/shots/en/unit-paired-material-scalar-draft.webp)
+
+2. Click the bottom **Save**, not **Save Template**. In this example the first save changes only the Nust material file; all texture paths are still as before.
+
+## Mirror a matching texture slot
+
+1. Return to **Nust Profile** and choose `spare_frame` for **BaseColorMap** from the existing texture list. Before saving, check that the same **BaseColorMap** on `PanelEditedMat` changed in Maya too.
+
+![The Nust BaseColorMap picker lists the original shared textures with mirroring on](/shots/en/unit-paired-material-texture-picker.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+In the Simplified Chinese interface, the texture-mirroring checkbox and its explanation are still in English. Look for **Mirror texture paths (Maya ↔ Nust)**. The matching texture slots still sync.
+</KnownIssue>
+
+2. Confirm Maya **DiffuseMap** is still `spare_panel`, then click the bottom **Save**. Mirroring matches the material label and exact parameter name; it does not translate **DiffuseMap** into **BaseColorMap** or add a missing slot.
+
+## Reopen both profiles
+
+Restart the app and reopen the same copied model and material. Confirm **BaseColorMap** is `spare_frame` in both profiles, the Float is `1.25` on Nust and `0.75` on Maya, and both original texture images remain in the pool.
+
+![Fresh Maya readback shows the local Float and unpaired DiffuseMap unchanged](/shots/en/unit-paired-material-cold-maya.webp)
+
+![Fresh Nust readback shows the saved Float and matching BaseColorMap](/shots/en/unit-paired-material-cold-nust.webp)
+
+Use the [one-profile texture guide](./edit-unit-material-profile.mdx) to keep a texture change local, or the [NUMATB template guide](./create-unit-numatb-template.mdx) to save a reusable template. This exercise checks offline material data, not shader rendering, repack, or in-game results.

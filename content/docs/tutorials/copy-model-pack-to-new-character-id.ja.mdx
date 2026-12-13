@@ -1,0 +1,44 @@
+---
+title: "Model パックをコピーして新しいキャラクター ID にリンクする"
+description: "展開済みの Model パックを複製し、新しいハッシュだけを未使用のキャラクター ID にリンクします。"
+---
+
+Over Boost のワークスペースを検証用に複製し、Character ID Table とコピー元の Model フォルダー、対応する構造 JSON を残します。画面例にはオリジナルの Workshop パックを使用します。
+
+## コピー元の行を変えずに Model パックを複製する
+
+1. [EXVS2 Workspace](../workflow/workspace.mdx) で CHARACTER > **ID table** を開き、作例ではコピー元 ID `9103201` を選びます。**Model** の **WS** が緑色であることを確認し、同じ欄の省略記号から **Copy as New** を選びます。
+
+![ネイティブ画面でコピー元の行と Model の Copy as New 操作を表示](/shots/en/character-model-copy-action.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+**Open New Folder** の画面ではシード欄とプレビューに `meta.bin`、既存のコピー元ハッシュに **Not configured** と表示されます。ここで入力するのはファイルのパスではなく、シード文字列です。 簡体字中国語の画面でも、同じメニューの **Copy as New** と **Remove** は英語のままです。
+</KnownIssue>
+
+2. 未使用のシード `workshop_model_copy` を入力し、新しいハッシュも未使用であることを確認します。表示された `0xE7130E00` と `-418181632` を控え、**Open New Folder** で複製を作成します。
+
+![ネイティブの複製画面で新しいハッシュと符号付き 10 進数を確認](/shots/en/character-model-copy-seed.webp)
+
+3. 複製の完了通知と新しい名前のフォルダー、その構造 JSON を確認します。コピー元は `0x46FE209F` のままで、キャラクター ID の行も作成・更新されていません。
+
+![コピー完了後も元の行が選択されたままのネイティブ画面](/shots/en/character-model-copy-source-unchanged.webp)
+
+## 新しい Model のハッシュだけをリンクする
+
+1. **Add** をクリックし、新しい行の ID が未使用で **Model** が空であることを確認します。作例の `9103206` では、**Model** の左欄に符号付き 10 進数の `-418181632` だけを入力します。
+
+![Save File の前に新しい行の Model 欄だけに入力した状態](/shots/en/character-model-copy-target-draft.webp)
+
+2. **Save File** を押し、新しいエディターセッションでテーブルを開き直します。新しい行の緑色の **WS** を確認し、省略記号メニューの **Workspace (WS)** のパスにポインターを置いて新しいフォルダーを確認します。
+
+コピー元が元のフォルダーを参照することも確認します。
+
+![新しいセッションに新しい ID、保存済み Model 値、緑色の WS が表示された画面](/shots/en/character-model-copy-cold.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+Linux ネイティブ版の別の検証用コピーでは、ワークスペースだけを対象にした **Remove** で、このシード名の複製に対して `Nothing to remove` が表示されました。複製フォルダー、構造 JSON、テーブルの参照は残るため、削除済みとみなさないでください。
+</KnownIssue>
+
+この操作は展開済みパックの複製と参照先の変更であり、モデルの [Shell ID](./register-model-shell.mdx) は変更しません。ハッシュだけを複製する場合は[キャラクター ID の参照をコピーする手順](./copy-character-id-links.mdx)を参照してください。
+
+再パックやゲーム内での動作は検証していません。

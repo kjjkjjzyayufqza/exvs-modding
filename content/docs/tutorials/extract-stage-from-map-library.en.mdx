@@ -1,0 +1,50 @@
+---
+title: "Extract and open a geometry pack from Map Library"
+description: "Find an available OB stage geometry archive, extract it into the workspace, and reopen its extracted files in Scene Edit."
+---
+
+Start in a separate EXVS2 Workspace with an [initialized Stage List](./open-stage-from-map-library.mdx). Set **OB dplcache** to the folder with the source geometry archives.
+
+## Find the source geometry pack
+
+1. In **Scene Edit**, choose **File** → **Open from map library…**.
+2. Find your stage by name or geometry pack hash. This original practice row is **Workshop Lantern Stage** with geometry pack `0x631F42B1`; **Map hash** `0x417B22B1` is not its archive filename.
+
+![Actual Map Library shows the distinct map and geometry hashes, an available stage and a missing-source control](/shots/en/sc02-archive-available.webp)
+
+3. In **OB dplcache**, check for the archive named after your geometry pack hash. In this test, `0x631F42B1.fhm2d` was present, and **Not extracted** showed **Extract & open** enabled and **Open** disabled.
+
+![The actual row filtered by geometry pack hash has Extract & open enabled and Open disabled](/shots/en/sc02-archive-positive.webp)
+
+A row marked **Pack missing** has no source archive in the configured folder. If it also has no extracted folder, both actions are unavailable.
+
+## Extract once, then open the folder without re-extracting
+
+1. Click **Extract & open**. In the successful practice run, it opened the extracted stage in Scene Edit without a second folder picker.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+On ordinary Linux folder paths, the example archive was found in the list, but **Extract & open** failed with **Failed to read FHM2D file** and created no output. The test found that this version joins the archive path with a Windows separator.
+
+The successful captures used path translation in the test harness only. This is not a user workaround or a Windows test.
+</KnownIssue>
+
+If you already have an extracted stage folder, see [opening a prepared folder](./open-stage-from-map-library.mdx). That does not extract a geometry archive.
+
+![The actual Linux extraction error says the FHM2D file could not be read](/shots/en/sc02-archive-linux-failure.webp)
+
+![Scene Edit after the original archive is extracted, with base, workshop_rail and sky in Outliner](/shots/en/sc02-archive-opened.webp)
+
+2. Check for the stage folder and its matching `_structure.json` beside it under the workspace's default `001stage` route. Keep them together; the example opens the geometry under `0x631F42B1/0/0`.
+3. Open **Map Library** again and find the same row. In the fresh test session, **Extracted** and the enabled **Open** identified the saved folder.
+
+![The fresh Map Library shows the same stage as Extracted and enables Open](/shots/en/sc02-archive-extracted.webp)
+
+Click **Open** to read that folder without extracting it again.
+
+![Fresh Open restores the original scene path and Workshop Rail placement in the native properties panel](/shots/en/sc02-archive-reopened.webp)
+
+Do not choose **Re-extract** to reopen a stage. It replaces the extracted folder and can discard edits.
+
+This sample verifies 21 extracted files and the scene hierarchy after reopening. The Linux test viewport showed the grid and transform controls, not rendered geometry.
+
+It omits the collision and stage metadata needed for repacking. No in-game test was performed.

@@ -1,0 +1,828 @@
+{
+  "gate": "PASS_SCOPED",
+  "pinnedEditor": "bfa501ad9b49e449606a7f27e405e5a41ba29dac",
+  "offlineNativeSHA256": "c558c4bf45fe904b960795cb856edaa8503ee19a01fa7780a23460c84a3c83b4",
+  "verifiedUTC": "2026-12-13T11:35:21.252066+00:00",
+  "files": 72,
+  "aggregateSha256": "01d7adeb359cc4a0a03451fe3dcd57e9744a58217931fb9ceddeef53fb4d5a35",
+  "manifestRule": "SHA-256 of lexical repository path, TAB, actual Git blob SHA-1, LF, UTF-8; directly verified final exact source.",
+  "scope": "Original authored practices in native v0.1.18 only. Explicit bounded Linux test separator normalization in SC02 and UM04; no real game, owner PC/files, generalized unmodified-OS positive claims, app patch, new downloadable assets, push or deployment.",
+  "slugs": {
+    "copy-model-pack-to-new-character-id": {
+      "gate": "PASS_SCOPED",
+      "ledger": "C02",
+      "nativeCrops": 10,
+      "confirmedIssueBlocksPerLocale": 2,
+      "observation": "Actual isolated OB native Model Copy as New plus new Character ID; only the signed Model link changed (-418181632/0xE7130E00). Fifteen cloned payloads incl. Shell and JNTTBL bit-identical; source 9103201 remains 0x46FE209F, two records plus backup exact. Native peer copy has inaccurate seed/source labels and zh English menu. Separate named-copy workspace-only Remove reports Nothing to remove with no changes; no replicated removal instructions or claim. Required successful remove remains partial.",
+      "sha256OfPathGitBlobs": "c5a8395edd87ac22bfaa61afb2c958f87a5e5e4bba73d89ad8d383c1be81d6a9",
+      "files": [
+        {
+          "path": "content/docs/tutorials/copy-model-pack-to-new-character-id.en.mdx",
+          "blob": "97841d3fb760140ccc797f2dc853b7b5035df459",
+          "sha256": "91489b3ae1a6d7980443e27b0d4929dec4696db938831cf2ff37ab9d0c433b59",
+          "bytes": 3134
+        },
+        {
+          "path": "content/docs/tutorials/copy-model-pack-to-new-character-id.ja.mdx",
+          "blob": "8695a1d74215cd3330ada800eb5e3775913894f2",
+          "sha256": "95d062b563fc47df1e1c259237a50e28c07d4062b240cde5889b632b7125ee11",
+          "bytes": 3960
+        },
+        {
+          "path": "content/docs/tutorials/copy-model-pack-to-new-character-id.zh.mdx",
+          "blob": "ecc27114751518a1d47e58712d1c250e711f87e3",
+          "sha256": "cf89033909cb0178e2c4ccd673746a196326ee5f15c2ad09eef2c70bf7a813ea",
+          "bytes": 2932
+        },
+        {
+          "path": "public/shots/en/character-model-copy-action.webp",
+          "blob": "095239eb1f11a98df776890a465b3abeac942625",
+          "sha256": "c0dff0d25e23f9e8c09016fb8844a7562c07eb92c3537eab479b92afb3e19e2f",
+          "bytes": 12520
+        },
+        {
+          "path": "public/shots/en/character-model-copy-cold.webp",
+          "blob": "3b78fc7246b194fe75407ec26e77972ec5976fc6",
+          "sha256": "8dc6287022242ee41af418199165ea6a28e7e135b87a66540740b138edf20993",
+          "bytes": 16884
+        },
+        {
+          "path": "public/shots/en/character-model-copy-seed.webp",
+          "blob": "dff920263df3b9f5c4eed129aaf5367a9ac15691",
+          "sha256": "7353fd2f0f9b849077a1992ffca8a25466c7689e7d7416385bf87c6ae859ee65",
+          "bytes": 9218
+        },
+        {
+          "path": "public/shots/en/character-model-copy-source-unchanged.webp",
+          "blob": "a45c720f124da63b2bec98408d704e945ae6b1e3",
+          "sha256": "9a3f03563937caf947159f18ea46f3e30cd8772c44b45f3a7d64875ce4438d7a",
+          "bytes": 20100
+        },
+        {
+          "path": "public/shots/en/character-model-copy-target-draft.webp",
+          "blob": "525abdfd1af568c8017d16634e384dbefeaa0795",
+          "sha256": "de90fc32baa634c19f4fe3b93aa69a385bef581db3a0f5b4b27166b633625300",
+          "bytes": 17464
+        },
+        {
+          "path": "public/shots/zh/character-model-copy-action.webp",
+          "blob": "78702dfa6b387ebca84ddb166bbde61b47cea676",
+          "sha256": "3ebf6059ebb6556533e7825c64b754853c5456cf3b1f1daa9ef4e8069763e55a",
+          "bytes": 13110
+        },
+        {
+          "path": "public/shots/zh/character-model-copy-cold.webp",
+          "blob": "e5a0c6bf59dfbe07b1377e486542baf26056b9bd",
+          "sha256": "8c97758c71e15faaae16a6e51b1c8461034a7777d3127113db290d7f9851862c",
+          "bytes": 18296
+        },
+        {
+          "path": "public/shots/zh/character-model-copy-seed.webp",
+          "blob": "722cfa6395159cf0920f30d8d06ecc1e90b135d9",
+          "sha256": "c5b2d59092cfb5272a8676e92baadcb23c38079831d858ecaafbf811dfbaa401",
+          "bytes": 9264
+        },
+        {
+          "path": "public/shots/zh/character-model-copy-source-unchanged.webp",
+          "blob": "3d9ef3415006a84743735336fd891439f7ee5388",
+          "sha256": "2b7c3f20cb6a7062984a089af15ea551e963b006f26c05eed9515ffa26856c7c",
+          "bytes": 21662
+        },
+        {
+          "path": "public/shots/zh/character-model-copy-target-draft.webp",
+          "blob": "e06d9136a3bfe69a6aceba8333d432148db9b5e7",
+          "sha256": "7595208ef36999f6a9603729697080f57d5fcebbbd2872d47fe0c7245fce7400",
+          "bytes": 19014
+        }
+      ]
+    },
+    "extract-stage-from-map-library": {
+      "gate": "PASS_SCOPED",
+      "ledger": "SC02",
+      "nativeCrops": 12,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Actual isolated verified EN/ZH authored 4,958-byte stage archive; two typed stage results and 21 independent raw-deflate member SHAs, exact fresh same path structure and placement. Unmodified Linux found source but app archive read failed/no writes. Positive used disclosed test-only separator normalization; no user workaround or Windows claim. Real viewport had grid/gizmo, not rendered geometry; no repack.",
+      "sha256OfPathGitBlobs": "67a5e75e257f850336d99c0dc8d09140d390cc25b789f09b401bc04051f5873c",
+      "files": [
+        {
+          "path": "content/docs/tutorials/extract-stage-from-map-library.en.mdx",
+          "blob": "dc39423df492191f237ca053cc4300edcbc9160b",
+          "sha256": "9abd3b14af9f31e2f86b24b4f8d8859746f7e03c50b572460f60d0fdc9f0a728",
+          "bytes": 3439
+        },
+        {
+          "path": "content/docs/tutorials/extract-stage-from-map-library.ja.mdx",
+          "blob": "edd37adf5197c6505f12278f819d777fd7324a1c",
+          "sha256": "513d8cfc3cfb38ca992a6406e32d8fe8d4c00439d21930bb0bd6eeb2b45badd9",
+          "bytes": 4297
+        },
+        {
+          "path": "content/docs/tutorials/extract-stage-from-map-library.zh.mdx",
+          "blob": "b142139808b953a27fc051f4b4c3228b0b9b26ed",
+          "sha256": "143e77e0bacd1ebbad3454e538f8fe7c29e0d4292818b438565ff3f3a1c10c9e",
+          "bytes": 3267
+        },
+        {
+          "path": "public/shots/en/sc02-archive-available.webp",
+          "blob": "5a6282752bd4ef74a5f8474fa786c05cebc40a8a",
+          "sha256": "d6c00c11759b663c5cc81b0077aa7985c960b58398d8c43dae0c2d85bb8e4cbb",
+          "bytes": 10118
+        },
+        {
+          "path": "public/shots/en/sc02-archive-extracted.webp",
+          "blob": "0edb915e2e48670b2d1b35e6b943ce23d3d3ce41",
+          "sha256": "fe7266ca863db3ff07985c325adc533af7756fffd828c19a74a9cbc2ac821283",
+          "bytes": 8202
+        },
+        {
+          "path": "public/shots/en/sc02-archive-linux-failure.webp",
+          "blob": "3b7a2d8738230afea804d45a6f3e2cd49054ba99",
+          "sha256": "1619829952ea54a39a5350530a36f43d1d6e5381599118cc8d38e01e13b1f4ce",
+          "bytes": 2358
+        },
+        {
+          "path": "public/shots/en/sc02-archive-opened.webp",
+          "blob": "45512a477b8b23eae2669f39216288e5e143018c",
+          "sha256": "3379157fe8dd865e21aaceb78ca2c5ea65d0f6226f36ffec4be278f773b4db49",
+          "bytes": 68956
+        },
+        {
+          "path": "public/shots/en/sc02-archive-positive.webp",
+          "blob": "9558d7c46eae8ae30feed0c7ec0283cd9bdaaaa9",
+          "sha256": "5e6b196a0d01f406b389535a767ed88b1eb447d2cd6c9943d6a96ee8df6203da",
+          "bytes": 8320
+        },
+        {
+          "path": "public/shots/en/sc02-archive-reopened.webp",
+          "blob": "7d18bda18aaa8d1d879b3d04a9f122038fff6ed2",
+          "sha256": "fcda055d9ac3094d0472bd31bde81312249c73f89d429dc6310588f98f9aa472",
+          "bytes": 7108
+        },
+        {
+          "path": "public/shots/zh/sc02-archive-available.webp",
+          "blob": "b3076323bb2dccc94611fe795f470733fc923b98",
+          "sha256": "928ec7bc392e200a1410bd1710ac44090f0ab590eef6989fef18df0506de01ae",
+          "bytes": 10894
+        },
+        {
+          "path": "public/shots/zh/sc02-archive-extracted.webp",
+          "blob": "1c7ffbc29db1062396768307d3811488b22d434a",
+          "sha256": "4ea024e6220cb66c4a326d7b17775ee6e86941fbaabf0736eaa24498a5170038",
+          "bytes": 8532
+        },
+        {
+          "path": "public/shots/zh/sc02-archive-linux-failure.webp",
+          "blob": "da00c11eb550f04889eb41f92957d2d6e82a6157",
+          "sha256": "4397bc14996860c641bd13c9f49d4a01d412e86f9367ab87391cf298c912660e",
+          "bytes": 2358
+        },
+        {
+          "path": "public/shots/zh/sc02-archive-opened.webp",
+          "blob": "95edc95df1fc798b2037ae0db3503148545d5f1a",
+          "sha256": "5c3b3e3961f521fcd1b491c75ab93d1e04356fd16c7b94944809567fb55fa32e",
+          "bytes": 69628
+        },
+        {
+          "path": "public/shots/zh/sc02-archive-positive.webp",
+          "blob": "9644bfb0fe8f1766e0cdad88c3861b71f1c37f11",
+          "sha256": "3cca17351e0d37cd96dc2e764205c6890c661bccfbd9fce98911db9386071411",
+          "bytes": 8504
+        },
+        {
+          "path": "public/shots/zh/sc02-archive-reopened.webp",
+          "blob": "383e76bccccaea53260f5c0ca3ba85888535cf67",
+          "sha256": "65e4aa6ba384575dc1f1ad54e9825496259b7a209f3e94272ddec5b74125b071",
+          "bytes": 7702
+        }
+      ]
+    },
+    "edit-paired-numatb-material": {
+      "gate": "PASS_SCOPED",
+      "ledger": "UM12",
+      "nativeCrops": 12,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Actual EN/ZH native paired original files. First save changes only Nust one scalar byte (+.25), Maya Float stays .75 and all other paths exact. Second save changes five BaseColorMap string bytes in each profile while Maya unpaired DiffuseMap and two unchanged textures remain; only one stale structure item link removed. Both true fresh reopens and independent original relative-pointer material parse exact. Actual matching checkbox/description English in zh-CN, no synchronization defect. No JSON import, rendering/repack/runtime.",
+      "sha256OfPathGitBlobs": "6de2c569ddb3701244f920da68e0295aa56d076bb6c309897db9fbedccf96528",
+      "files": [
+        {
+          "path": "content/docs/tutorials/edit-paired-numatb-material.en.mdx",
+          "blob": "e1bfd69aa7138237707303ea5580fea1224d00b4",
+          "sha256": "e14dd804c9f0b740e52c194b52c38c4b71ee0f35ea6cf7475de7494a34dad3a3",
+          "bytes": 3350
+        },
+        {
+          "path": "content/docs/tutorials/edit-paired-numatb-material.ja.mdx",
+          "blob": "c619fb8f85461408b7cc0ad3bdf36f50a70083d7",
+          "sha256": "bcbeffc1bf46906073f93221adfa865d7c9540c4cb020b73843f0c034679574e",
+          "bytes": 4035
+        },
+        {
+          "path": "content/docs/tutorials/edit-paired-numatb-material.zh.mdx",
+          "blob": "02d56d01a949347b55a345df61fc289613a21c42",
+          "sha256": "1ac9525e549736592ddd91dcc532156a246018bd14c4e43bf37939535c8e5e1b",
+          "bytes": 3185
+        },
+        {
+          "path": "public/shots/en/unit-paired-material-cold-maya.webp",
+          "blob": "7950cac796c229fe732c02e6c3caa0b0a8014368",
+          "sha256": "5b39ecfbb28d42f9546235bbaa84fd19c28c42f8fcf425af684d7d4d42cbe053",
+          "bytes": 51026
+        },
+        {
+          "path": "public/shots/en/unit-paired-material-cold-nust.webp",
+          "blob": "90cf2189fb7c4c3370774179bd7ae54fb5c47c39",
+          "sha256": "7bd3dc1b77cf273b2ce92b7e387b7029ee587ac5de9a7deabee9fba531705abd",
+          "bytes": 50338
+        },
+        {
+          "path": "public/shots/en/unit-paired-material-maya-before.webp",
+          "blob": "1ff62dc9fbc160442b2aa9e48b9c00c6e392a0f6",
+          "sha256": "945a4f9a878fa8cece7ad8db636b8ccc8d26b0e93e30d7f42aec0667d5c6e335",
+          "bytes": 50774
+        },
+        {
+          "path": "public/shots/en/unit-paired-material-nust-before.webp",
+          "blob": "e376212807bf80b808498aa880d04d97754cfe25",
+          "sha256": "dffdc99ec24b8ec8f5fcf40e8381131a30c3801f9a6bdf42ee1d357fe8031211",
+          "bytes": 49880
+        },
+        {
+          "path": "public/shots/en/unit-paired-material-scalar-draft.webp",
+          "blob": "920faeda7777e266cfa5de330bfb3917853aaf88",
+          "sha256": "26cb8741a0bae4d8b6d43d39eeecfddf30a9754d6d9ffaa8bd28d44a8f1398e1",
+          "bytes": 50274
+        },
+        {
+          "path": "public/shots/en/unit-paired-material-texture-picker.webp",
+          "blob": "88fff16870d25ce68dfa703bce243174b1ea7145",
+          "sha256": "856398d1905aa93699dd6ad64c8a5320723bf3bcde4fcc0bb7ae46a4d7d3a710",
+          "bytes": 50348
+        },
+        {
+          "path": "public/shots/zh/unit-paired-material-cold-maya.webp",
+          "blob": "c5fc774d5d1a8eeee665a706e2266fb6a2f20ac5",
+          "sha256": "ae6c5393fac09411cbdbbf6233a590a4366ff24b7df39452849740511c63c946",
+          "bytes": 52782
+        },
+        {
+          "path": "public/shots/zh/unit-paired-material-cold-nust.webp",
+          "blob": "a1b5e58c052c80a0a7080a813a18adfcc504f4ad",
+          "sha256": "1b969078ef259cd6ffc4de09ea52ca72b0c44b456c4b3182d2b26ce4b4aebe8d",
+          "bytes": 51786
+        },
+        {
+          "path": "public/shots/zh/unit-paired-material-maya-before.webp",
+          "blob": "031ccd40f130025dcc9f5a39d59921f51c141a31",
+          "sha256": "e475d5adb4f7ff6408b5d160551eeea3c1c812cbc9b15574dee034e1207744db",
+          "bytes": 51998
+        },
+        {
+          "path": "public/shots/zh/unit-paired-material-nust-before.webp",
+          "blob": "16fc6b1e273a071e5e772b61557511f02652d667",
+          "sha256": "ac9172cde6d7378cec6ac7d1941339e76d29a05fc0d1c1f2b9847f8fe4dd79b0",
+          "bytes": 51194
+        },
+        {
+          "path": "public/shots/zh/unit-paired-material-scalar-draft.webp",
+          "blob": "3777c364e4b80697556c6bb0d8d3d8bde4744324",
+          "sha256": "e900980d21a7a1cec7ff84fb3e9a7797ab1cbd903cf54da3bf3c97f2baba00ff",
+          "bytes": 50222
+        },
+        {
+          "path": "public/shots/zh/unit-paired-material-texture-picker.webp",
+          "blob": "71813d287b5ecba24c9ba07f0458b8a94f90b728",
+          "sha256": "d28c6704b5fe5d8db9bbf74ae4469fa9bcc084b1ea0316e2a78130738adcc932",
+          "bytes": 50216
+        }
+      ]
+    },
+    "add-and-export-unit-textures": {
+      "gate": "PASS_SCOPED",
+      "ledger": "UM15",
+      "nativeCrops": 12,
+      "confirmedIssueBlocksPerLocale": 3,
+      "observation": "Original OB three-texture practice actually tested. Same-name replacement comes checked (Cancel, untouched); unique Add writes exact 8×8 RGBA texture, native inaccurate Exported 1 despite empty PNG folder; fresh open prunes only 18→17 unbound index row, not file; selected Register general controls restore registration. Actual Batch export three unique PNGs all pixels exact to decoded same-name NUTEXB sources; one authored file all 64 RGBA incl. alpha. Twelve exact originals, rejected both inadequate batch completion crops. No collision acceptance, material use, runtime, or repack.",
+      "sha256OfPathGitBlobs": "6c3a95710a120744964033917328da00eadb8e74fa45336e96ab0bd5da0f49c6",
+      "files": [
+        {
+          "path": "content/docs/tutorials/add-and-export-unit-textures.en.mdx",
+          "blob": "6ef576a1499720ff6db4649edcb89ab08af9fd20",
+          "sha256": "23573cb93abe9ade8afdcf43472d21a4adfaecb0eb8c72726a2eaba7caeedb08",
+          "bytes": 4261
+        },
+        {
+          "path": "content/docs/tutorials/add-and-export-unit-textures.ja.mdx",
+          "blob": "7adf314311e6315b837947e37f69e60d823bbd88",
+          "sha256": "763a0b61af34471f57c2b8d8cb64b6858e037134c7e251234747ed4681314a6b",
+          "bytes": 5212
+        },
+        {
+          "path": "content/docs/tutorials/add-and-export-unit-textures.zh.mdx",
+          "blob": "f4b540fccb42edb8a7ff499d4ac26c1bde2af15d",
+          "sha256": "265c25408290c09eb46c4c42100914f0401579d0aa95e980eb3649839695e1e7",
+          "bytes": 3866
+        },
+        {
+          "path": "public/shots/en/unit-texture-add-confirm.webp",
+          "blob": "b38f0a36c2e81f1a02961f201b3d48a17f332eee",
+          "sha256": "d73f1be4077aed40888d188a004852a72dff787154b0b0494327635c1031c3bf",
+          "bytes": 9276
+        },
+        {
+          "path": "public/shots/en/unit-texture-add-conflict.webp",
+          "blob": "2ccaa6219f89e5fc38ade436c91139a544a4adb2",
+          "sha256": "0bee5b92d099500cda2240327cad56360239ead039a98321849be64131b34094",
+          "bytes": 10722
+        },
+        {
+          "path": "public/shots/en/unit-texture-add-notice.webp",
+          "blob": "16c3a1eb95006b54993e2378e24a2fc526ec5433",
+          "sha256": "95626c1c19d79df51b9d0685f6b584719f06359de070b9f39f3737e77132132b",
+          "bytes": 1924
+        },
+        {
+          "path": "public/shots/en/unit-texture-add-pool.webp",
+          "blob": "b824610821a3413ad4d2426621586b7774709cc0",
+          "sha256": "78abf7dd35ddee0005249b5158794c3a3a7071dd871221c007a89edb31c32f15",
+          "bytes": 10164
+        },
+        {
+          "path": "public/shots/en/unit-texture-batch-control.webp",
+          "blob": "7afaad64d4a15bdaebfa1335892dc27a27ee0411",
+          "sha256": "df8d100bf119ab2375a6455a53b38fe615900e8fd4b89e4054b44ed1881dbcc0",
+          "bytes": 13088
+        },
+        {
+          "path": "public/shots/en/unit-texture-cold-orphan.webp",
+          "blob": "5c134b6cd1f23f33f720e377f3eb33aa1e4c457c",
+          "sha256": "a5af6808ec64e78d765a1a775b6b9361de777a701dabf2cdafde6b760e0bbbf6",
+          "bytes": 12084
+        },
+        {
+          "path": "public/shots/zh/unit-texture-add-confirm.webp",
+          "blob": "7249126d5589e493df94f204828b6c7017880c03",
+          "sha256": "39a51f77b47fc5a2bc5ebe9a30db274f1d5e7ba4813b02ecf88383ba147b907c",
+          "bytes": 12682
+        },
+        {
+          "path": "public/shots/zh/unit-texture-add-conflict.webp",
+          "blob": "a66d37768c82d53edea3230be806d4322b8d87c6",
+          "sha256": "7154448debca0184732fcffe0043ad7c1189ded6cc870fd8e0c2edb4837d38b4",
+          "bytes": 11242
+        },
+        {
+          "path": "public/shots/zh/unit-texture-add-notice.webp",
+          "blob": "d69e0887b589f8f817a8df71032a9a1bc4956140",
+          "sha256": "b7bb3b19afb7535ea59b0bc63eaf8297b65b37d6396f138a6a490c61d75c97c3",
+          "bytes": 1400
+        },
+        {
+          "path": "public/shots/zh/unit-texture-add-pool.webp",
+          "blob": "35193c107d62c390f257ad80eee2a25cfbd4efe4",
+          "sha256": "ed7efb8e69f306fa312a40244350ab6c1cc714f7465dbc4c2b714fbd8f469c46",
+          "bytes": 10566
+        },
+        {
+          "path": "public/shots/zh/unit-texture-batch-control.webp",
+          "blob": "96d5e3f4aebc268256b31e49896d266db719e9c2",
+          "sha256": "b564f9e208fc79d6b0b174f588ddb87102e1a0e3bd6bfb7401f9d49ac11cbfa8",
+          "bytes": 13516
+        },
+        {
+          "path": "public/shots/zh/unit-texture-cold-orphan.webp",
+          "blob": "9d958b3b5fad68fb3075302ceca340ab8c16371d",
+          "sha256": "809b144653ec965c328972338e6e9c06a5caea6dd45efa97ff8f844aaa09087a",
+          "bytes": 12486
+        }
+      ]
+    },
+    "add-unit-model-from-dae": {
+      "gate": "PASS_SCOPED",
+      "ledger": "UM04",
+      "nativeCrops": 6,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Actual isolated same-root EN/ZH native GTK DAE selection, Source Analysis, 13-file exact Cancel, static Add with provided material template, 8 new payload SHA pairs identical and sidecar rows 8→16, 12 prior payload/control files unchanged. Independent typed NUMDLB/mesh/both MATL/skeleton/JNTTBL and raw 48-byte SHL: 6 vertices, 8 triangles, 0 joints, texture resolves, existing single Shell slot untouched. True cold join names and loaded exact source; OS test applies disclosed IPC/asset separator-only normalization, no unadapted Linux/Windows. Cold crop exact names. zh-CN title, import-mode value and different commit CTA remain English. Separate Shell guide only, no native registration/animation/skin/Common/repack/game claim.",
+      "sha256OfPathGitBlobs": "fa76f095061e4d8a493df0f6dd8d549e840ad98a612d47cd7f3ef5374346233c",
+      "files": [
+        {
+          "path": "content/docs/tutorials/add-unit-model-from-dae.en.mdx",
+          "blob": "9951150d9a9afe19b0dd05e0ddffc5f5877d7657",
+          "sha256": "4f7c870e38697bc330238c66f542039aa4f4276b773277d2b1acf5c00ac62484",
+          "bytes": 2726
+        },
+        {
+          "path": "content/docs/tutorials/add-unit-model-from-dae.ja.mdx",
+          "blob": "9bb7ed2850f61a405842a47b377773839501fb8b",
+          "sha256": "67e2b7fc05338d43f3b16fb7c9ab04e6f2d5b19850acb088447f08c62a7e21ef",
+          "bytes": 3422
+        },
+        {
+          "path": "content/docs/tutorials/add-unit-model-from-dae.zh.mdx",
+          "blob": "adc2fb00329c8075ba0a48136abf881fe01984a2",
+          "sha256": "f800eb806371cb8cc1d7483eeda170e7159662cbf212fd95538a38898cbe31e9",
+          "bytes": 2563
+        },
+        {
+          "path": "public/shots/en/unit-dae-mapping.webp",
+          "blob": "9dc5c959d18caecec1bef4a9d451a7ce160cb2b2",
+          "sha256": "4fea1424b8229807129b9b211a9ba8a45042b8180b53ec5c3ee58cf1880f3956",
+          "bytes": 13816
+        },
+        {
+          "path": "public/shots/en/unit-dae-reopened.webp",
+          "blob": "616a3446dc40dffe6dda4ca14dc346555f14c980",
+          "sha256": "124631570c4bb6af6e280814bb44155599b6881eceeabe359d318d2313779776",
+          "bytes": 3436
+        },
+        {
+          "path": "public/shots/en/unit-dae-source.webp",
+          "blob": "8b2b40b4a24acd050e2c228dfdbc86cb60964985",
+          "sha256": "2fd7c8b2a02ace6eacf8d7dccda3945971c1187205093fe806051182e0488b82",
+          "bytes": 10410
+        },
+        {
+          "path": "public/shots/zh/unit-dae-mapping.webp",
+          "blob": "43afe735730da9158c7975bb628209f9314da052",
+          "sha256": "2918888ef21af6b41ffa03cc6785eec1a058f8eff197a68eddd6c98b986f1604",
+          "bytes": 14036
+        },
+        {
+          "path": "public/shots/zh/unit-dae-reopened.webp",
+          "blob": "9bb6e71f4d91093d38df6e958422c395d792ef5d",
+          "sha256": "92a2228a26b64e8d5dee362cc98126d765c85eefa34cf9fd68764b942c15c008",
+          "bytes": 3742
+        },
+        {
+          "path": "public/shots/zh/unit-dae-source.webp",
+          "blob": "4a67aae694d2174652fa86c5448318c2698d978d",
+          "sha256": "4b9e6c06e3ed3e81507663bb4fd308f18c2534a9badc1a349b6665272320d316",
+          "bytes": 10510
+        }
+      ]
+    }
+  },
+  "integration": [
+    {
+      "path": "content/docs/tutorials/meta.ja.json",
+      "blob": "21d57780b8cc4b295c5b52801e17e671d7a4b90a",
+      "sha256": "acc210ed7b3d3738633ca80a000f7ab833b7e2af6e4245ef59949f39cdb9bc3c",
+      "bytes": 4398
+    },
+    {
+      "path": "content/docs/tutorials/meta.json",
+      "blob": "6d352f2edb9bbd751d1ee1f3c1eca83151a78c65",
+      "sha256": "75b4f4808547d4676cfa5bb6800b77779656ad4a3b7c78493fcb9764484f74fe",
+      "bytes": 4386
+    },
+    {
+      "path": "content/docs/tutorials/meta.zh.json",
+      "blob": "02b6b2f9a85bc2166922afb566388d00e29713bd",
+      "sha256": "1992907ea9127b5645761ffcd5d6e45aa273c2e821c307c52cf68a94295f6777",
+      "bytes": 4383
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.md",
+      "blob": "ddef932b430e7e8fb9b42193aef644c9d4e19a1f",
+      "sha256": "d6475e0a6c59d65df64d216df548c523cd6572b83d39e7f396a039610a2bc155",
+      "bytes": 23087
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.tsv",
+      "blob": "be7706e4e6a92eb1b4351d81b98c5b20acda8469",
+      "sha256": "dfda450874eaa0a0cad9c67bd0d9dc890abc3e704bc50d2f388e3e445d47d183",
+      "bytes": 131380
+    }
+  ],
+  "newFixtures": [],
+  "nativeSourceReceipts": {
+    "C02": {
+      "authorReceiptSha256": "e1f8a1b417fd9a1757d31fd05b6fb2e07800634bc209a8196e02c50b6dbb51be",
+      "checkedLaneManifestSha256": "c1a467d6a40a179eb070d03282dfb8b7494080015084a84d5bb4a9acd699e361"
+    },
+    "SC02": {
+      "authorReceiptSha256": "a23b52450ca3aeda8f41a93491f1d2a52358427d461e35701a0689f4b4501abd",
+      "checkedLaneManifestSha256": "9d6cd1fa28ad8d56aa4746f1a43b04f0ca5084842a4f19a2d2f723e40654ca72"
+    },
+    "UM12": {
+      "authorReceiptSha256": "109c72dc2abc2c99133227db99e9bb3c222eb13636025e8f834d2b1d2d5601b4",
+      "checkedLaneManifestSha256": "e58cbefa68c4607aaba910a1a4145517e88898b0bf421f8b088f2fa65cd98bf9"
+    },
+    "UM15": {
+      "authorReceiptSha256": "01294303da38b95d72114e93e7fe24b51dabf00b5b52e91d27f073494e6aaa04",
+      "checkedLaneManifestSha256": "4716731adec62c0302c9e08e6bd5bde6c6f6a53de24f3bc823f62f5e0729d2f7"
+    },
+    "UM04": {
+      "authorReceiptSha256": "4c0f292c8f0f7417eab0df5848a6dbb2857afeeab7ac03ec8e3d70dc25913ec3",
+      "checkedLaneManifestSha256": "faf1e0b377552afe68e1184a3941622d6cea0dd03c7320d0ed250af463a737a7",
+      "finalLocalizedDocsSha256": {
+        "en": "4f7c870e38697bc330238c66f542039aa4f4276b773277d2b1acf5c00ac62484",
+        "ja": "67e2b7fc05338d43f3b16fb7c9ab04e6f2d5b19850acb088447f08c62a7e21ef",
+        "zh": "f800eb806371cb8cc1d7483eeda170e7159662cbf212fd95538a38898cbe31e9"
+      },
+      "visualAndNativeEvidenceUnchanged": true
+    }
+  },
+  "checks": {
+    "staticBuildPages": 993,
+    "untouchedPriorTrackedFiles": 1998,
+    "nativeCropFiles": 52,
+    "uniqueScreenshotBytes": 52,
+    "maxBodyLines": 46,
+    "orderedSidebarEntries": 151,
+    "exportedLocalizedPages": 15,
+    "exportedShotRefs": 78,
+    "authoredLinks": 39,
+    "internalLinks": 2559,
+    "missingLinks": 0,
+    "documentedCaptureByteDuplicates": [],
+    "scopedNarrowCropSizes": {
+      "sc02-archive-extracted": [
+        [
+          890,
+          179
+        ]
+      ],
+      "sc02-archive-linux-failure": [
+        [
+          368,
+          80
+        ],
+        [
+          368,
+          90
+        ]
+      ],
+      "sc02-archive-positive": [
+        [
+          890,
+          179
+        ]
+      ],
+      "sc02-archive-reopened": [
+        [
+          266,
+          487
+        ]
+      ],
+      "unit-dae-reopened": [
+        [
+          453,
+          151
+        ]
+      ],
+      "unit-texture-add-notice": [
+        [
+          364,
+          65
+        ],
+        [
+          364,
+          66
+        ]
+      ]
+    },
+    "ledgerStatuses": {
+      "SC02": "partial: exact native stage archive extraction and same fresh prepared scene reopen demonstrated with disclosed separator-only Linux test harness; ordinary unadjusted Linux extraction failed, Windows and rendered geometry/repack not verified",
+      "UM04": "partial: original OB FBX and DAE Add now proved in separate native tutorials; DAE Cancel, exact new files and cold reopen in a separator-normalized Linux test; SHL unchanged (separate workflow); unadjusted Linux, Windows and EXVS Common unverified",
+      "UM12": "partial: separate native Nust Float save and paired exact-label BaseColorMap mirroring with both profile byte checks and fresh readback, Maya other refs unchanged; JSON import and other param/template cases not proven",
+      "UM15": "partial: native original unique PNG add, same-name Cancel and exact 3-file batch RGBA export after known cold orphan and registration recovery; unbound registration drops on reopen (documented yellow)",
+      "C02": "partial: true native Model Pack Copy as New, new Character ID with only the new Model hash, source untouched; separate workspace-only Remove fails for named copy, no successful removal"
+    },
+    "responsiveGuideBrowser": {
+      "pages": 108,
+      "links": 396,
+      "sidebar": 30,
+      "actualScreens": 468
+    },
+    "knownIssues": {
+      "previous": 192,
+      "new": 24,
+      "total": 216,
+      "perLocale": {
+        "en": {
+          "add-and-export-unit-textures": 3,
+          "edit-paired-numatb-material": 1,
+          "add-unit-model-from-dae": 1,
+          "extract-stage-from-map-library": 1,
+          "copy-model-pack-to-new-character-id": 2,
+          "migrate-unit-model-metadata": 1,
+          "debug-linear-mission-phase-trace": 1,
+          "gvs-modding-probes": 1,
+          "edit-chr-sys-param": 1,
+          "edit-grap-param-field": 1,
+          "inspect-mbon-vbn-attachment-bones": 1,
+          "mbon-modding-probes": 1,
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "ja": {
+          "add-and-export-unit-textures": 3,
+          "edit-paired-numatb-material": 1,
+          "add-unit-model-from-dae": 1,
+          "extract-stage-from-map-library": 1,
+          "copy-model-pack-to-new-character-id": 2,
+          "migrate-unit-model-metadata": 1,
+          "debug-linear-mission-phase-trace": 1,
+          "gvs-modding-probes": 1,
+          "edit-chr-sys-param": 1,
+          "edit-grap-param-field": 1,
+          "inspect-mbon-vbn-attachment-bones": 1,
+          "mbon-modding-probes": 1,
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "zh": {
+          "add-and-export-unit-textures": 3,
+          "edit-paired-numatb-material": 1,
+          "add-unit-model-from-dae": 1,
+          "extract-stage-from-map-library": 1,
+          "copy-model-pack-to-new-character-id": 2,
+          "gvs-modding-probes": 1,
+          "migrate-unit-model-metadata": 1,
+          "debug-linear-mission-phase-trace": 1,
+          "edit-chr-sys-param": 1,
+          "edit-grap-param-field": 1,
+          "inspect-mbon-vbn-attachment-bones": 1,
+          "mbon-modding-probes": 1,
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        }
+      },
+      "titles": {
+        "en": "Known issue in v0.1.18",
+        "zh": "v0.1.18 已知缺陷",
+        "ja": "v0.1.18 の既知の不具合"
+      },
+      "status": {
+        "en": "Planned fix: next version.",
+        "zh": "預計於下一版修復。",
+        "ja": "次のバージョンで修正予定。"
+      },
+      "themeComputed": {
+        "pages": 36,
+        "blocks": 66,
+        "contrast": 11.39245122890002
+      },
+      "themePixels": {
+        "light": {
+          "rgb": [
+            255,
+            243,
+            191
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "d12b2f2ea9ec76715039d75d5269d922b8254ec305002f00748b2b984d0784a2"
+        },
+        "dark": {
+          "rgb": [
+            59,
+            44,
+            0
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "ff2d2f3c57ec1e28844e225c7fd2438ee0c57997117699a05f88aae5b0115b17"
+        }
+      }
+    }
+  }
+}

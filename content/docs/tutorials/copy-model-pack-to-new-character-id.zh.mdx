@@ -1,0 +1,42 @@
+---
+title: "複製模型包並連結到新角色 ID"
+description: "從工作區已解包的模型建立獨立副本，只把新雜湊填入未使用的角色 ID。"
+---
+
+在可丟棄的 Over Boost 工作區副本操作，保留角色 ID 表、來源模型資料夾與相符的結構 JSON。截圖使用原創 Workshop 測試包。
+
+## 複製模型包，不改來源列
+
+1. 在 [EXVS2 Workspace](../workflow/workspace.mdx) 開啟 CHARACTER > **ID table**，選取來源 ID，本例為 `9103201`。確認 **模型** 有綠色 **WS** 標記，然後點該欄的省略號並選 **Copy as New**。
+
+![真實原生編輯器顯示來源列與模型的 Copy as New 動作](/shots/zh/character-model-copy-action.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+**打开新文件夹** 視窗把種子欄與預覽標為 `meta.bin`，也把已找到的來源雜湊標為 **未配置**。這裡要填種子字串，不是檔案路徑。 簡體中文介面的同一選單裡，**Copy as New** 和 **Remove** 仍顯示英文。
+</KnownIssue>
+
+2. 輸入未使用的種子，本例是 `workshop_model_copy`，並確認新的雜湊也未被使用。記下顯示的 `0xE7130E00` 與 `-418181632`，再點 **打开新文件夹** 建立副本。
+
+![原生複製視窗顯示新雜湊與有號十進位值](/shots/zh/character-model-copy-seed.webp)
+
+3. 確認複製成功訊息、新資料夾及其結構 JSON。來源列仍指向 `0x46FE209F`；複製動作沒有新增或更新角色 ID 列。
+
+![原生應用程式確認複製成功，同時保持原來源列](/shots/zh/character-model-copy-source-unchanged.webp)
+
+## 只連結新模型的雜湊
+
+1. 點 **Add**，先確認新列的 ID 未使用、**模型** 欄為空。這份範例的 `9103206` 只需要在左側 **模型** 輸入框輸入有號十進位值 `-418181632`。
+
+![等待 Save File 的新角色列只有模型欄已填值](/shots/zh/character-model-copy-target-draft.webp)
+
+2. 點 **Save File**，然後在新的編輯器工作階段開啟這張表。確認新列有綠色 **WS** 標記，並開啟模型欄省略號，把滑鼠停在 **工作区（WS）** 路徑上核對新資料夾；來源列應仍指向原資料夾。
+
+![重新開啟後，原生編輯器顯示新 ID、已儲存模型值與綠色 WS 標記](/shots/zh/character-model-copy-cold.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+另用可丟棄的 Linux 原生測試副本，只選工作區時，對此種子命名的副本使用 **Remove** 會出現 `Nothing to remove`。副本資料夾、結構 JSON 和表內連結仍在，不要當作已移除。
+</KnownIssue>
+
+這個流程複製已解包的模型包並改角色 ID 的連結，不會改模型的 [Shell ID](./register-model-shell.mdx)。如果只想複製雜湊值，參閱[複製角色 ID 的資產連結](./copy-character-id-links.mdx)。
+
+未驗證重新打包或遊戲內執行。

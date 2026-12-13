@@ -1,0 +1,50 @@
+---
+title: "Map Library からステージのジオメトリパックを展開して開く"
+description: "使用可能な OB のステージジオメトリを作業フォルダーに展開し、Scene Edit で展開済みのファイルを開き直す。"
+---
+
+[Stage List を初期化済み](./open-stage-from-map-library.mdx)の独立した EXVS2 Workspace を使う。**OB dplcache** に元のジオメトリアーカイブがあるフォルダーを設定する。
+
+## 元のジオメトリパックを探す
+
+1. **Scene Edit** で **File** → **Open from map library…** を選ぶ。
+2. ステージ名かジオメトリパックのハッシュで探す。オリジナル例 **Workshop Lantern Stage** のジオメトリパックは `0x631F42B1` であり、**Map hash** の `0x417B22B1` はアーカイブのファイル名ではない。
+
+![実際の Map Library に地図とジオメトリの別々のハッシュ、使用可能なステージと元パックがない対照例が表示される](/shots/en/sc02-archive-available.webp)
+
+3. 自分のジオメトリパックのハッシュをファイル名に持つアーカイブが **OB dplcache** にあることを確認する。例では `0x631F42B1.fhm2d` が存在し、**Not extracted** の行で **Extract & open** が有効、**Open** は無効だった。
+
+![ジオメトリパックのハッシュで絞り込んだ実際の行で Extract & open のみ使用できる](/shots/en/sc02-archive-positive.webp)
+
+**Pack missing** は設定した元フォルダーに該当するアーカイブがない状態。展開済みフォルダーもなければ、両方の操作が無効になる。
+
+## 一度展開し、次からは展開せずに開く
+
+1. **Extract & open** を押す。成功したテストでは、フォルダーを再選択せず、展開したステージが Scene Edit で開いた。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+通常の Linux フォルダーパスでは例のアーカイブが一覧に出たが、**Extract & open** は **Failed to read FHM2D file** となり、出力されなかった。このバージョンは Windows の区切り文字でアーカイブのパスを組み立てることを確認した。
+
+成功画面はテスト環境内だけでパスを変換して撮影した。利用者向けの回避方法ではなく、Windows は検証していない。
+</KnownIssue>
+
+すでに展開されたフォルダーがあれば、[準備済みフォルダーを開く手順](./open-stage-from-map-library.mdx)を参照する。その手順はジオメトリアーカイブを展開しない。
+
+![Linux の実際の展開エラーに FHM2D ファイルを読み込めないと表示される](/shots/en/sc02-archive-linux-failure.webp)
+
+![オリジナルアーカイブを展開した Scene Edit の Outliner に base、workshop_rail、sky が表示される](/shots/en/sc02-archive-opened.webp)
+
+2. 作業フォルダーの既定の `001stage` にステージフォルダーと対応する `_structure.json` が並んでいることを確認する。両方を保持し、例では `0x631F42B1/0/0` 内のジオメトリが開く。
+3. **Map Library** で再び同じ行を見つける。起動し直したテストでは、**Extracted** と有効な **Open** が展開済みフォルダーを示した。
+
+![起動し直した実際の Map Library で同じステージが Extracted となり Open が有効になっている](/shots/en/sc02-archive-extracted.webp)
+
+**Open** を押すと再展開せずフォルダーを読み込む。
+
+![再起動後に直接開き、実際のプロパティパネルに同じステージのパスと Workshop Rail の配置情報を表示](/shots/en/sc02-archive-reopened.webp)
+
+再度開くだけなら **Re-extract** は使わない。展開先のフォルダーが置き換わり、編集が失われるおそれがある。
+
+検証したのは21個の展開済みファイルと、開き直した後のシーン階層。Linux テストのビューにはグリッドと変形ハンドルのみが表示され、ジオメトリは描画されなかった。
+
+再パックに必要な当たり判定やステージのメタデータは含まない。ゲーム内の動作は未検証。

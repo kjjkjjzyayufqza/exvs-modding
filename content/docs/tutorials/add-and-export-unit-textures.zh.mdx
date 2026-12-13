@@ -1,0 +1,51 @@
+---
+title: "新增機體貼圖並批次匯出 PNG"
+description: "將一張 PNG 新增到已解包的 Over Boost 機體貼圖池，不綁定材質，再把可匯出的項目轉成 PNG。"
+---
+
+保留已解包的 OB 機體資料夾和配對的 `<Name>_structure.json`，另外複製一份再操作。實畫面使用原創練習樣本，原有兩張貼圖，新增一張 8×8 RGBA 色塊。
+
+## 新增一張貼圖
+
+1. 在[機體模型編輯器](../editors/unit-model.mdx)選 **文件 > 打开模型文件夹**，開啟工作副本，再切換到 **纹理**。
+2. 按 **添加纹理**（**+**），選一張 PNG。請使用貼圖池內未重複的主檔名。若確認框顯示名稱衝突或有替換項目，按 **取消**，改選名稱不重複的圖檔。
+
+![原生確認框中的同名替換已自動勾選，確認並替換按鈕已啟用](/shots/zh/unit-texture-add-conflict.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+檔案選完後，同名衝突列可能在你未操作時就已勾選。看到 **确认并替换** 或替換數量，請按 **取消**。本次實測取消未改動既有貼圖。
+</KnownIssue>
+
+3. 新名稱的確認框中，把此圖的格式選為 **Rgba8UnormSrgb**，以不壓縮 RGBA 做本次核對。確認只有新增 1 項、沒有替換，再按 **确认并转换（1）**。
+
+![原生確認框顯示僅新增 workshop_pool_swatch.png，格式選單中可選 Rgba8UnormSrgb](/shots/zh/unit-texture-add-confirm.webp)
+
+4. 在列表找 `workshop_pool_swatch.nutexb`。App 會立即將檔案寫入 `textures/`，並記錄到配對的結構 JSON。**未关联** 表示檔案已有結構 JSON 記錄，但目前載入的封包裡沒有結構項目或材質指向它。新增貼圖不會綁定材質，也不會回包。
+
+![原生貼圖池列出新增的未關聯色塊與兩張原貼圖](/shots/zh/unit-texture-add-pool.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+新增成功後，App 可能顯示 **已导出 1 个纹理**。這次只新增到貼圖池，還沒有匯出 PNG。請先核對新增的 .nutexb，再另執行批次匯出。
+</KnownIssue>
+
+![實際新增後誤顯示已匯出一張貼圖](/shots/zh/unit-texture-add-notice.webp)
+
+## 匯出列表內的貼圖
+
+要匯出的貼圖都在列表時就可以操作。新增但未關聯的貼圖在重開模型資料夾後不一定還在列表內。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+本次重開同一個 OB 副本，App 從結構 JSON 移除了新增的未關聯列。磁碟上的 .nutexb 沒有變動，但它變成孤立檔提示，不再列為可匯出項目。
+</KnownIssue>
+
+![重開後原生貼圖池只列出兩張原貼圖，提示新增的 NUTEXB 已成為孤立檔](/shots/zh/unit-texture-cold-orphan.webp)
+
+若遇到這個情況，先檢查 `textures/` 裡的檔案，再依[另一篇教程的孤立貼圖註冊流程](./remove-unused-unit-texture.mdx)處理。該操作會註冊所有發現的孤立項目，不只一個。本例確認只有自己製作的色塊需要註冊。
+
+1. 確認新增項目與兩張原貼圖都在列表，再點下載箭頭 **批量导出 PNG**，選擇模型副本外的一個全新空資料夾。這會匯出貼圖池全部可匯出的受支援項目，不限目前選取的一列；不要使用含有須保留檔案的資料夾。
+
+![原生貼圖池列出三張貼圖及用於批次匯出的下載箭頭](/shots/zh/unit-texture-batch-control.webp)
+
+2. 檢查目的地有 `spare_frame.png`、`spare_panel.png` 和 `workshop_pool_swatch.png`。本例匯出的新色塊，解碼後 64 個像素包含 Alpha 都相同；不是比較壓縮後的 PNG 檔案位元組。僅驗證這張色塊及此格式。
+
+原貼圖及材質未改動。需要綁定時，請看[編輯材質對應](./edit-material-mapping.mdx)。
