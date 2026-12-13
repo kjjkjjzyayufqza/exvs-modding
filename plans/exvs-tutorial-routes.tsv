@@ -1,0 +1,20 @@
+Pinned route or control	UI name	Owner	Inventory groups
+/	EXVS2 Workspace	Workspace Tables & Missions; Motion & Attachments	W01-W04; K01-K03; K05-K06; C01-C10; S01-S08; G01-G05; T01-T05; M01-M08; P01-P14; MOT-18-22; MOT-34
+/SingleFhm2d	Single FHM2D	Platform & Utilities	PL11-PL12; UM02
+/SceneEdit	Scene Edit	Model & Scene	SC01-SC21; MOT-26-28 where shared
+/UnitModelEdit	Unit Model Editor	Model & Scene; Motion & Attachments	UM01-UM18; UM20-UM22; QA01; MOT-01-17; MOT-23-28; MOT-37
+/ResourceRegistry	Resource Registry	Platform & Utilities	PL14-PL16
+/MiscTools	Misc Tools	Platform & Utilities	PL17-PL24
+/MbonWorkspace	MBON Workspace	Platform & Utilities	PL25-PL29; MOT-32
+/MbonSingleFhm	MBON Single FHM	Platform & Utilities	PL30
+/MbonModding	MBON Modding	Platform & Utilities; Motion & Attachments	PL31
+/GvsWorkspace	GVS Workspace	Platform & Utilities	PL32; PL34-PL42
+/GvsSingleFhm2d	GVS Single FHM2D	Platform & Utilities	PL33
+/GvsModding	GVS Modding	Platform & Utilities	PL47
+/GvsUnitModelEdit	GVS Unit Model Editor	Platform & Utilities; Motion & Attachments	PL43-PL46; MOT-29-31; MOT-37
+/Config	Config	Platform & Utilities	PL04-PL07; PL06 safety correction
+/About	About	Platform & Utilities	PL08; updater/auth excluded
+/MissionNodeEditor	Mission Node Editor	Workspace Tables & Missions	M03-M05; SC21 map-embedded variation
+header	FHM2D Init	Platform & Utilities	PL09-PL10
+header	Options > Settings; sidebar visibility and game selector	Platform & Utilities	PL02-PL04
+header	About	Platform & Utilities	Same as sidebar /About, not counted twice

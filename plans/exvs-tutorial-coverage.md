@@ -1,0 +1,47 @@
+# EXVS Mod Project tutorial completion plan
+
+## Baseline and scope
+
+- Editor: [v0.1.18 source](https://github.com/kjjkjjzyayufqza/exvs-mod-project/tree/bfa501ad9b49e449606a7f27e405e5a41ba29dac). Inventory: [16 sidebar routes](https://github.com/kjjkjjzyayufqza/exvs-mod-project/blob/bfa501ad9b49e449606a7f27e405e5a41ba29dac/src/router/sidebarRouteUrls.ts), top-bar controls, nested editor tabs and menu actions.
+- Documentation baseline: `95dad0f`, 21 pages per language, of which 8 are in Tutorials. Coverage is measured per usable workflow rather than per page or screenshot.
+- Scope: the editor's offline support for MBON, GVS, EXVS2, EXVS2XB and EXVS2OB. Keep current live editions, credentials, protection bypasses and game deployment out of these tutorials. `XP` in the ledger identifies the EXVS2-family UI, not verified parity between editions.
+
+## Coverage ledger
+
+[Open the feature inventory](./exvs-tutorial-coverage.tsv). Each row identifies the relevant UI, edition, documentation status, owner, implementation batch and exit check or blocker.
+
+**185 distinct workflow rows after merging shared features:** 18 covered, 6 need native proof, 67 have only an overview, 81 are missing, 7 are blocked, and 6 are out of scope.
+
+- **Covered:** a specific procedure with matching evidence for the claimed operation.
+- **Needs native proof:** actionable steps exist, but applicable screenshots or the exact save/reopen result are not demonstrated.
+- **Overview:** a feature appears in a reference, menu list or screenshot without an actionable end-to-end procedure.
+- **Missing:** no applicable procedure. **Blocked:** a fixture, supported runtime, or verified file capability is missing. **Out of scope:** no tutorial is planned for this operation.
+
+## Work packages and order
+
+| Batch | Target | Owners | Ready when |
+| --- | --- | --- | --- |
+| 1 | Repeatable offline workflows: paired material profiles, motion inspection, a one-field Workspace edit, and texture conversion | Model & Scene; Motion & Attachments; Workspace Tables & Missions; Platform & Utilities | Each selected action has a verified input, a native screenshot and an independently read result. |
+| 2 | Dependency-heavy workflows: texture mapping and Scene imports, motion round-trip and attachments, character/Effect/Param tables, MBON and GVS archive/editor workflows | Same four lanes, coordinated by Dot | Workflows use the same edition and pinned references. Cross-edition reuse is allowed only where the UI and saved-file behavior were checked. |
+| 3 | Remaining specialized work: auxiliary resources, scene and motion variants, audio/HUD/icons/mission/route tools, registries and utility editors | Same four lanes, with independent coverage review | Each remaining actionable row has a tutorial or a specific blocker with a condition for retry. |
+
+The individual feature rows determine the queue. A higher batch does not block unrelated work whose fixtures are already available.
+
+## Tutorial acceptance
+
+1. Check the pinned UI and the edition before writing. Name the menu and button as shown in the editor.
+2. Start from an untouched input and an isolated output. Demonstrate one meaningful change or verified read-only operation. For writes, save, reopen and compare the target with a passing control and unrelated records.
+3. Use screenshots captured from the actual native EXVS editor at the key steps. Capture the English and Chinese UI; Japanese pages may use the English screenshots under the existing repository convention. Do not use screenshots of the documentation website as editor evidence.
+4. Keep original game archives, binaries, publisher assets and owner-local evidence out of Git. Use original, publishable fixtures for new repository screenshots; identify them as examples. Keep private stock-file demonstrations private.
+5. Keep all three MDX locales, page length, links and sidebar order in sync. Validate the exact candidate build, rendered screenshots and linked pages. Have a reviewer replay or inspect the claimed native result separately.
+6. Mark editor validation and game runtime validation separately. A local readback is not an in-game test. Never mark a feature covered on source reading alone.
+
+## Release control
+
+Dot owns queue integration and the remote branch update. Authors stage their own files and evidence; they do not publish independently.
+
+The inventory considers all sidebar routes and the header actions listed in the [route check](./exvs-tutorial-routes.tsv).
+
+Initial execution: four feature lanes plus Evidence Retrofit are active, with a separate reviewer. Initial subjects are paired material profiles, motion preview and FBX exchange, character cost, resource aliases and NUTEXB, plus native proof for the existing static and repack tutorials and stale setup references. Work in progress does not change baseline status.
+
+Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.
