@@ -1,0 +1,38 @@
+---
+title: "在 GVS 工作區找到對應機體並儲存一個 Param 欄位"
+description: "查看機體對應的角色封包，辨認沒有來源的項目，再驗證工作區 Param 的單欄位儲存。"
+---
+
+使用 EXVS Mod Project v0.1.18 與原創 [GVS 工作區 Param 練習 ZIP](/fixtures/ps4/gvs-workspace-param-fixture.zip)。裡面只有虛構的角色 ID 表與一個只有參數和文字對照檔的封包，不需要安裝遊戲或開啟模型預覽。
+
+## 核對機體所連結的角色封包
+
+1. 在 **GVS Workspace** > **数据初始化**，選解壓後包含 `archives` 的 `GVS-Workspace-Param-Source`，另選空資料夾作為工作區。不勾選 **覆盖已有工作包**。
+2. 搜尋 `036B9E67`，在 **Character ID Table** 那列點 **解包**、再點 **打开**。到 **CHARACTER** > **ID table**，查看機體 `94051` 的 `chara_archive` 指向 `A4E76376`。不要修改這張表。
+
+![GVS 原生角色 ID 表顯示尚未改動的機體 94051 與角色封包引用](/shots/zh/gvs-workspace-param-id-link.webp)
+
+3. 到 **PARAM** > **Param**。選單也有 `94052`，但練習 ZIP 刻意未提供它指向的封包，選它時解包和儲存無法使用。改回 `94051` 繼續練習。
+
+![GVS 原生參數編輯器辨認缺少來源的機體，解包和儲存均停用](/shots/zh/gvs-workspace-param-missing.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+已選好正確的練習來源，選 `94052` 時仍會出現「设置游戏目录（数据初始化或已知内容）后即可解包。」提示在此例不準確：來源裡沒有 `A4E76377`。停用解包是正確的，不用改來源資料夾。
+</KnownIssue>
+
+## 編輯參數，不改機體連結
+
+1. 選好 `94051`，按 **从游戏中解包**。這裡只會從選定的練習來源讀取封包。在 **Character Param** 確認檔案是 `A4E76376/characterparam.bin`。
+2. 選參數條目 `0x0000A222`。這是參數表的條目 ID，跟機體 ID 不同。把 `target_relative_camera_height_near` 的十進位 **F32** 數值從 `9.25` 改為 `9.5`。
+
+![GVS 原生工作區顯示連結的機體、實際檔名和待儲存的 9.5](/shots/zh/gvs-workspace-param-draft.webp)
+
+3. 點 **保存文件**，再按 **重新加载**，不要按 **解压**。重選 `0x0000A222`，確認為 `9.5`。要從新開的 App 確認，就開回同一個工作區，在 **Param** 重選 `94051` 和 `0x0000A222`。
+
+![重新開啟的 GVS 原生工作區讀回已儲存的參數條目](/shots/zh/gvs-workspace-param-readback.webp)
+
+4. 改選 `0x0000A221`，確認同一欄位的原值仍為 `7.75`。角色 ID 表和機體封包連結均未改動。
+
+![GVS 原生參數畫面顯示未改動的相鄰條目](/shots/zh/gvs-workspace-param-control.webp)
+
+只修改了解包後的 `characterparam.bin`。本頁不會編輯 ID、連結語音或彈藥槽，也不使用機體模型編輯器、重打包或驗證遊戲內效果。

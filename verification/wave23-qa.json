@@ -1,0 +1,781 @@
+{
+  "gate": "PASS_SCOPED",
+  "pinnedEditor": "bfa501ad9b49e449606a7f27e405e5a41ba29dac",
+  "offlineNativeSHA256": "c558c4bf45fe904b960795cb856edaa8503ee19a01fa7780a23460c84a3c83b4",
+  "verifiedUTC": "2026-12-13T10:29:25.851217+00:00",
+  "files": 81,
+  "aggregateSha256": "ef404b01822d829e91b6bef4433ac74939443e718bf1d77c6fc9b75ecccb5929",
+  "manifestRule": "SHA-256 of lexical repository path, TAB, actual Git blob SHA-1, LF, UTF-8. Directly verified final exact files.",
+  "scope": "Original authored practices and native v0.1.18 editor only. No user-disk/vendor assets, gameplay, push, or deployment.",
+  "slugs": {
+    "repoint-hud-index-pack": {
+      "gate": "PASS_SCOPED",
+      "ledger": "G01",
+      "nativeCrops": 12,
+      "confirmedIssueBlocksPerLocale": 0,
+      "observation": "Actual OB HUD Index, one writable resolved type-1000 row 26145 (0x00006621), 0x752351A1→0x7624DBF2, native Save/Reload/cold. Exact 84 B table four changed bytes44–47, .orig exact and two control rows; 12 other original files including authored thumbnails and inert LMB classification markers unchanged. Existing missing row is read-only, wrong-family and unresolved candidate disabled, Cancel/unsaved Reload no write. True named practice captures, not real LMB playback/other HUD controls/game.",
+      "sha256OfPathGitBlobs": "1342e4bfb70ae6952233f1eeed70968b67c067b45b693b86c416913e569d1b3e",
+      "files": [
+        {
+          "path": "content/docs/tutorials/repoint-hud-index-pack.en.mdx",
+          "blob": "298b9dee03c24f6e1c209c08d241f70c2d3fe0ec",
+          "sha256": "9ddaf44b484cbda913182e6fcf870cc7a36a9c7fc854a93603e50733fe57e918",
+          "bytes": 2949
+        },
+        {
+          "path": "content/docs/tutorials/repoint-hud-index-pack.ja.mdx",
+          "blob": "80ce1433c52d441b0e355c8f4dc53f62060f501f",
+          "sha256": "5d0231717e6f534f64fdb0828dff924d7f3a2324b05648f689e5c876b3cd6447",
+          "bytes": 3646
+        },
+        {
+          "path": "content/docs/tutorials/repoint-hud-index-pack.zh.mdx",
+          "blob": "60e0be3f3b577431f2fd5617a03ffcaf79c4f327",
+          "sha256": "295670460d5915fab8231342bfc65b2f3ec3a5c27ecb0b11af3499ed0896d66f",
+          "bytes": 2842
+        },
+        {
+          "path": "public/shots/en/workspace-hud-index-before.webp",
+          "blob": "b0cd6ac2d624c410a7c5d3e27492d181c524e6c1",
+          "sha256": "b731a133e1bfb1b87bfe3877d347a39f7be493adb9b0f6561a35d8ea013a8cf6",
+          "bytes": 42252
+        },
+        {
+          "path": "public/shots/en/workspace-hud-index-cold.webp",
+          "blob": "e483e70eaaf09a31884c9d14c8fc5e6d0a29784a",
+          "sha256": "7861dd448bbc8b57b66c470aaef1cf87e3357859bfb527be664bcffe0300781d",
+          "bytes": 43650
+        },
+        {
+          "path": "public/shots/en/workspace-hud-index-draft.webp",
+          "blob": "4de3400080ee602eeee2bc60d1d8f5b79628119e",
+          "sha256": "296d8dacae3f438a23f4cb494a3f21ae29715be6592a58e81c6bd24e17217d99",
+          "bytes": 43668
+        },
+        {
+          "path": "public/shots/en/workspace-hud-index-pick.webp",
+          "blob": "e897cb445cea0eb316b22dec39246f3590f52057",
+          "sha256": "36a502693871547ad129a10d5d47d5a5f8e0d48ea75f33db076114b689e3dc62",
+          "bytes": 19126
+        },
+        {
+          "path": "public/shots/en/workspace-hud-index-reload.webp",
+          "blob": "cf329d579f191afb446142eb152087df2a1d5326",
+          "sha256": "b75295284706150a806d85aea58efd9c50a4e81b37222ba3bd7e13b70d60e1f7",
+          "bytes": 43296
+        },
+        {
+          "path": "public/shots/en/workspace-hud-index-wrong-type.webp",
+          "blob": "feded3fb698b121ff4c311c06385e644aa141c7e",
+          "sha256": "004bf6d0f1d1ecd4de694be42ad0314bb2b7a7bf477f98ab773c7b49c1b91f8d",
+          "bytes": 22186
+        },
+        {
+          "path": "public/shots/zh/workspace-hud-index-before.webp",
+          "blob": "c44c27bb00d266ddd60af898948a3deecf2135ce",
+          "sha256": "9edfa8af9192fa703cd3a9f4dbc23369e39c2abe9f0a8f75feb4a5387628810c",
+          "bytes": 42444
+        },
+        {
+          "path": "public/shots/zh/workspace-hud-index-cold.webp",
+          "blob": "318b7be4cf8117cd63e6124547f8b86370f7342a",
+          "sha256": "4351d612564eae3f9cbe7be94594a822b031bb2f4e5a098694e03773435a160c",
+          "bytes": 43798
+        },
+        {
+          "path": "public/shots/zh/workspace-hud-index-draft.webp",
+          "blob": "e73768f7f0bc50dcccb11cd83e6e7fab12644cd0",
+          "sha256": "eccc10f828a63032676b720e8ca5149134417fdd236d9af0cb3cf2b98588a382",
+          "bytes": 43888
+        },
+        {
+          "path": "public/shots/zh/workspace-hud-index-pick.webp",
+          "blob": "caaf8443b980d907d44ce3a83e79f41c33ffb1a4",
+          "sha256": "6e0628d8f1a4855427fa3b8147fa60fa5a001208da182b9a3e150be5962e6f79",
+          "bytes": 19122
+        },
+        {
+          "path": "public/shots/zh/workspace-hud-index-reload.webp",
+          "blob": "c89d6740a136185ccaffe8447c777353f2c93eea",
+          "sha256": "74d21ac0892c356f215fb872b7c2d64e6f61fabdf712d47c84c51c99673caa45",
+          "bytes": 43310
+        },
+        {
+          "path": "public/shots/zh/workspace-hud-index-wrong-type.webp",
+          "blob": "783c15fde2b2495198d9ad348f057e1f82ad5246",
+          "sha256": "7b77bd438395969b5937bf99de1e7c2143541607a77398cf33b114c3ca3de0f7",
+          "bytes": 21078
+        }
+      ]
+    },
+    "clone-and-recolor-battle-hud-skin": {
+      "gate": "PASS_SCOPED",
+      "ledger": "G02",
+      "nativeCrops": 14,
+      "confirmedIssueBlocksPerLocale": 2,
+      "observation": "Actual Battle HUD Skins, verified locked enabled default and non-default #7 clone allocated 0x1A6F000A, separate one field save exactly four bytes105–108 (one-based); clone original 3 members exact before artwork update. Expected wrong-size 32 PNG no write; actual 64×64 BC7 one intended frame write + backup/preview only and two clone controls untouched. Independent decoded all 4096 pixels exact native draw. Two localized verified yellow UI defects only: unqualified Clone HashName donor display and stale same-session table thumbnail while disk and dialog verified, fresh correct. Opaque LMB nonplayable; no repack/game.",
+      "sha256OfPathGitBlobs": "193bdae9d663cda835ebeace61e22b9694ab73e6f211d56c71f04e19d268ba10",
+      "files": [
+        {
+          "path": "content/docs/tutorials/clone-and-recolor-battle-hud-skin.en.mdx",
+          "blob": "de6ca4169143b23c184210f6c20efeb7442a8406",
+          "sha256": "c8f42f020ad32e6532ebd3587590e83e02bb65a6bd774517bdabd748ce546ae7",
+          "bytes": 3469
+        },
+        {
+          "path": "content/docs/tutorials/clone-and-recolor-battle-hud-skin.ja.mdx",
+          "blob": "64a8457d41a6f832ab043c27e52fdb2cc17bb05f",
+          "sha256": "4649327eb2e4cd2c2723037a72f99a8c0cc8c09647089dc4f94492340ca0c2e7",
+          "bytes": 4068
+        },
+        {
+          "path": "content/docs/tutorials/clone-and-recolor-battle-hud-skin.zh.mdx",
+          "blob": "79cdcae59193e078fe31204c7bc567a94e70ba1d",
+          "sha256": "f494c0c9edb910cdaedde15c1e2828579e4d4d265941fee13ee97e4398131f90",
+          "bytes": 3343
+        },
+        {
+          "path": "public/shots/en/battle-hud-skin-before-texture.webp",
+          "blob": "b13cbbda2820ceade68f41553716fd7dd890031c",
+          "sha256": "aa456e77ae333c08ad6b863fe62cbb76b8b0f44deae185cf37c02206f1889a0c",
+          "bytes": 25092
+        },
+        {
+          "path": "public/shots/en/battle-hud-skin-clone.webp",
+          "blob": "2b66d894d82fa40a598dcba02840100025ccbae9",
+          "sha256": "7e6a18764c3888c4ad335b2373067cc35907df7db807e295716185f2cc5c1d83",
+          "bytes": 21746
+        },
+        {
+          "path": "public/shots/en/battle-hud-skin-draft.webp",
+          "blob": "3b851f96622a3547f681efbf471b8708df1b4aad",
+          "sha256": "4ace116c2f75f42d36a4e986e19618dd1d554bda691e4026742d3af2f31c9f9f",
+          "bytes": 34126
+        },
+        {
+          "path": "public/shots/en/battle-hud-skin-original.webp",
+          "blob": "9fea3cd716ee250bd7fd5de82800674d4ca80786",
+          "sha256": "b58230a8e0da610367790698ff5a51e2fb66970be3897aa2f9112631a40d5652",
+          "bytes": 34676
+        },
+        {
+          "path": "public/shots/en/battle-hud-skin-reopened-row.webp",
+          "blob": "03dd03e029184eb18098615ea710f54724e9d626",
+          "sha256": "f4ac6019b20dec038817d0b86c33cca1d194559905a24c1e982bb94b8102e944",
+          "bytes": 28662
+        },
+        {
+          "path": "public/shots/en/battle-hud-skin-reopened.webp",
+          "blob": "f28cda775f32b4f3a94179a754f6a15c8536d947",
+          "sha256": "983c44b31576502771dbc6c7c9e2db81bf5c66f809d4e6a0890e14c81e83972f",
+          "bytes": 24204
+        },
+        {
+          "path": "public/shots/en/battle-hud-skin-size-check.webp",
+          "blob": "7fffd23b6fd075300cb71758233b4484ecf5d22a",
+          "sha256": "7bec5e55c499b222b70077bda443fd52265e6ab13c37ebb575a05857e6999dfa",
+          "bytes": 3160
+        },
+        {
+          "path": "public/shots/zh/battle-hud-skin-before-texture.webp",
+          "blob": "d6a2c24883a46470b479763fb33f70839cd324bb",
+          "sha256": "6932aac7ae1b7b09f9373795290e753fa311370ddde67758d7f64f78c5f38cbf",
+          "bytes": 25310
+        },
+        {
+          "path": "public/shots/zh/battle-hud-skin-clone.webp",
+          "blob": "a0a4623e14dbd72e3daff0b309d832379f593654",
+          "sha256": "db2c2d4dd42318139af3187fc890fc7a8675e7506d78dad157375069ca528ba8",
+          "bytes": 21730
+        },
+        {
+          "path": "public/shots/zh/battle-hud-skin-draft.webp",
+          "blob": "118213ca436ebce8b04556942751d45227736b63",
+          "sha256": "58a1888dc37006207b44a1d0736efdee47b7827f622c53ec85ef668733018ff4",
+          "bytes": 36254
+        },
+        {
+          "path": "public/shots/zh/battle-hud-skin-original.webp",
+          "blob": "ab79fa8a472cd642ad6b5fa4bd810993d13bb1ea",
+          "sha256": "7ad3f1ba3f6e802a088049648d12d5a034e43298b557c310fc9cfe37e446481c",
+          "bytes": 36564
+        },
+        {
+          "path": "public/shots/zh/battle-hud-skin-reopened-row.webp",
+          "blob": "5b23c5ac122defc2f2d3a1c0fe8b43945946072b",
+          "sha256": "7db3c7cddb36951c4427974834174f1e1935a33e52471b263c48b60de3993e16",
+          "bytes": 31468
+        },
+        {
+          "path": "public/shots/zh/battle-hud-skin-reopened.webp",
+          "blob": "cf685aee48a5d4e606ff08cb7c93e565b4a90d53",
+          "sha256": "1766c199707ea964c49645b302c3d6b5d237da6ed6bcd6b3470126f790bbad40",
+          "bytes": 23736
+        },
+        {
+          "path": "public/shots/zh/battle-hud-skin-size-check.webp",
+          "blob": "7fffd23b6fd075300cb71758233b4484ecf5d22a",
+          "sha256": "7bec5e55c499b222b70077bda443fd52265e6ab13c37ebb575a05857e6999dfa",
+          "bytes": 3160
+        }
+      ]
+    },
+    "repack-ac27-update-02-bgm-bank": {
+      "gate": "PASS_SCOPED",
+      "ledger": "S08",
+      "nativeCrops": 14,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Native linked group6 donor 0x6BC32062 and Workshop Basin HUD, group4 deliberately disabled, Init bank+sidecar only alongside 5 untouched originals. Exact author bank clocks 15360/10560, original non-speech PCM and paired audio hash/inode/times untouched; native separate single-bank repack exact 349 B equivalent input/output and parsed only bank, fresh read. Confirmed stale linked status after Init despite bank present; BGM Reload and reselect repairs in both native locales. Named practice roots, scoped Linux path-only adapter; no cue audio audition/edit/game or Windows claim.",
+      "sha256OfPathGitBlobs": "fa5973fba40173b53f0c90f452bbcc30bb10799bfdfe91f6c4b50e02cbbd75d4",
+      "files": [
+        {
+          "path": "content/docs/tutorials/repack-ac27-update-02-bgm-bank.en.mdx",
+          "blob": "c5877d71548a2a5872034dcb696e43a96d6da3a0",
+          "sha256": "48610481b6eb67a085c62b03422490065c1c9017c9ad3ea5f5d3a0f0fc0a56ef",
+          "bytes": 3099
+        },
+        {
+          "path": "content/docs/tutorials/repack-ac27-update-02-bgm-bank.ja.mdx",
+          "blob": "94c5bcf147adee2d3c95a911243fac1bebc274ec",
+          "sha256": "99d9d909905067abaf678bb023a7e50742027eba8b316f92f8c71a91308cf056",
+          "bytes": 4021
+        },
+        {
+          "path": "content/docs/tutorials/repack-ac27-update-02-bgm-bank.zh.mdx",
+          "blob": "2db366746e741574a825f1a11e33e072f0b23553",
+          "sha256": "b728a1c2ef856b66acd58870f163e9166a04f5df3db700f4628d747536a201f1",
+          "bytes": 2826
+        },
+        {
+          "path": "public/shots/en/bgm-bank-empty.webp",
+          "blob": "c6cf7ab9d3382b9639f7b05f7c93696db7be3dd6",
+          "sha256": "f7a8d49062e88a831bd7d5cd333b097fa3105483914ddb1a2b865a8ae67dada4",
+          "bytes": 5992
+        },
+        {
+          "path": "public/shots/en/bgm-bank-linked.webp",
+          "blob": "e4d319800d967707f294851b38568eb03f4f48e9",
+          "sha256": "29c9864320b1feb7185034da5f3f8f5c7171a66f060158d766c8fae27ecec401",
+          "bytes": 25386
+        },
+        {
+          "path": "public/shots/en/bgm-bank-other-group.webp",
+          "blob": "d1932d9e1482ff39b037de2c7c0dd3a3eb61006a",
+          "sha256": "2c97cd98b05533a7279554645c8300ed3d3a727510edd6f6cde2d128bc8e1c52",
+          "bytes": 45630
+        },
+        {
+          "path": "public/shots/en/bgm-bank-pack-plan.webp",
+          "blob": "7ce5fea323092684d7c8072be2600c5e669e1f51",
+          "sha256": "b291b898ef10ec80c4199a08b109dd5f092f46d69d825311b035d78666cc947e",
+          "bytes": 17454
+        },
+        {
+          "path": "public/shots/en/bgm-bank-packed.webp",
+          "blob": "900e417e96a31b64e71bfe741a8360a5f322e6bd",
+          "sha256": "857490482366f7d03b2b4aac1a1d6f617f88b267820e747848e0b37a7abee4cd",
+          "bytes": 29334
+        },
+        {
+          "path": "public/shots/en/bgm-bank-reopened.webp",
+          "blob": "506b0b72a85a08190cb623aa6e19adf8e3f9ad27",
+          "sha256": "a9ea4736e05f4d81a0780d5369e77d292a5dd3480334db30f94e68ac7c725757",
+          "bytes": 25396
+        },
+        {
+          "path": "public/shots/en/bgm-bank-stale.webp",
+          "blob": "08c77255f4f62ed67caf152efdaafd15002ea2ef",
+          "sha256": "31ba9ff9807e5fd5b13837b3003cea20b79d036a28a5d7b94eb6202dfb389cee",
+          "bytes": 25298
+        },
+        {
+          "path": "public/shots/zh/bgm-bank-empty.webp",
+          "blob": "7076aa55427ca4bf7bd3df596ee85bfd96cafc2c",
+          "sha256": "31946f43594831ff0b7137a240b13deeb1749d6b7b8a9abe27b5d52ac7b1e3c7",
+          "bytes": 6476
+        },
+        {
+          "path": "public/shots/zh/bgm-bank-linked.webp",
+          "blob": "1c87b0cb0f7d7536f4b7a21c6ffd6736c5ee5ee9",
+          "sha256": "e68d89f4ee3e61fd34be1615970134e6f4e5e111484de002e504d9abfc2a7876",
+          "bytes": 29860
+        },
+        {
+          "path": "public/shots/zh/bgm-bank-other-group.webp",
+          "blob": "9cefd8ee62beb2fa511934e64d0499e3159e7cc6",
+          "sha256": "bcc76437eebb164b3ec8626ad5761472390920a414837c79761e3c2bef14c1bd",
+          "bytes": 48946
+        },
+        {
+          "path": "public/shots/zh/bgm-bank-pack-plan.webp",
+          "blob": "c906a4178d2f3f4348042cc773a24ad3aef068a4",
+          "sha256": "ae96cf9c0fdb30d1e2f279b6e399914adbc214c794119b836743a79b14e2b11e",
+          "bytes": 19428
+        },
+        {
+          "path": "public/shots/zh/bgm-bank-packed.webp",
+          "blob": "d6f37646dbe88f0bd980452004a2bfee56de0b73",
+          "sha256": "ae9874a221af214cc57c324484ecd9aa8a767a8c63fd40b45ae0009c5ab56f7b",
+          "bytes": 33846
+        },
+        {
+          "path": "public/shots/zh/bgm-bank-reopened.webp",
+          "blob": "c35ca1985d9919346cf9e63c25a0d03627e353de",
+          "sha256": "d1b0a2a83cfd7c50f0d86e785767e9b34fe868275e8ceb5226366eb5041c0f09",
+          "bytes": 29870
+        },
+        {
+          "path": "public/shots/zh/bgm-bank-stale.webp",
+          "blob": "977ad76e558448def560a400f50e673b2f30243b",
+          "sha256": "891dff73b44e8d325c43ffb0273ec93ca413c471598a29414771b30bf51e96cb",
+          "bytes": 29840
+        }
+      ]
+    },
+    "gvs-workspace-param-unit-link": {
+      "gate": "PASS_SCOPED",
+      "ledger": "PL42",
+      "nativeCrops": 10,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Safe original 812 B ZIP, two allowed GVS wrappers only: 64 B authored unit-ID table, 124 B Character Param, 26 B inert text. Real linked ready 94051/A4E76376 and intentional absent 94052/A4E76377 guard no writes. Actual native A222 one byte110 typed F32 9.25→9.5, other fields/neighbor A221 and four files/source/sidecar exact SHA+mtime, true fresh UI reads and Reload after save. One yellow inaccurate ArchiveGate setup hint though source configured, disabled guard correct. No ID/voice/ammo/other link writes, model or game.",
+      "sha256OfPathGitBlobs": "e6a7af7adb018e11215f156d368b0fdb4a70c29fec7af02c51989b2dcf623c96",
+      "files": [
+        {
+          "path": "content/docs/tutorials/gvs-workspace-param-unit-link.en.mdx",
+          "blob": "40a64657b0524f810aa1f7f7c9c177e0a01faf28",
+          "sha256": "4e99aae6364ed82438371a159c1b8b17bfba1446cc0d5406613d678272ceafc7",
+          "bytes": 3202
+        },
+        {
+          "path": "content/docs/tutorials/gvs-workspace-param-unit-link.ja.mdx",
+          "blob": "2dd10ccc08bd5064df6303955554155097cea585",
+          "sha256": "ebfb83fe145d22f5fc699b5ea0d824621fb8eee40f3928d1b65ee48bf5b54131",
+          "bytes": 3740
+        },
+        {
+          "path": "content/docs/tutorials/gvs-workspace-param-unit-link.zh.mdx",
+          "blob": "7fd032b0993b71f49d66d17f346e6ef9063d8678",
+          "sha256": "363486fc6e5d4fcdd7bce9168fd89a0603c2a1d85ec3a912c5393f451eb03188",
+          "bytes": 2929
+        },
+        {
+          "path": "public/fixtures/ps4/gvs-workspace-param-fixture.zip",
+          "blob": "d73b2153ac5796c37744832931664fe396b3b728",
+          "sha256": "f25e801efe8240277c3a4578d1c33cc58034dae662bbb450184ae79c258aa493",
+          "bytes": 812
+        },
+        {
+          "path": "public/shots/en/gvs-workspace-param-control.webp",
+          "blob": "67dcd04d40981f7664325070f6b39e90c71deca5",
+          "sha256": "538dc2c897df01fe981845ebd1a861a0c2b251585e8c33f9fd3835596c2e22b4",
+          "bytes": 23878
+        },
+        {
+          "path": "public/shots/en/gvs-workspace-param-draft.webp",
+          "blob": "0a6826ca8ea9284a7dae6c37be9d728755f71943",
+          "sha256": "0a1fbad00453f6142489918e097c55592ea3eb48a61d86ded9fffe15214afb32",
+          "bytes": 25420
+        },
+        {
+          "path": "public/shots/en/gvs-workspace-param-id-link.webp",
+          "blob": "427c5646a5661d24925f8caf29d030f56d10bac8",
+          "sha256": "135ecd028fd3cf196732fb1b86284e55baaf5a9216cc34aadcee167766b38123",
+          "bytes": 23166
+        },
+        {
+          "path": "public/shots/en/gvs-workspace-param-missing.webp",
+          "blob": "8fb4eb5cfdd84d7dc9ca08233498bf73afa21d7a",
+          "sha256": "32ae59486f592abba6c87a40220ccf1e61507718060d923af8a1065840465195",
+          "bytes": 7194
+        },
+        {
+          "path": "public/shots/en/gvs-workspace-param-readback.webp",
+          "blob": "60e2c0645d8bb9b5863386a39b26b1d9bedf256d",
+          "sha256": "3cca6634d78d81ed3cc2cb983a0e81b2326ed7e9880a6b88462034bd671baab9",
+          "bytes": 24064
+        },
+        {
+          "path": "public/shots/zh/gvs-workspace-param-control.webp",
+          "blob": "0fec49fbe770eba59d1e178ebd0cda721e7b4ede",
+          "sha256": "454214a2e0cecb5c670eabbea1e88cea7dbfc7c49d247f760bd31e6073127105",
+          "bytes": 25554
+        },
+        {
+          "path": "public/shots/zh/gvs-workspace-param-draft.webp",
+          "blob": "9f1904ec8454f0250699c0099deae0e045bbced8",
+          "sha256": "607a93f3eb4bfd300bf34d53180634df657648ef6bb7568eede990b03e7901e5",
+          "bytes": 27042
+        },
+        {
+          "path": "public/shots/zh/gvs-workspace-param-id-link.webp",
+          "blob": "ffe7ace026026fd1f89e3e2a34452bc120f2b8b7",
+          "sha256": "2b5a17d9ea433824b60f7603c214679e33198522dda67cb321e81c3cbdfa6cff",
+          "bytes": 24570
+        },
+        {
+          "path": "public/shots/zh/gvs-workspace-param-missing.webp",
+          "blob": "c4da57d2aa2dffde3b7134f60c14dc8b50e94b91",
+          "sha256": "5c53ed86451ece8c6ce9d73004d95c98f3df1a1b087bbc25767ef6605e51d445",
+          "bytes": 8366
+        },
+        {
+          "path": "public/shots/zh/gvs-workspace-param-readback.webp",
+          "blob": "8282eb4536238535bb0632e75f168b61c6a5a89e",
+          "sha256": "f0b11dab6a610f89a625f7c0ad85003497f0c2526e407aa3c3dbfd16c570e141",
+          "bytes": 25810
+        }
+      ]
+    },
+    "check-ob-effect-folder-references": {
+      "gate": "PASS_SCOPED",
+      "ledger": "K01",
+      "nativeCrops": 10,
+      "confirmedIssueBlocksPerLocale": 0,
+      "observation": "Native read-only local/shared Effect Folder, original two static texture references only. 000common_001 with shared texture resolves 0x10DFD723, local 0x9636D668 stays local; exact separate absent Common case shows sole unresolved shared and expected Validate warning even with valid/no errors. Native direct Common catalog and actual validation, no writes, 3D, copy/repack, game; intentional warning not an app defect.",
+      "sha256OfPathGitBlobs": "751c53b35215a34ba94922e9dec97d19a1a24451284cb3756bd93d53ee93e355",
+      "files": [
+        {
+          "path": "content/docs/tutorials/check-ob-effect-folder-references.en.mdx",
+          "blob": "135be344358e2768ffcc9a748d0729d534bd6b17",
+          "sha256": "6bbddabe14465981489f2374fbf6e583e1dc38e41079c7cfe10fc2e51e8ded26",
+          "bytes": 2834
+        },
+        {
+          "path": "content/docs/tutorials/check-ob-effect-folder-references.ja.mdx",
+          "blob": "8d5372ee224d706cb1fa6bfa2d9ab83233abb48b",
+          "sha256": "4102a11c2c0f89804bd3061374192d6b9760d579b2e3d053af79b57f5c96a499",
+          "bytes": 3273
+        },
+        {
+          "path": "content/docs/tutorials/check-ob-effect-folder-references.zh.mdx",
+          "blob": "a086ad35703b677d3b3a6969b0b54e6fc2c00373",
+          "sha256": "71c50d3df5a318fe24253768e03f911ccc29fb779747bd08f9519a9afab2abd9",
+          "bytes": 2534
+        },
+        {
+          "path": "public/shots/en/ob-effect-common-catalog.webp",
+          "blob": "6d9806f85fad571b97f53297a6695421206834da",
+          "sha256": "55da7e76a8924ec9bf86dd442115732e1e4e351ee21232953c644ff5fc656aa7",
+          "bytes": 6692
+        },
+        {
+          "path": "public/shots/en/ob-effect-local-inventory.webp",
+          "blob": "10fb3423049715da0fea45ed3215adac7d02bc2c",
+          "sha256": "d18f922df4e4050672f115fa8799eb8d9e0fcd247e9d7f8ed80acd172b1d9d56",
+          "bytes": 6124
+        },
+        {
+          "path": "public/shots/en/ob-effect-missing-common.webp",
+          "blob": "e50ea28e8d0ec4752736fe1a8a7795886a0649e7",
+          "sha256": "e72854a2b15bba228ac7eae86a19c0622e29721d9eb0c95bc1b7a6d8a915154f",
+          "bytes": 6500
+        },
+        {
+          "path": "public/shots/en/ob-effect-shared-resolution.webp",
+          "blob": "a837d011b4853dc914f2fbe25cf904e29759a8b3",
+          "sha256": "67bf345f9c81b1500827471969bce3ba68e400d0f1bb16696ff383c8a47182f8",
+          "bytes": 3528
+        },
+        {
+          "path": "public/shots/en/ob-effect-validation.webp",
+          "blob": "2f720125274c844487f4b518b145cde220cdce0f",
+          "sha256": "41b5ebbe5f69c78cb6bbf0ab5962d9557c2f4f1b6b15c4fa25cd5ca19a767f6c",
+          "bytes": 3308
+        },
+        {
+          "path": "public/shots/zh/ob-effect-common-catalog.webp",
+          "blob": "4b72331063bb22a3f359dd5e2fc9c7f141eb1ffe",
+          "sha256": "4a5e1edde7e5dd4e5dda6edb0895e4f7ffbf8aa8ed28d662db52779f19a2c8c8",
+          "bytes": 6752
+        },
+        {
+          "path": "public/shots/zh/ob-effect-local-inventory.webp",
+          "blob": "d31299aa6f45827430f0830404874e3b35ae3afb",
+          "sha256": "63f8d541a831494554ebb75e648cbce02f6176c1844fb053c9f6bb2650bdbe02",
+          "bytes": 5870
+        },
+        {
+          "path": "public/shots/zh/ob-effect-missing-common.webp",
+          "blob": "36a1ab0ed9906c65797b2e7a35a30eb2dae9b581",
+          "sha256": "0021dfda8a252d11961abfe7c3a5be31283f3ad78fae97c5bc30dbf17450ad93",
+          "bytes": 7054
+        },
+        {
+          "path": "public/shots/zh/ob-effect-shared-resolution.webp",
+          "blob": "ac87de7788003a1e7fc92e5852b23d7709dec58a",
+          "sha256": "235981c7a77c0b8c77d7678a92387f2fac136cbe9a0e5035943a7abd453ac04d",
+          "bytes": 3606
+        },
+        {
+          "path": "public/shots/zh/ob-effect-validation.webp",
+          "blob": "161066070fe9436f3b9aa63e411d1cd75073dce0",
+          "sha256": "79b654c9d1f71556f91c85ede32dfc532c996060bdebe2c8ebca73faacee35af",
+          "bytes": 3380
+        }
+      ]
+    }
+  },
+  "integration": [
+    {
+      "path": "content/docs/tutorials/meta.ja.json",
+      "blob": "79b2f9d609097752c5e0c7c96c75df4fc482d28a",
+      "sha256": "1ff789e4bee524cc0b6cd5be7f17322503e35fe8420c0bfdd155c9b2c1559842",
+      "bytes": 3527
+    },
+    {
+      "path": "content/docs/tutorials/meta.json",
+      "blob": "3b80a1c79b897adfc7ca45333c2a9f093f8ff018",
+      "sha256": "20ee21a653ea82fd5735a76e1c5514fadfca81c69315ada6f9532d49f931b8aa",
+      "bytes": 3515
+    },
+    {
+      "path": "content/docs/tutorials/meta.zh.json",
+      "blob": "ca2f1646a1ed31847fd0a88f138a3ac9e530f8bc",
+      "sha256": "22872ae78554ceaac4af282b0fec3060d088a8bd0534de32f3e7885ede4fc413",
+      "bytes": 3512
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.md",
+      "blob": "4f60582987f46104fd6ba2cfc030e6ba6e5d3e8b",
+      "sha256": "aed7a67a3ea64b3b17fc13070c5d50e619ce496fa2d33b4e132102ec03e51997",
+      "bytes": 18748
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.tsv",
+      "blob": "c6cf314aba2819edcb36e799584a44dc6f296ad1",
+      "sha256": "e89a13442781d49ccf8ef79650b60509182cf60ded4c3b9b15fac31d2b7764d1",
+      "bytes": 127026
+    }
+  ],
+  "approvedOriginalFixture": {
+    "path": "public/fixtures/ps4/gvs-workspace-param-fixture.zip",
+    "blob": "d73b2153ac5796c37744832931664fe396b3b728",
+    "sha256": "f25e801efe8240277c3a4578d1c33cc58034dae662bbb450184ae79c258aa493",
+    "bytes": 812
+  },
+  "nativeSourceReceipts": {
+    "G01": {
+      "authorReceiptSha256": "1606f294ea9bf4835f9cbc4374863097d3b389744673b4cf59603fcd30c86b99",
+      "stageManifestSha256": "cd23f8f90a4591b1f67880c40341e4bca99b26e32cd31799f019575b51471d99"
+    },
+    "G02": {
+      "authorReceiptSha256": "1c6550779b6809878546e1996202ac9d870c6be7097ab7b27f9fc7b6f0d9aae3",
+      "stageManifestSha256": "858e30d424ef7e25a83d457a2d3bae1c603125c74ecb011ca374eeb13a7aedf6"
+    },
+    "S08": {
+      "authorReceiptSha256": "fb9c03ad08dd24d2ae301e2dd8697a498f1f28860b11c93db53e07c315ea19e9",
+      "stageManifestSha256": "6f228c8e7cf39785ea3388d138e9f4f064ace030196e894c07b2ef4d905f3a81",
+      "presentationDeDupSha256": "4c29bdf9f7b301b9af40db115e07b7c40d33a1553db88bb51b855ed5ee34a7ae"
+    },
+    "PL42": {
+      "authorReceiptSha256": "5c3657842256e0fcb8d161f5b257fa2ae9dcf8ae3601e502189f21e038b89073",
+      "stageManifestSha256": "620f37361fd71cec89e561237c6db65fedc14a61495f800ad35c5d125e4df410"
+    },
+    "K01": {
+      "authorReceiptSha256": "1a05c84a47f267f32041978d4a80404e4390b30b0caa253aea69cc0acf0294b6",
+      "stageManifestSha256": "ff71024b44540bde10e9fdd25c99210743e3b99641ec9d037dd7189f1a3328cd"
+    }
+  },
+  "checks": {
+    "staticBuildPages": 825,
+    "untouchedPriorTrackedFiles": 1595,
+    "nativeCropFiles": 60,
+    "uniqueScreenshotBytes": 59,
+    "maxBodyLines": 49,
+    "orderedSidebarEntries": 123,
+    "exportedLocalizedPages": 15,
+    "exportedShotRefs": 90,
+    "authoredLinks": 15,
+    "internalLinks": 2115,
+    "missingLinks": 0,
+    "documentedCaptureByteDuplicates": [
+      [
+        "public/shots/en/battle-hud-skin-size-check.webp",
+        "public/shots/zh/battle-hud-skin-size-check.webp"
+      ]
+    ],
+    "ledgerStatuses": {
+      "G01": "published: native one writable HUD index reference resolves exact original target, read-only and wrong-type guards, Save, reload, fresh read and preserved neighbors",
+      "G02": "published: native original battle HUD comes from existing row, clone and repoint, correct-size one-slot PNG save/fresh read and mismatch guard; no runtime; both preview UI defects yellow",
+      "K01": "published: native local and Shared Common original folder resolve independently, same local missing-Common negative, verified explicit warnings and zero writes; no 3D or game claim",
+      "S08": "partial: native authored group 6 AC27 Update 02 bank lookup, initialization/reload known display defect and isolated repack/unpack exact; audio edit and audition unverified",
+      "PL42": "partial: native GVS Workspace Unit ID read-only link and one supported Character Param field save, reload and fresh readback; slot links, alternative schema and general runtime unverified"
+    },
+    "responsiveGuideBrowser": {
+      "pages": 108,
+      "links": 270,
+      "sidebar": 30,
+      "actualScreens": 540
+    },
+    "knownIssues": {
+      "previous": 129,
+      "new": 12,
+      "total": 141,
+      "perLocale": {
+        "en": {
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "ja": {
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "zh": {
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        }
+      },
+      "titles": {
+        "en": "Known issue in v0.1.18",
+        "zh": "v0.1.18 已知缺陷",
+        "ja": "v0.1.18 の既知の不具合"
+      },
+      "status": {
+        "en": "Planned fix: next version.",
+        "zh": "預計於下一版修復。",
+        "ja": "次のバージョンで修正予定。"
+      },
+      "themeComputed": {
+        "pages": 24,
+        "blocks": 42,
+        "contrast": 11.39245122890002
+      },
+      "themePixels": {
+        "light": {
+          "rgb": [
+            255,
+            243,
+            191
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "d12b2f2ea9ec76715039d75d5269d922b8254ec305002f00748b2b984d0784a2"
+        },
+        "dark": {
+          "rgb": [
+            59,
+            44,
+            0
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "ff2d2f3c57ec1e28844e225c7fd2438ee0c57997117699a05f88aae5b0115b17"
+        }
+      }
+    }
+  }
+}

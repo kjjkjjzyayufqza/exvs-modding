@@ -1,0 +1,54 @@
+---
+title: "バトル HUD スキンを複製して配色を変える"
+description: "既定ではない OB の HUD スキンを複製し、参照を保存して、コピーのテクスチャ 1 枚だけを差し替えます。"
+---
+
+Over Boost ワークスペースのコピーで作業し、元のパックは変更しません。この Workshop サンプルは独自のパック構造とテクスチャを使用し、LMB は実行用画面ではなく検証用マーカーです。
+
+**設定**でワークスペースと OB dplcache のフォルダーを指定します。[EXVS2 ワークスペース](../workflow/workspace.mdx)で **GUI** → **HUD skins** を開き、**Battle HUD Skins** が展開済みの `hud_list` を表示していることを確認します。
+
+**HUD Index** とは別の画面です。
+
+## 既定ではないスキンを複製する
+
+1. 番号 `7`、行 ID `0x7AE34719` を選びます。**dpl_id (1000)** の参照先は `workshop_hud_07`（`0xF3725247`）で、既定の番号 `0` は有効なままにします。
+
+![既定の 0 がロックされ、非既定の 7 が表示された実際のスキン一覧](/shots/en/battle-hud-skin-original.webp)
+
+2. この行の **Clone and repoint** を押し、**Clone name** に `workshop_hud_07_violet` などの新しい名前を入力します。**Package path** と未使用の作成先を確認して **Clone** を押します。
+
+![複製元、対象行、新規フォルダーを示す実際の複製画面](/shots/en/battle-hud-skin-clone.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+**Clone name** の下の `HashName` には、複製先ではなく元の ID が表示されます。新しい ID は複製後に行の表示で確認してください。
+</KnownIssue>
+
+3. パックはこの時点で作成されますが、新しい **dpl_id** は未保存です。この例で新 ID が `0x1A6F000A` になり、変更が 1 セルだけであることを確認して **Save** を押します。
+
+![新しいパック ID と保存前の変更 1 セルが表示された実際の一覧](/shots/en/battle-hud-skin-draft.webp)
+
+## コピーのテクスチャを 1 枚だけ差し替える
+
+1. コピーを参照する行で **Edit textures** を押します。パック ID を照合し、`64 × 64` の `frame_atlas.nutexb` を探します。
+
+![差し替え前のコピーに含まれる 2 枚のテクスチャと LMB マーカー](/shots/en/battle-hud-skin-before-texture.webp)
+
+2. このテクスチャの **Replace PNG** を押し、同じ寸法の PNG を選びます。この例では `32 × 32` を選ぶと拒否され、ファイルは変更されませんでした。
+
+![64×64 のテクスチャに対する 32×32 PNG の検証エラー](/shots/en/battle-hud-skin-size-check.webp)
+
+3. 正しい `64 × 64` を選ぶとコピー内のテクスチャに即座に書き込まれ、一覧の再保存は不要です。アプリを閉じて同じワークスペースを開き直し、行と紫色になった枠、未変更のバッジを確認します。
+
+![新しい起動後も、番号 7 は複製先を参照し、既定行は有効のまま](/shots/en/battle-hud-skin-reopened-row.webp)
+
+![アプリの新規起動後も保持される紫色の枠と未変更のバッジ](/shots/en/battle-hud-skin-reopened.webp)
+
+元のパック、既定行、コピーのもう 1 枚のテクスチャ、LMB の内容は変わりません。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+テクスチャの書き込み後も、同じ起動中はスキンの行に古いサムネイルが表示されました。新しい画像は直後の **Edit textures** と、アプリを再起動した後の行で確認できました。
+</KnownIssue>
+
+LMB 編集、再パック、ゲーム内動作は検証範囲に含みません。
+
+他の画像参照については[GUI コレクションの参照先を変更する](./repoint-gui-collection.mdx)を参照してください。

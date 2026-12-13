@@ -1,0 +1,44 @@
+---
+title: "Change the screen pack for a HUD type"
+description: "Find a writable HUD Index row, switch it to an existing LMB screen pack, and reload to confirm the reference."
+---
+
+Work on an extracted Over Boost workspace copy with the EXVS2 Workspace and OB dplcache folders set in **Config**. Back up the `hudidtable` folder and its matching `_structure.json` before changing a reference.
+
+## Identify the HUD type
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open **GUI > HUD index** and check the file path under **HUD Index**. This example loads `hudidtable_workshop.bin`.
+2. Locate HUD type `26145` (`0x00006621`) and read its current screen pack ID, `0x752351A1`. The HUD type ID identifies the row; the screen pack ID identifies the resource it points to.
+
+![The native HUD Index shows the writable target, its neighbor, and a read-only row whose pack is missing](/shots/en/workspace-hud-index-before.webp)
+
+If a row says **Pack absent in OB; read-only**, choose a writable row instead. In this sample, the `-26145` row is the intentional missing-pack control.
+
+## Choose an existing screen pack
+
+1. On the target row, click the two-arrow **Repoint to another pack** button. The **Repoint HUD type** dialog shows the current ID and requires pack type `1000` (LMB).
+2. Search the candidate by name or eight-digit hex ID. An image pack (type `31`) or an unresolved ID disables **Use pack**.
+
+![The native picker rejects the type 31 image pack because the HUD row requires type 1000](/shots/en/workspace-hud-index-wrong-type.webp)
+
+3. Select `workshop_hud_orbit` (`0x7624DBF2`), marked **Workspace · LMB**, and click **Use pack**. This stages the reference; it does not write the table yet.
+
+![The compatible original screen pack is resolved and Use pack is enabled](/shots/en/workspace-hud-index-pick.webp)
+
+## Save and verify
+
+1. Check that the HUD type ID stays `0x00006621` and the editor shows one changed row. Check that the neighboring `26146` row still points to `0x7725C311`.
+
+![The native HUD Index shows exactly one unsaved row and the unchanged neighbor](/shots/en/workspace-hud-index-draft.webp)
+
+2. Click **Save**, then **Reload**. The target should still show `0x7624DBF2` with no pending edits.
+
+![The saved reference and all three HUD types after Reload](/shots/en/workspace-hud-index-reload.webp)
+
+Choosing **Reload** before **Save** discards the staged change in this example. **Save** writes the extracted index table; it does not perform **Repack table**.
+
+3. Reopen the same workspace and confirm the target ID and the pack it resolves to.
+
+![A new native app session shows the chosen screen-pack reference and original controls](/shots/en/workspace-hud-index-cold.webp)
+
+This verifies an offline `hudidtable` reference with original sample packs and opaque LMB test members. It does not edit screen textures or layouts, Battle HUD Skins, or **SOUND > HUD**, and does not verify repacking or in-game appearance.

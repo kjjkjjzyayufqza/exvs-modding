@@ -1,0 +1,38 @@
+---
+title: "GVS Workspace で機体に対応する Param を開き、1項目を保存する"
+description: "機体 ID が参照するアーカイブを確かめ、作業先の Param タブで保存した1項目を読み直します。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの [GVS Workspace Param 練習用 ZIP](/fixtures/ps4/gvs-workspace-param-fixture.zip) を使います。架空の Character ID Table と、パラメーターと対照用テキストだけのアーカイブが入っています。ゲームのインストールやモデルのプレビューは不要です。画像は英語版の実画面です。
+
+## 機体が参照するアーカイブを確かめる
+
+1. **GVS Workspace** > **Data init** で、`archives` を含む解凍済みの `GVS-Workspace-Param-Source` を入力元に、別の空フォルダを作業先に指定します。**Overwrite existing packages** はオフにします。
+2. `036B9E67` を検索し、**Character ID Table** の **Extract**、**Open** を押します。**CHARACTER** > **ID table** で、機体 `94051` の `chara_archive` が `A4E76376` を指すことを確認します。この表は編集しません。
+
+![実際の GVS Workspace の ID 表に機体94051が参照するアーカイブが表示される](/shots/en/gvs-workspace-param-id-link.webp)
+
+3. **PARAM** > **Param** に移ります。練習データには `94052` が参照するアーカイブを入れていないため、この機体を選んでも展開や保存はできません。`94051` を選び直します。
+
+![実際の Workspace Param で参照先がない機体の展開と保存が無効になっている](/shots/en/gvs-workspace-param-missing.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+正しい練習用の入力元を指定済みでも、`94052` には英語版で “Set the game folder (Data init or Known content) to extract it.” と表示されます。この例では入力元に `A4E76377` がないため、案内だけが不正確です。展開が無効になるのは正常です。入力元は変更しません。
+</KnownIssue>
+
+## 機体の参照先ではなく Param を編集する
+
+1. `94051` を選び、**Extract from the game** を押します。この練習では選んだ入力フォルダのアーカイブだけを読みます。**Character Param** の対象が `A4E76376/characterparam.bin` であることを確認します。
+2. エントリー `0x0000A222` を選びます。これは機体 ID とは別の Param エントリー ID です。`target_relative_camera_height_near` の10進数の **F32** 値を `9.25` から `9.5` に変えます。
+
+![実際の Workspace Param 画面に機体、ファイル名と保存前の9.5が表示される](/shots/en/gvs-workspace-param-draft.webp)
+
+3. **Save file**、**Reload** の順に押し、`0x0000A222` を選び直して `9.5` を確認します。**Re-extract** は押しません。アプリを起動し直す場合は同じ作業先を開き、**Param** で `94051` と `0x0000A222` を選びます。
+
+![開き直した実際の Workspace Param で保存済みの値を確認する](/shots/en/gvs-workspace-param-readback.webp)
+
+4. 別のエントリー `0x0000A221` の同じ項目が `7.75` のままか確かめます。Character ID Table と参照先のアーカイブは変更されていません。
+
+![実際の Workspace Param で未変更の対照エントリーを再確認する](/shots/en/gvs-workspace-param-control.webp)
+
+変更したのは展開先の `characterparam.bin` だけです。ID や音声・弾薬スロットの編集、機体モデルエディター、再パック、ゲーム内での検証は行いません。

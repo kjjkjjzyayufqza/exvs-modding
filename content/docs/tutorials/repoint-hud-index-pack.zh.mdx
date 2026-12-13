@@ -1,0 +1,44 @@
+---
+title: "更換 HUD 類型所指向的畫面包"
+description: "找出可編輯的 HUD 索引列，改指向既有 LMB 畫面包，再重新載入核對參照。"
+---
+
+請使用已解包的 Over Boost 工作區副本，並在 **Config** 設好 EXVS2 Workspace 與 OB dplcache 資料夾。修改前，先備份 `hudidtable` 資料夾及對應的 `_structure.json`。
+
+## 找到要改的 HUD 類型
+
+1. 在 [EXVS2 Workspace](../workflow/workspace.mdx) 開啟 **GUI > HUD index**，核對 **HUD 索引** 下方的檔案路徑。本例載入的是 `hudidtable_workshop.bin`。
+2. 找到 HUD 類型 `26145`（`0x00006621`），確認目前指向畫面包 `0x752351A1`。HUD 類型 ID 用來辨認資料列，畫面包 ID 則是這一列指向的資源。
+
+![原生 HUD 索引顯示可編輯的目標列、相鄰列，以及畫面包缺失的唯讀列](/shots/zh/workspace-hud-index-before.webp)
+
+若列上顯示 **OB 中不存在此包；只读**，請改選可編輯列。本例的 `-26145` 是刻意沒有畫面包的對照列。
+
+## 選擇既有畫面包
+
+1. 在目標列點雙箭頭 **改指向其他包**。**改指向 HUD 类型** 對話框會顯示原 ID，以及要求的包類型 `1000`（LMB）。
+2. 依名稱或八位十六進位 ID 搜尋。圖片包（類型 `31`）或找不到的 ID 都會停用 **使用此包**。
+
+![原生選擇器拒絕類型 31 的圖片包，因為這一列要求類型 1000](/shots/zh/workspace-hud-index-wrong-type.webp)
+
+3. 選擇標示 **工作区 · LMB** 的 `workshop_hud_orbit`（`0x7624DBF2`），再點 **使用此包**。這只會先變更待儲存的參照，尚未寫入表格。
+
+![相容的原創畫面包已找到，可使用此包](/shots/zh/workspace-hud-index-pick.webp)
+
+## 儲存並核對
+
+1. 確認 HUD 類型 ID 仍為 `0x00006621`，且只有一列有待儲存的變更。相鄰的 `26146` 應仍指向 `0x7725C311`。
+
+![原生 HUD 索引只顯示一列未儲存的修改，相鄰列維持不變](/shots/zh/workspace-hud-index-draft.webp)
+
+2. 點 **保存**，再點 **重新加载**。目標列應仍顯示 `0x7624DBF2`，而且沒有待儲存的修改。
+
+![重新載入後，畫面仍顯示已儲存的參照與全部三個 HUD 類型](/shots/zh/workspace-hud-index-reload.webp)
+
+本例若在 **保存** 前先點 **重新加载**，待儲存的變更會被捨棄。**保存** 只寫入解包後的索引表，不會執行 **重打包此表**。
+
+3. 重開同一個工作區，確認目標 ID 及其指向的畫面包。
+
+![重新啟動原生 App 後，同一列仍指向選定的畫面包，對照列也維持原樣](/shots/zh/workspace-hud-index-cold.webp)
+
+本例使用原創測試包與只用於辨識的 LMB 測試檔，僅驗證離線 `hudidtable` 參照。未修改畫面貼圖、版面、戰鬥 HUD 皮膚或 **SOUND > HUD**；也未驗證重打包或遊戲內外觀。

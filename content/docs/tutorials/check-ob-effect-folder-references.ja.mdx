@@ -1,0 +1,35 @@
+---
+title: "OB エフェクトのローカル参照と共通参照を確認する"
+description: "展開済みのエフェクトフォルダーを開き、テクスチャの参照先と Validate の警告を確認する。"
+---
+
+EXVS Mod Project v0.1.18 を使い、展開済みの OB エフェクトパックと隣の `_structure.json` をコピーして作業します。共通リソースを使う場合は、展開済みの `000common_001` フォルダーと `000common_001_structure.json` も `006effect` 内に並べます。
+
+## エフェクトパックを開いて二つの一覧を確認する
+
+1. **EXVS2 Workspace** > **PACK** > **Effect** の **Effect Folder** で **Browse** をクリックします。親の `006effect` ではなく、その中の目的のパックフォルダーを選んで **Load** をクリックします。
+2. **All** でパックの実ファイルを確認します。Workshop の `0xCA5E2301` には `fx_local_chip`、`fx_shared_chip` とローカルテクスチャ `local_chip` があります。
+
+![実機のローカル一覧に二つの EFXBN と local_chip が表示されている](/shots/en/ob-effect-local-inventory.webp)
+
+3. 続けて **Shared pack** を確認します。この例ではテクスチャが一つ索引付けされ、`shared_chip` の参照先はローカルパックではなく `000common_001` です。
+
+![実機の Shared pack に一つのテクスチャと解決済みの shared_chip が表示されている](/shots/en/ob-effect-shared-resolution.webp)
+
+4. Common の一覧を直接見るには、**Browse** で `006effect/000common_001` を選んで **Load** します。Workshop の Common に含まれるのは `shared_chip` で、EFXBN はありません。
+
+![実機の Common 一覧に shared_chip と 000common_001 の共通パック表示がある](/shots/en/ob-effect-common-catalog.webp)
+
+## ローカルパックを検証して警告を読む
+
+1. ローカルパックを開き直し、**Validate** をクリックします。通知だけで判断せず、**Last validation** と未解決の参照、警告を確認します。
+
+![リソースがそろった状態では実機の Last validation に valid と表示される](/shots/en/ob-effect-validation.webp)
+
+2. **Shared pack** に Common が見つからないと表示されたら、**Unresolved references** で ID を確認します。作業コピーに対応する Common フォルダーと隣の JSON を戻してから、再度読み込みと検証を行います。
+
+![Common がない場合、実機では共通テクスチャの 0x10DFD723 だけが未解決になる](/shots/en/ob-effect-missing-common.webp)
+
+Workshop の比較では Common だけを欠いた状態で、未解決のテクスチャは `0x10DFD723` のみでした。**Validate** の通知は **Effect folder validation passed** でしたが、レポートには警告が残るため、通知だけでは参照が解決したとは判断できません。
+
+この確認ではファイルを変更せず、3D プレビュー、コピー、再パック、ゲーム内テストは行っていません。別パックへの書き込みについては[エフェクトとテクスチャのコピー](./copy-ob-effect-between-folders.mdx)を参照してください。

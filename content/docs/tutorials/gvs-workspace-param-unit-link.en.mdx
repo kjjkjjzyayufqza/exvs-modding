@@ -1,0 +1,38 @@
+---
+title: "Find a linked unit and save one GVS Workspace Param field"
+description: "Read the unit's character archive link, recognize an unavailable archive, and verify a one-field edit in the Workspace Param tab."
+---
+
+Use EXVS Mod Project v0.1.18 and the original [GVS Workspace Param practice ZIP](/fixtures/ps4/gvs-workspace-param-fixture.zip). It contains an invented Character ID Table and one archive containing a parameter table and a control text file. No game installation or model preview is needed.
+
+## Follow the unit's character archive link
+
+1. In **GVS Workspace** > **Data init**, select the unzipped `GVS-Workspace-Param-Source` folder containing `archives` and a different empty workspace folder. Leave **Overwrite existing packages** off.
+2. Search for `036B9E67`, then **Extract** and **Open** **Character ID Table**. Under **CHARACTER** > **ID table**, inspect unit `94051`: its `chara_archive` points to `A4E76376`. Do not edit this table.
+
+![GVS Workspace Character ID table shows unit 94051's character archive reference before any edit](/shots/en/gvs-workspace-param-id-link.webp)
+
+3. Go to **PARAM** > **Param**. The unit picker also has `94052`, which points to an archive intentionally absent from the ZIP. Selecting it leaves extraction and saving disabled. Re-select `94051` for the exercise.
+
+![Actual Workspace Param view shows the unavailable linked archive and disabled controls](/shots/en/gvs-workspace-param-missing.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+With the correct practice source already selected, unit `94052` still shows “Set the game folder (Data init or Known content) to extract it.” The hint is misleading in this case: `A4E76377` is not in that source. Keeping extraction disabled is correct. Leave the source folder unchanged.
+</KnownIssue>
+
+## Edit the typed table, not the unit link
+
+1. With `94051` selected, click **Extract from the game**. Here this reads only the practice archive from the selected source folder. Under **Character Param**, confirm the file is `A4E76376/characterparam.bin`.
+2. Select typed entry `0x0000A222`. This is a Param entry ID, separate from the unit ID. In `target_relative_camera_height_near`, change the decimal **F32** value from `9.25` to `9.5`.
+
+![Native Workspace Param editor shows the linked unit, exact filename, and the 9.5 draft](/shots/en/gvs-workspace-param-draft.webp)
+
+3. Click **Save file**, then **Reload** (not **Re-extract**). Reselect `0x0000A222` and confirm `9.5`. To check from a fresh session, reopen the same workspace, go to **Param**, and select `94051` and `0x0000A222` again.
+
+![Reopened native Workspace Param view reads back the saved linked entry](/shots/en/gvs-workspace-param-readback.webp)
+
+4. Select entry `0x0000A221` and confirm the same field still reads `7.75`. The Character ID Table and the unit's archive pointer did not change.
+
+![Native Param readback shows the neighboring entry's unchanged original value](/shots/en/gvs-workspace-param-control.webp)
+
+Only the extracted `characterparam.bin` changed. This example does not edit IDs, connect voice or ammo slots, use the Unit Model Editor, repack, or verify gameplay.

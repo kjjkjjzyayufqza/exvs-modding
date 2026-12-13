@@ -1,0 +1,35 @@
+---
+title: "Check local and shared OB effect references"
+description: "Open an extracted effect folder, see which textures resolve from the local pack or 000common_001, and read Validate warnings before repacking."
+---
+
+Use EXVS Mod Project v0.1.18 with a copy of an extracted OB effect pack and its sibling `_structure.json`. If it uses shared resources, keep the extracted `000common_001` folder and its own `000common_001_structure.json` alongside the local pack under `006effect`.
+
+## Open the effect pack and check both inventories
+
+1. In **EXVS2 Workspace** > **PACK** > **Effect**, click **Browse** in **Effect Folder**. Select the individual folder under `006effect`, not the `006effect` parent, then click **Load**.
+2. Use **All** to see what is actually inside that folder. In this Workshop example, `0xCA5E2301` contains `fx_local_chip`, `fx_shared_chip`, and the local texture `local_chip`.
+
+![The actual local effect inventory lists the two example EFXBN entries and local_chip](/shots/en/ob-effect-local-inventory.webp)
+
+3. Read **Shared pack** separately. In this example it indexes one texture and shows that `shared_chip` was resolved from `000common_001`, not from the local list.
+
+![The actual Shared pack panel shows one indexed texture and the resolved shared_chip texture reference](/shots/en/ob-effect-shared-resolution.webp)
+
+4. To see the Common catalog itself, **Browse** to `006effect/000common_001` and click **Load**. The Workshop catalog contains `shared_chip` and no EFXBN entries.
+
+![The actual Common inventory lists shared_chip and identifies itself as 000common_001](/shots/en/ob-effect-common-catalog.webp)
+
+## Validate the local pack and read the warnings
+
+1. Load the local pack again and click **Validate**. Read **Last validation** and check for both unresolved references and warnings, not just the notification.
+
+![Actual Last validation reports valid for the local Workshop pack with both resources present](/shots/en/ob-effect-validation.webp)
+
+2. If **Shared pack** reports that Common is missing, check **Unresolved references** for the exact ID. Restore the matching Common folder and its sibling JSON to the copied workspace before loading and validating again.
+
+![With Common absent, the actual editor lists only the shared texture ID 0x10DFD723 as unresolved](/shots/en/ob-effect-missing-common.webp)
+
+In the Workshop control, only Common was absent and `0x10DFD723` was the only unresolved texture. **Validate** still displayed **Effect folder validation passed**, but the report contained a warning, so the toast alone does not confirm that references resolved.
+
+This check leaves pack files unchanged and does not open 3D preview, copy entries, repack, or test the game. For a separate write workflow, see [Copy an OB effect and its texture](./copy-ob-effect-between-folders.mdx).

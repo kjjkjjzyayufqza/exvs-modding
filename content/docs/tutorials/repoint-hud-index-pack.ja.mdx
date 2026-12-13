@@ -1,0 +1,44 @@
+---
+title: "HUD タイプが参照する画面パックを切り替える"
+description: "編集できる HUD Index の行で既存の LMB 画面パックに切り替え、再読み込みして参照先を確かめます。"
+---
+
+展開済み Over Boost ワークスペースのコピーを使い、**Config** で EXVS2 Workspace と OB dplcache を設定します。編集前に `hudidtable` のフォルダーと、対応する `_structure.json` をバックアップします。
+
+## HUD タイプを特定する
+
+1. [EXVS2 Workspace](../workflow/workspace.mdx) の **GUI > HUD index** を開き、**HUD Index** の下に表示されるファイルを確認します。この例では `hudidtable_workshop.bin` を読み込みます。
+2. HUD タイプ `26145`（`0x00006621`）で、現在の画面パックが `0x752351A1` であることを確認します。HUD タイプ ID は行を、画面パック ID は参照先を識別します。
+
+![アプリの HUD Index に編集対象の行、隣の行、パックが見つからない読み取り専用行が表示される](/shots/en/workspace-hud-index-before.webp)
+
+**Pack absent in OB; read-only** と表示される行は編集できません。この例の `-26145` は、パックが見つからない場合を確認するための行です。
+
+## 既存の画面パックを選ぶ
+
+1. 対象行の二重矢印 **Repoint to another pack** を押します。**Repoint HUD type** には現在の ID と、必要なパックのタイプ `1000`（LMB）が表示されます。
+2. パック名か 8 桁の十六進数 ID で検索します。画像パック（タイプ `31`）や見つからない ID では、**Use pack** を押せません。
+
+![対象行に必要なタイプは 1000 のため、アプリのパック選択画面でタイプ 31 は選べない](/shots/en/workspace-hud-index-wrong-type.webp)
+
+3. **Workspace · LMB** と表示された `workshop_hud_orbit`（`0x7624DBF2`）を選び、**Use pack** を押します。この時点では画面上の参照先が変わるだけで、ファイルには書き込まれません。
+
+![自作の LMB 画面パックが見つかり、Use pack が有効になった状態](/shots/en/workspace-hud-index-pick.webp)
+
+## 保存して確認する
+
+1. HUD タイプ ID が `0x00006621` のままで、変更された行が一つだけであることを確認します。隣の `26146` の参照先は `0x7725C311` のままです。
+
+![アプリの HUD Index で未保存の変更が一行だけあり、隣の行は変化していない](/shots/en/workspace-hud-index-draft.webp)
+
+2. **Save** を押し、続けて **Reload** を押します。対象行には `0x7624DBF2` が残り、未保存の変更はなくなります。
+
+![Reload 後も新しい参照先と三つの HUD タイプが表示される](/shots/en/workspace-hud-index-reload.webp)
+
+この例では **Save** より先に **Reload** を押すと、未保存の参照変更は破棄されます。**Save** は展開済みの索引テーブルに書き込む操作で、**Repack table** は実行しません。
+
+3. 同じワークスペースを開き直し、対象 ID と対応する画面パックを確認します。
+
+![アプリを起動し直すと、保存した参照先と変更していない行が表示される](/shots/en/workspace-hud-index-cold.webp)
+
+この例は、自作サンプルパックと識別用 LMB ファイルを使った、オフラインの `hudidtable` 参照の確認です。画面テクスチャやレイアウト、Battle HUD Skins、**SOUND > HUD** の編集、再パック、ゲーム内の表示は検証していません。

@@ -1,0 +1,52 @@
+---
+title: "Clone and recolor one battle HUD skin"
+description: "Clone one non-default OB HUD skin, save its pack reference, and replace one same-size texture on the clone."
+---
+
+Use a disposable copy of the Over Boost workspace and keep the original packs untouched. This original Workshop sample has two authored HUD pack structures and real texture data; its opaque LMB test marker is not a playable screen.
+
+In **Config**, set the EXVS2 Workspace and OB dplcache folders. In [EXVS2 Workspace](../workflow/workspace.mdx), open **GUI** → **HUD skins** and confirm the **Battle HUD Skins** table is the extracted `hud_list`, not **HUD Index**.
+
+## Clone one non-default skin
+
+1. Find skin No. `7`, row `0x7AE34719`. Its **dpl_id (1000)** points to `workshop_hud_07` (`0xF3725247`); keep the locked default skin No. `0` enabled.
+
+![The native HUD skins table shows non-default skin 7 and the locked default skin](/shots/en/battle-hud-skin-original.webp)
+
+2. Click **Clone and repoint** for this row and enter a new **Clone name**, such as `workshop_hud_07_violet`. Check **Package path** points to the source and the destination is free before clicking **Clone**.
+
+![The actual clone dialog shows the source, target row and new destination](/shots/en/battle-hud-skin-clone.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+The `HashName` under **Clone name** shows the donor ID in this dialog, not the ID the copy will receive. Check the new ID in the row after cloning.
+</KnownIssue>
+
+3. The clone exists in the workspace now, but the new **dpl_id** is only a table draft. Verify one changed cell and click **Save**; this example uses app-allocated ID `0x1A6F000A`.
+
+![The native HUD table shows the new pack ID and one changed cell before Save](/shots/en/battle-hud-skin-draft.webp)
+
+## Replace one texture on the clone
+
+1. In the row that now points to the clone, choose **Edit textures**. Confirm the dialog’s pack ID and find `frame_atlas.nutexb`, here `64 × 64`.
+
+![The clone has two texture members and one opaque LMB marker before editing](/shots/en/battle-hud-skin-before-texture.webp)
+
+2. Click **Replace PNG** next to that texture and choose a same-size PNG. A `32 × 32` image was refused in this example, and it did not change the file.
+
+![The native editor rejects a 32 by 32 PNG for a 64 by 64 texture](/shots/en/battle-hud-skin-size-check.webp)
+
+3. The correct `64 × 64` image writes the clone’s texture immediately, without another table save. Close the app and reopen the same workspace to verify the row ID, the clone’s new violet texture and its unchanged badge texture.
+
+![A fresh native app session shows skin 7 still pointing to the clone and the default row enabled](/shots/en/battle-hud-skin-reopened-row.webp)
+
+![A fresh native app session still displays the newly violet frame and unchanged badge](/shots/en/battle-hud-skin-reopened.webp)
+
+The original pack, default row, other cloned texture and LMB bytes stayed unchanged.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+The texture was written, but the HUD skins row still showed the old thumbnail in the same app session. The new image appeared in **Edit textures** immediately and on the row after restarting the app.
+</KnownIssue>
+
+The example does not test LMB editing, table or pack repacking, or gameplay.
+
+For other image references, see [Repoint a GUI Collection entry](./repoint-gui-collection.mdx).

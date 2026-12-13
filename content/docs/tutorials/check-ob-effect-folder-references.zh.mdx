@@ -1,0 +1,35 @@
+---
+title: "檢查 OB 特效的本包與共用引用"
+description: "載入已提取的效果資料夾，辨別本包與 000common_001 解析到的紋理，並在重新打包前檢查校驗警告。"
+---
+
+使用 EXVS Mod Project v0.1.18，準備已提取的 OB 效果封包副本及旁邊的 `_structure.json`。若使用共用資源，將已提取的 `000common_001` 資料夾和它的 `000common_001_structure.json` 一起放在 `006effect` 下，與本包並列。
+
+## 載入效果封包並查看兩份清單
+
+1. 在 **EXVS2 Workspace** > **PACK** > **Effect**，到 **效果文件夹** 點 **浏览**。選取 `006effect` 下的實際封包資料夾，不是 `006effect` 本身，再點 **加载**。
+2. 到 **全部** 查看實際位於本包的資源。Workshop 範例 `0xCA5E2301` 內有 `fx_local_chip`、`fx_shared_chip` 和本包紋理 `local_chip`。
+
+![原生本包清單列出兩筆範例 EFXBN 和 local_chip](/shots/zh/ob-effect-local-inventory.webp)
+
+3. 另外查看 **共享包**。此範例索引一筆紋理，並顯示 `shared_chip` 由 `000common_001` 解析，而不在本包清單內。
+
+![原生共享包面板顯示一筆已索引紋理，解析到 shared_chip](/shots/zh/ob-effect-shared-resolution.webp)
+
+4. 若要直接查看 Common 清單，**浏览** 至 `006effect/000common_001` 並點 **加载**。Workshop 的 Common 清單只有 `shared_chip`，沒有 EFXBN。
+
+![原生 Common 清單列出 shared_chip 並標示這是 000common_001 共享包](/shots/zh/ob-effect-common-catalog.webp)
+
+## 校驗本包並檢查警告
+
+1. 重新載入本包並點 **校验**。看 **Last validation** 及有無未解析引用和警告，不要只看通知。
+
+![兩項資源都在時，原生 Last validation 顯示本包為 valid](/shots/zh/ob-effect-validation.webp)
+
+2. 如果 **共享包** 顯示未找到 Common，到 **未解析引用** 核對確切 ID。先在工作副本中復原相符的 Common 資料夾及旁邊的 JSON，再重新載入與校驗。
+
+![缺 Common 時，原生編輯器只把共用紋理 ID 0x10DFD723 列為未解析](/shots/zh/ob-effect-missing-common.webp)
+
+Workshop 控制組只有 Common 缺席，唯一未解析的紋理是 `0x10DFD723`。按 **校验** 仍出現 **Effect folder validation passed**，但報告有警告，不能只憑通知判斷引用都已解析。
+
+本篇只檢查，未改動封包，也未開啟 3D 預覽、複製、重新打包或測試遊戲。需要將內容寫到另一個封包時，見[複製 OB 特效與紋理](./copy-ob-effect-between-folders.mdx)。

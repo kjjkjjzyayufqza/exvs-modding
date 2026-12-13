@@ -1,0 +1,53 @@
+---
+title: 解包並重新打包 AC27 Update 02 BGM Bank
+description: 核對 Over Boost 的 group 6 bank，從來源歸檔初始化，再驗證只包含 bank 的獨立重包。
+icon: PackageCheck
+---
+
+使用 Over Boost 工作區副本。將 **OB dplcache** 路徑設到含來源 `0x0C568109.fhm2d` 的資料夾，並將 **OB Mod** 路徑設到獨立的空輸出資料夾。
+
+## 確認支援的 bank group
+
+開啟 **EXVS2 Workspace → SOUND → BGM**，核對 cue 的 **Bank group**。其他群組的 **Bank** 步驟會停用，本例的 group 4 不適用於這個頁面。
+
+![原生 BGM 表顯示 bank group 4，Bank 步驟停用](/shots/zh/bgm-bank-other-group.webp)
+
+## 初始化 Update 02 Bank
+
+在 **BGM** 選取目標 group 6 cue，再按右側流程列的 **Bank**。若工作區缺少 bank，按 **初始化 pack**。
+
+![工作區尚無 bank，原生 BGM bank 頁面顯示初始化 pack](/shots/zh/bgm-bank-empty.webp)
+
+確認 **Pack** 是 `0x0C568109.fhm2d`，**Bank** 顯示 `BGM_AC27_UPDATE_02.nus3bank`。這是 group 6 的 BGM bank，不是駕駛員語音的 **Voice bank**。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+從 group 6 cue 開啟 **Bank** 並初始化後，即使已列出 bank 檔案，流程列仍可能顯示尚未解包。回到 **BGM** 按 **重新加载**，再核對連結。
+</KnownIssue>
+
+![原生頁首已顯示解包的 bank，但 Bank 流程列仍是舊狀態](/shots/zh/bgm-bank-stale.webp)
+
+在 **BGM** 選取 group 6 的 cue，再按右側流程列的 **Bank**。確認該 cue 能開啟 Update 02 bank。
+
+![從既有 group 6 cue 0x6BC32062 開啟原生 Bank 頁面](/shots/zh/bgm-bank-linked.webp)
+
+**打开 bank 文件夹** 和 **打开音频** 分別定位 bank 與配對的 `.nus3audio`。此頁不編輯或試聽單筆 cue。
+
+## 只重新打包這個 Bank
+
+在 **Bank** 按 **重新打包**。確認只選取 Update 02 bank，並取消勾選刪除同名 `.vgsht2` 的選項。
+
+![原生重新打包視窗只選取一個 bank 包，且未勾選刪除同名檔案](/shots/zh/bgm-bank-pack-plan.webp)
+
+在視窗按 **重新打包**。在獨立輸出資料夾找 `0x0C568109.fhm2d`。
+
+![原生編輯器確認已把歸檔寫入測試輸出資料夾](/shots/zh/bgm-bank-packed.webp)
+
+將輸出檔解包到另一個資料夾，並與來源 bank 比對。本例只輸出一份位元相同的 bank，保留兩筆自製 cue，歸檔不含音訊檔。
+
+關閉編輯器再重開原工作區，確認仍能找到同一份 bank。
+
+![新啟動的原生編輯器從已儲存的 BGM cue 開啟相同的 Update 02 bank](/shots/zh/bgm-bank-reopened.webp)
+
+練習資料使用自製的 48 kHz、16 位元單聲道 PCM 短音，不含遊戲音樂。
+
+Linux 測試只在測試環境內調整路徑分隔符。未測試 Windows、音訊試聽或遊戲內播放。

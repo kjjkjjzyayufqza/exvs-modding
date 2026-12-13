@@ -1,0 +1,53 @@
+---
+title: Unpack and repack the AC27 Update 02 BGM bank
+description: Check the Over Boost group 6 bank, initialize it from a source archive, and verify a separate bank-only repack.
+icon: PackageCheck
+---
+
+Use a copy of an Over Boost workspace. Set the **OB dplcache** path to the folder containing the source `0x0C568109.fhm2d` and the **OB Mod** path to a separate empty output folder.
+
+## Check the supported bank group
+
+Open **EXVS2 Workspace → SOUND → BGM** and check the cue's **Bank group**. The **Bank** step is disabled for other groups; this sample group 4 row is not supported by this tab.
+
+![The native BGM table shows bank group 4 and an unavailable Bank step](/shots/en/bgm-bank-other-group.webp)
+
+## Initialize the Update 02 bank
+
+Select the intended group 6 cue in **BGM**, then click **Bank** in the right-hand workflow rail. If the bank is missing from the workspace, click **Init pack**.
+
+![The native BGM bank tab offers Init pack before the workspace bank exists](/shots/en/bgm-bank-empty.webp)
+
+Check **Pack** is `0x0C568109.fhm2d` and **Bank** shows `BGM_AC27_UPDATE_02.nus3bank`. This is the group 6 BGM bank, not the pilot **Voice bank**.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+After opening **Bank** from a group 6 cue and initializing its pack, the Bank step can still say the pack is not unpacked even though the file is listed. Go to **BGM** and click **Reload** before checking the link again.
+</KnownIssue>
+
+![The native header shows the extracted bank while the Bank indicator still has the old status](/shots/en/bgm-bank-stale.webp)
+
+Select a group 6 cue in **BGM** and click **Bank** in the right-hand workflow rail. Check the Update 02 bank opens for that cue.
+
+![The native Bank pane is reached from the existing group 6 cue 0x6BC32062](/shots/en/bgm-bank-linked.webp)
+
+**Open bank folder** and **Open audio** locate the bank and its paired `.nus3audio` separately. This tab does not edit or preview individual cues.
+
+## Repack only this bank
+
+Click **Repack** in **Bank**. Confirm only the Update 02 bank is selected and uncheck deletion of matching `.vgsht2` files.
+
+![The native repack dialog selects one bank pack with matching-file deletion disabled](/shots/en/bgm-bank-pack-plan.webp)
+
+Click **Repack** in the dialog. Find `0x0C568109.fhm2d` in the separate output folder.
+
+![The native editor confirms the archive was written to the test output folder](/shots/en/bgm-bank-packed.webp)
+
+Extract the output in a different folder and compare the bank with the source bank. This test produced one byte-identical bank with both original test cues and no audio file in the archive.
+
+Close the editor and reopen the original workspace to check the same bank is still resolved.
+
+![A fresh native editor process opens the same Update 02 bank from the saved BGM cue](/shots/en/bgm-bank-reopened.webp)
+
+The practice fixture used original 48 kHz, 16-bit mono PCM tones. It did not use game music.
+
+The Linux test adjusted path separators in the harness only. Windows, audio audition, and in-game playback were not tested.

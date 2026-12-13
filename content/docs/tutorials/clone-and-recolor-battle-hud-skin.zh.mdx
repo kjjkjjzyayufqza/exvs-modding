@@ -1,0 +1,50 @@
+---
+title: "複製一款戰鬥 HUD 皮膚並更換配色"
+description: "複製一款非預設 OB HUD 皮膚，儲存套件引用，只替換副本內一張相同尺寸的貼圖。"
+---
+
+先複製 Over Boost 工作區，不要修改原始套件。本例使用自製的 HUD 套件結構和真實貼圖資料；內含的 LMB 標記只用於測試，不是可執行的遊戲介面。
+
+在 **Config** 設定 EXVS2 工作區和 OB dplcache 目錄。在 [EXVS2 工作區](../workflow/workspace.mdx)開啟 **GUI** → **HUD skins**，確認進入的是 **战斗 HUD 皮肤** 的已解包 `hud_list`，不是 **HUD index**。
+
+## 複製非預設的皮膚
+
+1. 找到編號 `7`、列 ID 為 `0x7AE34719` 的皮膚。它的 **dpl_id (1000)** 指向 `workshop_hud_07`（`0xF3725247`）；預設皮膚 `0` 已鎖定，保持啟用。
+
+![原生戰鬥 HUD 皮膚表顯示非預設皮膚 7 和鎖定的預設皮膚](/shots/zh/battle-hud-skin-original.webp)
+
+2. 在該列點選 **克隆并改指向**，輸入新的 **副本名称**，例如 `workshop_hud_07_violet`。確認 **包路径** 是來源套件，目標資料夾也未被占用，再點 **克隆**。
+
+![原生複製視窗顯示來源、所選列和預計的新位置](/shots/zh/battle-hud-skin-clone.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+**副本名称** 下的 `HashName` 顯示來源 ID，不是副本會取得的 ID。請於複製後查看該列顯示的新 ID。
+</KnownIssue>
+
+3. 副本已寫入工作區，但新 **dpl_id** 還只是表格草稿。確認只有一個儲存格變更，再點 **保存**；本例由應用程式分配的套件 ID 是 `0x1A6F000A`。
+
+![原生 HUD 皮膚表顯示新套件 ID 和一個待儲存的儲存格](/shots/zh/battle-hud-skin-draft.webp)
+
+## 只替換副本的一張貼圖
+
+1. 在已指向副本的列點選 **编辑贴图**。核對視窗內的套件 ID，找到 `frame_atlas.nutexb`，本例為 `64 × 64`。
+
+![副本在替換前有兩張貼圖和一個未改寫的 LMB 測試標記](/shots/zh/battle-hud-skin-before-texture.webp)
+
+2. 點選這張貼圖旁的 **用 PNG 替换**，選擇相同尺寸的 PNG。本例使用 `32 × 32` 時被正常拒絕，檔案沒有改動。
+
+![原生編輯器拒絕用 32 乘 32 的 PNG 替換 64 乘 64 的貼圖](/shots/zh/battle-hud-skin-size-check.webp)
+
+3. 選擇正確的 `64 × 64` 後，副本的貼圖會立即寫入，無須再次儲存皮膚表。關閉應用程式並重新開啟同一工作區，核對皮膚列、紫色邊框和未改動的徽章貼圖。
+
+![重新啟動的原生應用程式仍顯示皮膚 7 指向副本，預設列保持啟用](/shots/zh/battle-hud-skin-reopened-row.webp)
+
+![重新啟動的原生應用程式仍顯示新的紫色邊框和未變的徽章貼圖](/shots/zh/battle-hud-skin-reopened.webp)
+
+原始套件、預設皮膚列、副本的另一張貼圖和 LMB 資料都未改動。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+貼圖已成功寫入，但同一工作階段的皮膚列縮圖仍顯示舊圖。新圖立即出現在 **编辑贴图**，重啟應用程式後也出現在皮膚列。
+</KnownIssue>
+
+本例不驗證 LMB 編輯、表格或套件的重新打包，以及遊戲內執行。其他圖像引用見[重新指定 GUI 收藏項目的引用](./repoint-gui-collection.mdx)。
