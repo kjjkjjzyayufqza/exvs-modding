@@ -1,0 +1,39 @@
+---
+title: "從機體模型建立 Maya 與 Nust NUMATB 範本"
+description: "重用 OB 模型的兩套材質設定，在 FBX 預覽中檢查，不改動原機體。"
+---
+
+在 [機體模型編輯器](../editors/unit-model.mdx) 開啟解包後的 OB 模型資料夾副本及其 `<Name>_structure.json`。本例使用原創 Workshop 測試模型，以及網格名稱相符的測試 FBX。
+
+## 建立本機範本
+
+建立前，請使用獨立的應用程式設定檔，或先確認不需要保留與模型同名的本機範本。從相同名稱的模型建立時，編輯器會更新同名範本。
+
+1. 在 **模型** 清單中對 `workshop_core` 按右鍵，選擇 **创建 NUMATB 模板**。本例的完成提示會列出 Maya 和 Nust 各兩個材質。
+
+![實際程式的模型清單在 Workshop 模型上顯示「创建 NUMATB 模板」](/shots/zh/unit-numatb-template-create.webp)
+
+本機範本包含兩套 NUMATB 材質設定，不包含來源模型的 NUMDLB 對應或貼圖影像。
+
+## 在 FBX 預覽中比對
+
+1. 選 **模型** → **添加** → **导入 FBX / DAE**，開啟測試 FBX。在 **NUMDLB 映射** 中，將子索引 0 的 `Frame` 指定為 `FrameMat`，子索引 0 的 `Panel` 指定為 `PanelEditedMat`。
+
+![實際 FBX 預覽的 NUMDLB 映射顯示兩條網格與材質對應](/shots/zh/unit-numatb-template-mapping.webp)
+
+2. 到 **NUMATB 配置文件（纹理数据）**，在 **Template** 選擇 `workshop_core`。若已選中該項，按 **Apply**。
+3. 在兩個分頁中都選 `PanelEditedMat`。確認 **Maya Profile** 的 **DiffuseMap** 和 **Nust Profile** 的 **BaseColorMap** 都是 `spare_panel`，而 `FrameMat` 使用 `spare_frame`。
+
+![實際 Maya 分頁顯示 Workshop 範本的兩個材質及 DiffuseMap 的 spare_panel](/shots/zh/unit-numatb-template-maya.webp)
+
+![同一範本的實際 Nust 分頁顯示 BaseColorMap 的 spare_panel](/shots/zh/unit-numatb-template-nust.webp)
+
+## 保留 JSON，不新增模型
+
+點 **NUMATB 配置文件（纹理数据）** 旁的複製圖示。貼到文字編輯器，另存為套件以外的新 `.json`；它會保留兩套預覽設定及目前的 NUMDLB 對應，但不包含貼圖影像。
+
+按 **Cancel**，不要按 **Add Unit Model**。本機範本和另存的 JSON 都會保留，原模型檔案、貼圖池和結構不會改動。
+
+若只想保留一個已儲存檔案的記錄，在 **结构** 中開啟該 NUMATB，再按 **导出 JSON...**。這會從磁碟讀取目前開啟的檔案，不是匯出預覽中的一對材質設定。
+
+要檢查原模型的對應，參考 [NUMDLB 材質對應](./edit-material-mapping.mdx)；需要寫入新模型時，再走 [從 FBX 新增機體模型](./add-unit-model-from-fbx.mdx) 的流程。本例未驗證 DAE、設定檔修復、重新打包或遊戲內渲染。

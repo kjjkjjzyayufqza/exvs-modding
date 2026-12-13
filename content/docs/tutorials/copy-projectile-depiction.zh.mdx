@@ -1,0 +1,42 @@
+---
+title: "複製投射物的外觀效果"
+description: "將一個視覺效果與它的外觀條目複製到 Over Boost 目標副本。"
+---
+
+這裡只複製視覺參照，不修改 Bullet param 或玩法設定。示範使用自製檔案與可丟棄的 Over Boost 工作區副本。
+
+## 開啟來源表並核對參照
+
+1. 在 [EXVS2 工作區](../workflow/workspace.mdx) 開啟 PARAM > **Param**。在 **Table type** 選 **Projectile depiction table**，再用 **File** 開啟來源的 `projectile_depiction_table.bin`。
+
+![統一 Param 編輯器開啟來源外觀表並選取條目](/shots/zh/workspace-projectile-depiction-open.webp)
+
+2. 選 `0x0000C722`，按 **复制效果**。在 **源效果文件夹** 選取來源目錄，確認對應的 `_structure.json` 與目錄同層，再按 **扫描源**。
+3. 確認 `mainEffectHash` `0xD0FB9852` 解析到 `workshop_glow.efxbn`。如果缺少必要參照，先找對來源包，不要繼續。
+
+![缺少必要雜湊時，複製效果視窗的下一步不可用](/shots/zh/workspace-projectile-depiction-missing.webp)
+
+![掃描來源後，0x0000C722 的 mainEffectHash 已解析](/shots/zh/workspace-projectile-depiction-source.webp)
+
+## 先複製效果檔，再寫入外觀條目
+
+複製前，先一起備份目標效果資料夾、同層的 `_structure.json` 和目標表。
+
+1. 按 **下一步**，選另一個 **目标效果文件夹**，確認它也有自己的同層 `_structure.json`，再按 **扫描目标**。本例保留原檔名與 **复制为新文件**，並確認只列出一個預定輸出。
+2. 按 **复制效果文件**，將檔案寫入目標資料夾並更新目標結構。此時還沒有寫入外觀條目。
+
+![掃描目標後，畫面列出一個新 EFXBN 的預定路徑](/shots/zh/workspace-projectile-depiction-destination.webp)
+
+3. 在 **目标 projectile_depiction_table.bin** 選目標副本，不是來源檔，再按 **写入效果行**。要新增 ID 時，不要勾選替換現有條目。
+
+若目標已存在同一 ID，不要勾選替換，先停下。重試前只用備份重建隔離的目標副本，不要動已安裝的遊戲原檔。
+
+4. 確認結果是 **已复制 1 个，跳过 0 个** 與 `append`。**写入效果行** 會直接儲存到另一張表，不用按來源編輯器的 **Save**。
+
+![原生複製視窗顯示複製一個檔案並新增一筆外觀條目](/shots/zh/workspace-projectile-depiction-result.webp)
+
+5. 關閉視窗，用 **File** 開啟目標表，再按 **Reload**。選 `0x0000C722`，再開 **复制效果**，把目標效果資料夾當來源按 **扫描源**，確認 `mainEffectHash` `0xD0FB9852` 仍能解析到 `workshop_glow.efxbn`。
+
+![重載目標表後，新增條目的原始雜湊可解析到目標資料夾中的效果檔](/shots/zh/workspace-projectile-depiction-reload.webp)
+
+目標表原有的兩筆與來源檔案都沒改動。這只驗證離線複製，未驗證重新打包、遊戲內外觀或聲音轉移。

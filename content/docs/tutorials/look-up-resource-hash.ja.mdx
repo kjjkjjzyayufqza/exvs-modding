@@ -1,0 +1,36 @@
+---
+title: "リソースのハッシュを調べてコピーする"
+description: "既知の CRC32 からカテゴリとスロットを確かめ、シードか 16 進数の値をコピーする。"
+---
+
+レジストリに登録済みの別名を検索する。ハッシュから未知のシードを逆算する機能ではない。
+
+## 一致する項目を探す
+
+1. [Resource Registry](../editors/more.mdx) を開く。[別名を保存したワークスペース](./resource-registry-alias.mdx)を選び、**Source** を **Workspace** にする。
+2. **Search** にリソースのハッシュを入れる。この例では符号付き `int32` の `-1977576791` と 16 進数の `0x8A2092A9` のどちらでも同じ項目が見つかる。
+
+![符号付き 10 進数で探すと、同じ CRC32 の別名が三つ表示される](/shots/en/registry-lookup-signed.webp)
+
+リソースパスの CRC32 はパラメーターのフィールドキーのハッシュではない。別名が見つかっても、リソースがインストール済みとは限らない。
+
+## コピーする行を確かめる
+
+1. 一致した行の **Category** と **Slot** を確かめる。異なるカテゴリやスロットで同じハッシュを使う場合がある。
+2. この例で機体モデルを探すには **Category** を `unit` にし、**Slot filter** に `model` を入れる。`Workshop Unit Model` だけが残ることを確かめる。
+
+![Category を unit、Slot filter を model にして 16 進数の検索結果を一つに絞った画面](/shots/en/registry-lookup-filter.webp)
+
+3. 一致しない場合は **Slot filter** を空にし、**Category** を **All** に戻す。別名が[グローバルレジストリ](./promote-registry-alias.mdx)にあるかも確認する。
+
+## コピーした内容を確かめる
+
+1. 選んだ行の重なった紙のアイコン **Copy seed** を押す。テキスト欄に貼り付け、この例では `workshop_lookup_anchor` になっていることを確かめる。
+
+![コピーしたシードを Search に貼り付けた状態。同じ別名が見つかる](/shots/en/registry-lookup-seed.webp)
+
+2. `0x` アイコンの **Copy hash** を押す。貼り付けた値は `0x8A2092A9` で、符号付きの 10 進数ではない。
+
+![コピーしたハッシュを Search に貼り付け、同じ別名を表示](/shots/en/registry-lookup-hash.webp)
+
+検索とコピーで別名が保存されたり変わったりすることはない。

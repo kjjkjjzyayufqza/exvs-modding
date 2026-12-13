@@ -1,0 +1,42 @@
+---
+title: "Copy a projectile depiction"
+description: "Copy one visual effect and its depiction row to a disposable Over Boost target copy."
+---
+
+This copies one visual reference, not Bullet param or any gameplay settings. The example uses original sample files in a disposable Over Boost workspace.
+
+## Open the source and check its reference
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open PARAM > **Param**. Choose **Projectile depiction table** under **Table type**, then use **File** to open the source `projectile_depiction_table.bin`.
+
+![The unified Param editor with the source depiction table and selected entry](/shots/en/workspace-projectile-depiction-open.webp)
+
+2. Select `0x0000C722` and click **Copy Effect**. Choose the **Source effect folder**, with its matching `_structure.json` beside the folder, then click **Scan source**.
+3. Confirm that `mainEffectHash` `0xD0FB9852` resolves to `workshop_glow.efxbn`. If the required reference is missing, stop and select the correct source pack before continuing.
+
+![A missing required hash blocks Next in the Copy Effect wizard](/shots/en/workspace-projectile-depiction-missing.webp)
+
+![The source scan resolves the mainEffectHash for entry 0x0000C722](/shots/en/workspace-projectile-depiction-source.webp)
+
+## Copy the effect file, then write the table row
+
+Before copying, back up the destination effect folder, its sibling `_structure.json`, and the target table together.
+
+1. Click **Next**, choose a separate **Destination effect folder** with its own sibling `_structure.json`, and click **Scan destination**. For this example, keep the original filename and **Copy as new**, then check the single planned output.
+2. Click **Copy effect files** to write the effect file and update the destination structure. This does not write the depiction row yet.
+
+![The destination scan shows one new EFXBN at the planned path](/shots/en/workspace-projectile-depiction-destination.webp)
+
+3. Choose the **Target projectile_depiction_table.bin** from the destination copy, not the source file, and click **Write depiction row**. Leave the replace checkbox off when adding a new ID.
+
+If the same ID already exists, stop with replacement off. Before retrying, recreate only the isolated destination copy from that backup and leave installed game files untouched.
+
+4. Check that the result shows **1 copied, 0 skipped** and `append`. **Write depiction row** saves to the other table directly, so the source editor's **Save** is not needed.
+
+![The wizard confirms one file copied and one depiction row appended](/shots/en/workspace-projectile-depiction-result.webp)
+
+5. Close the wizard, open the destination table through **File**, and click **Reload**. Select `0x0000C722`, reopen **Copy Effect**, and use **Scan source** on the destination effect folder to verify that `mainEffectHash` still resolves to `workshop_glow.efxbn` at `0xD0FB9852`.
+
+![After Reload, the appended row resolves the original hash to the effect in the destination folder](/shots/en/workspace-projectile-depiction-reload.webp)
+
+The two existing target rows and the source files were unchanged. This verifies the offline copy, not repacking, in-game appearance, or sound transfer.

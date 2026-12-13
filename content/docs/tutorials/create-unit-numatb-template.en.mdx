@@ -1,0 +1,39 @@
+---
+title: "Create a Maya and Nust NUMATB template"
+description: "Reuse both material profiles from an OB unit model and check them against an FBX preview without changing the unit."
+---
+
+Open a copy of an extracted OB model folder with its matching `<Name>_structure.json` in the [Unit Model Editor](../editors/unit-model.mdx). This exercise uses the original synthetic Workshop model and a test FBX with matching mesh names.
+
+## Create the local template
+
+Use a separate app profile, or check that you do not need any local template with the model's name before creating. Creating from the same model name updates that template.
+
+1. In **Models**, right-click `workshop_core` and choose **Create NUMATB template**. The confirmation for this example reports two Maya materials and two Nust materials.
+
+![The native Models menu offers Create NUMATB template on the Workshop model](/shots/en/unit-numatb-template-create.webp)
+
+The local template holds the two NUMATB profiles. It does not carry the model's NUMDLB mapping or the texture images.
+
+## Check it in an FBX preview
+
+1. Open **Models** → **Add** → **Import FBX / DAE** and choose the test FBX. In **NUMDLB Mapping**, set `Frame` at subindex 0 to `FrameMat` and `Panel` at subindex 0 to `PanelEditedMat`.
+
+![The native FBX preview shows the two checked mesh to material bindings in NUMDLB Mapping](/shots/en/unit-numatb-template-mapping.webp)
+
+2. In **NUMATB Profiles (Texture Data)**, choose `workshop_core` under **Template**. If it is already selected, click **Apply**.
+3. Select `PanelEditedMat` in both tabs. Confirm that **Maya Profile** has **DiffuseMap** `spare_panel` and **Nust Profile** has **BaseColorMap** `spare_panel`; `FrameMat` uses `spare_frame`.
+
+![The reopened Workshop template on the native Maya tab shows the paired material labels and spare_panel in DiffuseMap](/shots/en/unit-numatb-template-maya.webp)
+
+![The same Workshop template on the native Nust tab shows spare_panel in BaseColorMap](/shots/en/unit-numatb-template-nust.webp)
+
+## Keep a JSON copy without adding a model
+
+Click the copy icon beside **NUMATB Profiles (Texture Data)**. Paste into a text editor and save a new `.json` outside the package; this bundle contains both preview profiles and the current NUMDLB mappings, but no texture images.
+
+Click **Cancel** instead of **Add Unit Model**. The local template and your JSON copy remain available; the source model files, texture pool, and structure stay as they were.
+
+For a separate record of just one saved file, open that NUMATB from **Structure** and click **Export JSON...**. That export reads the opened file from disk rather than exporting the paired preview.
+
+See [NUMDLB material mapping](./edit-material-mapping.mdx) to check a source model's bindings, or [add a unit model from FBX](./add-unit-model-from-fbx.mdx) when you are ready to commit an import. This preview does not test DAE, profile repair, repack, or in-game rendering.

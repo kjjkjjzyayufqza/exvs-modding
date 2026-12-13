@@ -1,0 +1,37 @@
+---
+title: "MBON のメッシュ・ボーン・テクスチャ・リストを確認する"
+description: "MBON の Preview で形式ごとの内容を確認し、ListInfo の1セルだけを変更して別のアーカイブで読み直します。"
+---
+
+EXVS Mod Project v0.1.18 と、練習用に作成した [5B235F61.bin](/fixtures/ps4/5B235F61.bin) を使います。内容はくさび形のモデル、テスト用ボーン2本、色見本、2行のリストだけです。ゲーム素材は含みません。作業先はゲームフォルダの外にします。
+
+## 練習用パッケージを開く
+
+[MBON の Unpack 手順](./mbon-archive-roundtrip.mdx)に従い、新しいワークスペースに `inspector-workshop` という名前で展開します。**Open in workspace** を押し、左側の `5B235F61` を選択します。**Package entries** で項目を選ぶと、**Preview** の内容が形式に応じて変わります。**Hex** と **Info** は別の表示です。
+
+## 作業ファイルを変更せず確認・書き出しする
+
+1. `001.nud` > **Preview** を選びます。くさび形のモデルは1メッシュ、6頂点、8三角形です。同じパッケージに対応する NUT があり、`1 of 1 textures found` と表示されます。**Export OBJ** で形状と UV を別ファイルに書き出せます。ボーンやテクスチャは OBJ に含まれません。
+
+![テクスチャが対応した NUD メッシュを表示する MBON の実画面](/shots/en/mbon-inspector-mesh.webp)
+
+2. `002.vbn` > **Preview** を選びます。読み取り専用の **Parent** 列で `calib_tip` の親が `calib_root`、先端の Y 移動量が `1.250` であることを確認します。この表ではボーンを編集しません。
+
+![VBN のボーン名と親の関係を示す実画面](/shots/en/mbon-inspector-skeleton.webp)
+
+3. `003.nut` > **Preview** を選びます。`64x64 ARGB8`、ミップレベル1、**GIDX id (hex)** の `A17B39C2` を確認します。**Export PNG** で別ファイルに書き出し、4色のブロックを確認します。この ID は NUD がテクスチャを探すキーなので変更しません。
+
+![4色の NUT と GIDX、PNG 書き出しボタンを表示する実画面](/shots/en/mbon-inspector-texture.webp)
+
+## ListInfo を1セルだけ変更し、読み直す
+
+1. `004.list` > **Preview** を選びます。`WorkshopMarkerList` は1件8バイトの2行です。`+00` 列を `u32` のままにし、`0` 行目の `17` を `29` に変更して **Enter** を押します。変更先は展開した作業ファイルであり、元のアーカイブではありません。
+
+![0行目の +00 列を変更する前の ListInfo 実画面](/shots/en/mbon-inspector-list.webp)
+
+2. **Repack as** で別の空フォルダに `5B235F61.bin` として保存します。確認画面の出力先を見てから確定します。
+3. 新しいアーカイブをさらに別の空ワークスペースへ `inspector-reopened` として展開します。再びアーカイブを選び、`004.list` > **Preview** を開きます。`0` 行目の `+00` が `29`、残り3セルが `401`、`21`、`503` のままであることを確認します。
+
+![別の場所に保存したアーカイブを展開し、新しい値を確認した実画面](/shots/en/mbon-inspector-list-reopened.webp)
+
+変更したのは練習用の1セルだけです。インポート、GIDX の変更、行の追加・削除、ゲーム内での動作は対象外です。

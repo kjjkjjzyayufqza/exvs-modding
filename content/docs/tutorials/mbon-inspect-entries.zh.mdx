@@ -1,0 +1,37 @@
+---
+title: "查看 MBON 網格、骨骼、貼圖與清單"
+description: "在 MBON 原生預覽中查看條目，修改一個 ListInfo 儲存格，再重新解包確認。"
+---
+
+使用 EXVS Mod Project v0.1.18，下載原創練習包 [5B235F61.bin](/fixtures/ps4/5B235F61.bin)。其中只有楔形模型、兩根測試骨骼、一張色塊貼圖和兩行清單，不含遊戲素材。請在遊戲資料夾之外操作。
+
+## 打開練習包
+
+按 [MBON 解包步驟](./mbon-archive-roundtrip.mdx) 使用新的工作區，將解包資料夾命名為 `inspector-workshop`。點 **在工作区中打开**，再點左側的 `5B235F61`。在 **工作包条目** 選擇對應檔案。**预览** 會依檔案類型顯示不同內容，與 **十六进制** 和 **信息** 是不同的檢視。
+
+## 預覽與匯出，不修改工作檔案
+
+1. 選 `001.nud` > **预览**。楔形模型有 1 個網格、6 個頂點和 8 個三角形。包內已有相符的 NUT，畫面顯示 `已找到 1 / 1 张贴图`。**导出 OBJ** 會另存幾何和 UV，不會把骨骼或貼圖包含在 OBJ 中。
+
+![MBON 原生預覽中的彩色 NUD 網格和相符的貼圖數量](/shots/zh/mbon-inspector-mesh.webp)
+
+2. 選 `002.vbn` > **预览**。唯讀骨骼表的 **Parent** 欄顯示 `calib_tip` 的父骨是 `calib_root`，尖端骨骼的 Y 位移為 `1.250`。這張表不能編輯骨骼。
+
+![VBN 原生骨骼表中的兩根骨骼和父骨欄](/shots/zh/mbon-inspector-skeleton.webp)
+
+3. 選 `003.nut` > **预览**。核對 `64x64 ARGB8`、1 級 mipmap，以及 **GIDX id (hex)** 裡的 `A17B39C2`。點 **导出 PNG** 另存圖片，打開後核對四個色塊。不要修改 GIDX ID，NUD 會用它找貼圖。
+
+![NUT 原生預覽中的四色貼圖、GIDX ID 與匯出按鈕](/shots/zh/mbon-inspector-texture.webp)
+
+## 修改一個 ListInfo 儲存格並重開確認
+
+1. 選 `004.list` > **预览**。清單 `WorkshopMarkerList` 有兩筆 8 位元組記錄。讓 `+00` 欄保持 `u32`，把第 `0` 列的 `17` 改為 `29`，按 **Enter**。這一步只寫入解包後的工作檔案，不改原始封包。
+
+![修改前的原生 ListInfo 畫面，顯示第 0 列與 +00 欄](/shots/zh/mbon-inspector-list.webp)
+
+2. 用 **另存为封包** 將 `5B235F61.bin` 儲存到另一個空資料夾。核對確認視窗中的輸出路徑，再確認。
+3. 把新封包解到另一個空工作區，解包資料夾命名為 `inspector-reopened`。重新選中封包，再選 `004.list` > **预览**。第 `0` 列的 `+00` 應顯示 `29`，其餘三格仍為 `401`、`21`、`503`。
+
+![重新解包另存的封包後，原生清單顯示第 0 列的新值](/shots/zh/mbon-inspector-list-reopened.webp)
+
+本練習只修改一個測試儲存格，不驗證匯入、GIDX 修改、增刪清單列或遊戲內載入。

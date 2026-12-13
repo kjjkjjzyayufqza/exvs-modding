@@ -1,0 +1,35 @@
+---
+title: "片方の NUMATB プロファイルでテクスチャを変更する"
+description: "1 つのマテリアルの Maya テクスチャを変更し、対になる Nust プロファイルが変わらないことを確認します。"
+---
+
+展開済み OB モデルフォルダーを、対応する `<名前>_structure.json` と一緒にコピーします。変更するのはテクスチャ参照で、画像自体や [NUMDLB のメッシュ割り当て](./edit-material-mapping.mdx)ではありません。
+
+## 両方のプロファイルを先に確認する
+
+1. [Unit Model Editor](../editors/unit-model.mdx) の **Structure** → **Package root** → **models** で対象を展開します。自作 workshop の例では `workshop_spare__maya__.numatb` を開きます。
+2. **Maya Profile** で `PanelEditedMat` を選び、**DiffuseMap** を確認します。最初の値は `spare_panel` です。
+3. **Nust Profile** で同じマテリアルを選び、**BaseColorMap** を確認します。こちらも最初は `spare_panel` で、この編集では変更しません。
+
+## Maya のテクスチャだけを変更する
+
+1. **Maya Profile** に戻り、**Mirror texture paths (Maya ↔ Nust)** をオフにします。ラベル、シェーダー、ほかのパラメーターは変更しません。
+2. **DiffuseMap** の一覧を開き、対象の共有プールにある `spare_frame` を選びます。ファイル名の大文字と小文字はそのまま使います。
+
+![実際の Maya 画面では同期がオフになり、DiffuseMap の既存テクスチャを選択できる](/shots/en/unit-profile-maya-picker.webp)
+
+3. **Nust Profile** に切り替えて **BaseColorMap** が `spare_panel` のままか確認します。**Maya Profile** に戻り、上部の **Save Template** ではなく、下部の **Save** を押します。
+
+## 開き直して両方の値を確認する
+
+エディターを閉じ、**Structure** から同じ NUMATB を開き直します。両方のタブで `PanelEditedMat` を選び、Maya の **DiffuseMap** は `spare_frame`、Nust の **BaseColorMap** は `spare_panel` か確認します。
+
+![実際の Maya プロファイルを開き直し、DiffuseMap に spare_frame が残っている](/shots/en/unit-profile-maya-reopened.webp)
+
+![実際の Nust プロファイルを開き直しても BaseColorMap は spare_panel のまま](/shots/en/unit-profile-nust-reopened.webp)
+
+このビルドでは開き直すと **Mirror texture paths** がオンに戻ります。片方だけを再び編集する前に、もう一度オフにします。
+
+パッケージの Maya 側の参照は更新されますが、Nust は元のテクスチャを使っています。共有プールには両方を残し、削除する前に[テクスチャ参照](./remove-unused-unit-texture.mdx)を確認します。
+
+**Validate for repack** を実行し、[再パックしたモデル](./verify-repacked-model.mdx)は別に確認します。この例で検証したのは保存された設定値で、ゲーム内の描画は検証していません。

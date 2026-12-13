@@ -1,0 +1,35 @@
+---
+title: "只改一份 NUMATB 設定的貼圖欄位"
+description: "調整單一材質的 Maya 貼圖指派，並確認配對的 Nust 設定未變更。"
+---
+
+使用已解包的 OB 模型資料夾副本，並在同一層保留對應的 `<名稱>_structure.json`。本例只改貼圖引用，不改圖片本身，也不改 [NUMDLB 網格指派](./edit-material-mapping.mdx)。
+
+## 先核對兩份設定
+
+1. 在 [Unit Model Editor](../editors/unit-model.mdx) 的 **结构** → **Package root** → **models** 展開目標模型。打開 Maya NUMATB 檔，本例的自製 workshop 使用 `workshop_spare__maya__.numatb`。
+2. 在 **Maya Profile** 選 `PanelEditedMat`，查看 **DiffuseMap**。原值是 `spare_panel`。
+3. 在 **Nust Profile** 選同一個材質，查看 **BaseColorMap**。本例以原值同為 `spare_panel` 的這一欄作為對照。
+
+## 只改 Maya 貼圖
+
+1. 回到 **Maya Profile**，先取消勾選 **Mirror texture paths (Maya ↔ Nust)**。不要改材質標籤、著色器或其他參數。
+2. 開啟 **DiffuseMap** 的貼圖清單，選擇共享貼圖池中已有的 `spare_frame`。保留貼圖名稱原有的大小寫。
+
+![實際 Maya 編輯器顯示貼圖同步已關閉，DiffuseMap 可從兩張現有貼圖選擇](/shots/zh/unit-profile-maya-picker.webp)
+
+3. 切換到 **Nust Profile**，確認 **BaseColorMap** 仍是 `spare_panel`。回到 **Maya Profile** 後點下方的 **保存**，不是上方的 **Save Template**。
+
+## 重新開啟核對兩個值
+
+關閉編輯器，從 **结构** 重新打開同一個 NUMATB。兩邊都選 `PanelEditedMat`，核對 Maya 的 **DiffuseMap** 是 `spare_frame`，Nust 的 **BaseColorMap** 仍是 `spare_panel`。
+
+![實際 Maya 設定重新開啟後，DiffuseMap 保留 spare_frame](/shots/zh/unit-profile-maya-reopened.webp)
+
+![配對的 Nust 設定重新開啟後，BaseColorMap 仍為 spare_panel](/shots/zh/unit-profile-nust-reopened.webp)
+
+這個版本重新開啟時會再次勾選 **Mirror texture paths**。下次要單獨編輯某份設定，請重新取消勾選。
+
+套件會更新 Maya 的貼圖引用，而 Nust 仍使用原貼圖。請保留貼圖池的兩個項目，刪除前先[查驗貼圖引用](./remove-unused-unit-texture.mdx)。
+
+執行 **验证是否可重新打包**，再另行[核對重打包的模型](./verify-repacked-model.mdx)。本例驗證的是設定值有儲存，未驗證遊戲內渲染。

@@ -1,0 +1,35 @@
+---
+title: "Edit a texture slot in one NUMATB profile"
+description: "Change the Maya texture binding for one material and verify that the paired Nust profile does not change."
+---
+
+Work on a copy of the extracted OB model folder and its matching `<Name>_structure.json`. This example changes a texture reference, not the texture image or the [NUMDLB mesh assignment](./edit-material-mapping.mdx).
+
+## Check both profiles first
+
+1. In the [Unit Model Editor](../editors/unit-model.mdx), open **Structure** → **Package root** → **models** → the target model. Open its Maya NUMATB file, `workshop_spare__maya__.numatb` in the original workshop sample.
+2. In **Maya Profile**, select `PanelEditedMat` and check **DiffuseMap**. It starts at `spare_panel`.
+3. In **Nust Profile**, select the same material and check **BaseColorMap**. This also starts at `spare_panel` and is the control for this edit.
+
+## Change only the Maya texture
+
+1. Return to **Maya Profile** and turn off **Mirror texture paths (Maya ↔ Nust)** before editing. Do not change the material label, shader, or other parameters.
+2. Open the **DiffuseMap** texture list and select `spare_frame`, an existing entry in the unit's shared texture pool. Keep the texture's existing spelling and case.
+
+![The native Maya editor shows Mirror off and both existing texture choices for DiffuseMap](/shots/en/unit-profile-maya-picker.webp)
+
+3. Switch to **Nust Profile** to check that **BaseColorMap** is still `spare_panel`. Return to **Maya Profile**, then hit the bottom **Save** button, not **Save Template**.
+
+## Reopen and confirm both values
+
+Close the editor and open the same NUMATB again from **Structure**. Select `PanelEditedMat` in each tab and compare Maya **DiffuseMap** `spare_frame` with Nust **BaseColorMap** `spare_panel`.
+
+![The native Maya profile reopens with DiffuseMap set to spare_frame](/shots/en/unit-profile-maya-reopened.webp)
+
+![The paired Nust profile reopens with its BaseColorMap still on spare_panel](/shots/en/unit-profile-nust-reopened.webp)
+
+Reopening turns **Mirror texture paths** back on in this build. Turn it off again before making another one-profile edit.
+
+The package updates the texture link for Maya, while Nust still uses the old texture. Keep both pool entries and [check texture references](./remove-unused-unit-texture.mdx) before deleting anything.
+
+Run **Validate for repack**, then [verify the repacked model](./verify-repacked-model.mdx) separately. This example verifies saved profile data, not in-game rendering.

@@ -1,0 +1,39 @@
+---
+title: "機体モデルから Maya と Nust の NUMATB テンプレートを作る"
+description: "OB モデルの両方のマテリアルプロファイルを再利用し、機体を書き換えず FBX プレビューで確認する。"
+---
+
+[機体モデルエディター](../editors/unit-model.mdx) で、展開した OB モデルフォルダーのコピーと対応する `<Name>_structure.json` を開きます。この例は自作の Workshop モデルと、メッシュ名が一致するテスト用 FBX を使います。
+
+## ローカルテンプレートを作る
+
+作成前に、別のアプリ設定プロファイルを使うか、モデルと同名の既存ローカルテンプレートを残す必要がないことを確認してください。同名のモデルから作成すると、そのテンプレートが更新されます。
+
+1. **モデル** の `workshop_core` を右クリックし、**NUMATB テンプレートを作成** を選びます。この例では完了通知に Maya と Nust がそれぞれ 2 マテリアルと表示されます。
+
+![実際の英語版モデルメニューで Workshop の NUMATB テンプレートを作成できる](/shots/en/unit-numatb-template-create.webp)
+
+ローカルテンプレートには 2 つの NUMATB プロファイルが入ります。元の NUMDLB の対応関係やテクスチャ画像は入りません。
+
+## FBX プレビューで確認する
+
+1. **モデル** → **追加** → **FBX / DAE をインポート** からテスト用 FBX を開きます。**NUMDLB Mapping** で、サブインデックス 0 の `Frame` を `FrameMat` に、同じく 0 の `Panel` を `PanelEditedMat` に設定します。
+
+![英語版の実際の FBX プレビューで確認した NUMDLB の 2 つのメッシュとマテリアルの対応](/shots/en/unit-numatb-template-mapping.webp)
+
+2. **NUMATB Profiles (Texture Data)** の **Template** で `workshop_core` を選びます。すでに選択されている場合は **Apply** を押します。
+3. 両方のタブで `PanelEditedMat` を選びます。**Maya Profile** の **DiffuseMap** と **Nust Profile** の **BaseColorMap** は `spare_panel`、`FrameMat` は `spare_frame` を参照します。
+
+![英語版の Maya タブに Workshop のマテリアルと DiffuseMap の spare_panel が表示される](/shots/en/unit-numatb-template-maya.webp)
+
+![英語版の Nust タブに同じテンプレートの BaseColorMap と spare_panel が表示される](/shots/en/unit-numatb-template-nust.webp)
+
+## モデルを追加せず JSON を保存する
+
+**NUMATB Profiles (Texture Data)** の横のコピーアイコンを押します。テキストエディターに貼り付け、パッケージ外に新しい `.json` として保存すると、両プロファイルと現在の NUMDLB の対応関係が残りますが、テクスチャ画像は含まれません。
+
+**Add Unit Model** を押さずキャンセルします。ローカルテンプレートと保存した JSON は残り、元のモデルファイル、テクスチャプール、構造はそのままです。
+
+保存済みの 1 ファイルだけを記録するには、**Structure** からその NUMATB を開き **Export JSON...** を押します。こちらは開いている 1 ファイルのディスク上の内容を出力します。
+
+元の対応関係は [NUMDLB のマテリアル割り当て](./edit-material-mapping.mdx)、新規モデルの保存は [FBX から機体モデルを追加する](./add-unit-model-from-fbx.mdx) を参照してください。この例では DAE、プロファイル修復、再パック、ゲーム内描画は未検証です。

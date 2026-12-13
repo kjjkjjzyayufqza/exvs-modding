@@ -1,0 +1,37 @@
+---
+title: "Inspect MBON meshes, skeletons, textures and lists"
+description: "Use the native MBON Preview inspector and verify one ListInfo edit after reopening a new archive."
+---
+
+Use EXVS Mod Project v0.1.18 and download [5B235F61.bin](/fixtures/ps4/5B235F61.bin), an original practice package with a geometric wedge, two test bones, a color grid and a two-row table. It contains no game assets. Work outside your game folder.
+
+## Open the practice package
+
+Follow [the MBON Unpack steps](./mbon-archive-roundtrip.mdx) with a fresh workspace and name the extracted folder `inspector-workshop`. Click **Open in workspace**, then click `5B235F61` in the left tree. Select the appropriate file under **Package entries**. **Preview** changes with the selected file type; **Hex** and **Info** are separate views.
+
+## Preview and export without editing
+
+1. Select `001.nud` > **Preview**. The wedge has 1 mesh, 6 vertices and 8 triangles. The matching NUT is already present, so the inspector shows `1 of 1 textures found`. **Export OBJ** writes the geometry and UVs to a separate file; it does not export the skeleton or textures.
+
+![Native MBON Preview showing the colored NUD mesh and its texture match](/shots/en/mbon-inspector-mesh.webp)
+
+2. Select `002.vbn` > **Preview**. The read-only table shows `calib_tip` under `calib_root` and a Y translation of `1.250` for the tip. This table does not edit the skeleton.
+
+![Native VBN table showing the two bones and the parent column](/shots/en/mbon-inspector-skeleton.webp)
+
+3. Select `003.nut` > **Preview**. Check `64x64 ARGB8`, one mip level and `A17B39C2` in **GIDX id (hex)**. Choose **Export PNG** to save a separate image and open it to check the four color blocks. Leave the GIDX ID unchanged because the NUD uses it to find this texture.
+
+![Native NUT Preview showing the four-color texture, its GIDX ID and Export PNG](/shots/en/mbon-inspector-texture.webp)
+
+## Edit one ListInfo cell and reopen it
+
+1. Select `004.list` > **Preview**. It shows `WorkshopMarkerList` with two 8-byte records. In column `+00`, keep the mode on `u32`. Change row `0` from `17` to `29`, then press **Enter**. This writes the extracted working file, not the original archive.
+
+![Native ListInfo editor before changing row 0 of column +00](/shots/en/mbon-inspector-list.webp)
+
+2. Use **Repack as** to save `5B235F61.bin` in a separate empty folder. Check the destination in the confirmation, then confirm.
+3. Unpack the new archive into a different empty workspace as `inspector-reopened`, select the archive row again, then `004.list` > **Preview**. Row `0`, `+00` should now show `29`; the other three cells should still show `401`, `21` and `503`.
+
+![Native readback from the separately saved archive showing the updated cell](/shots/en/mbon-inspector-list-reopened.webp)
+
+Only the one test cell changes. This guide does not verify import, GIDX editing, row insertion or removal, or in-game loading.

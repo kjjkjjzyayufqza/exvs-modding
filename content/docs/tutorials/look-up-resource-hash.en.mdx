@@ -1,0 +1,36 @@
+---
+title: "Look up and copy a resource hash"
+description: "Find the matching category and slot for a known CRC32, then copy the exact seed or hex value."
+---
+
+This lookup searches aliases already in the registry. It does not recover an unknown seed from a hash.
+
+## Find all matches
+
+1. Open [Resource Registry](../editors/more.mdx). Pick the folder containing the [workspace aliases](./resource-registry-alias.mdx) and set **Source** to **Workspace**.
+2. Enter the resource hash in **Search**. The example matches both the signed `int32` value `-1977576791` and hex `0x8A2092A9`.
+
+![The signed decimal search shows three aliases with the same CRC32](/shots/en/registry-lookup-signed.webp)
+
+A resource path CRC32 is not a parameter field-key hash. A returned row is an alias, not proof that the asset is installed.
+
+## Identify the row before copying
+
+1. Check **Category** and **Slot** in the matching rows. The same hash can occur in different categories or slots.
+2. To find the unit model in this example, select `unit` under **Category** and enter `model` under **Slot filter**. Confirm that the only remaining row is `Workshop Unit Model`.
+
+![Category unit and Slot filter model reduce the hex search to one row](/shots/en/registry-lookup-filter.webp)
+
+3. If there is no match, clear **Slot filter** and set **Category** back to **All**. Check whether the alias may be in the [global registry](./promote-registry-alias.mdx).
+
+## Check what was copied
+
+1. On the selected row, click the overlapping-pages icon **Copy seed**. Paste into a text field to verify the string. The sample is `workshop_lookup_anchor`.
+
+![Copy seed pasted back in Search and resolves to the selected alias](/shots/en/registry-lookup-seed.webp)
+
+2. Click the `0x` icon **Copy hash**. The sample pastes as `0x8A2092A9`, not the signed decimal.
+
+![Copy hash pasted back in Search and resolves to the same alias](/shots/en/registry-lookup-hash.webp)
+
+Searching and copying do not save or change an alias.

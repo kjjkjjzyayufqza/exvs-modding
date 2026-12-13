@@ -56,4 +56,6 @@ Fifth release: [prepared-model-folder mesh route](../content/docs/tutorials/repl
 
 Sixth release: [remove an unused unit texture](../content/docs/tutorials/remove-unused-unit-texture.en.mdx), [promote a registry alias](../content/docs/tutorials/promote-registry-alias.en.mdx), [edit a Vernier Param value](../content/docs/tutorials/edit-vernier-param.en.mdx), [add and remove one MBON archive entry](../content/docs/tutorials/mbon-add-remove-entry.en.mdx), [edit NUHLPB helper constraints](../content/docs/tutorials/edit-model-helper-constraints.en.mdx). See the ledger for editor-native scope and remaining branches.
 
+Seventh release: [edit one unit material profile](../content/docs/tutorials/edit-unit-material-profile.en.mdx), [create a dual NUMATB template](../content/docs/tutorials/create-unit-numatb-template.en.mdx), [look up a registered resource hash](../content/docs/tutorials/look-up-resource-hash.en.mdx), [copy a projectile depiction](../content/docs/tutorials/copy-projectile-depiction.en.mdx), [inspect typed MBON entries](../content/docs/tutorials/mbon-inspect-entries.en.mdx). See the ledger for editor-native scope and remaining branches.
+
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

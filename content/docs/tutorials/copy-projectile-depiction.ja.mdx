@@ -1,0 +1,42 @@
+---
+title: "弾の表示エフェクトをコピーする"
+description: "表示エフェクトと対応する行を Over Boost の作業用コピーへ移します。"
+---
+
+この手順は表示用の参照だけをコピーします。Bullet param やゲームプレイ設定には触れず、Over Boost の作業用コピーと自作のサンプルを使います。
+
+## コピー元のテーブルと参照を確認する
+
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)で PARAM > **Param** を開きます。**Table type** で **Projectile depiction table** を選び、**File** からコピー元の `projectile_depiction_table.bin` を開きます。
+
+![統合 Param エディターでコピー元の表示テーブルと行を選択した画面](/shots/en/workspace-projectile-depiction-open.webp)
+
+2. `0x0000C722` を選択して **Copy Effect** を押します。対応する `_structure.json` が同じ階層にある **Source effect folder** を選び、**Scan source** を押します。
+3. `mainEffectHash` の `0xD0FB9852` が `workshop_glow.efxbn` に解決されることを確認します。参照が見つからない場合は進まず、正しいコピー元を選び直します。
+
+![必要なハッシュが見つからず Next が無効になったコピー画面](/shots/en/workspace-projectile-depiction-missing.webp)
+
+![元のスキャンで 0x0000C722 の mainEffectHash を解決した画面](/shots/en/workspace-projectile-depiction-source.webp)
+
+## エフェクトをコピーしてから行を書き込む
+
+コピー前に、コピー先のエフェクトフォルダー、同じ階層の `_structure.json`、コピー先のテーブルをまとめてバックアップします。
+
+1. **Next** を押し、固有の `_structure.json` が同じ階層にある別の **Destination effect folder** を選んで **Scan destination** を押します。この例ではファイル名と **Copy as new** を変更せず、出力予定が 1 件であることを確認します。
+2. **Copy effect files** を押すと、ファイルのコピーとコピー先の構造の更新が行われます。この時点ではテーブルの行はまだ書き込まれません。
+
+![コピー先のスキャン結果に表示された新しい EFXBN の予定パス](/shots/en/workspace-projectile-depiction-destination.webp)
+
+3. **Target projectile_depiction_table.bin** でコピー先のテーブルを指定し、**Write depiction row** を押します。新しい ID を追加するときは、同じ ID の置換を許可するチェックを外したままにします。
+
+同じ ID がすでにあれば、置換のチェックを外したまま中止します。再試行の前にバックアップから作業用のコピー先だけを作り直し、インストール済みのゲームファイルには触れません。
+
+4. 結果が **1 copied, 0 skipped** と `append` になっていることを確認します。**Write depiction row** は別のテーブルに直接保存するため、コピー元で **Save** を押す必要はありません。
+
+![ファイルを 1 件コピーし、行を追加したことを示すウィザード](/shots/en/workspace-projectile-depiction-result.webp)
+
+5. ウィザードを閉じて **File** からコピー先テーブルを開き、**Reload** を押します。`0x0000C722` を選び、**Copy Effect** の **Scan source** でコピー先のエフェクトフォルダーを再スキャンし、`mainEffectHash` の `0xD0FB9852` が `workshop_glow.efxbn` に解決されることを確認します。
+
+![再読み込み後の追加行が元のハッシュでコピー先のエフェクトを参照できた画面](/shots/en/workspace-projectile-depiction-reload.webp)
+
+コピー先の既存の 2 行とコピー元ファイルは変わっていません。検証済みなのはオフラインのコピーで、再パックやゲーム内の表示、音声の移行ではありません。
