@@ -1,0 +1,44 @@
+---
+title: "檢查場景驗證錯誤，安全清除預覽快取"
+description: "核對場景結構中列出的資料、確認網格缺檔，並看清取消與清除對未儲存放置草稿的影響。"
+---
+
+先複製解包後的 OB 場景和同層的結構 JSON。本例用兩個原創 Workshop 測試副本：一份完整，另一份刻意缺少 `companion` 的網格。
+
+## 結構有條目，不代表磁碟有檔案
+
+1. 在[場景編輯](../editors/scene.mdx)選 **文件** → **打开场景文件夹**，查看驗證視窗。開啟缺檔副本時，應用程式指出 `companion` 需要一個網格（`.numshb`），實際找到零個。
+
+![真實載入驗證指出 companion 缺少網格](/shots/zh/stage-validation-missing-load.webp)
+
+2. 關閉視窗，再進入 **结构**。用 `workshop_core` 篩選並展開符合的分支；這份副本的結構 JSON 仍在條目 `[9]` 列出預期的網格。
+
+![原生結構頁面仍列出實際缺失的網格條目](/shots/zh/stage-validation-missing-listed.webp)
+
+3. 以對應原始資料核對驗證指出的檔案，不要把條目當作檔案存在的證明。在缺檔測試副本按 **保存为文件夹**，應用程式顯示 **场景存在问题，已阻止保存**，並未寫入。
+
+![真實儲存防護再次顯示缺少網格](/shots/zh/stage-validation-save-blocked.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+本次 Linux 原生測試中，應用程式開啟場景時送出的路徑包含反斜線，**结构** 則另外漏掉既有 JSON 路徑開頭的斜線。對這兩處讀取使用[僅供測試樣本的路徑適配](./save-new-scene-object.mdx)後，同一份資料即可讀取；Windows 未驗證。
+</KnownIssue>
+
+## 需要保留當前草稿，就選取消
+
+1. 換回完整副本，進入 **详情** → **放置**。`Workshop copy` 的已儲存 Y 值是 `1.25`；實測先輸入 `2.75`，但不儲存。
+
+2. 打開工具列的省略號 → **清除缓存**。視窗提醒未儲存的 CSV 變更會遺失；若要繼續編輯草稿，選 **取消**。
+
+![真實清除快取確認視窗提醒未儲存的 CSV 變更會遺失](/shots/zh/stage-validation-clear-warning.webp)
+
+![選擇取消後，原生編輯器仍保留 Y 2.75 的草稿](/shots/zh/stage-validation-clear-cancel.webp)
+
+3. 只有確定要丟棄草稿時才按 **清除**。場景會卸載，重新開啟完整副本後，Y 值會從磁碟讀回 `1.25`。
+
+![確認清除後，原生應用程式卸載了場景](/shots/zh/stage-validation-clear-unloaded.webp)
+
+![重新開啟完整場景後讀回磁碟值，而不是已丟棄的草稿](/shots/zh/stage-validation-reopened.webp)
+
+本例沒有寫入場景檔案，也沒有清掉磁碟上的貼圖預覽檔。通過載入時的檢查不等於能重新打包；沒有測試重新打包或遊戲內執行。
+
+一般放置列操作見[編輯場景放置表中的一列](./edit-stage-placement-row.mdx)。

@@ -1,0 +1,42 @@
+---
+title: "調整 Over Boost Triad 單一分類的路線順序"
+description: "先預覽分類順序，保留同一 course 的各變體，再重開確認已寫入的排序。"
+---
+
+請使用已解包的 Over Boost 工作區副本。寫入新順序前，先備份 `triad_battle_list` 資料夾及對應的 `_structure.json`。
+
+## 開啟路線清單
+
+1. 在 [EXVS2 Workspace](../workflow/workspace.mdx) 開啟 **MISSION > Triad**，清除路線篩選。排序按鈕在 **分类 A** 旁，篩選期間會隱藏。
+2. 本例的 **Kite Relay** 有兩筆相同 course ID 的變體，接著是 **Quartz Relay** 和 **Moss Relay**。**Slate Relay** 位於分類 B。
+
+![原生 Triad 清單顯示 Kite Relay 的兩個變體、A 類後續路線及 B 類對照路線](/shots/zh/workspace-triad-course-order-browse.webp)
+
+## 選做：檢查克隆精靈，不建立路線
+
+1. 在 **Quartz Relay** 上移入滑鼠，點雙頁圖示 **以 Quartz Relay 为模板克隆出新 course**。精靈會顯示各關建議的 scene 資料夾名稱。
+2. 若兩關使用同一個資料夾名稱，**创建路线** 會停用。點 **取消** 即可退出，不會建立 scene 資料夾或路線。
+
+![原生克隆精靈標示重複的 scene 資料夾名稱，並停用创建路线](/shots/zh/workspace-triad-course-order-wizard-duplicate.webp)
+
+## 預覽並寫入分類順序
+
+1. 點 **重新排列分类 A**。對話框會把 **Kite Relay** 的兩個變體合併成一項，並由上往下顯示各 course 將使用的編號。
+
+![分類順序對話框顯示原本順序，Kite Relay 的兩個變體列合為一項](/shots/zh/workspace-triad-course-order-order-before.webp)
+
+2. 點 **把 Quartz Relay 移到最前**。確認 Quartz 從 `2` 移到 `1`，Kite 從 `1` 移到 `2`，Moss 仍在 `3`。
+
+![待寫入的順序有兩條路線換位，第三條保留原位](/shots/zh/workspace-triad-course-order-order-draft.webp)
+
+3. 點 **取消** 會放棄預覽。要保留順序就點 **写入新顺序**，它會直接寫入 course 表，不經過一般的 **写入工作区** 預覽。
+
+![再開排序對話框，看到已寫入的新順序且沒有待寫入的變更](/shots/zh/workspace-triad-course-order-order-after.webp)
+
+4. 重開同一工作區，再查看 **重新排列分类 A**。Quartz 應排第一，兩個 Kite 變體仍共用第二位。
+
+![重新啟動原生 App 後，排序對話框仍顯示 A 類的新順序及群組中的兩個變體](/shots/zh/workspace-triad-course-order-cold.webp)
+
+關閉對話框，再確認 **Slate Relay** 仍在分類 B。
+
+本例只改變路線在分類中的位置。未改變路線內部的關卡順序，未建立或延長路線，未改編隊、腳本、重新打包或驗證遊戲內表現。

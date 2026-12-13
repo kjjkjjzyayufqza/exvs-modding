@@ -1,0 +1,812 @@
+{
+  "gate": "PASS_SCOPED",
+  "pinnedEditor": "bfa501ad9b49e449606a7f27e405e5a41ba29dac",
+  "offlineNativeSHA256": "c558c4bf45fe904b960795cb856edaa8503ee19a01fa7780a23460c84a3c83b4",
+  "verifiedUTC": "2026-12-13T10:52:48.115044+00:00",
+  "files": 76,
+  "aggregateSha256": "4f2f5d93fe42f8e72859cb70212b929055919f5888dd4c345f00a472dd7a7e99",
+  "manifestRule": "SHA-256 of lexical repository path, TAB, actual Git blob SHA-1, LF, UTF-8. Directly verified final exact files.",
+  "scope": "Original authored practices and native v0.1.18 editor only. No user-disk/vendor assets, gameplay, push, or deployment.",
+  "slugs": {
+    "reorder-ob-triad-courses": {
+      "gate": "PASS_SCOPED",
+      "ledger": "M02",
+      "nativeCrops": 12,
+      "confirmedIssueBlocksPerLocale": 0,
+      "observation": "Native category A course-group reorder and no-write duplicate scene-folder guard. Five original rows retain group membership, both 96251 variants 1→2 and Quartz 96252 2→1. Native 974 B direct save changes only zero-based 448/544/640, exact original backup, 21 controls and independent locale cold. No stage edit, route creation, templates, script, repack or game.",
+      "sha256OfPathGitBlobs": "e4fce3d6f0f7c83deb0db91eee504efd26c9ffa91bec02cbe4c9e9996a6b9bb6",
+      "files": [
+        {
+          "path": "content/docs/tutorials/reorder-ob-triad-courses.en.mdx",
+          "blob": "7cd5e6eb85dace403dc57f1ddc5ba3d08345f1b2",
+          "sha256": "61ad67b8cc0e2a2de808eb3e2d50ceb2d845430c82cd9e67fd5ea107b5304864",
+          "bytes": 2884
+        },
+        {
+          "path": "content/docs/tutorials/reorder-ob-triad-courses.ja.mdx",
+          "blob": "a7a900f413f1bbe7d07c5bdb8097b9c11b13ed68",
+          "sha256": "dc7210bc3102797b74d863f316d420d6441c565c0556f48505c88362c6313da4",
+          "bytes": 3646
+        },
+        {
+          "path": "content/docs/tutorials/reorder-ob-triad-courses.zh.mdx",
+          "blob": "8acd47a45790f190b09be5bc3c911e2d69c86094",
+          "sha256": "c9279b4c20b6a3f35619ac29855d7b5635c4c30fadb1c09cb9978848893367fd",
+          "bytes": 2719
+        },
+        {
+          "path": "public/shots/en/workspace-triad-course-order-browse.webp",
+          "blob": "3e1a2d7a96c3c05c001206e4cd943c9f7cd07049",
+          "sha256": "4b3539c35afd53f00d41956ca445b0f3b24536d74ada55397f2692d70d2634e6",
+          "bytes": 16094
+        },
+        {
+          "path": "public/shots/en/workspace-triad-course-order-cold.webp",
+          "blob": "19f31812ad530e24577f43f8d20be1373be4de98",
+          "sha256": "e30a56998dbb88153e1a7d6893aa4e9adffb738a058100771e4641ebc256e695",
+          "bytes": 14174
+        },
+        {
+          "path": "public/shots/en/workspace-triad-course-order-order-after.webp",
+          "blob": "08e939e8a7eac94f21b3263e8ed0c3784a4282c0",
+          "sha256": "5673c6d68d80426f84ade0a4dd58c32bf5186758faae1635b6890b5b5abc9ede",
+          "bytes": 14436
+        },
+        {
+          "path": "public/shots/en/workspace-triad-course-order-order-before.webp",
+          "blob": "7e64898c308da4189b2a70a5f367dae783cbcec2",
+          "sha256": "22ce312410c873fa7f5db3c2f86f6906a0bc189083b4b1d4bd9871243481f548",
+          "bytes": 14504
+        },
+        {
+          "path": "public/shots/en/workspace-triad-course-order-order-draft.webp",
+          "blob": "a18148d957659c2f7f1f41f0016626204f106bc4",
+          "sha256": "c2c842a123f442c90de8c84855d86112f310f9e225d60d071a3527f8287b2799",
+          "bytes": 15478
+        },
+        {
+          "path": "public/shots/en/workspace-triad-course-order-wizard-duplicate.webp",
+          "blob": "09b47eafda81304c2413b778dd9d6a588301bfc4",
+          "sha256": "4736663589be03ffc8458907f6400e4c95d7f5b22eef4da0867b79f95168d75d",
+          "bytes": 38992
+        },
+        {
+          "path": "public/shots/zh/workspace-triad-course-order-browse.webp",
+          "blob": "6b0b99e88934bf2c242438b20129f6056bebdf0a",
+          "sha256": "fcb51ea7f92f9974914721000672542ac08058ba9e4d2d4c6e79e2c504263b59",
+          "bytes": 16932
+        },
+        {
+          "path": "public/shots/zh/workspace-triad-course-order-cold.webp",
+          "blob": "0f8dbaad7a1cb13454565b6836f7aa31a649ccc2",
+          "sha256": "8d3fe48632d1446c88f1943d855726ecd5a8efeabcd1994b159b105a9e919f62",
+          "bytes": 16732
+        },
+        {
+          "path": "public/shots/zh/workspace-triad-course-order-order-after.webp",
+          "blob": "3585a97e53361774c8638f5b9479a241886a359c",
+          "sha256": "11f70c7497ebdc4d5da4e77943a14c9246e2308c3231f86df07781c47f7861ff",
+          "bytes": 15916
+        },
+        {
+          "path": "public/shots/zh/workspace-triad-course-order-order-before.webp",
+          "blob": "2e8edbb329c572575165a74c53084490f48877a2",
+          "sha256": "64f2d6bb9a5c3ffe0756e069c77582253c99c451f8a41369d97158fb08ccaf60",
+          "bytes": 15936
+        },
+        {
+          "path": "public/shots/zh/workspace-triad-course-order-order-draft.webp",
+          "blob": "acf1319ed25788c3e1a4f156c6a98c7f79f56297",
+          "sha256": "05a7fcb6f3cfe0ec5c7f0a3d6b69393d6e80302e4b9bed0c2e1f7f14f99b1b61",
+          "bytes": 16736
+        },
+        {
+          "path": "public/shots/zh/workspace-triad-course-order-wizard-duplicate.webp",
+          "blob": "946eed9d5466850500b4d43a583e033b1242ca7d",
+          "sha256": "5d733bf8c070bc4475b1817f6c564ee5578fcd834aaf9d04157d60d015fa465e",
+          "bytes": 37790
+        }
+      ]
+    },
+    "edit-one-raw-setting": {
+      "gate": "PASS_SCOPED",
+      "ledger": "PL07",
+      "nativeCrops": 10,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Real Config filtered raw single harmless numeric guiPackThumbSize 96→120, other six semantic settings and named marker unchanged; invalid empty/Revert/104 draft Reload exact zero-write, native per-key save and same named profile separate process slider 120 px. Startup JSON ordering may differ only. One exact Simplified Chinese English copy issue; correct blank rejection and never use null for numeric key. No settings/profile or owner paths published.",
+      "sha256OfPathGitBlobs": "e46f2ea5b8004ee932db9f2d05a05de5bfd384037f2875c347b0b335769cb812",
+      "files": [
+        {
+          "path": "content/docs/tutorials/edit-one-raw-setting.en.mdx",
+          "blob": "7dcb5f783b6bbcb3cbdf81d8349e8c60b89b8d0c",
+          "sha256": "6b76b3e2f902d7f9adfa1f5b60102bd1fe01e8103673f9bbe6fff91238a14321",
+          "bytes": 2755
+        },
+        {
+          "path": "content/docs/tutorials/edit-one-raw-setting.ja.mdx",
+          "blob": "8897351bf3ddc36206bf40db37abf1493223ae95",
+          "sha256": "714480be83e90677f0eff777499908612dace805a77ae2f9e405642361a30294",
+          "bytes": 3241
+        },
+        {
+          "path": "content/docs/tutorials/edit-one-raw-setting.zh.mdx",
+          "blob": "237d38482a3e62bc036478ddb3159bdcf4c32ee1",
+          "sha256": "25d9ef83b85c5d7c3cbf6f9d803a40d67a4214d91ba013e7a7413a87069ecd03",
+          "bytes": 2514
+        },
+        {
+          "path": "public/shots/en/raw-settings-cold.webp",
+          "blob": "62c2425cecb6ae35f4bdd28eda6b99b4669aed80",
+          "sha256": "c529bc4b4b9e0ab8c3724ee34aaf841e2118f6a25e86cf4426695e2c6c006f85",
+          "bytes": 7260
+        },
+        {
+          "path": "public/shots/en/raw-settings-inspect.webp",
+          "blob": "effd631f066c39028755c0bc1bed02b563570666",
+          "sha256": "54f775626af225dd07c9af0d860470545fa1b61b4a5441dad4692d0ce1435601",
+          "bytes": 7470
+        },
+        {
+          "path": "public/shots/en/raw-settings-reject.webp",
+          "blob": "3fd3c1fd26e138a6b572ea862f135b6e0f64dd85",
+          "sha256": "24572ae742732567ff2935a8d07145f61c2dd587e9d7af09e7e8dff8b35a8ef4",
+          "bytes": 10224
+        },
+        {
+          "path": "public/shots/en/raw-settings-save-draft.webp",
+          "blob": "56c7d60946dd26d4ba013068bb485e797bdb4888",
+          "sha256": "c2a0fd4883c0987e5a6386086c80f8948a91868ab06d69c86b73ea53573cf183",
+          "bytes": 8726
+        },
+        {
+          "path": "public/shots/en/raw-settings-thumbnail.webp",
+          "blob": "bd35aa5e9a02b29ceacc1198051558a9765198f8",
+          "sha256": "f427df15dbc8735cb474823a9eb2634d87f7aef9bf107d05b7c05e2c3c2452bf",
+          "bytes": 2132
+        },
+        {
+          "path": "public/shots/zh/raw-settings-cold.webp",
+          "blob": "33085e80e4496b53c497763d3388b1e43f4f4592",
+          "sha256": "e6d28fc78164f7a5142debdcd11f86b8048ba88377b3be888d7a0cd1df0a27ad",
+          "bytes": 8844
+        },
+        {
+          "path": "public/shots/zh/raw-settings-inspect.webp",
+          "blob": "6167ed33998e277a5a191be84efe019ed4174d40",
+          "sha256": "479a5772c43d6cd2aa11ba41c6c639a79ce74285c40c1851bfe7ffdd96d675b3",
+          "bytes": 8824
+        },
+        {
+          "path": "public/shots/zh/raw-settings-reject.webp",
+          "blob": "458982ffd1bac8277f1377485ee6aaea750145df",
+          "sha256": "7aa79d03750e0517fbb4766d9c010e3da5f1895d9ae7f8d6e425366f3d240732",
+          "bytes": 11596
+        },
+        {
+          "path": "public/shots/zh/raw-settings-save-draft.webp",
+          "blob": "8789ced3f7d28a112a6de77a49b18b1c0113d6c3",
+          "sha256": "7b9f58fe23387e61da82611c80569d5fc5041022187ab51510498cb7aef218b6",
+          "bytes": 10096
+        },
+        {
+          "path": "public/shots/zh/raw-settings-thumbnail.webp",
+          "blob": "3acb3635342d4652a98a35a96c12dcc8c2b3aa33",
+          "sha256": "d6bef7b7aba53a3c1b74338cd2e0393115a27a0e5de0945bacf82d86a885eabd",
+          "bytes": 2466
+        }
+      ]
+    },
+    "validate-stage-and-clear-scene-cache": {
+      "gate": "PASS_SCOPED",
+      "ledger": "SC16",
+      "nativeCrops": 14,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Direct original native load preflight zero vs one missing companion mesh and separate Save guard both real; sibling [9] remains expected, only removed member differs; complete/negative 17/16 unchanged file SHA/mtimes and exact disk previews. Draft Y2.75 Cancel retains; Clear unloads, reopen reads original Y1.25; 4 disk previews by design unchanged. One scoped Linux path KnownIssue captures Open backslashes and separate Structure leading slash, testing-only adapter. No full repack, Windows or game.",
+      "sha256OfPathGitBlobs": "bd04a94908b733c611ac5b526731e5993658314bc8804a6d9b0132761f9ecdcf",
+      "files": [
+        {
+          "path": "content/docs/tutorials/validate-stage-and-clear-scene-cache.en.mdx",
+          "blob": "5bcbf037cee66c6668ea57e79b0c1ab7ce197359",
+          "sha256": "c8c1dc6c3b03fed1a20a8ccb6cf25bdceee6af306ae10a7e6ac09237ca8e1ab7",
+          "bytes": 3084
+        },
+        {
+          "path": "content/docs/tutorials/validate-stage-and-clear-scene-cache.ja.mdx",
+          "blob": "2d88fb1f4ca4dbe3241f660f99773527928022dc",
+          "sha256": "390af2fce37f312f8a5613da75e2f92f7874a2e165046143ed019eff19eb3fda",
+          "bytes": 3721
+        },
+        {
+          "path": "content/docs/tutorials/validate-stage-and-clear-scene-cache.zh.mdx",
+          "blob": "e359706789af5125907e525c40fb2abfd1cc629f",
+          "sha256": "92c972204af087e7064d4f931977031fa439ac8eb923b6d27f4b7315a8956278",
+          "bytes": 2926
+        },
+        {
+          "path": "public/shots/en/stage-validation-clear-cancel.webp",
+          "blob": "dfa48c2f0d0f32ad77f2e9c7ded2aa3501e83852",
+          "sha256": "9042b33a19ce42616b27fdce251ac74fb309b7ea50f89b6d1cc3875f5725845e",
+          "bytes": 12782
+        },
+        {
+          "path": "public/shots/en/stage-validation-clear-unloaded.webp",
+          "blob": "5e1b43a88f75bd2f0985e5727506c52d2727f1a0",
+          "sha256": "b926e08a69ea88c65a1237466206cc0f4454e54c1b8a7e5a36e0ed4329777367",
+          "bytes": 107724
+        },
+        {
+          "path": "public/shots/en/stage-validation-clear-warning.webp",
+          "blob": "5c71c96104898ff36986dd5785f1fe0cb2c4bd77",
+          "sha256": "2e6aab6acc2234d7d3875124fbbfd798046aaddb552210ea3426840d760a7bb5",
+          "bytes": 13490
+        },
+        {
+          "path": "public/shots/en/stage-validation-missing-listed.webp",
+          "blob": "bc1626a871220f6f26692ff2fe016257d054e7b9",
+          "sha256": "2892d4ac027b91fa0ef9200ce702900cda965883491a86c8ead6174e95ef434d",
+          "bytes": 13942
+        },
+        {
+          "path": "public/shots/en/stage-validation-missing-load.webp",
+          "blob": "6a2b08472556b52cb26521f1eacf35a37e376f7b",
+          "sha256": "31943e11296e917e3e56f9e2c53835674882fad62b0d80c5b82d479cde067278",
+          "bytes": 12104
+        },
+        {
+          "path": "public/shots/en/stage-validation-reopened.webp",
+          "blob": "ac8d36c067fc3382a66fbf365133ff0efc229c2a",
+          "sha256": "b7df06b807d6c65e7a81357b3f82f52efda75431a6343643bb3ec28ece19b774",
+          "bytes": 12516
+        },
+        {
+          "path": "public/shots/en/stage-validation-save-blocked.webp",
+          "blob": "59b352566b576fbabba62b60182d1d8b9ca2319f",
+          "sha256": "890463e672af5d16f6807eb81029660c935fb4c8f6f999e626ab03b38151e3a8",
+          "bytes": 12104
+        },
+        {
+          "path": "public/shots/zh/stage-validation-clear-cancel.webp",
+          "blob": "2b23f95f263c2d416cde1c556fd072cbd1eb82d1",
+          "sha256": "4fa15d6d6d3f8c2cbfe3dc307f8747397d873791e675a00648b14e213e8945a4",
+          "bytes": 13038
+        },
+        {
+          "path": "public/shots/zh/stage-validation-clear-unloaded.webp",
+          "blob": "3f56bd1af3f63a825a27d9f872e48a0988a354e0",
+          "sha256": "48bb9b68baa8e66b3e916fe8f06b73aec0474a3ee9c5eab5ff6662476a83c567",
+          "bytes": 108062
+        },
+        {
+          "path": "public/shots/zh/stage-validation-clear-warning.webp",
+          "blob": "40128efd49e5d431cc1c5483b0808369cabb91fb",
+          "sha256": "7142393b2287526cca5924ef4634d4a345fc9e6415c2db4b7be7df89122dbd46",
+          "bytes": 17798
+        },
+        {
+          "path": "public/shots/zh/stage-validation-missing-listed.webp",
+          "blob": "e6874046f9ae94e2218ebc700f78257d28596eff",
+          "sha256": "fee0dee525d2f8b6f3131974114569cf8e88b23417873c25c976c946003dbd81",
+          "bytes": 13882
+        },
+        {
+          "path": "public/shots/zh/stage-validation-missing-load.webp",
+          "blob": "ce1ee9281de32d16d64e9eca16a68750fe87136b",
+          "sha256": "a36edc09f03fc39d8d56e6fea9d31dde1ee0589321b20dae5fb1a6ba967aeea7",
+          "bytes": 13158
+        },
+        {
+          "path": "public/shots/zh/stage-validation-reopened.webp",
+          "blob": "f0f599c3eea7cbe00a85cffdadb3ab139b4f95e1",
+          "sha256": "55eb46e48d5d7a19a7b2c5dd73a279f7fe25b431ec41f824ee5208d06f9f2e4e",
+          "bytes": 12766
+        },
+        {
+          "path": "public/shots/zh/stage-validation-save-blocked.webp",
+          "blob": "8064ec1afc09ef60f5d37ad5f32ece51ff554205",
+          "sha256": "4ab5f39a884752fd73cb8c406231eea03bfaf69edeb60cef0c8778cb635ac059",
+          "bytes": 13638
+        }
+      ]
+    },
+    "exchange-ob-camera-clip-json": {
+      "gate": "PASS_SCOPED",
+      "ledger": "K06",
+      "nativeCrops": 8,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Native selected exact two-shot 02winlose clip whole clipboard export and JSON import, preview disk untouched then actual 1390 B Save changes only offsets742/962 (120/60→96/72); same family third shot84, 00system90 and structure exact. Actual separate native cold SHOT02 at 0104/0168 and TICK8. Intentional count/no-write guard with one confirmed ZH English error UI copy; warning-only compatible cross-family not applied. Original draft/reopened proof preserved privately, two identical release derivatives removed. No full-table/family-wide import/repack/runtime.",
+      "sha256OfPathGitBlobs": "3a7802ba5cbfefe319cf3cbe3198967911a0b83a93cb1f40d390194a5de9a0fe",
+      "files": [
+        {
+          "path": "content/docs/tutorials/exchange-ob-camera-clip-json.en.mdx",
+          "blob": "2bb1bb0a30afd343f726014980749073be8c60c5",
+          "sha256": "b85317747bf292e4956016e2f9dbc7993b2301d30fb5758ddaf07dc9ab570b26",
+          "bytes": 3041
+        },
+        {
+          "path": "content/docs/tutorials/exchange-ob-camera-clip-json.ja.mdx",
+          "blob": "43411ffffde43bf9f76bfd5e91b161b3b62966fa",
+          "sha256": "d117116d5a1a7d7a1e08fa6247a53bfb6c9fd94a71dcef58b90de913fae98cd2",
+          "bytes": 3823
+        },
+        {
+          "path": "content/docs/tutorials/exchange-ob-camera-clip-json.zh.mdx",
+          "blob": "4adde87ee7a075036acc9864af06ce493a5f8d5d",
+          "sha256": "c9a98e0954bc8ac1ac3cb5891466773c4f813b3a443157b611ee459b232dc0af",
+          "bytes": 2795
+        },
+        {
+          "path": "public/shots/en/camera-clip-json-copy-scope.webp",
+          "blob": "62dfe41ec083dcd6bbf4b59e8838e359e58056f3",
+          "sha256": "b28fbe5dd7845bfaba73251556a7853c23ca2ede2c6a3cb96f33af7affccadef",
+          "bytes": 6632
+        },
+        {
+          "path": "public/shots/en/camera-clip-json-count-guard.webp",
+          "blob": "847dc032522d687a9bd1042e47d4e03bc12324dc",
+          "sha256": "78818704002f284a2cfcfb904a7c97eae3fc920f582b815694540a6b76480fc6",
+          "bytes": 12758
+        },
+        {
+          "path": "public/shots/en/camera-clip-json-ready.webp",
+          "blob": "4dac62509713fc3825d3f59642aefe0fb0507157",
+          "sha256": "096a6aee146ae92ac6a063c4677b8914b0eaf8f8e0937690b8c5ccf24259cd74",
+          "bytes": 11878
+        },
+        {
+          "path": "public/shots/en/camera-clip-json-reopened.webp",
+          "blob": "88ba978d9a587867edcfdb7c697b610ce7f81712",
+          "sha256": "cd5b8bc7ebd476f27c93710dc767407a6b7ee57def6cb693f3af39d70cfd6764",
+          "bytes": 134048
+        },
+        {
+          "path": "public/shots/zh/camera-clip-json-copy-scope.webp",
+          "blob": "4e5d9e4e7e7a47744b2320ccf447664d995922af",
+          "sha256": "975f8bac0e7acc0ce273008735082b58d8d8d2f70cc628c340a5889cdc933d2a",
+          "bytes": 7646
+        },
+        {
+          "path": "public/shots/zh/camera-clip-json-count-guard.webp",
+          "blob": "40610e0fdefe7464b0fad54702b1f5ff21a816df",
+          "sha256": "f2e54dca1b9154f7ca2aaacacbb912b279d7aabbc52bd27a3a326765e63a2c7f",
+          "bytes": 12918
+        },
+        {
+          "path": "public/shots/zh/camera-clip-json-ready.webp",
+          "blob": "915f1418fbef1a5b38ce0599cbb9cc733ffba0df",
+          "sha256": "78a1c24315e4ca77994d619cba6f5dd83f69ef40730d1faf196f54775c86221f",
+          "bytes": 11926
+        },
+        {
+          "path": "public/shots/zh/camera-clip-json-reopened.webp",
+          "blob": "844bd8d08e4bc6773430f4b4167307eb2f43f76b",
+          "sha256": "11066b20189db94a8c7fed22f3f1b67c2d6a588bcd854b5fcd6d5a26392df6ee",
+          "bytes": 134102
+        }
+      ]
+    },
+    "init-triad-pilot-name-list": {
+      "gate": "PASS_SCOPED",
+      "ledger": "C10",
+      "nativeCrops": 12,
+      "confirmedIssueBlocksPerLocale": 2,
+      "observation": "Genuine native OB FHM2D Init of a wholly original 189 B archive, two workshop rows in 92 B exact payload and sidecar only; 15 unchanged paths and native warm/cold same workspace. Picker reads original Workshop Lark and Workshop Pike, cancel no writes; separate absent stage script guard correct and no dedicated Pilot Name List editor. Native Linux lookup and any verified raw extraction action label scoped. No new fixtures, source/stock assets, name authoring, route changes, repack or game.",
+      "sha256OfPathGitBlobs": "52b629d88a1ec02d07d6362bf921bc272612ef53b6cf1f3aff05aa7c931a8a9d",
+      "files": [
+        {
+          "path": "content/docs/tutorials/init-triad-pilot-name-list.en.mdx",
+          "blob": "bc9fe889da11a656960b9c4c37a8e28650fe7a1b",
+          "sha256": "e1aa979e4a5a17fbcfd7920eb7f0611a5a5fa4bde4fe1929c67326e77dc57a47",
+          "bytes": 3478
+        },
+        {
+          "path": "content/docs/tutorials/init-triad-pilot-name-list.ja.mdx",
+          "blob": "4156cb96f3f85dcd3d3f8741c86e36fb0ce5567a",
+          "sha256": "cd291099e857f597de1003a02afea06ad97cc71631a52bfbc6af9dcf0ee09195",
+          "bytes": 4129
+        },
+        {
+          "path": "content/docs/tutorials/init-triad-pilot-name-list.zh.mdx",
+          "blob": "4b7cadd493a93cae9e2eb82fcaeb46ec1534c654",
+          "sha256": "10a7b604c99d39a525f1b1578191f9341d6443157f31f10680e3b3cbc1d6cbc6",
+          "bytes": 3218
+        },
+        {
+          "path": "public/shots/en/pilot-name-detected.webp",
+          "blob": "4f9b73bf1941caf3d2bab703db4c88e2277d81b6",
+          "sha256": "09392c83c05b00d62c286c1e0d6920e3c7ed4c6ebec635e1410ce6829b049b55",
+          "bytes": 11838
+        },
+        {
+          "path": "public/shots/en/pilot-name-init.webp",
+          "blob": "e47c6cfc7a004755873ed49480ad4943a390728b",
+          "sha256": "80195a106a75c6b9bf0bf43cf43d937f5c3495da52fa99b2c3ffd5846ee7c20b",
+          "bytes": 18572
+        },
+        {
+          "path": "public/shots/en/pilot-name-no-slots.webp",
+          "blob": "06163b37a9073e22b765098bc621cc6942d01f5f",
+          "sha256": "c36465bfbe9952be84913f05f96746a4360a8bee697e6005eec5a09c8a00e581",
+          "bytes": 10776
+        },
+        {
+          "path": "public/shots/en/pilot-name-optional.webp",
+          "blob": "7a7a848d156acf21e54df41edbb135ec0f050164",
+          "sha256": "73d4678d18b772ec9c2b428f384d848b216848b28dc446dee931bcaf61bbc2d4",
+          "bytes": 12434
+        },
+        {
+          "path": "public/shots/en/pilot-name-reopened.webp",
+          "blob": "f87187470f28bd999fed24eb7a6f3159113159ad",
+          "sha256": "ebbc8f89a5df65f8ecd3e67f6923d9a222559ad8130f417c549cd8bcb5fd228f",
+          "bytes": 7588
+        },
+        {
+          "path": "public/shots/en/pilot-name-slot.webp",
+          "blob": "f310cced3fa1efa601bce8890983f94977877996",
+          "sha256": "b8a4e1c1f1cba7e55ed9fd1ebe9b0881030d6ef4f1b4d5c816ce413fd57f0738",
+          "bytes": 8956
+        },
+        {
+          "path": "public/shots/zh/pilot-name-detected.webp",
+          "blob": "ce70952f5db9ced07a0f477389fe0b8c712fa982",
+          "sha256": "b9dbc8aee4ae8f7fd8cebc8f4bf728d213f79013e221a8e90b0e3f5e2516795f",
+          "bytes": 14042
+        },
+        {
+          "path": "public/shots/zh/pilot-name-init.webp",
+          "blob": "cb92b06a664180414740e6419d50b705bf965672",
+          "sha256": "57f4daeefd23a5fc2293f12dfef8e0876730c6ca7f24c8e72970465e05aa059f",
+          "bytes": 19722
+        },
+        {
+          "path": "public/shots/zh/pilot-name-no-slots.webp",
+          "blob": "3471a496dbdf04218da2df6b3ebc39ca4bc1de12",
+          "sha256": "1cc3745855f3cd8e80f2823536d1aaaf979bccfebe47039e6af628b7ec36b6ab",
+          "bytes": 11228
+        },
+        {
+          "path": "public/shots/zh/pilot-name-optional.webp",
+          "blob": "1ec2ce7c97c94fbde5634d5dc0380c5ad78fad15",
+          "sha256": "68371eeedc05f4c10a79130ab28cb64c3e6c95f55a9c322b60f3c9b42fb34782",
+          "bytes": 14572
+        },
+        {
+          "path": "public/shots/zh/pilot-name-reopened.webp",
+          "blob": "996e79b922b518d1bcfbb87c185cbec63b34f9f8",
+          "sha256": "3ee93616e4bbca946c2309b8956c1a22b91be5543fbde57284bfab380c6046e6",
+          "bytes": 8552
+        },
+        {
+          "path": "public/shots/zh/pilot-name-slot.webp",
+          "blob": "f053ddca1f042ddf00078b690c42ba6fc14638ed",
+          "sha256": "a344554063e027482648a1c49e45e69320e77ee0e8e0e3ec5521124f9995cf25",
+          "bytes": 10498
+        }
+      ]
+    }
+  },
+  "integration": [
+    {
+      "path": "content/docs/tutorials/meta.ja.json",
+      "blob": "75abf943d2bfdac066bf78bc0780aa6092d5e6be",
+      "sha256": "2e0dd4abe669313c01f2080cb1db9de91efb8b704fdbcf15e397652512425648",
+      "bytes": 3842
+    },
+    {
+      "path": "content/docs/tutorials/meta.json",
+      "blob": "d7e2b0a75c5248bdbb52faf210ded9b015b3954c",
+      "sha256": "f8bce561ee81b71043135d7476ea66dd81a42a8aaaa68e0848f96cd72ffd6a2e",
+      "bytes": 3830
+    },
+    {
+      "path": "content/docs/tutorials/meta.zh.json",
+      "blob": "1a9aa632d478161302b13a7da15b1c70b2c02e79",
+      "sha256": "ab7eb189237fb881603f8a4da89710a937640f5129824375a6be5fa97ec54399",
+      "bytes": 3827
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.md",
+      "blob": "e0b188a3797f47d7390db1a3abb780fc002316bb",
+      "sha256": "4710fa263eb10f06ccef5e74bccfb6204edb92652f6d6921d29cfe6e59426bfc",
+      "bytes": 20162
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.tsv",
+      "blob": "f2fa78990e1be994d530a777854520e0a6e06964",
+      "sha256": "f4b814875116ea8f55dfc96cc9e7ea0542620726897150b134be5a4a5e88e9aa",
+      "bytes": 128662
+    }
+  ],
+  "newFixtures": [],
+  "nativeSourceReceipts": {
+    "M02": {
+      "authorReceiptSha256": "3c3baf2bae8e8d2f51a88f11b561068c019d149f34743636aadf5f49b394c61b",
+      "stageManifestSha256": "0a3dbd9b04f2e1dcf2f703ec6ab0d06407d8b4d16b7b19f38833dd283f63333e"
+    },
+    "PL07": {
+      "authorReceiptSha256": "5d43c51f19bf21d6b3f31282a2250652609f3a580885435018ca1f244ed28f7e",
+      "stageManifestSha256": "37d7de1ef95b7d04f3d83a00c2e667410fffc808ed6c98c663caa9051ec9984c"
+    },
+    "SC16": {
+      "authorReceiptSha256": "9f864dd9ea938be216e44eaf4a53dc9a80610b4a6cf53f61ae782d09059dc8cf",
+      "stageManifestSha256": "a9bc7c264932929930bce96ca096a9e73783ef2961ac946c39a0cc60dbbe5f47"
+    },
+    "K06": {
+      "authorReceiptSha256": "37ccb33ea91b6eb02a8a881baa4b5ee3f4766d61adddc2dd12ba4a220e123bc8",
+      "stageManifestSha256": "1bcae721afe06dcbf37442e7a4734b0fdb731652c4206e42b232275c170ce03d"
+    },
+    "C10": {
+      "authorReceiptSha256": "9298d61a5288b518f312fcea9144bde85e89b12a6c47638df9d525b73523de4a",
+      "stageManifestSha256": "d595f4d83ac2c7625a44a4ed7d306e89a4dcf47b5ea6ce563894796edc92524d"
+    }
+  },
+  "checks": {
+    "staticBuildPages": 885,
+    "untouchedPriorTrackedFiles": 1750,
+    "nativeCropFiles": 56,
+    "uniqueScreenshotBytes": 56,
+    "maxBodyLines": 47,
+    "orderedSidebarEntries": 133,
+    "exportedLocalizedPages": 15,
+    "exportedShotRefs": 84,
+    "authoredLinks": 24,
+    "internalLinks": 2274,
+    "missingLinks": 0,
+    "documentedCaptureByteDuplicates": [],
+    "scopedNarrowCropSizes": {
+      "camera-clip-json-copy-scope": [
+        [
+          448,
+          320
+        ],
+        [
+          448,
+          337
+        ]
+      ],
+      "raw-settings-cold": [
+        [
+          1036,
+          141
+        ]
+      ],
+      "raw-settings-inspect": [
+        [
+          1036,
+          141
+        ]
+      ],
+      "raw-settings-save-draft": [
+        [
+          1036,
+          169
+        ]
+      ],
+      "raw-settings-thumbnail": [
+        [
+          862,
+          48
+        ]
+      ],
+      "stage-validation-clear-cancel": [
+        [
+          441,
+          585
+        ]
+      ],
+      "stage-validation-reopened": [
+        [
+          441,
+          585
+        ]
+      ],
+      "workspace-triad-course-order-browse": [
+        [
+          292,
+          573
+        ]
+      ]
+    },
+    "ledgerStatuses": {
+      "SC16": "published: native original Stage Structure and exact missing-mesh validation, no-write save guard and confirmed cache Clear vs Cancel/disk readback; only Linux path differences flagged, not a full repack claim",
+      "C10": "published: native Pilot Name List FHM2D Init and exact output/member path, read-only Triad name lookup and explicitly no dedicated editor; no repack or game",
+      "K06": "partial: native one whole camera clip clipboard JSON, import count/wrong-family controls, two exact duration saves and cold readback; family-wide changes unverified",
+      "M02": "partial: native category order with exact grouping and cold readback, clone wizard duplicate-folder guard and Cancel without writes; route/extension/squads/repack unverified",
+      "PL07": "published: native isolated Raw Settings one recognized numeric key Save, invalid/revert/unsaved reload with no writes, normal UI and distinct fresh profile readback"
+    },
+    "responsiveGuideBrowser": {
+      "pages": 108,
+      "links": 324,
+      "sidebar": 30,
+      "actualScreens": 504
+    },
+    "knownIssues": {
+      "previous": 147,
+      "new": 15,
+      "total": 162,
+      "perLocale": {
+        "en": {
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "ja": {
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "zh": {
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        }
+      },
+      "titles": {
+        "en": "Known issue in v0.1.18",
+        "zh": "v0.1.18 已知缺陷",
+        "ja": "v0.1.18 の既知の不具合"
+      },
+      "status": {
+        "en": "Planned fix: next version.",
+        "zh": "預計於下一版修復。",
+        "ja": "次のバージョンで修正予定。"
+      },
+      "themeComputed": {
+        "pages": 30,
+        "blocks": 48,
+        "contrast": 11.39245122890002
+      },
+      "themePixels": {
+        "light": {
+          "rgb": [
+            255,
+            243,
+            191
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "d12b2f2ea9ec76715039d75d5269d922b8254ec305002f00748b2b984d0784a2"
+        },
+        "dark": {
+          "rgb": [
+            59,
+            44,
+            0
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "ff2d2f3c57ec1e28844e225c7fd2438ee0c57997117699a05f88aae5b0115b17"
+        }
+      }
+    }
+  }
+}

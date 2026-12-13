@@ -1,0 +1,38 @@
+---
+title: "設定の JSON を1項目だけ編集し、再起動して確認する"
+description: "安全な設定を1項目だけ絞り込み、不正な入力を戻してから、保存した値を実アプリで読み直します。"
+---
+
+EXVS Mod Project v0.1.18 を練習用のプロファイルで使います。この例では GUI 画像のサムネイルサイズだけを変えます。普段の設定は通常の操作で変更し、フォルダは **Save paths** を使います。画像は英語版の実画面です。
+
+## 保存済みのキーを調べる
+
+1. サイドバーで **Config** を開き、**Paths** の下にある **Raw settings** までスクロールします。
+2. **Filter keys...** に `guiPackThumbSize` を入力します。この練習での開始値は `96`、型は `number` です。表示されないときは **EXVS2 Workspace** > **GUI** > **Images** の通常の **Thumbnail size** を先に使います。不明なキーを追加しないでください。
+
+![実際の Raw settings でサムネイル設定だけを表示し、96を確認する](/shots/en/raw-settings-inspect.webp)
+
+## 下書きを戻すか、1項目だけ保存する
+
+1. 入力チェックを練習するには、値を空欄にして行のチェックマーク（**Save this key**）を押します。空欄は拒否され、保存済みの値は `96` のままです。同じ行の矢印（**Revert to stored value**）で戻せます。
+
+![値が空欄のため保存が拒否された実画面](/shots/en/raw-settings-reject.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+中国語（簡体字）の画面でも、空欄の警告 `Value is empty. Use null for an empty value.` は英語のまま表示されます。空欄が拒否されるのは正常です。このキーは数値なので、行の **Revert to stored value** を使うか数値を入力します。`null` は入力しません。
+</KnownIssue>
+
+2. **Reload** でも未保存の入力を破棄できます。試しに `104` と入力して、保存せずに **Reload** を押すと `96` に戻ります。下書きを残したいときは押さないでください。
+3. JSON の数値 `120` を入力します。引用符や `px` は付けません。その行の **Save this key** を押すとすぐに保存されます。**Save paths** は使いません。
+
+![実際の Config に保存前の120と有効になったチェックマークが表示される](/shots/en/raw-settings-save-draft.webp)
+
+## 再起動して読み直す
+
+**Reload** を押したらアプリを閉じ、同じ練習用プロファイルで起動し直します。**Raw settings** で `guiPackThumbSize` を再び絞り込み、`120` が残っているか確かめます。
+
+![再起動後の実際の Config で保存済みの120を確認する](/shots/en/raw-settings-cold.webp)
+
+**EXVS2 Workspace** > **GUI** > **Images** の **Thumbnail size** が `120 px` になります。ほかの設定と作業フォルダはそのままです。パッケージ、画像、ゲームファイルは編集しません。
+
+![再起動後の実際の GUI Images で120 pxを確認する](/shots/en/raw-settings-thumbnail.webp)

@@ -1,0 +1,42 @@
+---
+title: "Over Boost の Triad でカテゴリ内のコースを並べ替える"
+description: "バリアントをまとめたままカテゴリの並びを確認し、書き込んだ順番を開き直して確かめます。"
+---
+
+展開済み Over Boost ワークスペースのコピーを使います。順番を書き込む前に `triad_battle_list` フォルダーと対応する `_structure.json` をバックアップします。
+
+## コース一覧を開く
+
+1. [EXVS2 Workspace](../workflow/workspace.mdx) で **MISSION > Triad** を開き、コースの絞り込みを解除します。並べ替えのボタンは **Category A** の横にあり、絞り込み中は表示されません。
+2. この例では **Kite Relay** に同じコース ID のバリアントが二つあり、その次が **Quartz Relay** と **Moss Relay** です。**Slate Relay** は Category B にあります。
+
+![アプリの Triad 一覧に Kite Relay の二つのバリアント、Category A の他コースと比較用の Category B が並ぶ](/shots/en/workspace-triad-course-order-browse.webp)
+
+## 任意：作成せずにクローンウィザードを確認する
+
+1. **Quartz Relay** にポインターを合わせ、二枚の用紙の **Clone Quartz Relay into a new course** を押します。ウィザードにステージごとの仮のシーンフォルダー名が表示されます。
+2. 二つのステージで同じ名前を使うと **Create route** を押せなくなります。確認するだけなら **Cancel** を押し、シーンフォルダーやコースを作成せずに閉じます。
+
+![アプリのウィザードでシーンフォルダー名の重複が示され、Create route が無効になる](/shots/en/workspace-triad-course-order-wizard-duplicate.webp)
+
+## カテゴリの順番を確認して書き込む
+
+1. **Reorder category A** を押します。ダイアログでは **Kite Relay** のバリアントが一項目にまとまり、上から順に割り当てるコース番号が表示されます。
+
+![元のカテゴリ順が表示され、Kite Relay の二行が一項目にまとまっている](/shots/en/workspace-triad-course-order-order-before.webp)
+
+2. **Move Quartz Relay to the top** を押します。Quartz は `2` から `1`、Kite は `1` から `2` になり、Moss は `3` のままであることを確認します。
+
+![予定では二つのコースの位置が変わり、三番目のコースはそのまま](/shots/en/workspace-triad-course-order-order-draft.webp)
+
+3. **Cancel** を押すと変更は破棄されます。反映するには **Write the new order** を押すと、通常の **Write to workspace** のプレビューを経由せずにコーステーブルに書き込みます。
+
+![並べ替えを開き直すと、書き込んだ順番が表示され、未反映の変更は残っていない](/shots/en/workspace-triad-course-order-order-after.webp)
+
+4. 同じワークスペースを開き直し、**Reorder category A** を確認します。Quartz が一番目、Kite の両バリアントが同じ二番目になっていることを確認します。
+
+![アプリを開き直しても Category A の新しい並びと二行のバリアントは保持されている](/shots/en/workspace-triad-course-order-cold.webp)
+
+ダイアログを閉じ、**Slate Relay** が引き続き Category B にあることを確認します。
+
+この例で変更するのはカテゴリ内のコースの位置だけです。コース内のステージ順、ルート作成や延長、編成やスクリプトの変更、再パック、ゲーム内の動作は扱いません。

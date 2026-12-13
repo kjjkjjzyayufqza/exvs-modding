@@ -1,0 +1,46 @@
+---
+title: "Copy and import an OB camera clip as JSON"
+description: "Copy a whole camera clip to the clipboard, validate a same-family JSON edit, and check both shots after saving."
+---
+
+Use EXVS Mod Project v0.1.18 with a copy of the extracted OB camera workspace. Keep the untouched table and adjacent structure JSON as a backup.
+
+## Copy a whole clip
+
+1. In **EXVS2 Workspace** > **PACK** > **Camera**, pick the correct **Family** and select the clip to edit. The Workshop example uses `02winlose` and a clip with two shots.
+2. Click **Copy JSON** > **Whole clip** to copy the clip JSON to the clipboard in playback order. Paste it into a text editor if you want to keep a file.
+
+![The real Copy scope dialog offers the current shot or the whole two-shot clip](/shots/en/camera-clip-json-copy-scope.webp)
+
+## Change timings and check the import
+
+1. In a copy of the JSON, keep `family`, `kind: "clip"`, the clip hash, and shot order. For the Workshop clip, change only the two shots' `fields.duration` values from `120` and `60` to `96` and `72` preview ticks.
+2. With the same clip selected, click **Import** and paste the edited text. Check for **Clip JSON**, **Ready to import**, and **2 shots** before clicking **Apply import**.
+
+![The actual Import dialog recognizes Clip JSON and is ready to apply the two-shot edit](/shots/en/camera-clip-json-ready.webp)
+
+Import expects the same number of shots as the selected clip. A one-shot version of this JSON disables **Apply import**.
+
+![The actual import guard blocks one incoming shot for a two-shot clip](/shots/en/camera-clip-json-count-guard.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+The Chinese interface still shows the shot-count error in English, for example `Shot count 1 != pack 2.`. The guard works: **Apply import** stays disabled and no file is written, so use the same shot count as the selected clip.
+
+</KnownIssue>
+
+Compare the JSON's `family` with the selected family yourself. The editor warns about a mismatch but still allows applying it, so cancel and select the matching family instead.
+
+## Preview and save only the selected clip's change
+
+1. After **Apply import**, scrub to about tick `104` in the draft and verify **SHOT 02** on the new `168`-tick timeline. Before the change, shot 02 started at tick `120`.
+
+Use the playback clock below the preview, not **TICK** in the viewport. At `0104 / 0168`, **TICK 8** is local to shot 02.
+
+2. Click **Save File**, then reopen the workspace and select the clip again. Verify shot lengths `96` and `72` and the same preview position.
+
+![A fresh native app loads the saved 168-tick clip and previews shot 02 around tick 104](/shots/en/camera-clip-json-reopened.webp)
+
+Only the two durations changed; the unrelated clip in `02winlose` and the separate `00system` table were unchanged. This is not full-family JSON import or an in-game test.
+
+For the preview controls and single-shot field edits, see [Preview a camera clip and edit FOV](./preview-camera-clip-and-edit-fov.mdx).

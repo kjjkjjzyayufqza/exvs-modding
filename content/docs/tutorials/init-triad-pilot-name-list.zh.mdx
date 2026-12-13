@@ -1,0 +1,53 @@
+---
+title: 載入 Triad 槽位的駕駛員名稱清單
+description: 解包選用的駕駛員名稱參照，核對 Triad 任務槽位可讀取的項目。
+icon: ContactRound
+---
+
+使用可丟棄的 Over Boost [EXVS2 Workspace](../workflow/workspace.mdx) 副本。本例已解包 **Triad Battle List**、**Scene ID Table** 和 **Mission Briefings**。
+
+## 確認選用的參照
+
+開啟 **MISSION → Triad**，展開 **检查**，查看 **已加载的路径**。即使缺少 **Pilot Name List**，仍可以打開路線瀏覽器。
+
+![原生 Triad 工作區顯示其他必要封包可用，而選用的 Pilot Name List 缺少](/shots/zh/pilot-name-optional.webp)
+
+## 解包相符的清單
+
+開啟 **FHM2D Init**，把來源資料夾設為 OB dplcache、EXVS2 工作區設為副本。搜尋 **Pilot Name List**，核對 ID `0x80113E3D` 和目的地 `051mission/pilot_name_list`。
+
+![FHM2D 初始化視窗顯示原創 Pilot Name List 來源封包及目的路徑](/shots/zh/pilot-name-init.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+在 Linux 上，**FHM2D Init** 可能把存在的封包顯示為 **缺失**，因為這版會查找 Windows 風格的路徑。這次測試使用指向同一原創檔的別名，與 [FHM2D Init 驗證](./batch-initialize-exvs2-workspace.mdx) 相同。
+</KnownIssue>
+
+在該列按 **提取**。保留解包資料夾和旁邊的 `pilot_name_list_structure.json`。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+提取成功的通知可能顯示 `actions.openFolder` 而非按鈕名稱。可從 **Triad** 核對結果，無須依賴該標籤；[地圖庫流程](./open-stage-from-map-library.mdx) 也會出現相同的標籤。
+</KnownIssue>
+
+回到 **MISSION → Triad**，若原本開著此分頁，先切走再回來。展開 **检查**，確認 **已加载的路径** 的清單列顯示勾號。
+
+![原生已加载的路径面板已辨識同一工作區內的 Pilot Name List](/shots/zh/pilot-name-detected.webp)
+
+## 不變更地核對任務槽位
+
+開啟路線和已解包任務腳本的關卡。本例是 **Aurora Relay**、**Course 9619**、**变体 1** 的 **第 1 关**，編輯器已讀取該關腳本。
+
+在 **单位槽位** 打開 **驾驶员名**，先查看項目，不要更改選擇。本例的原創名稱是 `Workshop Lark` 和 `Workshop Pike`。
+
+![原生第一個槽位選的是 Workshop Lark，選單列出兩個原創名稱](/shots/zh/pilot-name-slot.webp)
+
+v0.1.18 的工作區沒有獨立的 **Pilot Name List** 編輯器。槽位選單只引用已解包的項目，不能新增或重新命名清單中的列。
+
+若該關腳本未解包，可能仍有載入畫面，但不會出現 **单位槽位**。請查該關的 **已解包的 MSC 文件夹**，不用重複解包名稱清單。
+
+![原生第二關顯示它的腳本包尚未解包](/shots/zh/pilot-name-no-slots.webp)
+
+關閉後重新開啟編輯器，再進入同一關確認選項。本例第二個槽位仍顯示 `Workshop Pike`。
+
+![重新啟動的原生編輯器在第二槽顯示既有 Workshop Pike 及相同選項](/shots/zh/pilot-name-reopened.webp)
+
+未驗證 Windows，也未儲存路線修改、重打包或執行遊戲。

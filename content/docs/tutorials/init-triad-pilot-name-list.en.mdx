@@ -1,0 +1,53 @@
+---
+title: Load the Pilot Name List for Triad slots
+description: Extract the optional pilot-name reference and check which entries a Triad mission slot can read.
+icon: ContactRound
+---
+
+Use a disposable Over Boost [EXVS2 Workspace](../workflow/workspace.mdx) copy. This example already has **Triad Battle List**, **Scene ID Table**, and **Mission Briefings** unpacked.
+
+## Find the optional reference
+
+Open **MISSION → Triad**, then expand **Checks** to see **Loaded paths**. The **Pilot Name List** can be missing while the route browser still opens.
+
+![The native Triad workspace shows the other packages available and the optional Pilot Name List missing](/shots/en/pilot-name-optional.webp)
+
+## Extract the matching pack
+
+Open **FHM2D Init** with the **Source Folder** set to the OB dplcache folder and the **EXVS2 Workspace Folder** set to the copy. Search for **Pilot Name List** and check ID `0x80113E3D` and destination `051mission/pilot_name_list`.
+
+![FHM2D Init shows the original Pilot Name List archive and the destination route](/shots/en/pilot-name-init.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+On Linux, **FHM2D Init** can show an existing archive as **Missing** because this build looks for a Windows-style path. The test used a separate alias to the same original file, as in the [FHM2D Init check](./batch-initialize-exvs2-workspace.mdx).
+</KnownIssue>
+
+Click **Extract** on that row. Keep the extracted folder and the adjacent `pilot_name_list_structure.json` together.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+The success notification can show `actions.openFolder` instead of an action label. Opening the list from **Triad** checks the result without relying on that label; the same label appears in the [Map Library workflow](./open-stage-from-map-library.mdx).
+</KnownIssue>
+
+Return to **MISSION → Triad** and reopen the tab if it was already open. Expand **Checks** and verify the **Loaded paths** row now has a check mark.
+
+![The native Loaded paths panel now sees Pilot Name List in the same workspace](/shots/en/pilot-name-detected.webp)
+
+## Check a mission slot without changing it
+
+Open the course and a stage whose mission script is already unpacked. In this practice copy, **Aurora Relay**, **Course 9619**, **Variant 1**, **Stage 1** opens with its script read.
+
+In **Unit slots**, open **Pilot name** and check the entries without applying a choice. This sample's original names are `Workshop Lark` and `Workshop Pike`.
+
+![The first native slot shows Workshop Lark selected and both original pilot names in its menu](/shots/en/pilot-name-slot.webp)
+
+The v0.1.18 workspace has no dedicated **Pilot Name List** editor. The slot picker uses the extracted rows without adding or renaming them.
+
+If the stage's mission script is not unpacked, a loading screen can still be available without **Unit slots**. Check the stage's **Unpacked MSC folder** rather than extracting the name list again.
+
+![The second native stage shows its script package is not unpacked](/shots/en/pilot-name-no-slots.webp)
+
+Close and reopen the editor, then open the same stage to confirm the choices again. The second slot in this sample still shows `Workshop Pike`.
+
+![The fresh native editor shows existing Workshop Pike in the second slot and the same pilot choices](/shots/en/pilot-name-reopened.webp)
+
+This test did not verify Windows, save a route edit, repack, or run the game.

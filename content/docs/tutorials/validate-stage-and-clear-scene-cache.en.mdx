@@ -1,0 +1,44 @@
+---
+title: "Inspect a stage validation error and clear preview cache safely"
+description: "Check what the stage structure lists, verify a missing mesh, and see how Cancel and Clear affect an unsaved Placement draft."
+---
+
+Work on a copy of an extracted OB stage and its sibling structure JSON. The original Workshop example uses two separate copies: one intact and one deliberately missing the mesh for `companion`.
+
+## A structure entry is not proof the file exists
+
+1. In [Scene Edit](../editors/scene.mdx), choose **File** → **Open Stage Folder** and inspect any validation dialog. On the incomplete copy, the app reports that `companion` needs one mesh (`.numshb`) and found zero.
+
+![The actual load validator reports a missing companion mesh](/shots/en/stage-validation-missing-load.webp)
+
+2. Close the dialog and choose **Structure**. Filter for `workshop_core` and expand the matching branches; entry `[9]` still lists the expected mesh in this copy’s structure JSON.
+
+![The native Structure tab still lists the missing mesh as an expected entry](/shots/en/stage-validation-missing-listed.webp)
+
+3. Check the file reported by validation against the matching source, rather than assuming the entry guarantees it is there. **Save as Folder** on the incomplete test copy stops with **Stage problems block saving** and writes nothing.
+
+![The actual Save as Folder guard repeats the missing-mesh result](/shots/en/stage-validation-save-blocked.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+In the tested Linux build, Open sent literal backslashes in the stage path, and **Structure** separately dropped the leading slash from the existing JSON path. The same fixture worked with a [test-only path adapter](./save-new-scene-object.mdx) for those reads; Windows was not tested.
+</KnownIssue>
+
+## Choose Cancel if you need the current draft
+
+1. Switch to the intact copy and choose **Details** → **Placement**. The sample row `Workshop copy` has saved Y `1.25`; for the test we entered `2.75` without saving.
+
+2. Open the toolbar ellipsis → **Clear Cache**. The warning says that unsaved CSV edits will be lost; choose **Cancel** to keep working on the draft.
+
+![The real Clear Cache confirmation warns about unsaved CSV edits](/shots/en/stage-validation-clear-warning.webp)
+
+![After Cancel, the same native editor still shows draft Y 2.75](/shots/en/stage-validation-clear-cancel.webp)
+
+3. Confirm **Clear** only if you intend to discard the draft. The stage unloads; reopening the intact folder reads the original saved Y `1.25` again.
+
+![The native app unloads the stage after Clear](/shots/en/stage-validation-clear-unloaded.webp)
+
+![Reopening the intact stage reads its saved Y value rather than the discarded draft](/shots/en/stage-validation-reopened.webp)
+
+The example did not write stage payloads or erase the on-disk texture preview files. A clear load-time check is not a full repack check; no pack or game test was run.
+
+For ordinary row edits, see [Edit a row in the Scene Placement table](./edit-stage-placement-row.mdx).

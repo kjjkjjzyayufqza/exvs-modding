@@ -1,0 +1,44 @@
+---
+title: "ステージの検証エラーを確認してキャッシュを安全に消去する"
+description: "構造に記載されたファイルと実ファイルを照合し、未保存の配置に対するキャンセルと消去の違いを確認します。"
+---
+
+展開した OB ステージと同じ階層にある構造 JSON をコピーして作業します。独自の Workshop サンプルでは、正常なコピーと、`companion` のメッシュだけを除いたコピーを使います。
+
+## 構造に載っていても実ファイルがあるとは限らない
+
+1. [シーン編集](../editors/scene.mdx)で **File** → **Open Stage Folder**を選び、検証画面を確認します。不足のあるコピーでは、`companion` に必要なメッシュ（`.numshb`）が 0 件と報告されます。
+
+![読み込み時の実際の検証画面で companion のメッシュ不足を表示する](/shots/en/stage-validation-missing-load.webp)
+
+2. ダイアログを閉じ、**Structure**を選びます。`workshop_core` で絞り込んで該当する枝を開くと、構造 JSON の項目 `[9]` にメッシュが残っています。
+
+![実際には不足しているファイルが構造上は記載されたまま](/shots/en/stage-validation-missing-listed.webp)
+
+3. 一覧だけで判断せず、検証で指摘されたファイルを対応する元データと照合します。不足のあるサンプルで **Save as Folder**を押すと、保存を止めるエラーが出て何も書き込みません。
+
+![フォルダー保存の手前で、同じメッシュ不足が報告される](/shots/en/stage-validation-save-blocked.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+検証した Linux 版では、ステージを開くパスにバックスラッシュが入り、**Structure**は別に既存の JSON パス先頭のスラッシュを落としました。この二つの読み取りに[検証サンプル専用のパス調整](./save-new-scene-object.mdx)を使うと同じサンプルを開けましたが、Windows は未検証です。
+</KnownIssue>
+
+## 下書きが必要ならキャンセルする
+
+1. 正常なコピーに切り替え、**Details** → **Placement**を開きます。保存済みの `Workshop copy` の Y は `1.25` で、検証では `2.75` に変更して保存しません。
+
+2. ツールバーの省略記号 → **Clear Cache**を開きます。未保存の CSV 編集が失われるという警告が表示されるため、下書きを維持するには **Cancel** を選びます。
+
+![キャッシュを消去すると未保存の CSV 編集が失われることを示す実際の警告](/shots/en/stage-validation-clear-warning.webp)
+
+![キャンセル後も Y 2.75 の下書きが保持される](/shots/en/stage-validation-clear-cancel.webp)
+
+3. 下書きを破棄する場合だけ **Clear** を選びます。ステージが閉じ、同じ正常なフォルダーを開き直すと保存済みの Y `1.25` が読み込まれます。
+
+![消去を確定した後の実際の空のシーン](/shots/en/stage-validation-clear-unloaded.webp)
+
+![正常なステージを開き直すと破棄した値ではなく保存済みの値が表示される](/shots/en/stage-validation-reopened.webp)
+
+この例ではステージファイルもディスク上のテクスチャプレビューも変更されませんでした。読み込み時の検証は再パックの全項目を確認しません。
+
+再パックとゲーム内動作は未検証です。通常の編集については[シーン配置表の行を編集する](./edit-stage-placement-row.mdx)を参照してください。

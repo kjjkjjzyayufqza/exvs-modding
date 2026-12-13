@@ -1,0 +1,42 @@
+---
+title: "Reorder courses in one Over Boost Triad category"
+description: "Preview one category's course order, keep variants together, and check the saved order after reopening the workspace."
+---
+
+Use an extracted Over Boost workspace copy. Back up its `triad_battle_list` folder and matching `_structure.json` before writing a new order.
+
+## Open the course list
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open **MISSION > Triad** and clear the route filter. The order control sits beside **Category A** and is hidden while filtering.
+2. In this sample, **Kite Relay** has two variant rows for one course ID, followed by **Quartz Relay** and **Moss Relay**. **Slate Relay** is in Category B.
+
+![The native Triad route list shows two Kite Relay variants, the next Category A courses, and the Category B control](/shots/en/workspace-triad-course-order-browse.webp)
+
+## Optional: check the clone wizard without creating a route
+
+1. On **Quartz Relay**, hover and click the two-page **Clone Quartz Relay into a new course** button. The wizard shows a proposed scene folder for each stage.
+2. If two stages share a folder name, **Create route** is disabled. Click **Cancel** to leave this preview without creating scene folders or a course.
+
+![The real clone wizard flags the repeated scene-folder name and disables Create route](/shots/en/workspace-triad-course-order-wizard-duplicate.webp)
+
+## Preview and write the course order
+
+1. Click **Reorder category A**. The dialog groups both **Kite Relay** variants into one entry and shows the number each course will have, from top to bottom.
+
+![The category order dialog shows the original course order and two variant rows grouped under Kite Relay](/shots/en/workspace-triad-course-order-order-before.webp)
+
+2. Use **Move Quartz Relay to the top**. Verify that Quartz moves from `2` to `1`, Kite from `1` to `2`, and Moss stays at `3`.
+
+![The planned order shows the two numbered moves and the untouched third course](/shots/en/workspace-triad-course-order-order-draft.webp)
+
+3. **Cancel** discards this preview. To keep it, click **Write the new order**, which writes the course table directly without the ordinary **Write to workspace** preview.
+
+![Reopening the dialog shows the new order with nothing left to write](/shots/en/workspace-triad-course-order-order-after.webp)
+
+4. Reopen the same workspace and check **Reorder category A** again. Quartz should be first, and both Kite variants should still share second place.
+
+![A fresh native app session retains the Category A order and the two grouped variant rows](/shots/en/workspace-triad-course-order-cold.webp)
+
+Close the dialog and check that **Slate Relay** is still in Category B.
+
+The positive test changes course positions only. It does not reorder stages within a course, create or extend a route, change squads or scripts, repack, or verify in-game behavior.

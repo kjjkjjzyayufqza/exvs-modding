@@ -1,0 +1,53 @@
+---
+title: トライアドのスロット用パイロット名リストを読み込む
+description: 任意のパイロット名参照を展開し、トライアドのミッションスロットで読める項目を確認する。
+icon: ContactRound
+---
+
+Over Boost の [EXVS2 Workspace](../workflow/workspace.mdx) の使い捨てコピーを使う。この例では **Triad Battle List**、**Scene ID Table**、**Mission Briefings** を展開してある。
+
+## 任意の参照を確認する
+
+**MISSION → Triad** を開き、**Checks** を展開して **Loaded paths** を見る。**Pilot Name List** がなくてもルートブラウザーは開ける。
+
+![実際のトライアド画面でほかのパックは見つかり、任意の Pilot Name List が見つかっていない](/shots/en/pilot-name-optional.webp)
+
+## 対象パックを展開する
+
+**Source Folder** に OB dplcache、**EXVS2 Workspace Folder** にワークスペースのコピーを設定して **FHM2D Init** を開く。**Pilot Name List** を検索し、ID `0x80113E3D` と展開先 `051mission/pilot_name_list` を照合する。
+
+![FHM2D Init に自作の Pilot Name List アーカイブと展開先が表示されている](/shots/en/pilot-name-init.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+Linux では Windows 形式のパスを探すため、**FHM2D Init** が存在するアーカイブを **Missing** と表示する場合がある。[FHM2D Init の検証](./batch-initialize-exvs2-workspace.mdx)と同様に、同じ自作ファイルを指す別名を検証に使った。
+</KnownIssue>
+
+その行の **Extract** を押す。展開先のフォルダーと、隣にある `pilot_name_list_structure.json` を一緒に残す。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+展開成功の通知ボタンにラベルの代わりに `actions.openFolder` が表示される場合がある。同じ表示は [Map Library の手順](./open-stage-from-map-library.mdx) にもあり、ボタンに頼らず **Triad** で読み込みを確認できる。
+</KnownIssue>
+
+**MISSION → Triad** に戻り、開いたままなら一度別タブに切り替えてから開く。**Checks** を展開し、**Loaded paths** の対象行にチェックが付くことを確認する。
+
+![実際の Loaded paths に同じワークスペースの Pilot Name List が認識されている](/shots/en/pilot-name-detected.webp)
+
+## ミッションスロットを変更せずに確認する
+
+ルートを開き、ミッションスクリプトが展開済みのステージを選ぶ。この例では **Aurora Relay**、**Course 9619**、**Variant 1** の **Stage 1** でスクリプトが読み込まれる。
+
+**Unit slots** の **Pilot name** を開き、選択を変えずに候補を読む。自作例の名前は `Workshop Lark` と `Workshop Pike`。
+
+![実際の最初のスロットには Workshop Lark が選ばれ、メニューには二つの自作名が表示されている](/shots/en/pilot-name-slot.webp)
+
+v0.1.18 のワークスペースに独立した **Pilot Name List** エディターはない。スロットの選択欄では展開済みの行を参照するだけで、行を追加したり名前を変えたりできない。
+
+ステージのスクリプトを展開していない場合、ロード画面があっても **Unit slots** は出ない。名前リストを展開し直すのではなく、該当ステージの **Unpacked MSC folder** を確認する。
+
+![実際のステージ 2 ではスクリプトパックが未展開と表示されている](/shots/en/pilot-name-no-slots.webp)
+
+エディターを閉じて開き直し、同じステージで候補を再確認する。この例の二つ目のスロットは `Workshop Pike` のまま。
+
+![再起動したエディターの二つ目のスロットに Workshop Pike と同じ候補が表示されている](/shots/en/pilot-name-reopened.webp)
+
+Windows の確認、ルート編集の保存、再パック、ゲーム実行は行っていない。

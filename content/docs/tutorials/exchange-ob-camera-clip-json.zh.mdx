@@ -1,0 +1,46 @@
+---
+title: "以 JSON 複製與匯入 OB 鏡頭片段"
+description: "把整段鏡頭複製到剪貼簿，校驗同表檔的 JSON 修改，存檔後再核對兩鏡。"
+---
+
+使用 EXVS Mod Project v0.1.18，準備已提取的 OB 相機工作區副本。保留未修改的表檔和旁邊的結構 JSON 作備份。
+
+## 複製整段鏡頭
+
+1. 在 **EXVS2 Workspace** > **PACK** > **Camera**，選正確的 **表文件**，再選要改的片段。Workshop 範例用 `02winlose` 的一個雙鏡片段。
+2. 點 **复制 JSON** > **复制整段 clip**，依播放順序將 JSON 複製到剪貼簿。需要留檔時再貼到文字編輯器保存。
+
+![原生複製範圍對話框提供只複製這一鏡或整段雙鏡 clip](/shots/zh/camera-clip-json-copy-scope.webp)
+
+## 調整時長並校驗匯入
+
+1. 在 JSON 副本保留 `family`、`kind: "clip"`、clip hash 和鏡次順序。範例只將兩鏡的 `fields.duration` 從 `120`、`60` 改成 `96`、`72` 個預覽 tick。
+2. 保持選在相同片段，點 **导入**，貼上修改的文字。確認顯示 **Clip JSON**、**可以导入** 及 **2 镜**，再點 **应用导入**。
+
+![原生匯入對話框識別為 Clip JSON，校驗通過並準備套用兩鏡](/shots/zh/camera-clip-json-ready.webp)
+
+匯入的鏡數要和選中的片段相同。若只留下範例的一鏡，**应用导入** 就會停用。
+
+![原生匯入防護提示匯入一鏡與所選兩鏡不符](/shots/zh/camera-clip-json-count-guard.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+中文介面的鏡數錯誤仍顯示英文，例如 `Shot count 1 != pack 2.`。防護正常，**应用导入** 會停用且不會寫檔；請讓 JSON 的鏡數與所選片段一致。
+
+</KnownIssue>
+
+請自行比對 JSON 的 `family` 和目前表檔。若兩者不同，編輯器會提示但仍允許套用，請先取消並選回相符的表檔。
+
+## 預覽並存下這個片段的變更
+
+1. 按 **应用导入** 會更新草稿。拖到約第 `104` tick，在總長 `168` tick 的新時間軸確認 **SHOT 02**；原本第二鏡到第 `120` tick 才開始。
+
+看預覽下方的播放時間，不要把畫面裡的 **TICK** 當全段進度。`0104 / 0168` 時顯示的 **TICK 8** 是第二鏡內的時間。
+
+2. 點 **保存文件**，再重新開啟工作區並選回片段。核對兩鏡時長 `96`、`72`，以及相同的預覽位置。
+
+![新開的原生 App 讀回已存的 168 tick 片段，第 104 tick 左右仍是第二鏡](/shots/zh/camera-clip-json-reopened.webp)
+
+這次只改了兩鏡時長，`02winlose` 的另一段片段及另一份 `00system` 表都未變。本篇未匯入整份表檔，也未測試遊戲。
+
+預覽操作及單鏡欄位修改請見[預覽鏡頭片段並編輯 FOV](./preview-camera-clip-and-edit-fov.mdx)。

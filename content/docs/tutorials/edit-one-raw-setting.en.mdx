@@ -1,0 +1,38 @@
+---
+title: "Edit one raw JSON setting and verify it after reopening"
+description: "Filter to one harmless preference, recover from an invalid or unsaved value, and verify the one-key save after restarting the app."
+---
+
+Use EXVS Mod Project v0.1.18 in a disposable practice profile. This example changes only the GUI Images thumbnail size. Use the normal controls for everyday settings, and **Save paths** for folders, rather than editing unrelated raw keys.
+
+## Inspect the stored key
+
+1. Open **Config** in the sidebar. Scroll below **Paths** to **Raw settings**.
+2. In **Filter keys...**, enter `guiPackThumbSize`. The exercise starts at `96` with type `number`. If the key is absent, set the normal **Thumbnail size** control in **EXVS2 Workspace** > **GUI** > **Images** first; do not create an unknown key.
+
+![Native Raw settings filtered to the single GUI thumbnail preference at 96](/shots/en/raw-settings-inspect.webp)
+
+## Recover a draft or save one key
+
+1. To see the validation in the practice profile, clear the value and click the row's checkmark (**Save this key**). The empty value is rejected; the stored number stays `96`. Click the row's circular arrow (**Revert to stored value**) to recover it.
+
+![The native row rejects a blank JSON value without saving it](/shots/en/raw-settings-reject.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+With the Simplified Chinese interface selected, the blank-value warning still appears in English: `Value is empty. Use null for an empty value.` Rejecting the blank is correct. For this numeric key, use the row’s **Revert to stored value** control or enter a number. Do not enter `null`.
+</KnownIssue>
+
+2. The section's **Reload** also discards unsaved drafts. For example, enter `104` without saving and click **Reload** to return to `96`. Do not use Reload if you want to keep a draft.
+3. Enter `120` as a JSON number, without quotation marks or a `px` suffix. Click **Save this key** on that row. This writes the setting immediately; do not click **Save paths**.
+
+![The native Config row shows an unsaved 120 and its enabled one-key checkmark](/shots/en/raw-settings-save-draft.webp)
+
+## Verify the result
+
+Click **Reload**, then close and reopen the same practice profile. Go back to **Raw settings**, filter for `guiPackThumbSize` again, and confirm `120`.
+
+![Reopened native Config shows the stored numeric value 120 with no draft](/shots/en/raw-settings-cold.webp)
+
+In **EXVS2 Workspace** > **GUI** > **Images**, **Thumbnail size** reads `120 px`. The work folder and the other settings stayed unchanged. No package, image, or game file was edited.
+
+![The native GUI Images control reads 120 px after restart](/shots/en/raw-settings-thumbnail.webp)
