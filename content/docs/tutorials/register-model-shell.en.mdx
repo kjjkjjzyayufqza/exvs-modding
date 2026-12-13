@@ -1,0 +1,63 @@
+---
+title: "Add a model and assign its Shell ID"
+description: "Register one static part in a unit pack or EXVS Common without replacing an existing slot."
+---
+
+Use an offline EXVS2OB pack for this example.
+
+To keep the same slot and ID, use [Replace model](./replace-model-fbx.mdx) instead. Adding a part does not create a playable unit or tell a script when to display it.
+
+## Reserve an ID
+
+1. In the [Unit Model Editor](../editors/unit-model.mdx), open an offline copy of a unit folder beside its matching `<Name>_structure.json`. For a shared part, use **File** > **Open / Extract EXVS Common** in a separate test workspace instead.
+2. Click the pack's `shell_*.shl` in the structure tree. Use **Copy JSON** to keep a local snapshot, then close the SHL window.
+3. In `recordsAnnotated`, check existing `modelId` values and folder names. Reserve an unused ID for your part and check for conflicts with other mods you plan to combine.
+
+The Shell ID here is the model ID in SHL. Do not substitute the row number, folder index, character table's Model hash, or a script's loadout slot.
+
+| Where to look | Same example ID |
+| --- | --- |
+| **Runtime model ID** in Common | `0x1234ABCD` |
+| **Model id (LE)** in SHL | `CDAB3412` |
+| **Copy JSON** > `recordsAnnotated` > `modelId` | `305441741` |
+
+For the LE field, write eight hex digits and reverse the pairs: `12 34 AB CD` becomes `CD AB 34 12`. Do not assume the example is free in your pack.
+
+## Add one model
+
+Use one of these sources under **Models** > **Add**. For Common, enter the unused ID in **Runtime model ID** in normal hex order, before picking an FBX or in the SSBH folder preview.
+
+- **Import FBX / DAE**: select a static `panel.fbx` and wait for analysis. Check the output name, included geometry, material assignments and textures, then click **Add Unit Model**.
+- **Add SSBH Folder**: select a folder with one complete model, such as the set below. Check the name and the list of copied and reused textures before clicking **Add model**.
+
+```text
+panel.numdlb
+panel.numshb
+panel.nusktb
+panel.jnttbl
+panel__maya__.numatb
+panel__nust__.numatb
+```
+
+For unit packs, the editor creates an empty `.nuhlpb` instead of importing the source helper.
+
+Supply any referenced `.nutexb` files missing from the shared texture pool. If the model name is taken, export under a new name rather than renaming only the folder.
+
+## Register the part
+
+1. Check that `panel` appears once in **Models** and in the structure tree. Open `shell_*.shl` again.
+2. **EXVS Common** adds the type 3 **Part** row automatically and rejects duplicate IDs. Check that row and skip to verification without clicking **Add slot**.
+3. **Unit pack**: click **Add slot** once if the new part has no entry. In **Model (folder)**, select `panel` by name even if the suggested index looks right.
+4. Keep **Type** at `3` for this part and leave `unk1` at its new-row default. Preserve the existing **Body** (type 0) row.
+5. Enter the ID in **Model id (LE)** and click outside the field to commit it. Choosing a folder does not fill in the ID.
+6. Use **Copy JSON** to check the draft against the snapshot, then click **Save** only if `recordsAnnotated` shows just one added row and no other edits.
+
+## Verify the binding
+
+Reopen the SHL and use **Copy JSON** again. In `recordsAnnotated`, confirm your `modelId` appears exactly once and its `folderName` is `panel`.
+
+Multiple SHL rows can share a model folder, so compare the binding rather than the counts.
+
+Run **Validate for repack**. If a resource index is out of range or an old binding changed, restore the folder and its structure JSON together.
+
+For a unit pack, repeat the check on the [repacked copy](./verify-repacked-model.mdx). For existing bindings, see [SHL and JNTTBL editing](./edit-model-tables.mdx).

@@ -3,7 +3,7 @@ title: "静的モデルを FBX で往復する"
 description: "未編集の FBX を確認してから、オフラインのコピーでメッシュを一つ差し替える。"
 ---
 
-[Unit Model Editor](../editors/unit-model.mdx) で、編集する権限があるリグなしのモデルを一つ使う。アーマチュアやアニメーション付きの部品に依存するモデルは、この練習には使わない。
+[Unit Model Editor](../editors/unit-model.mdx) で、編集できるモデルのうち、静的メッシュが一つだけでスキニングやアニメーション付き部品がないものを選ぶ。対象の NUSKTB は必須で、この手順では変更しない。
 
 ## 未編集の対照を作る
 
@@ -11,13 +11,14 @@ description: "未編集の FBX を確認してから、オフラインのコピ�
 2. 対照のコピーを **File** > **Open model folder** で開く。**Models** で対象を選び、向き、座標軸に対する位置、マテリアルスロットを控える。
 3. **Export loaded models as FBX** を使い、対象の FBX を Blender に読み込む。別名で `.blend` を保存する。
 4. そのメッシュだけを選び、[Selected Objects](https://docs.blender.org/manual/en/5.0/addons/import_export/scene_fbx.html) を有効にして未編集の `control.fbx` を書き出す。書き出しのスケールと Forward、Up の設定を控える。
-5. 対照のコピーで **Replace model** から FBX 変換を選ぶ。未編集の FBX で大きさ、向き、配置、マテリアルが変わる場合は、先に往復手順を直す。
+5. 対照のコピーで **Replace model…** > **Mesh and materials** > **Convert FBX / DAE** の順に選び、対照の FBX を指定する。[メッシュとマテリアルの差し替え手順](./replace-model-fbx.mdx)に沿って適用する。
+6. 未編集の FBX で大きさ、向き、配置、マテリアルが変わる場合は、先に往復手順を直す。
 
 ## 辺を一本だけ変える
 
 1. `.blend` のコピーを開く。編集モードで二つの面に挟まれた辺を選び、Ctrl+B で 1 セグメントのベベルをかける。
 2. メッシュの原点、オブジェクトの変換、マテリアルスロットの名前と順番を保つ。UV エディターでベベルの UV を確認し、その辺でテクスチャが伸びないようにする。
-3. 対照と同じ設定で、選択したメッシュを `edit.fbx` に書き出す。二つ目のフォルダのコピーで **Replace model** から FBX 変換を選ぶ。
+3. 対照と同じ設定で、選択したメッシュを `edit.fbx` に書き出す。二つ目のフォルダのコピーで同じ **Mesh and materials** の手順を繰り返す。
 
 ## 二つのプレビューを比較する
 

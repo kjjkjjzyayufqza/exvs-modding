@@ -1,0 +1,63 @@
+---
+title: "モデルを追加して Shell ID を割り当てる"
+description: "既存のスロットを置き換えずに、機体パックか EXVS Common に静的なパーツを一つ登録する。"
+---
+
+この例では EXVS2OB のオフライン用パックを使う。
+
+元のスロットと ID を使うなら、[モデルの差し替え](./replace-model-fbx.mdx)を選ぶ。パーツを追加しても、選択可能な機体やパーツを表示するスクリプトは作成されない。
+
+## ID を確保する
+
+1. 機体フォルダのオフライン用コピーと対応する `<Name>_structure.json` を同じ階層に置き、[Unit Model Editor](../editors/unit-model.mdx) でコピーを開く。共通パーツの場合は、独立したテスト用ワークスペースで **File** > **Open / Extract EXVS Common** を使う。
+2. 構造ツリーでパックの `shell_*.shl` をクリックする。**Copy JSON** で比較用のデータを手元に控え、SHL ウィンドウを閉じる。
+3. `recordsAnnotated` で既存の `modelId` とフォルダ名を調べる。併用するほかの MOD とも重複しない未使用の ID を一つ確保する。
+
+ここでいう Shell ID は SHL のモデル ID を指す。行番号、フォルダのインデックス、キャラクター ID 表の Model ハッシュ、スクリプトの装備スロットとは区別する。
+
+| 入力先と確認先 | 同じ ID の表記例 |
+| --- | --- |
+| Common の **Runtime model ID** | `0x1234ABCD` |
+| SHL の **Model id (LE)** | `CDAB3412` |
+| **Copy JSON** > `recordsAnnotated` > `modelId` | `305441741` |
+
+LE 欄では 8 桁の 16 進数を 2 桁ずつに分け、組の順番を逆にする。例の `12 34 AB CD` は `CD AB 34 12` になるが、この ID が空いている保証はない。
+
+## モデルを一つ追加する
+
+**Models** > **Add** で次のどちらかを選ぶ。Common では FBX を選ぶ前か SSBH フォルダのプレビューで、確保した ID を通常の 16 進表記で **Runtime model ID** に入力する。
+
+- **Import FBX / DAE**: 静的な `panel.fbx` を選び、解析が終わるまで待つ。出力名、対象のジオメトリ、マテリアルの割り当て、テクスチャを確認し、**Add Unit Model** を押す。
+- **Add SSBH Folder**: 下の例のように、モデル一つ分のファイルがそろったフォルダを選ぶ。名前とコピーまたは再利用されるテクスチャを確認してから **Add model** を押す。
+
+```text
+panel.numdlb
+panel.numshb
+panel.nusktb
+panel.jnttbl
+panel__maya__.numatb
+panel__nust__.numatb
+```
+
+機体パックでは、元の補助ボーンファイルを取り込まずに空の `.nuhlpb` を作成する。
+
+参照先の `.nutexb` が共有テクスチャプールにない場合は、取り込み元に用意する。モデル名が重複する場合は、フォルダ名だけを変えずに別名で書き出し直す。
+
+## パーツを登録する
+
+1. **Models** と構造ツリーに `panel` が一つずつあることを確認する。`shell_*.shl` を開き直す。
+2. **EXVS Common** はタイプ 3 の **Part** 行を自動で追加し、重複する ID は受け付けない。その行を確認したら **Add slot** を押さずに検証へ進む。
+3. **機体パック**: 新しいパーツの行がまだなければ **Add slot** を一度押す。初期値が正しそうに見えても、**Model (folder)** で名前を見て `panel` を選ぶ。
+4. このパーツの **Type** は `3`、`unk1` は新規行の既定値のままにする。既存の **Body**（タイプ 0）行を残す。
+5. **Model id (LE)** に ID を入力し、欄の外をクリックして確定する。フォルダを選んだだけでは ID は入らない。
+6. **Copy JSON** で編集中の内容と元の控えを比較する。`recordsAnnotated` の変更が一行の追加だけなら **Save** を押す。
+
+## 対応を検証する
+
+SHL を開き直し、もう一度 **Copy JSON** を使う。`recordsAnnotated` で確保した `modelId` が一行だけにあり、その `folderName` が `panel` であることを確認する。
+
+複数の SHL 行で同じモデルフォルダを参照できるため、件数ではなく対応を比較する。
+
+**Validate for repack** を実行する。リソースのインデックスが範囲外の場合や元の対応が変わった場合は、フォルダと対応する構造 JSON を一緒に復元する。
+
+機体パックでは[再パックしたコピー](./verify-repacked-model.mdx)でも確認する。既存の対応を変える場合は [SHL と JNTTBL の編集](./edit-model-tables.mdx)を参照。

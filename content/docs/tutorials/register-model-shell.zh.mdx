@@ -1,0 +1,63 @@
+---
+title: "新增模型並分配 Shell ID"
+description: "在機體包或 EXVS Common 登記一個靜態零件，不取代既有槽位。"
+---
+
+本例使用 EXVS2OB 的離線封包。
+
+要沿用原槽位和 ID，請改用[替換模型](./replace-model-fbx.mdx)。新增零件不會建立可選機體，也不會指定腳本何時顯示它。
+
+## 預留 ID
+
+1. 在 [Unit Model Editor](../editors/unit-model.mdx) 開啟機體資料夾的離線副本，旁邊保留對應的 `<Name>_structure.json`。若要加的是共用零件，改在獨立測試工作區使用 **文件** > **打开 / 提取 EXVS Common**。
+2. 在結構樹點選封包的 `shell_*.shl`。用 **复制 JSON** 在本機留下對照，再關閉 SHL 視窗。
+3. 從 `recordsAnnotated` 查現有的 `modelId` 和資料夾名稱。替零件預留一個尚未使用的 ID，並檢查是否與打算合併的其他模組衝突。
+
+這裡的 Shell ID 指 SHL 裡的模型 ID。不要填入列號、資料夾索引、角色 ID 表的 Model 雜湊值或腳本的裝備槽位。
+
+| 輸入或查詢位置 | 同一個範例 ID |
+| --- | --- |
+| Common 的 **运行时模型 ID** | `0x1234ABCD` |
+| SHL 的 **Model id (LE)** | `CDAB3412` |
+| **复制 JSON** > `recordsAnnotated` > `modelId` | `305441741` |
+
+填 LE 欄位時，把八位十六進位數字每兩位分一組，再把四組倒序排列：`12 34 AB CD` 變成 `CD AB 34 12`。範例 ID 並未預留。
+
+## 新增一個模型
+
+在 **模型** > **添加** 選以下其中一種來源。若是 Common，在選取 FBX 前或預覽 SSBH 資料夾時，將預留的 ID 按一般十六進位順序填入 **运行时模型 ID**。
+
+- **导入 FBX / DAE**：選取靜態的 `panel.fbx`，等候分析完成。核對輸出名稱、納入的幾何體、材質指派與貼圖，再點 **Add Unit Model**。
+- **添加 SSBH 文件夹**：選取只裝有一個完整模型的資料夾，例如下列這組檔案。點 **添加模型** 前，先核對名稱和將複製或沿用的貼圖。
+
+```text
+panel.numdlb
+panel.numshb
+panel.nusktb
+panel.jnttbl
+panel__maya__.numatb
+panel__nust__.numatb
+```
+
+機體包會建立空白的 `.nuhlpb`，不會匯入來源的輔助骨檔。
+
+若共用貼圖池缺少模型參照的 `.nutexb`，請在來源補齊。模型名稱重複時，請換新名稱重新匯出，不要只改資料夾名稱。
+
+## 登記零件
+
+1. 確認 `panel` 在 **模型** 和結構樹各出現一次。重新開啟 `shell_*.shl`。
+2. **EXVS Common** 會自動加入類型 3 的 **Part** 列，並拒絕重複的 ID。核對這一列後直接進入驗證，不要再點 **Add slot**。
+3. **機體包**：若新零件還沒有對應的列，點一次 **Add slot**。即使預選索引看似正確，也要在 **Model (folder)** 按名稱選取 `panel`。
+4. 此零件的 **Type** 保持 `3`，`unk1` 沿用新列的預設值。保留原有的 **Body**（類型 0）列。
+5. 在 **Model id (LE)** 填入 ID，再點欄位外讓輸入生效。選資料夾不會自動帶入 ID。
+6. 用 **复制 JSON** 比對草稿與原始紀錄。確認 `recordsAnnotated` 只新增一列、沒有其他改動後，才點 **保存**。
+
+## 驗證對應關係
+
+重新開啟 SHL，再用一次 **复制 JSON**。在 `recordsAnnotated` 確認只有一列使用預留的 `modelId`，且它的 `folderName` 是 `panel`。
+
+多列 SHL 可以共用一個模型資料夾，因此要核對實際對應關係，不要只比數量。
+
+點 **验证是否可重新打包**。如果資源索引超出範圍或舊對應關係有變，請一併還原資料夾及對應的 structure JSON。
+
+機體包請在[重新打包的副本](./verify-repacked-model.mdx)重做檢查。若要修改既有對應，請看 [SHL 與 JNTTBL 編輯](./edit-model-tables.mdx)。
