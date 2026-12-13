@@ -46,4 +46,6 @@ Initial execution: four feature lanes plus Evidence Retrofit are active, with a 
 
 First release: [material mapping](../content/docs/tutorials/edit-material-mapping.en.mdx), [unit motion preview](../content/docs/tutorials/preview-unit-motion.en.mdx), [character HP](../content/docs/tutorials/edit-character-cost.en.mdx), [registry aliases](../content/docs/tutorials/resource-registry-alias.en.mdx), and [PNG to NUTEXB](../content/docs/tutorials/image-to-nutexb.en.mdx). The ledger keeps the baseline and delivery state in separate columns. Setup, Init, Workspace navigation and PS4 output guidance were also corrected.
 
+Second release: [static Scene import](../content/docs/tutorials/import-static-scene-mesh.en.mdx), [motion FBX exchange](../content/docs/tutorials/exchange-unit-motion-fbx.en.mdx), [Character ID links](../content/docs/tutorials/copy-character-id-links.en.mdx), [GVS archive round-trip](../content/docs/tutorials/gvs-archive-roundtrip.en.mdx) and [MBON archive round-trip](../content/docs/tutorials/mbon-archive-roundtrip.en.mdx). The existing static FBX and repack guides now have native proof. See the ledger for partial workflows and the blocked motion-template preservation branch.
+
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

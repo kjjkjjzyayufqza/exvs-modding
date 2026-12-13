@@ -1,27 +1,49 @@
 ---
 title: "Round-trip a static model"
-description: "Check an unchanged FBX before replacing one mesh in an offline copy."
+description: "Check a one-mesh FBX against its source before beveling one edge."
 ---
 
-In the [Unit Model Editor](../editors/unit-model.mdx), choose a model you can edit with exactly one static mesh and no skinning or animated parts. The target must still have a NUSKTB, which this exercise leaves in place.
+Use a model you can edit with one static mesh, no skin weights and an existing NUSKTB. The example uses an untextured block called `Panel`, not a rigged character.
 
-## Make an unchanged control
+## Export the control
 
-1. Make two local copies of the extracted model folder, one for the control and one for the edit. Keep each copy beside its own matching `<Name>_structure.json`.
-2. In the control copy, use **File** > **Open model folder**. Select your model in **Models** and note its facing direction, position relative to the axes, and material slots.
-3. Use **Export loaded models as FBX** and import the FBX for your model in Blender. Save a `.blend` copy.
-4. Select only that mesh and export an unchanged `control.fbx` with [Selected Objects](https://docs.blender.org/manual/en/5.0/addons/import_export/scene_fbx.html) enabled. Record the export scale and Forward and Up settings.
-5. In the control copy, choose **Replace model…** > **Mesh and materials** > **Convert FBX / DAE** and select the control. Follow the [mesh-and-material replacement steps](./replace-model-fbx.mdx).
-6. If the unchanged FBX changes the size, facing, placement, or materials, fix the control before editing.
+1. Keep the original extraction untouched. Make two copies named `control` and `edit`, each containing the model folder and its matching `<Name>_structure.json`.
+2. In the [Unit Model Editor](../editors/unit-model.mdx), use **File** > **Open model folder** on the control copy. Note the position, facing and material assignment.
+3. Click **Export loaded models as FBX**. Choose an empty folder, keep **Y-Up** for this sample and click **Export**.
 
-## Change one edge
+![Export one loaded model to an empty folder as Y-Up FBX](/shots/en/static-export.webp)
 
-1. Open a copy of your `.blend`. In Edit Mode, bevel one edge shared by two faces with Ctrl+B and one segment.
-2. Leave the mesh origin, object transforms, and material slot names and order unchanged. Check the bevel's UVs in the UV Editor so the texture does not stretch across that edge.
-3. Export the selected mesh as `edit.fbx` using the same settings as the control. Repeat the same **Mesh and materials** workflow in the second folder copy.
+4. Import that FBX in Blender and save a `.blend` copy. Select only the mesh.
+5. Export `control.fbx` with **Selected Objects** on and animation off. This example uses scale `1`, Forward `-Z` and Up `Y`.
 
-## Compare the two previews
+## Check before editing
 
-1. Match **Preview render style**, camera angle, and model visibility in both copies. Use front and side views and turn on wireframe to inspect the bevel.
-2. The bevel should be the only shape change. If the outline elsewhere, orientation, or material assignment has changed, return to the FBX instead of correcting the packed file.
-3. Use **Validate for repack**. Continue to [Check a repacked model](./verify-repacked-model.mdx) only when the status reads **Ready to repack**.
+1. Right-click the target under **Models**. Choose **Replace model…** > **Mesh and materials** > **Convert FBX / DAE** and pick `control.fbx`.
+2. Use the scale, axis and UV settings that reproduce your original. This sample uses **Scale** `1`, **Up axis** **None** and **Flip UV (V)** on.
+3. Map `Panel#0` to `PanelMat` and check both material profiles. Follow the [mesh conversion steps](./replace-model-fbx.mdx) to open the preview.
+
+![The control keeps Panel#0, 8 vertices and 12 triangles, with zero source bones](/shots/en/static-control.webp)
+
+4. Confirm **Replace mesh and materials** only on the control copy. Reopen it and compare against the original.
+5. Stop if the size, facing, UVs or material assignment changed. An unchanged shape need not have an identical file hash.
+
+![The reopened control has a square upper-right corner](/shots/en/static-before.webp)
+
+## Bevel one edge
+
+1. Open a copy of the Blender file in Edit Mode. For this block only, join the coplanar triangle pairs into six quads with Alt+J.
+2. Select the upper-right edge running front to back. Press Ctrl+B and use one segment.
+3. Inspect the bevel in the UV Editor. Keep the origin, transforms and material slot unchanged.
+4. Export `edit.fbx` with the control settings. Repeat the same conversion in the `edit` copy.
+
+![The beveled Panel#0 now has 16 triangles and no new mesh](/shots/en/static-bevel.webp)
+
+5. Apply the change and reopen the edited copy. Match the control camera and **Preview render style**.
+
+![Only the upper-right edge of the block has a new bevel](/shots/en/static-after.webp)
+
+6. Use **Toggle wireframe** to inspect the diagonal face. This sample has 16 triangles, up from 12.
+
+![Wireframe shows the new bevel across the top and right faces](/shots/en/static-wire.webp)
+
+Run **Validate for repack**. Only continue to [check the written archive](./verify-repacked-model.mdx) after reviewing all warnings and seeing **Ready to repack**.

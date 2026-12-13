@@ -1,0 +1,31 @@
+---
+title: "Copy links between Character IDs"
+description: "Copy six asset hashes to an existing row, then verify the saved table."
+---
+
+Use a separate Over Boost workspace copy with the Character ID Table folder and its matching structure JSON. The screenshots use synthetic IDs and hashes, not game assets.
+
+## Copy the six links
+
+1. Open [EXVS2 Workspace](../workflow/workspace.mdx), then CHARACTER > **ID table**. If the table is missing, extract **Character ID Table** with [FHM2D Init](../workflow/init.mdx).
+2. Select the source row by Character ID. In the example, select `9103101` and click **Copy fields**.
+
+![Source Character ID 9103101 after copying its six asset hashes](/shots/en/workspace-character-id-copy.webp)
+
+3. Select the existing destination `9103105`, check its ID, and click **Paste fields**. The confirmation lists the old and new values in decimal for **Model**, **Effect**, **Sound**, **Param**, **MSC**, and **Motion**.
+
+![Confirmation showing the six old and new hashes before accepting](/shots/en/workspace-character-id-paste.webp)
+
+4. Verify the source ID and the six changes, then click **Overwrite**. Use **Cancel** if any value is wrong.
+5. Click **Save File** to write the workspace's `character_id_table.bin`.
+6. Click **Reload**, then select the destination again. Check that its ID stayed `9103105` and all six values match the source.
+
+![After Reload, destination ID 9103105 shows the source hashes](/shots/en/workspace-character-id-reopen.webp)
+
+The screenshots show red badges because the synthetic fixture contains only the table.
+
+## Change only one link
+
+To change only **Model**, edit that field directly on the destination row instead of using **Paste fields**. After **Save File** and **Reload**, check that the other five fields did not change.
+
+Copying hashes does not copy the referenced archives or create a new Character ID. Check the actual pack references before repacking.

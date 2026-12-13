@@ -1,27 +1,49 @@
 ---
 title: "静的モデルを FBX で往復する"
-description: "未編集の FBX を確認してから、オフラインのコピーでメッシュを一つ差し替える。"
+description: "メッシュ一つの FBX を元のモデルと比べてから、辺を一本だけ面取りする。"
 ---
 
-[Unit Model Editor](../editors/unit-model.mdx) で、編集できるモデルのうち、静的メッシュが一つだけでスキニングやアニメーション付き部品がないものを選ぶ。対象の NUSKTB は必須で、この手順では変更しない。
+編集できるモデルのうち、静的メッシュが一つでスキンウェイトがなく、NUSKTB があるものを選ぶ。例はテクスチャなしの直方体 `Panel` で、スキニングされたキャラクターではない。
 
-## 未編集の対照を作る
+## 対照用の FBX を出力する
 
-1. 展開済みのモデルフォルダを二つ複製し、対照用と編集用に分ける。それぞれのコピーと対応する `<Name>_structure.json` を同じ階層に置く。
-2. 対照のコピーを **File** > **Open model folder** で開く。**Models** で対象を選び、向き、座標軸に対する位置、マテリアルスロットを控える。
-3. **Export loaded models as FBX** を使い、対象の FBX を Blender に読み込む。別名で `.blend` を保存する。
-4. そのメッシュだけを選び、[Selected Objects](https://docs.blender.org/manual/en/5.0/addons/import_export/scene_fbx.html) を有効にして未編集の `control.fbx` を書き出す。書き出しのスケールと Forward、Up の設定を控える。
-5. 対照のコピーで **Replace model…** > **Mesh and materials** > **Convert FBX / DAE** の順に選び、対照の FBX を指定する。[メッシュとマテリアルの差し替え手順](./replace-model-fbx.mdx)に沿って適用する。
-6. 未編集の FBX で大きさ、向き、配置、マテリアルが変わる場合は、先に往復手順を直す。
+1. 元の展開先には手を加えない。`control` と `edit` にそれぞれモデルフォルダと対応する `<Name>_structure.json` をコピーする。
+2. [Unit Model Editor](../editors/unit-model.mdx) の **File** > **Open model folder** で対照用のコピーを開く。位置、向き、マテリアルの割り当てを控える。
+3. **Export loaded models as FBX** を押す。空のフォルダを選び、この例では **Y-Up** のまま **Export** を押す。
 
-## 辺を一本だけ変える
+![読み込み済みのモデル一つを空のフォルダに Y-Up の FBX として出力](/shots/en/static-export.webp)
 
-1. `.blend` のコピーを開く。編集モードで二つの面に挟まれた辺を選び、Ctrl+B で 1 セグメントのベベルをかける。
-2. メッシュの原点、オブジェクトの変換、マテリアルスロットの名前と順番を保つ。UV エディターでベベルの UV を確認し、その辺でテクスチャが伸びないようにする。
-3. 対照と同じ設定で、選択したメッシュを `edit.fbx` に書き出す。二つ目のフォルダのコピーで同じ **Mesh and materials** の手順を繰り返す。
+4. FBX を Blender に読み込み、別名で `.blend` を保存する。メッシュだけを選択する。
+5. **Selected Objects** をオン、アニメーションをオフにして `control.fbx` を出力する。この例ではスケール `1`、Forward `-Z`、Up `Y` を使う。
 
-## 二つのプレビューを比較する
+## 編集する前に確認する
 
-1. 二つのコピーで **Preview render style**、カメラの角度、モデルの表示状態をそろえる。正面、側面、ワイヤーフレームでベベルを確認する。
-2. 形状の変更はベベルだけにする。それ以外の輪郭、向き、マテリアル割り当てが変わったら、パックを直接直さず、FBX に戻る。
-3. **Validate for repack** を押す。**Ready to repack** が表示されてから、[再パックしたモデルを確認する](./verify-repacked-model.mdx)。
+1. **Models** で対象を右クリックする。**Replace model…** > **Mesh and materials** > **Convert FBX / DAE** から `control.fbx` を選ぶ。
+2. 元の状態を再現できるスケール、軸、UV 設定を使う。この例では **Scale** は `1`、**Up axis** は **None**、**Flip UV (V)** はオンにする。
+3. `Panel#0` に `PanelMat` を割り当て、両方のマテリアル設定を確かめる。[メッシュの変換手順](./replace-model-fbx.mdx)に従ってプレビューを開く。
+
+![対照用の Panel#0 は頂点 8、三角形 12、入力側のボーン 0](/shots/en/static-control.webp)
+
+4. 対照用コピーでのみ **Replace mesh and materials** を押す。開き直してオリジナルと比べる。
+5. 大きさ、向き、UV、マテリアルの割り当てが変わった場合は先に直す。形状が同じでもファイルのハッシュは変わることがある。
+
+![開き直した対照用の直方体では右上が直角のまま](/shots/en/static-before.webp)
+
+## 辺を一本だけ面取りする
+
+1. Blender ファイルのコピーを開き、編集モードにする。この直方体に限り、Alt+J で同一平面上の三角形を二つずつ結合して六つの四角形にする。
+2. 右上の手前から奥へ延びる辺を選ぶ。Ctrl+B で 1 セグメントのベベルをかける。
+3. UV エディターで面取り部分を確認する。原点、オブジェクトの変換、マテリアルスロットは変更しない。
+4. 対照用と同じ設定で `edit.fbx` を出力する。`edit` のコピーで同じ変換を繰り返す。
+
+![面取り後の Panel#0 は三角形 16 で新規メッシュなし](/shots/en/static-bevel.webp)
+
+5. 適用して編集用コピーを開き直す。カメラと **Preview render style** を対照用とそろえる。
+
+![直方体の右上の辺だけにベベルが付いた状態](/shots/en/static-after.webp)
+
+6. **Toggle wireframe** で新しい斜面を確認する。この例では三角形が 12 から 16 に増えた。
+
+![上面と右側面をつなぐベベルのワイヤーフレーム](/shots/en/static-wire.webp)
+
+**Validate for repack** を押す。警告をすべて確認し、**Ready to repack** と表示されたら[書き出したアーカイブを確認する](./verify-repacked-model.mdx)。

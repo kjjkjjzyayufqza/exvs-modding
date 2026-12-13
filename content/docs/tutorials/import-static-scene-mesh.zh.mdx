@@ -1,0 +1,40 @@
+---
+title: "預覽或轉換靜態場景網格"
+description: "在 Scene Edit 預覽 FBX、轉成記憶體中的 SSBH，或把模型檔寫到空白輸出資料夾。"
+---
+
+在 EXVS2／OB 工作區開啟 [Scene Edit](../editors/scene.mdx)，使用自己的靜態 FBX 或 DAE 副本。畫面以自製、沒有骨架的 FBX 面板為例，未載入遊戲關卡。
+
+## 預覽來源
+
+1. 點工具列的 **导入 DAE / FBX**，選取來源檔。用單檔匯入按鈕，不要選旁邊的批次轉磁碟按鈕。
+2. 在 **Import Static Mesh** 選 **Preview**，再點 **Import**。
+3. 在大綱選取模型，先從視窗核對模型的朝向和外形。
+
+![自製靜態 FBX 面板出現在實際 Scene Edit 視窗和大綱](/shots/zh/static-scene-preview.webp)
+
+**Preview** 不會寫入 SSBH。能在視窗選到模型，並不等於已經建立關卡配置或完成重打包。
+
+## 在記憶體中轉換 SSBH
+
+1. 再次匯入來源，選 **Convert SSBH**。讓 **Out-of-scene conversion** 和 **Generate HKT Collision** 維持關閉。
+2. 確認來源可轉換，命名模型資料夾，核對 **缩放** 和 **上方向轴**。先和來源比對，再決定是否改軸向或 **翻转 UV（V）**。
+3. 在 **包含几何体** 保留需要的零件，在 **NUMDLB 映射** 核對網格名稱和材質標籤。
+4. 在 **NUMATB 配置文件（纹理数据）** 檢查要輸出的設定是否填齊貼圖。本例用 **输出文件** 下的 **Import JSON** 載入備好的 Maya、Nust 設定和對應的 NUMDLB 列。
+5. 修正所有缺少或找不到的貼圖後，點 **Convert to SSBH**。成功通知表示已在記憶體中轉換，尚未寫到磁碟。
+
+![實際 Convert SSBH 畫面顯示來源有一個網格，未啟用 Out-of-scene conversion](/shots/zh/static-scene-convert.webp)
+
+本例的 `workshop_color.nutexb` 與 FBX 放在同一層，兩份設定都引用 `workshop_color`。若只有原始圖片，先用 **Misc Tools** 的 **图像转 Nutexb** 製作對應的貼圖。
+
+## 輸出到獨立資料夾
+
+1. 再次匯入並選 **Convert SSBH**，打開 **Out-of-scene conversion**。用 **Output Directory** 指定新的空白工作資料夾。
+2. 再次確認網格與貼圖指派。本例保持 **Generate HKT Collision** 關閉，再點 **Convert to Disk**。
+3. 在輸出的 `<模型名稱>/0` 資料夾檢查 NUMDLB、NUMSHB、NUSKTB 和選取的 NUMATB。打開輸出 NUMDLB 核對轉換後的網格名稱。
+
+![實際轉換對話框指定獨立 Output Directory，Convert to Disk 已可用](/shots/zh/static-scene-disk.webp)
+
+![實際通知回報寫出五個檔案，大綱沒有新增 workshop_disk](/shots/zh/static-scene-written.webp)
+
+此路徑不會新增大綱項目，也不會複製引用的 NUTEXB。請保留來源貼圖，既有關卡的配置和重打包請另看[關卡工作流程](./stage-object.mdx)。

@@ -1,0 +1,40 @@
+---
+title: "ステージ用の静的メッシュをプレビュー・変換する"
+description: "Scene Edit で FBX の形状を確認し、SSBH をメモリー上で生成するか、空のフォルダーへ書き出します。"
+---
+
+EXVS2/OB ワークスペースの [Scene Edit](../editors/scene.mdx) を開き、手元の静的 FBX または DAE のコピーを用意します。画面例では自作のボーンなし FBX パネルを使い、ゲームステージは読み込んでいません。
+
+## 元のメッシュをプレビューする
+
+1. ツールバーの **Import DAE / FBX** からファイルを選びます。隣にある一括書き出しではなく、単体インポートを使います。
+2. **Import Static Mesh** で **Preview** を選び、**Import** を押します。
+3. **Outliner** でモデルを選択し、ビューポートで向きと形状を確認します。
+
+![実際の Scene Edit のビューポートと Outliner に読み込まれた自作 FBX パネル](/shots/en/static-scene-preview.webp)
+
+**Preview** は SSBH ファイルを書き込みません。表示を確認しただけでは、ステージへの配置や再パックは済んでいません。
+
+## SSBH をメモリー上で生成する
+
+1. 元のファイルを再び選び、**Convert SSBH** を選択します。**Out-of-scene conversion** と **Generate HKT Collision** はオフのままにします。
+2. **Convertible** を確認してモデルフォルダー名を付け、**Scale** と **Up axis** を確認します。軸や **Flip UV (V)** を変える前に元のモデルと比較します。
+3. **Include Geometries** で必要なメッシュを選び、**NUMDLB Mapping** でメッシュ名とマテリアルラベルを確認します。
+4. **NUMATB Profiles (Texture Data)** で、書き出すプロファイルのテクスチャ欄を確認します。サンプルでは **Output Files** の **Import JSON** から用意済みの Maya/Nust プロファイルと対応する NUMDLB 行を読み込みます。
+5. 未設定や未解決の参照をなくしてから **Convert to SSBH** を押します。成功通知はメモリー上での変換完了を示し、ディスクへの書き込みはまだ行われません。
+
+![実際の Convert SSBH 設定にソースメッシュが 1 つ表示され、Out-of-scene conversion はオフ](/shots/en/static-scene-convert.webp)
+
+サンプルの `workshop_color.nutexb` は FBX と同じフォルダーにあり、両プロファイルは `workshop_color` を参照します。元画像しかない場合は **Misc Tools** の **Image to Nutexb** で対応するテクスチャを作ります。
+
+## 別のフォルダーにモデルを書き出す
+
+1. 再度読み込んで **Convert SSBH** を選び、**Out-of-scene conversion** をオンにします。**Output Directory** で空の作業フォルダーを指定します。
+2. メッシュとテクスチャ設定を確認し直します。この例では **Generate HKT Collision** はオフにして、**Convert to Disk** を押します。
+3. `<モデル名>/0` に NUMDLB、NUMSHB、NUSKTB と選択した NUMATB があるか確認します。出力 NUMDLB のメッシュ名を照合します。
+
+![実際の変換ダイアログで別の Output Directory が指定され、Convert to Disk が有効になっている](/shots/en/static-scene-disk.webp)
+
+![実際の通知は 5 ファイルの書き出しを示し、Outliner に workshop_disk は追加されていない](/shots/en/static-scene-written.webp)
+
+この経路では Outliner への追加や参照先 NUTEXB のコピーは行われません。テクスチャも別途保管し、既存ステージの配置と再パックには[ステージの作業手順](./stage-object.mdx)を使います。

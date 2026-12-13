@@ -1,0 +1,35 @@
+---
+title: "Unpack, edit and repack one GVS archive"
+description: "Replace one member of an original practice archive and verify the rebuilt file without starting the game."
+---
+
+Use EXVS Mod Project v0.1.18. This exercise uses a new archive with two plain-text members. It contains no publisher files. Do not copy the result into a game installation.
+
+## Unpack a copy
+
+1. Save [A4E76371.bin](/fixtures/ps4/A4E76371.bin) and [workshop-gvs-note.bin](/fixtures/ps4/workshop-gvs-note.bin) with their names unchanged. Make two empty folders outside the input folder: one for the workspace, one for repacks.
+2. In the **GVS · PS4** section, open **GVS Single FHM2D**. In **Unpack**, choose the archive under **Source file** and the empty workspace under **Output folder**.
+3. Keep **Create the package folder inside the output folder** on and **Overwrite an existing package in that folder** off. Enter `gvs-workshop` as **Package folder**. Click **Unpack** once the archive preview appears.
+
+![Actual GVS Single FHM2D showing the original source archive and empty output workspace](/shots/en/gvs-single-unpack.webp)
+
+## Replace one member
+
+1. Click **Open in workspace**, then click `A4E76371` in the left tree to open the package inspector. Click **Verify** before edits. This example should be byte-identical to the source.
+2. Select `0.bin` in **Package entries**. In the inspector, click **Replace**, **Choose**, select `workshop-gvs-note.bin`, then click **Replace** in the dialog. Do not touch `1.bin`.
+
+![Native GVS replacement dialog for the selected member](/shots/en/gvs-single-replace.webp)
+
+## Repack and reopen
+
+1. Return to **GVS Single FHM2D** > **Repack**. Select the extracted `gvs-workshop` folder, not its sibling `_structure.json`. Keep both together on disk.
+2. Set **Mod output folder** to the other empty folder. Select **Mod folder** under **Write to**, and check that it shows `A4/A4E76371.bin` inside your output folder.
+3. Click **Verify**. It should now say the rebuild differs from the original. This check does not write the output. Click **Repack**, read the destination in the confirmation, then confirm.
+
+![Native GVS repack target and rebuild check after the member change](/shots/en/gvs-single-repack.webp)
+
+4. Back in **Unpack**, pick the new `A4E76371.bin` and unpack into another empty folder. Compare its two members: `0.bin` contains `Updated!`; `1.bin` matches the first extraction.
+
+![Native GVS Unpack result reopened from the new output archive](/shots/en/gvs-single-readback.webp)
+
+This is the GVS archive workflow, not the EXVS2 **Single FHM2D** page or the GVS Unit Model Editor. The editor readback does not test loading anything in the game.

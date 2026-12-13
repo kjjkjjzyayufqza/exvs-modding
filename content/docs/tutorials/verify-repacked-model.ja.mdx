@@ -1,32 +1,52 @@
 ---
 title: "再パックしたモデルを確認する"
-description: "書き出したアーカイブを一つ開き直し、未編集のモデルと比べる。"
+description: "書き出したアーカイブをディスクから読み、別の展開先で編集後のメッシュを確認する。"
 ---
 
-編集する権限があるローカルのアーカイブを使う。最初に展開したフォルダと structure JSON は変更しない。
+## 出力先を分ける
 
-## 再パックの出力先を分ける
+1. 元のアーカイブ、展開先、構造 JSON は変更しない。編集する権限があるローカルのコピーを使う。
+2. [Config](../start/setup.mdx) の **OB mod directory** を控える。ゲームのフォルダ外にある空のフォルダを選び、**Save paths** を押す。
+3. [Unit Model Editor](../editors/unit-model.mdx) で編集済みフォルダを開く。**Validate for repack** を実行し、再パックを妨げる問題があれば中止する。
+4. **Repack unit model** を押す。**Repack output** で出力先と、ファイル名が `HashName` に一致することを確認する。
 
-1. [Config](../start/setup.mdx) の現在の **OB mod directory** を控える。ゲームのフォルダ外にある新規の空フォルダを選び、**Save paths** を押す。
-2. [Unit Model Editor](../editors/unit-model.mdx) で編集済みのモデルを開く。**Validate for repack** を押し、問題が表示されたら止める。
-3. **Repack unit model** を押す。**Repack output** がテスト用フォルダ内にあり、ファイル名が編集したパックの `HashName` と一致することを確認する。
-4. 出力先が正しく、上書きするファイルがないときだけ **Repack** を押す。出力は元のアーカイブと別に保つ。
+![出力先の末尾は offline/mod/0x46FE209F.fhm2d](/shots/en/repack-output.webp)
 
-## 書き出したファイルを読む
+この例の警告 2 件は、テクスチャを使わない直方体の参照先が空のため表示される。想定外の警告は先に原因を調べる。
 
-1. もう一度 **File** > **Extract .fhm2d to folders** を開く。**Source .fhm2d** に新しい出力アーカイブを、**Output directory** に別の空フォルダを指定する。
-2. 再パック前のタブではなく、新しく展開したファイルを確認する。同じモデルを選び、カメラ、描画スタイル、表示する部品をそろえて未編集の参照と比べる。
+5. 上書きが発生しないことを確認して **Repack** を押す。テスト用フォルダで新しい `.fhm2d` を確認する。
 
-| 確認項目 | 期待する結果 |
-| --- | --- |
-| モデル一覧 | 変更するつもりだった項目以外はすべて残る。 |
-| メッシュと配置 | 正面、側面、ワイヤーフレームでは、意図したメッシュや配置の違いだけが見える。 |
-| マテリアル | 意図したテクスチャやマテリアルの違いが見え、新しく欠ける面はない。 |
+## 書き出したファイルを展開する
 
-アーカイブのサイズが変わっても、正しいモデルが変わった証拠にはならない。参照切れや意図しない差があれば、その出力を使わず作業用コピーからやり直す。
+1. **File** > **Extract .fhm2d to folders** を選ぶ。**Source .fhm2d** に新しいアーカイブを指定する。
+2. **Output directory** に別の空フォルダを指定する。出力先を確認して **Extract** を押す。
 
-## 出力先を元に戻す
+![新しいアーカイブを入力に指定し、別の readback フォルダへ展開](/shots/en/repack-source.webp)
 
-**OB mod directory** を控えたパスに戻し、**Save paths** を押す。元のアーカイブとテスト用のアーカイブは別々に置く。
+3. 新しい展開先をオリジナルではなく**編集済みのコピー**と比べる。変更したメッシュのほか、変えていない骨格と関節テーブルも確認する。
+4. PowerShell で全ファイルを比較するには、二つのモデルフォルダのパスを `$edited` と `$readback` に設定する。構造 JSON は各フォルダの外に置く。
 
-ここで確かめるのは、再パックしたファイルのローカルエディターでのプレビューであり、ゲーム内の動作やアニメーションではない。
+```powershell
+function MemberHashes($folder) {
+  Get-ChildItem -LiteralPath $folder -File -Recurse |
+    Get-FileHash -Algorithm SHA256 | Select-Object -ExpandProperty Hash | Sort-Object
+}
+Compare-Object (MemberHashes $edited) (MemberHashes $readback)
+```
+
+両方のフォルダにファイルがあり、エラーも出力もなければ、内容と件数は一致している。ファイル名や参照関係はこの方法では確認できない。
+
+## 新しい展開先を開き直す
+
+1. **File** > **Open model folder** で新しい展開先を開く。プレビューを見る前に **Model root** が新しいフォルダを指すことを確認する。
+2. [未編集の対照](./model-round-trip.mdx)と同じカメラ角度にする。メッシュの輪郭、マテリアルの割り当て、検証結果を確認する。
+
+![11 ファイルの例を開き直すと、面取りした直方体と Ready to repack が表示される](/shots/en/repack-result.webp)
+
+この例では、展開した 11 ファイルすべての SHA-256 が編集済みのコピーと一致した。開き直したメッシュには 16 個の三角形が残っていた。
+
+Linux ではバックスラッシュがフォルダ名の一部と解釈され、自動プレビューに失敗した。画像は、別のコピーでディレクトリの区切り文字だけを直し、手動で開き直した画面。
+
+内容が違う場合や参照が切れている場合は中止する。アニメーションやゲーム内の動作はこの確認の対象外。
+
+テストの成否にかかわらず **Config** で **OB mod directory** を元に戻し、**Save paths** を押す。

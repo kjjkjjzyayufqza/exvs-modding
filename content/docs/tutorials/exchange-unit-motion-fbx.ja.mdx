@@ -1,0 +1,34 @@
+---
+title: "機体モーションを FBX と相互変換する"
+description: "FBX をプレビューし、新しい NUANMB として保存するか、アクション付きでモデルを書き出します。"
+---
+
+機体のローカルコピーと、そのスケルトン用に作られたアニメーション FBX を使います。ここでは GVS のモーションメンバーではなく、EXVS2 の機体モデルエディターを使います。
+
+## プレビューして別ファイルに保存する
+
+1. **Details** > **Motion** > **Target model** でモデルを選びます。**Source** で **Preview animation FBX** を押してファイルを開きます。
+2. 複数のアニメーションスタックがある場合は 1 つを選びます。[プレビューのポーズ](./preview-unit-motion.mdx)を比較します。この操作ではモーションパックに追加するクリップは保存されません。
+
+![機体モデルエディターに Workshop FBX の 2 つのアニメーションスタックが表示されている](/shots/en/motion-fbx-stacks.webp)
+
+プレビュー画像では `workshop-two-stacks.fbx` を使い、保存例では 1 スタックの `workshop-motion.fbx` を読み込みます。複数スタックの FBX をインポートする場合は **Convert** でもスタックを選び直します。
+
+3. **Source** の **Clear** で NUANMB の選択を解除し、**Convert** を開きます。**Motion FBX import** で **Source FBX** を選び、**Output NUANMB** にはパック外の新しいパスを指定し、**Bone matching** は **Exact hierarchy** のままにします。
+4. 本体またはその翼用のクリップでは **Skip `ATH_*` helper bones** をオンにします。補助ボーンはスケルトンと NUHLPB に残し、クリップにベイクしません。
+5. この例で書き出すのは変換トラックのみです。表示やマテリアルのトラックが必要な既存のクリップは上書きしないでください。
+
+![厳密な階層照合と ATH 補助ボーンのスキップを使う変換インポート設定](/shots/en/motion-fbx-import-settings.webp)
+
+6. **Import FBX as NUANMB** を押します。**Source** の **Clear** でプレビューを消し、**Open .nuanmb** で新しいファイルを開き直してポーズを確認します。
+
+![書き出した Workshop NUANMB を開き直すと、アニメーション対象のボーンが 2 本一致する](/shots/en/motion-fbx-reopened.webp)
+
+## モデルとアクションを一緒に書き出す
+
+1. モデルとクリップを選び、**Convert** > **Motion FBX export** を開きます。自動検出できない場合は **Blender executable path** にローカルの Blender 5.1 以降のパスを入れます。
+2. **Export complete FBX** を押し、出力先を指定します。結果を Blender に読み込み、60 FPS のタイムラインでモデル、アーマチュア、アクションを確認します。
+
+![Complete Motion FBX の出力通知に 60 FPS で 61 フレームと表示されている](/shots/en/motion-fbx-exported.webp)
+
+**Export loaded models as FBX** はモデル用で、このアクションは含みません。エディターで開き直せても、ゲーム内での再生を確認したことにはなりません。

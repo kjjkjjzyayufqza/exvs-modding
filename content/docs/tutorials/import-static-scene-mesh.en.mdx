@@ -1,0 +1,40 @@
+---
+title: "Preview or convert a static scene mesh"
+description: "Preview an FBX in Scene Edit, convert it to SSBH in memory, or write model files to an empty output folder."
+---
+
+Use [Scene Edit](../editors/scene.mdx) in the EXVS2/OB workspace and work with a copy of your own static FBX or DAE. This example uses an original unrigged FBX panel without a game stage.
+
+## Preview the source
+
+1. Click **Import DAE / FBX** in the toolbar and select the source. Use the single-file import button, not the batch-to-disk button beside it.
+2. In **Import Static Mesh**, choose **Preview** and click **Import**.
+3. Select the model in **Outliner**. Check its facing and shape in the viewport before converting.
+
+![The original static FBX panel in the native Scene Edit viewport and Outliner](/shots/en/static-scene-preview.webp)
+
+**Preview** does not write SSBH files. The viewport entry alone does not create a stage placement or a packed stage.
+
+## Convert to SSBH in memory
+
+1. Import the source again and choose **Convert SSBH**. Leave **Out-of-scene conversion** and **Generate HKT Collision** off.
+2. Check **Convertible**, then set the model folder name and confirm **Scale** and **Up axis**. Compare with your source before changing the detected axis or **Flip UV (V)**.
+3. Check **Include Geometries** and match mesh names and material labels in **NUMDLB Mapping**. Keep every part you intend to include.
+4. In **NUMATB Profiles (Texture Data)**, check the required texture slots in the profiles you will export. The sample uses **Import JSON** under **Output Files** to load prepared Maya and Nust profiles and the matching NUMDLB row.
+5. When there are no missing or unresolved references, click **Convert to SSBH**. The success message confirms files were converted in memory, not written to disk.
+
+![Native Convert SSBH settings show one source mesh and Out-of-scene conversion off](/shots/en/static-scene-convert.webp)
+
+The sample's `workshop_color.nutexb` sits beside the FBX and both profiles reference `workshop_color`. If you only have source images, prepare the matching textures in **Misc Tools** → **Image to Nutexb**.
+
+## Write a separate model folder
+
+1. Import again, select **Convert SSBH**, and turn on **Out-of-scene conversion**. Under **Output Directory**, choose a new empty working folder.
+2. Confirm the geometry and texture assignments again. Keep **Generate HKT Collision** off for this example, then click **Convert to Disk**.
+3. Check the resulting `<model name>/0` folder for NUMDLB, NUMSHB, NUSKTB and the chosen NUMATB profiles. Confirm the converted mesh name in the output NUMDLB.
+
+![Native dialog points to a separate Output Directory with Convert to Disk enabled](/shots/en/static-scene-disk.webp)
+
+![The native notification reports five files written; no workshop_disk row was added to Outliner](/shots/en/static-scene-written.webp)
+
+This route does not add an Outliner item or copy the referenced NUTEXB files. Keep your source textures with the output and use the separate [stage workflow](./stage-object.mdx) for an existing stage's placement or repack.

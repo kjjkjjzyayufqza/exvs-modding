@@ -1,32 +1,52 @@
 ---
 title: "Check a repacked model"
-description: "Reopen one written archive and compare it with the untouched model."
+description: "Read the archive from disk and verify the edited mesh in a new extraction."
 ---
 
-Use a local archive you are allowed to edit. Keep the original extraction and its structure JSON unchanged.
+## Isolate the output
 
-## Isolate one repack
+1. Keep the original archive, extraction and structure JSON untouched. Work on an authorized local copy.
+2. Note the current **OB mod directory** in [Config](../start/setup.mdx). Select an empty folder outside any game directory and click **Save paths**.
+3. Open the edited folder in the [Unit Model Editor](../editors/unit-model.mdx). Run **Validate for repack** and stop on any blocking issue.
+4. Click **Repack unit model**. Under **Repack output**, check both the folder and the filename against `HashName`.
 
-1. Note the current **OB mod directory** in [Config](../start/setup.mdx). Set it to a new, empty folder outside any game directory and click **Save paths**.
-2. Open your edited model in the [Unit Model Editor](../editors/unit-model.mdx). Use **Validate for repack** and stop if the status lists any problems.
-3. Click **Repack unit model**. Check that **Repack output** is inside the test folder and that the filename matches the edited pack's `HashName`.
-4. Click **Repack** only if the destination is correct and nothing will be overwritten. Keep that output separate from the original archive.
+![The test output ends in offline/mod/0x46FE209F.fhm2d](/shots/en/repack-output.webp)
 
-## Read the written file
+The two warnings here concern empty texture references on a deliberately untextured block. Investigate any unexpected warnings before continuing.
 
-1. Use **File** > **Extract .fhm2d to folders** again. Pick the new output archive as **Source .fhm2d** and use a different, empty **Output directory**.
-2. Check the new extraction, not the editor tab you had open before repacking. Select the same model and match the camera, render style, and visible parts against the untouched reference.
+5. Click **Repack** only if no files will be overwritten. Locate the newly written `.fhm2d` in the test folder.
 
-| Check | Expected |
-| --- | --- |
-| Model list | The same entries are present unless you intended to change them. |
-| Mesh and placement | Only the intended mesh or placement difference is visible in front, side, and wireframe views. |
-| Materials | The intended texture or material difference is visible without new missing surfaces. |
+## Extract the file you just wrote
 
-A changed archive byte count is not proof that the correct model changed. A broken reference or unexpected difference is a reason to discard this test output and retry from your working copy.
+1. Choose **File** > **Extract .fhm2d to folders**. Use the new archive as **Source .fhm2d**.
+2. Set **Output directory** to a different empty folder. Confirm the destination and click **Extract**.
 
-## Restore the output setting
+![The written archive is the source and readback is a separate directory](/shots/en/repack-source.webp)
 
-Set **OB mod directory** back to the path you wrote down and click **Save paths**. Keep your original and test archives in separate folders.
+3. Compare the extracted files with the **edited** folder, not the original. Check the changed mesh as well as the unchanged skeleton and joint table.
+4. To compare every file in PowerShell, put the two model folder paths in `$edited` and `$readback`. Leave the adjacent structure JSON files outside those folders.
 
-This check verifies a local editor preview of the repacked file, not gameplay or animation.
+```powershell
+function MemberHashes($folder) {
+  Get-ChildItem -LiteralPath $folder -File -Recurse |
+    Get-FileHash -Algorithm SHA256 | Select-Object -ExpandProperty Hash | Sort-Object
+}
+Compare-Object (MemberHashes $edited) (MemberHashes $readback)
+```
+
+With two populated folders and no errors, no output means matching file contents and counts. This comparison does not test names or references.
+
+## Reopen the new extraction
+
+1. Use **File** > **Open model folder** on the new extraction. Check **Model root** before trusting the preview.
+2. Compare it with the [unedited control](./model-round-trip.mdx) at the same camera angle. Check the mesh outline, material assignment and validation status.
+
+![The reopened 11-file sample shows the beveled block and Ready to repack](/shots/en/repack-result.webp)
+
+All 11 extracted files matched the edited sample by SHA-256. The reopened mesh retained its 16 triangles.
+
+On Linux, automatic preview failed because a backslash was treated as part of a folder name. The screenshot shows a manual reopen after normalizing only the directory separators in a separate copy.
+
+Stop on a mismatch or broken reference. This check does not verify animation or gameplay.
+
+Restore **OB mod directory** in **Config** and click **Save paths**, even if the test failed.

@@ -1,0 +1,37 @@
+---
+title: "Unpack, edit and repack one MBON archive"
+description: "Replace one member of an original practice archive and verify the rebuilt file without starting the game."
+---
+
+Use EXVS Mod Project v0.1.18. This exercise uses a new archive with two plain-text members. It contains no publisher files. Do not copy the result into a game installation.
+
+## Unpack a copy
+
+1. Save [AF736BA2.bin](/fixtures/ps4/AF736BA2.bin) and [workshop-mbon-note.bin](/fixtures/ps4/workshop-mbon-note.bin) with their names unchanged. Make two empty folders outside the input folder: one for the workspace, one for repacks.
+2. In the **MBON · PS4** section, open **MBON Single FHM**. In **Unpack**, choose the archive under **Source file** and the empty workspace under **Output folder**.
+3. Keep **Create the package folder inside the output folder** on and **Overwrite an existing package in that folder** off. Enter `mbon-workshop` as **Package folder**. Click **Unpack** once the archive preview appears.
+
+![Actual MBON Single FHM showing the original source archive and empty output workspace](/shots/en/mbon-single-unpack.webp)
+
+## Replace one member
+
+1. Click **Open in workspace**, then click `AF736BA2` in the left tree to open the package inspector. Click **Verify** before edits. This example should be byte-identical to the source.
+2. Select `001.bin` in **Package entries**. In the inspector, click **Replace**, **Choose**, select `workshop-mbon-note.bin`, then click **Replace** in the dialog. Do not touch `002.bin`.
+
+![Native MBON replacement dialog for the selected member](/shots/en/mbon-single-replace.webp)
+
+## Repack and reopen
+
+1. Return to **MBON Single FHM** > **Repack**. Select the extracted `mbon-workshop` folder, not its sibling `_structure.json`. Keep both together on disk.
+2. Set **Mod output folder** to the other empty folder. Select **Mod folder** under **Write to**, and check that it shows `AF/AF736BA2.bin` inside your output folder.
+3. Click **Verify**. It should now say the rebuild differs from the original. This check does not write the output. Click **Repack**, read the destination in the confirmation, then confirm.
+
+The MBON help below the folder field still mentions `archives/`. Use the actual target shown under **Mod folder**. Leave the game folder untouched.
+
+![Native MBON repack target and rebuild check after the member change](/shots/en/mbon-single-repack.webp)
+
+4. Back in **Unpack**, pick the new `AF736BA2.bin` and unpack into another empty folder. Compare its two members: `001.bin` contains `Updated!`; `002.bin` matches the first extraction.
+
+![Native MBON Unpack result reopened from the new output archive](/shots/en/mbon-single-readback.webp)
+
+This input is a hash-named PS4 `.bin` container holding FHM, not a bare `.fhm`. The editor readback does not test loading anything in the game.

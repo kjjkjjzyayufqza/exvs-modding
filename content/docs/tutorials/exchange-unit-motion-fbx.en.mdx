@@ -1,0 +1,34 @@
+---
+title: "Exchange a unit motion with FBX"
+description: "Preview an FBX, save a new NUANMB, and export the model with its action."
+---
+
+Use a local copy of the unit and an animation FBX made for that unit's skeleton. These steps use the EXVS2 Unit Model Editor, not the GVS motion-member editor.
+
+## Preview and write
+
+1. Select the correct model under **Details** > **Motion** > **Target model**. In **Source**, click **Preview animation FBX** and open the file.
+2. If prompted, choose one animation stack. Compare the [preview poses](./preview-unit-motion.mdx); this does not give you a saved clip for the motion pack.
+
+![The Unit Model Editor prompts for one of two animation stacks in the Workshop FBX](/shots/en/motion-fbx-stacks.webp)
+
+The screenshot previews `workshop-two-stacks.fbx`; the saved example imports the single-stack `workshop-motion.fbx`. For a multi-stack import, choose the stack again under **Convert**.
+
+3. Click **Clear** in **Source** so no NUANMB is selected, then open **Convert**. Under **Motion FBX import**, select the **Source FBX**, give **Output NUANMB** a new filename outside the pack, and keep **Exact hierarchy** under **Bone matching**.
+4. Keep **Skip `ATH_*` helper bones** checked for a host body or its wing. Leave those helper bones in the skeleton and NUHLPB, rather than baking them into the clip.
+5. This example writes transforms only. Do not replace an existing clip that needs its visibility or material tracks.
+
+![Transform-only import settings with exact hierarchy and ATH helpers skipped](/shots/en/motion-fbx-import-settings.webp)
+
+6. Click **Import FBX as NUANMB**. Go to **Source**, click **Clear**, then open the new file with **Open .nuanmb** and check a known pose again.
+
+![The written Workshop NUANMB is reopened and matches two animated bones](/shots/en/motion-fbx-reopened.webp)
+
+## Export the model and action
+
+1. With the clip and its model selected, go to **Convert** > **Motion FBX export**. If automatic detection fails, fill in **Blender executable path** with your local Blender 5.1 or newer.
+2. Click **Export complete FBX** and choose an output file. Import the result into Blender and check the model, armature and action on a 60 FPS timeline.
+
+![Complete Motion FBX export confirms 61 frames at 60 FPS](/shots/en/motion-fbx-exported.webp)
+
+**Export loaded models as FBX** is for models, not this bound action. Reopening an editor preview does not verify playback in the game.
