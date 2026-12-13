@@ -24,11 +24,15 @@ description: "破棄できるコピーでモデル削除を試し、Shell のイ
 
 ## 開き直した Shell を確認する
 
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
 **モデルを削除しても Shell は修復されません。** Body がインデックス 1 のまま残り、モデル一覧はインデックス 0 だけになったため、モデルとヘルパーの両方の検証で止まりました。
 
-![英語版の実際の検証パネルに再オープン後の 2 件の Shell インデックスエラーが表示される](/shots/en/unit-model-remove-blocked.webp)
-
 空のフォルダーがディスクに残っていると、Shell の候補に削除したモデルが表示されることがあります。古いフォルダー名だけで判断せず、**モデル** 一覧、記録した ID、検証結果を照合してください。
+
+</KnownIssue>
+
+![英語版の実際の検証パネルに再オープン後の 2 件の Shell インデックスエラーが表示される](/shots/en/unit-model-remove-blocked.webp)
 
 この例では **Model id (LE)** が `A17DB178` の Part 行を削除します。残った Body 行の `CEAB3412` と **Body** の種類はそのままにし、**Model (folder)** で **0: workshop_addon** を選びます。
 

@@ -1,0 +1,30 @@
+---
+title: "Find and preview a GUI texture"
+description: "Locate a workspace pack and check its texture slot without replacing, exporting, or repacking anything."
+---
+
+Use a disposable Over Boost workspace copy. This example uses original test icons and does not write to the workspace packs.
+
+## Find a pack and open its texture list
+
+1. Set the EXVS2 Workspace and OB dplcache folders in **Config**, then open **GUI > Images** in [EXVS2 Workspace](../workflow/workspace.mdx). Turn on **In workspace only** to see packs already extracted to the workspace.
+2. Search by name, package path, or eight-digit hex ID. The example pack is `workshop_kite` (`workshop/workshop_kite`, `0x75080032`), marked **Workspace · image**.
+
+![GUI Images filtered to the original workshop_kite pack with its source badge and preview](/shots/en/workspace-gui-images-search.webp)
+
+3. Click the matching pack row. In **Textures: workshop_kite**, check the pack ID and the member `0: workshop_kite.nutexb`.
+4. Confirm that the thumbnail matches and the member shows `64×64`, `BC7Srgb`, and one mip level. For this preview, skip **Replace PNG**, the row's down-arrow **Export PNG**, and the separate **Export all PNG** at the bottom.
+
+![The native texture window shows the correct pack, slot zero, and texture details](/shots/en/workspace-gui-images-texture.webp)
+
+## Tell an empty pack from a missing pack
+
+- An entry can have **Workspace · LMB** rather than **Workspace · image**. The example LMB marker exists but shows **This pack has no files**, so there is nothing to preview or replace.
+
+![An empty LMB marker is present in the workspace but has no texture members](/shots/en/workspace-gui-images-empty.webp)
+
+- A name can return **No pack matches**. Typing an unknown hex ID can still show a candidate marked **Missing**; the dialog confirms that no pack was found.
+
+![The native window reports that the typed pack ID could not be found](/shots/en/workspace-gui-images-missing.webp)
+
+This workflow only inspects a pack. To change which pack a collection row references, use the separate [GUI Collections workflow](./repoint-gui-collection.mdx).

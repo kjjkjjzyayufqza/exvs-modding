@@ -1,0 +1,42 @@
+---
+title: "將 OB 機體模型匯出為靜態 FBX"
+description: "將單一模型或已載入的模型匯出到獨立資料夾，再檢查綁定姿勢、名稱與貼圖。"
+---
+
+在 [機體模型編輯器](../editors/unit-model.mdx) 開啟解包後的 OB 機體資料夾副本及其 `<Name>_structure.json`。本例使用原創 Workshop，載入了 `workshop_core` 和另一個模型 `workshop_addon`。
+
+## 只匯出一個模型
+
+1. 在 **结构** → **模型** 對 `workshop_core` 按右鍵，選 **导出模型…**。確認視窗顯示單一模型的名稱，而不是已載入模型的數量。
+
+![實際模型清單上，workshop_core 的右鍵選單有「导出模型」](/shots/zh/unit-static-fbx-menu.webp)
+
+2. 在 **输出目录** 選機體套件外的新空資料夾。本例把 **向上轴** 設成 **Y-Up**，並勾選 **导出引用的纹理**。
+
+![實際單模型 FBX 匯出視窗顯示 workshop_core、Y-Up，並啟用貼圖匯出](/shots/zh/unit-static-fbx-single.webp)
+
+3. 按 **导出**，確認資料夾中有 `workshop_core.fbx` 和兩張 PNG。匯出的是磁碟上的綁定姿勢，不是預覽視窗目前播放的動作。
+
+## 檢查結果並保護舊檔
+
+在 Blender 開啟 FBX，確認網格數、軸向、UV 及材質欄位。本例保留兩個網格名稱、兩個材質名稱及三根骨骼的關係。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+本例啟用貼圖匯出後，兩張 Nust BaseColorMap 貼圖都有寫成 PNG，但 FBX 內沒有這兩張圖的材質連結。需要時請在 Blender 手動連接。
+
+</KnownIssue>
+
+如需重新接貼圖，先核對來源的 [材質對應](./edit-material-mapping.mdx)。本例是 `FrameMat` 對 `spare_frame.png`，`PanelEditedMat` 對 `spare_panel.png`。
+
+若接收端需要不同軸向，本例使用 **Z-Up** 並關閉貼圖匯出，寫出 FBX 但沒有新增 PNG。在可丟棄的目的地測試，取消不改舊檔；實際匯出則直接覆寫同名 FBX，沒有再跳確認。
+
+![實際匯出視窗顯示獨立的 Z-Up 輸出資料夾並關閉貼圖匯出](/shots/zh/unit-static-fbx-zup.webp)
+
+## 一起匯出已載入的模型
+
+需要多個模型時，用工具列的 **将已加载模型导出为 FBX**。確認數量和新的輸出資料夾；Workshop 的兩個模型都載入時，會寫出兩個 FBX 和同一組 PNG。
+
+![實際工具列匯出視窗顯示兩個已載入的磁碟模型，而不是單一模型](/shots/zh/unit-static-fbx-loaded.webp)
+
+編輯器可能帶入上次的輸出資料夾，每次都要重新確認。本例不包含可重用預設、DAE、動作，或獨立的 [場景模型 FBX 匯出](./export-scene-model-fbx.mdx)。

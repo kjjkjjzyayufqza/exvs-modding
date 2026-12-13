@@ -1,0 +1,32 @@
+---
+title: "Add a body-first motion bundle"
+description: "Add two NUANMB clips under one action ID, assign their model IDs, and verify the order after reopening."
+---
+
+Use a copy of an extracted EXVS2 motion pack with its sibling structure JSON. The original Workshop example puts `body_clip.nuanmb` and `addon_clip.nuanmb` together in a separate source folder.
+
+## Add one action with two clips
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open PACK > **Motion** and [load the extracted pack folder](./manage-motion-folder.mdx). Click **Add** > **Folder bundle**, then **Browse** for the folder containing the two clips.
+2. Choose the intended **Parent folder** and a new **Bundle folder name**. The example uses parent `0\0` and the suggested name `0`.
+3. Enter the assigned action ID in **Folder unk1 (action ID, LE, required)**. This example uses `90674523`.
+4. Enter each clip's assigned **unk2 (model ID, LE)**: `111100c1` for `body_clip` and `222200c1` for `addon_clip`. These are demonstration IDs, not model IDs to reuse in a different pack.
+
+The source scan can list the add-on first. Use the up arrow on the body row to make `body_clip` **#1**, followed by `addon_clip` as **#2**.
+
+![The native Add dialog shows the action ID and the body clip first with two distinct LE model IDs](/shots/en/motion-bundle-order.webp)
+
+Check **Output targets** for the new folder and files, leave **Replace existing** off, then click **Add folder bundle**. This copies both clips and immediately saves their entries in the sibling structure JSON.
+
+## Reopen the saved folder
+
+1. Close and reopen the editor, then load the same extracted motion folder. In **LE** display, search for `90674523` and select the bundle folder `0\0\0`, not either clip.
+2. **Entry identity** shows the action ID `90674523` in LE and `23456790` in BE. The action ID is on the bundle folder; the children have model IDs, not copies of the action ID.
+
+![The freshly reopened bundle folder shows the action ID in LE and BE](/shots/en/motion-bundle-folder-id.webp)
+
+3. Check **Child order**: `body_clip` first with `111100c1`, then `addon_clip` with `222200c1`.
+
+![Child order in the freshly reopened bundle lists the body first and add-on second, with both LE model IDs](/shots/en/motion-bundle-reopened.webp)
+
+Both saved clips matched their source files byte-for-byte. This test checked the saved folder and its entries, not repacking, synchronized playback, or in-game behavior.

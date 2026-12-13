@@ -11,7 +11,11 @@ description: "利用できる FHM2D を選んで出力を確かめ、作業コ�
 
 ![二つのステージ画像パックは利用でき、Series Image List は選べない](/shots/en/init-batch-available.webp)
 
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
 無効な行は飛ばす。**Available Only** で絞り込まずに **Select All** を使うと、欠損項目も選ばれ、成功件数に誤って含まれることがある。
+
+</KnownIssue>
 
 4. 利用できる二行を選ぶ。**Filter → Available Only** で絞り込み、ボタンが **Extract 2 items** になっていることを確かめる。
 5. 各行の出力先を確かめてから展開する。この例は `009gui/ms_s_s` と `009gui/ms_s_l` に出力した。
@@ -23,7 +27,13 @@ description: "利用できる FHM2D を選んで出力を確かめ、作業コ�
 ## ファイルを確かめ、別の空フォルダでやり直す
 
 1. 各出力先で展開ファイルと、隣の `_structure.json` を確かめる。一括処理の件数表示だけでは判断しない。
-2. 再実行する前に **EXVS2 Workspace Folder** を別の空フォルダに変更し、同じ二つを選んで展開する。緑の印は前回の結果の場合もあるので、新しいフォルダを直接確かめる。
+2. 再実行する前に **EXVS2 Workspace Folder** を別の空フォルダに変更し、同じ二つを選んで展開する。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+緑の印は前回の結果の場合もあるので、新しいフォルダを直接確かめる。
+
+</KnownIssue>
 
 ![新しい workspace-b を選び、同じ二つを選択した画面](/shots/en/init-batch-rerun.webp)
 
@@ -36,7 +46,11 @@ description: "利用できる FHM2D を選んで出力を確かめ、作業コ�
 
 この欄を変えると **EXVS2 Workspace** で使うフォルダも変わる。編集に戻るときは元の作業フォルダを選び直す。
 
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
 通常の Linux パスでは利用可能数が 0/33 と表示された。この版は Windows 形式のパスで探すため、テストでは同じ二つの自作パックを指す別のリンクを使った。
+
+</KnownIssue>
 
 リンクはテスト専用で、インストールの回避策ではない。ゲーム素材は使わず、Windows では検証していない。
 

@@ -19,7 +19,13 @@ EXVS Mod Project v0.1.18 を使う。[0xDBCF0C5B.fhm2d](/fixtures/fhm2d/0xDBCF0C
 
 ![構造 JSON のないフォルダで再パックが無効になった実際の画面](/shots/en/single-structure-missing.webp)
 
-- 読み取れる別の構造 JSON が同じ親フォルダにあると、ボタンが有効になることもある。別の空の親フォルダに `workshop-pair` フォルダだけをコピーする。[0x6F5AFFDC.fhm2d](/fixtures/fhm2d/0x6F5AFFDC.fhm2d) をこの新しい親フォルダへ `other-workshop` として展開する。**Repack** に戻り、新しい場所の `workshop-pair` を選ぶ。
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+読み取れる別の構造 JSON が同じ親フォルダにあると、ボタンが有効になることもある。
+
+</KnownIssue>
+
+- 別の空の親フォルダに `workshop-pair` フォルダだけをコピーする。[0x6F5AFFDC.fhm2d](/fixtures/fhm2d/0x6F5AFFDC.fhm2d) をこの新しい親フォルダへ `other-workshop` として展開する。**Repack** に戻り、新しい場所の `workshop-pair` を選ぶ。
 - この例の **Resolved structure** は `validated_other`、`other-workshop_structure.json`、別のハッシュを示す。**再パックしない。** 読み取れる JSON が見つかっても、正しい組み合わせとは限らない。
 
 ![別の構造ファイルと出力ハッシュが表示された実際の画面。この状態では再パックしない](/shots/en/single-structure-fallback.webp)

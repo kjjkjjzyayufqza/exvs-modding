@@ -1,0 +1,38 @@
+---
+title: "EXVS2 のカードアイコンのインデックスを調べる"
+description: "作業フォルダでアイコンを探し、ファイルを変更せずに既存キャラクターの参照先を確かめる。"
+---
+
+## 読み込んでいるパックを確かめる
+
+1. **EXVS2 Workspace** を開き、展開済みのカードアイコンパックがある作業フォルダを選ぶ。
+2. **STAGE** の **Card icons** を開く。検索する前に **Structure** のパスと **Loaded** の件数を確かめる。
+
+![構造ファイルのパス、読み込まれた三つのアイコン、それぞれの二種類のインデックス](/shots/en/card-icon-lookup-pack.webp)
+
+例では `009gui/ms_ms_s_structure.json` と `009gui/ms_ms_s/__convert` の既存プレビューを使う。パックがなければ作業フォルダを確かめ、[Init の一覧](../workflow/init.mdx)を参照する。
+
+## 一覧のインデックスを調べる
+
+1. **Search by name or index...** に名前の一部を入力する。この例では `IRIS` で `workshop-iris` が見つかる。
+
+![IRIS の検索で workshop-iris の一件に絞り込まれた画面](/shots/en/card-icon-lookup-name.webp)
+
+2. 目的の番号でも検索し、行の **Index** を確かめる。この例では `1` も同じアイコンに一致し、**Index: 1** と **fileIndex: 0** が表示される。
+
+![インデックス 1 で検索して Iris を選ぶと異なる fileIndex 0 が確認できる](/shots/en/card-icon-lookup-index.webp)
+
+**Index** は一覧上の 0 から始まる位置で、キャラクターの選択画面がこの値を使う。**fileIndex** はパック内のファイルの識別番号で、値が異なる場合がある。
+
+3. 見つからない場合は検索欄を空にして一覧に戻す。**Reload** は構造ファイルを読み直すが、**Refresh Nutexb** はプレビュー PNG を書き込むので、この確認では使わない。
+
+![777 で検索しても該当するアイコンがない画面](/shots/en/card-icon-lookup-empty.webp)
+
+## キャラクターの既存参照を確かめる
+
+1. **CHARACTER** の **List** を開き、確認するキャラクターを選ぶ。
+2. **Card Icon Index** の隣の選択画面を開く。**Selected** で名前と番号を確かめ、ほかの行を選ばず **Esc** で閉じる。
+
+![選択画面でキャラクターの既存インデックス 1 が workshop-iris を指している](/shots/en/card-icon-lookup-reference.webp)
+
+自作アイコン三つと自作のテスト用キャラクターリストを使用した。アイコンの追加、移動、削除、置き換え、再パックは行っていない。

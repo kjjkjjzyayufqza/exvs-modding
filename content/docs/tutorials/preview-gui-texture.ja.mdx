@@ -1,0 +1,30 @@
+---
+title: "GUI テクスチャを探してプレビューする"
+description: "ワークスペースのパックと画像のスロットを確認します。置換、書き出し、再パックは行いません。"
+---
+
+Over Boost の破棄できる作業用コピーを使います。この例のアイコンは自作で、ワークスペース内のパックには書き込みません。
+
+## パックを探してテクスチャの一覧を開く
+
+1. **Config** で EXVS2 ワークスペースと OB dplcache のフォルダーを設定し、[EXVS2 ワークスペース](../workflow/workspace.mdx)の **GUI > Images** を開きます。**In workspace only** をオンにして展開済みのパックを表示します。
+2. 名前、パックのパス、または 8 桁の 16 進数 ID で検索します。この例は **Workspace · image** と表示される `workshop_kite`（`workshop/workshop_kite`、`0x75080032`）です。
+
+![自作の workshop_kite に絞り込まれ、種類とプレビューが表示された GUI Images](/shots/en/workspace-gui-images-search.webp)
+
+3. 結果の行をクリックします。**Textures: workshop_kite** で、パック ID と `0: workshop_kite.nutexb` を確認します。
+4. サムネイルが一致し、情報が `64×64`、`BC7Srgb`、ミップレベル 1 であることを確認します。プレビューだけの場合、**Replace PNG**、行の下向き矢印 **Export PNG**、ウィンドウ下部の別ボタン **Export all PNG** は押しません。
+
+![対応するパック、スロット 0、テクスチャの情報を表示したネイティブ画面](/shots/en/workspace-gui-images-texture.webp)
+
+## 空のパックと見つからないパックを区別する
+
+- 一覧には **Workspace · image** だけでなく **Workspace · LMB** もあります。この例の LMB は検証用の空パックで、**This pack has no files** と表示され、プレビューや置換はできません。
+
+![ワークスペースに存在するもののテクスチャを持たない検証用 LMB パック](/shots/en/workspace-gui-images-empty.webp)
+
+- 名前の検索で **No pack matches** と出る場合があります。見つからない 16 進数 ID でも **Missing** の候補は表示されることがあり、開けることはパックやテクスチャが存在する証拠にはなりません。
+
+![入力した ID のパックが見つからないことを示すネイティブ画面](/shots/en/workspace-gui-images-missing.webp)
+
+この手順ではパックの内容だけを確認します。コレクションの行が参照するパックを変更するには、[GUI Collections の手順](./repoint-gui-collection.mdx)を使います。

@@ -19,7 +19,13 @@ Use EXVS Mod Project v0.1.18. Save [0xDBCF0C5B.fhm2d](/fixtures/fhm2d/0xDBCF0C5B
 
 ![Native Repack blocks the folder-only copy](/shots/en/single-structure-missing.webp)
 
-- A different readable structure can still enable the button. Make another folder-only copy of `workshop-pair` in a different empty parent folder. Unpack [0x6F5AFFDC.fhm2d](/fixtures/fhm2d/0x6F5AFFDC.fhm2d) into this new parent as `other-workshop`. Return to **Repack** and select the new copy of `workshop-pair`.
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+A different readable structure can still enable the button.
+
+</KnownIssue>
+
+- Make another folder-only copy of `workshop-pair` in a different empty parent folder. Unpack [0x6F5AFFDC.fhm2d](/fixtures/fhm2d/0x6F5AFFDC.fhm2d) into this new parent as `other-workshop`. Return to **Repack** and select the new copy of `workshop-pair`.
 - Here **Resolved structure** shows `validated_other`, `other-workshop_structure.json`, and the other archive's hash. **Do not repack.** A discovered JSON is not proof the files belong together.
 
 ![Native fallback points to the unrelated sidecar and a different output hash; stop here](/shots/en/single-structure-fallback.webp)

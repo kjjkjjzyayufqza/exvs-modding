@@ -11,7 +11,11 @@ description: "Select available FHM2D packs, verify their output, and repeat the 
 
 ![FHM2D Init shows two available stage image packs and a disabled missing Series Image List](/shots/en/init-batch-available.webp)
 
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
 Skip disabled rows. Without **Available Only**, **Select All** can include a missing pack and the summary can still count it as a success.
+
+</KnownIssue>
 
 4. Check the two available rows. Use **Filter → Available Only** to narrow the list and confirm that the button reads **Extract 2 items**.
 5. Note the destination shown on each row, then start extraction. This test used `009gui/ms_s_s` and `009gui/ms_s_l`.
@@ -23,7 +27,13 @@ Skip disabled rows. Without **Available Only**, **Select All** can include a mis
 ## Verify the files, then repeat in a fresh folder
 
 1. In each destination, check for the extracted files and the neighboring `_structure.json`. Do not rely on the batch summary alone.
-2. To repeat the extraction, set **EXVS2 Workspace Folder** to a different empty folder before selecting and extracting the same packs again. The green mark can still show a previous extraction, so check the new folder on disk.
+2. To repeat the extraction, set **EXVS2 Workspace Folder** to a different empty folder before selecting and extracting the same packs again.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+The green mark can still show a previous extraction, so check the new folder on disk.
+
+</KnownIssue>
 
 ![The same two packs are selected with workspace-b as the new destination](/shots/en/init-batch-rerun.webp)
 
@@ -36,7 +46,11 @@ Skip disabled rows. Without **Available Only**, **Select All** can include a mis
 
 Changing this field also changes the folder used by **EXVS2 Workspace**. Choose your working folder again when you return to editing.
 
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
 Ordinary Linux paths showed 0/33 available. This build looks up Windows-style paths, so the test used separate links to the same two original image packs.
+
+</KnownIssue>
 
 The links were only part of the test; this is not an installation workaround. No game assets or Windows installation were tested.
 

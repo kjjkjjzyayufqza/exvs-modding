@@ -1,0 +1,32 @@
+---
+title: "本体を先頭にしたモーションバンドルを追加する"
+description: "2 つの NUANMB クリップを 1 つのアクション ID にまとめ、モデル ID と順序を開き直して確認します。"
+---
+
+展開済みの EXVS2 モーションパックをコピーし、同じ階層にある構造 JSON も残します。オリジナルの Workshop 例では、別のソースフォルダーに `body_clip.nuanmb` と `addon_clip.nuanmb` を入れます。
+
+## 2 つのクリップでアクションを追加する
+
+1. [EXVS2 Workspace](../workflow/workspace.mdx) の PACK > **Motion** で[展開済みのパックフォルダーを読み込みます](./manage-motion-folder.mdx)。**Add** > **Folder bundle** を開き、**Browse** で 2 つのクリップがあるフォルダーを選びます。
+2. **Parent folder** と新規の **Bundle folder name** を決めます。例では親を `0\0`、フォルダー名を候補の `0` にします。
+3. **Folder unk1 (action ID, LE, required)** に割り当て済みのアクション ID を入力します。例では `90674523` を使います。
+4. クリップごとの **unk2 (model ID, LE)** を入力します。例の `body_clip` は `111100c1`、`addon_clip` は `222200c1` ですが、これらの ID を他のパックに流用しないでください。
+
+読み込み直後は追加モデルが先に並ぶことがあります。本体の行を上矢印で移動し、`body_clip` を **#1**、`addon_clip` を **#2** にします。
+
+![実際の追加ダイアログにアクション ID、本体が先の順序、2 つの LE モデル ID が表示されている](/shots/en/motion-bundle-order.webp)
+
+**Output targets** で新規フォルダーとファイルを確認し、**Replace existing** をオフのまま **Add folder bundle** を押します。両方のクリップがコピーされ、同じ階層の構造 JSON にエントリーがすぐ保存されます。
+
+## 保存したフォルダーを開き直す
+
+1. エディターを終了して開き直し、同じ展開済みのモーションフォルダーを読み込みます。**LE** 表示で `90674523` を検索し、クリップではなくバンドルフォルダー `0\0\0` を選びます。
+2. **Entry identity** で、アクション ID が LE で `90674523`、BE で `23456790` と表示されます。アクション ID はバンドルフォルダーにあり、各クリップには個別のモデル ID が付きます。
+
+![開き直したフォルダーにアクション ID の LE と BE が表示されている](/shots/en/motion-bundle-folder-id.webp)
+
+3. **Child order** が `body_clip`（`111100c1`）、`addon_clip`（`222200c1`）の順であることを確認します。
+
+![開き直した後の順序と LE モデル ID。本体が 1 番目、追加モデルが 2 番目](/shots/en/motion-bundle-reopened.webp)
+
+保存した 2 つのクリップはソースファイルとバイト単位で一致しました。保存したフォルダーとエントリーを確認したもので、再パック、同期再生、ゲーム内動作は検証していません。

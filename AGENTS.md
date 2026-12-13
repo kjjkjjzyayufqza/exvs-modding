@@ -31,6 +31,7 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 - Add nothing the task did not ask for: no extra sections, labels, badges, taglines, or placeholder text.
 - A thin page states the missing fact in one line.
 - No slogans, no "welcome", no hype verbs. No em dash, no en dash.
+- Wrap every confirmed editor feature defect in a yellow `<KnownIssue>` block next to the affected step. Name the affected version and observed behavior, and mark the fix as planned for the next version. Only mark it fixed after verification. Untested paths and intentional limits are not confirmed defects.
 
 ## Design
 
@@ -74,7 +75,6 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 - Never invent byte layouts or copy the editor's internals into pages.
 
 ## Gotchas
-
 - Static export has no middleware. `/` picks a language in the browser.
 - pnpm rejects packages published in the last day. Pin the previous version. Do not relax the policy.
 - New install scripts need an entry in `pnpm-workspace.yaml` under `allowBuilds`.

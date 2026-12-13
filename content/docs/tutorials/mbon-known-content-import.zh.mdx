@@ -1,0 +1,37 @@
+---
+title: "在 MBON 已知內容查找並匯入一個封包"
+description: "查找 MBON 目錄，將一個匹配的封包解到獨立工作區，再重新打開而不覆蓋。"
+---
+
+使用 EXVS Mod Project v0.1.18 和原創 [5B235F61.bin 練習包](/fixtures/ps4/5B235F61.bin)。練習用名稱只用於讓編輯器找到檔案。檔案內容都是原創測試素材，不是遊戲的簡報或共用資源。
+
+## 準備獨立的來源與工作區
+
+1. 建立 `MBON-Content-Workshop` 資料夾，將同一練習包**複製**兩份，分別放到 `archives/6D/6D814DBB.bin` 和 `archives/8A/8A1C3423.bin`。保留原始下載檔，不要使用遊戲安裝目錄。
+2. 在 **MBON Workspace** 選另一個空的 **工作区文件夹**。點 **已知内容**，把 **游戏文件夹** 設為包含 `archives` 的 `MBON-Content-Workshop`。
+
+## 搜尋目錄
+
+1. 搜尋 `009gui`，在 **显示** 選 **游戏文件夹中存在**。兩個匹配項為 `briefing` 和 `ac_common`。**已知内容** 按目錄中的雜湊查找，不會掃描每個本機檔案。
+
+![MBON 原生已知內容畫面，篩選到 GUI 路徑下兩個可用封包](/shots/zh/mbon-known-content-available.webp)
+
+2. 在 **显示** 改選 **游戏文件夹中缺失**，搜尋 `C5774849`。`continue` 標為 **缺失**，其 **解包** 按鈕不可用。不要用不相干的來源檔案替代實際缺失的遊戲封包。
+
+![MBON 原生搜尋結果顯示缺失項目及不可用的解包按鈕](/shots/zh/mbon-known-content-missing.webp)
+
+## 只解包所選的條目
+
+1. 在 **显示** 改回 **游戏文件夹中存在**，搜尋 `6D814DBB`，單點 `briefing` 選取該列。只選取不會寫入檔案。點該列的 **解包**，將 `009gui/briefing` 和同層結構 JSON 寫入工作區。另一個可用封包不會被解包。
+
+![MBON 原生目錄中只選取目標，解包可用且尚未輸出工作包](/shots/zh/mbon-known-content-selected.webp)
+
+2. 再打開 **已知内容**，在 **显示** 選 **已解包**，搜尋 `briefing`。該列已改為 **打开**。點它只會使用現有工作包，不會重新解包。
+
+![MBON 原生目錄確認一個工作包已解包，並提供打開按鈕](/shots/zh/mbon-known-content-existing.webp)
+
+3. 在 **工作包条目** 選 `004.list` > **预览**，確認原創表格 `WorkshopMarkerList` 顯示 `17, 401` 和 `21, 503` 兩列。
+
+![MBON 原生預覽讀回重新打開的練習表格](/shots/zh/mbon-known-content-readback.webp)
+
+本練習只驗證單一目錄封包，不驗證透過 SCharacterList 索引機體、遊戲內載入或重打包。若要批量解包指定的表格，請看 [MBON 資料初始化](./mbon-data-init-select.mdx)。

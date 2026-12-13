@@ -30,6 +30,10 @@ title: "設定"
 
 ゲームごとに **Workspace folder**、**Game folder**、**Mod folder** を別々に指定する。ワークスペースと mod の出力先は読み取り専用のゲームフォルダの外に置く。
 
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
 **Repack changes** を確定する前に **Mod output folder** を確認する。v0.1.18 ではハッシュ名として認識された PS4 コンテナーを、両方のゲームとも指定先の `XX/HASH.bin` に書き出す。**Config** と一括再パック画面の MBON 用ヘルプにはまだ `archives/XX/HASH.bin` とあるため、再パック後は指定したフォルダで実際の出力ファイルを確認する。
+
+</KnownIssue>
 
 **Raw settings** は保存済みのキーを JSON で表示する。[FHM2D Init](../workflow/init.mdx) も同じ EXVS2 Workspace フォルダを使う。

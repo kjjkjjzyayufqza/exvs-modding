@@ -1,0 +1,30 @@
+---
+title: "查找並預覽 GUI 貼圖"
+description: "找出工作區的包並核對貼圖槽位，不替換、不匯出，也不重新打包。"
+---
+
+請用可丟棄的 Over Boost 工作區副本。示範只看自製圖示，不寫入工作區的包。
+
+## 找到包並開啟貼圖清單
+
+1. 在 **Config** 設定 EXVS2 工作區與 OB dplcache 資料夾，再到 [EXVS2 工作區](../workflow/workspace.mdx) 開啟 **GUI > Images**。勾選 **只看工作区**，查看已解包至工作區的包。
+2. 可用名稱、包路徑或 8 位十六進位 ID 搜尋。示範包是 `workshop_kite`（`workshop/workshop_kite`、`0x75080032`），標示為 **工作区 · image**。
+
+![GUI 圖片頁篩選後顯示自製的 workshop_kite 包、來源標示與預覽](/shots/zh/workspace-gui-images-search.webp)
+
+3. 按符合的包列。在 **贴图：workshop_kite** 核對包 ID 和成員 `0: workshop_kite.nutexb`。
+4. 確認縮圖一致，並核對成員顯示的 `64×64`、`BC7Srgb` 與一層 mip。只預覽時不要按 **用 PNG 替换**、該列的向下箭頭 **导出 PNG**，也不要按視窗底部的 **全部导出 PNG**。
+
+![原生貼圖視窗顯示正確的包、槽位 0 和貼圖資料](/shots/zh/workspace-gui-images-texture.webp)
+
+## 分辨空包和缺失的包
+
+- 清單既可能顯示 **工作区 · image**，也可能顯示 **工作区 · LMB**。示範中的 LMB 對照包已存在，但畫面顯示 **此包没有任何文件**，所以沒有貼圖可預覽或替換。
+
+![空的 LMB 對照包存在於工作區，但沒有可用的貼圖成員](/shots/zh/workspace-gui-images-empty.webp)
+
+- 用名稱搜尋可能顯示 **没有匹配的包**。輸入找不到的十六進位 ID 時仍可能出現標為 **缺失** 的候選；打開不代表找到包或貼圖。
+
+![原生視窗顯示找不到輸入 ID 所指的包](/shots/zh/workspace-gui-images-missing.webp)
+
+這個流程只檢視包。要改收集表中某一列參照的包，請用另一個 [GUI 收集表流程](./repoint-gui-collection.mdx)。

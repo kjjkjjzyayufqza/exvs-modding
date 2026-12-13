@@ -1,0 +1,38 @@
+---
+title: "查找 EXVS2 卡片圖示索引"
+description: "從工作區資源包查找圖示，並唯讀核對角色目前引用的索引。"
+---
+
+## 核對正在查看的資源包
+
+1. 開啟 **EXVS2 Workspace**，選擇存放已提取卡片圖示包的工作區。
+2. 在 **STAGE** 開 **Card icons**。查找前先核對 **Structure** 的路徑和 **已加载** 的圖示數量。
+
+![卡片圖標列表顯示結構檔路徑、三個圖示和各自的兩種索引](/shots/zh/card-icon-lookup-pack.webp)
+
+範例讀取 `009gui/ms_ms_s_structure.json` 和 `009gui/ms_ms_s/__convert` 內已有的預覽。若缺少資源包，先核對工作區，再查 [Init 目錄](../workflow/init.mdx)。
+
+## 查清單索引
+
+1. 在 **按名称或索引搜索…** 輸入圖示名稱的一部分。範例輸入 `IRIS` 可找到 `workshop-iris`。
+
+![搜尋 IRIS 後只顯示 workshop-iris](/shots/zh/card-icon-lookup-name.webp)
+
+2. 搜尋預期的索引，確認該列的 **Index**。範例搜尋 `1` 也找到同一圖示，顯示 **Index：1** 和 **fileIndex：0**。
+
+![以索引 1 查找並選取 Iris，該圖示的 fileIndex 是 0](/shots/zh/card-icon-lookup-index.webp)
+
+**Index** 是從 0 起算的卡片清單位置，角色選擇器用這個值。**fileIndex** 是包內的檔案索引，兩者不一定相同。
+
+3. 沒有結果時，清除搜尋以回到完整清單。**重新加载** 會重讀結構檔；**刷新 Nutexb** 會寫入預覽 PNG，不是唯讀查找的一部分。
+
+![搜尋 777 找不到相符的圖示](/shots/zh/card-icon-lookup-empty.webp)
+
+## 核對角色現有的引用
+
+1. 在 **CHARACTER** 開 **List**，選取要查看的角色。
+2. 打開 **Card Icon Index** 旁的選擇器。在 **Selected** 核對圖示名稱和索引，按 **Esc** 關閉，不要點選其他列。
+
+![角色現有的索引 1 在選擇器中指向 workshop-iris](/shots/zh/card-icon-lookup-reference.webp)
+
+本例使用三個自製圖示和一份自製測試角色表。沒有新增、移動、移除、替換或重新打包任何圖示。

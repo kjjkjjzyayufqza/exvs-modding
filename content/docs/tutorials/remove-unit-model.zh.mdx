@@ -24,11 +24,15 @@ description: "只在可丟棄的副本測試移除模型，並重新檢查 Shell
 
 ## 重開後檢查 Shell
 
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
 **移除模型不會修復 Shell。** 範例的 Body 仍指向索引 1，但模型清單只剩下索引 0，所以模型及輔助骨的索引都被驗證擋下。
 
-![實際驗證面板在重開副本後顯示兩個失效的 Shell 索引](/shots/zh/unit-model-remove-blocked.webp)
-
 Shell 的資料夾選單可能仍顯示被移除的模型，因為磁碟上還留有空資料夾。請一起核對 **模型** 清單、事先記錄的 ID 和驗證結果，不要只看舊的資料夾名稱。
+
+</KnownIssue>
+
+![實際驗證面板在重開副本後顯示兩個失效的 Shell 索引](/shots/zh/unit-model-remove-blocked.webp)
 
 只在本例中，移除 **Model id (LE)** 為 `A17DB178` 的 Part 項目。剩餘的 Body 項目保留 `CEAB3412` 及 **Body** 類型，在 **Model (folder)** 選 **0: workshop_addon**。
 

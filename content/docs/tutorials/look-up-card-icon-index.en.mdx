@@ -1,0 +1,38 @@
+---
+title: "Look up an EXVS2 card icon index"
+description: "Find the icon in its workspace pack and verify an existing character reference without changing either file."
+---
+
+## Confirm the open pack
+
+1. Open **EXVS2 Workspace** and select the workspace that contains your extracted card icon pack.
+2. Under **STAGE**, open **Card icons**. Check the **Structure** path and the loaded count before looking up an icon.
+
+![Card Icon List shows the structure path, three icons, and both index fields](/shots/en/card-icon-lookup-pack.webp)
+
+The example uses `009gui/ms_ms_s_structure.json` and existing previews in `009gui/ms_ms_s/__convert`. If the pack is missing, check the workspace root and the [Init catalog](../workflow/init.mdx) before trying the lookup.
+
+## Find the list index
+
+1. In **Search by name or index...**, enter part of the icon name. Searching `IRIS` finds `workshop-iris` in this example.
+
+![Searching IRIS narrows the list to workshop-iris](/shots/en/card-icon-lookup-name.webp)
+
+2. Search the expected index and check the row's **Index** label. Here the lookup `1` finds the same icon, which has **Index: 1** and **fileIndex: 0**.
+
+![Searching index 1 and selecting the Iris row shows its distinct fileIndex 0](/shots/en/card-icon-lookup-index.webp)
+
+**Index** is the zero-based position in the card list, which the character picker uses. **fileIndex** identifies the file in the pack, and it can differ.
+
+3. If there is no match, clear the search to see the full list. Use **Reload** to reread the structure; **Refresh Nutexb** writes preview PNGs and is not part of a read-only lookup.
+
+![A search for 777 has no matching icons](/shots/en/card-icon-lookup-empty.webp)
+
+## Check an existing character reference
+
+1. Under **CHARACTER**, open **List** and select the character to inspect.
+2. Open the picker beside **Card Icon Index**. Under **Selected**, check the icon name and index, then press **Esc** without choosing another row.
+
+![The character's existing index 1 shows workshop-iris in the character picker](/shots/en/card-icon-lookup-reference.webp)
+
+This example uses three original icons and an original test character list. No icon was added, moved, removed, replaced, or repacked.

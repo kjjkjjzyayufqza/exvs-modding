@@ -24,11 +24,15 @@ In **Textures**, check **used by**. Both models use `spare_frame`; only the Part
 
 ## Review Shell in the reopened copy
 
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
 **Remove does not repair Shell.** The test Body kept index 1 after the model list shrank to index 0, so validation blocked both its model and helper indices.
 
-![The native validator reports two stale Shell index issues after reopening](/shots/en/unit-model-remove-blocked.webp)
-
 The Shell folder list may still display the removed model because its empty folder remains on disk. Use the **Models** list, the recorded IDs and validation together; do not identify a row by the stale folder label alone.
+
+</KnownIssue>
+
+![The native validator reports two stale Shell index issues after reopening](/shots/en/unit-model-remove-blocked.webp)
 
 For this fixture, remove the Part row with **Model id (LE)** `A17DB178`. On the remaining Body row, keep `CEAB3412` and type **Body**, then set **Model (folder)** to **0: workshop_addon**.
 

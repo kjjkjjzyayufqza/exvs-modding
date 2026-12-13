@@ -45,7 +45,11 @@ Compare-Object (MemberHashes $edited) (MemberHashes $readback)
 
 本次解出的 11 個檔案與編輯副本的 SHA-256 全部相符。重開後的網格保留了 16 個三角形。
 
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
 Linux 把反斜線視為資料夾名稱的一部分，導致自動預覽失敗。圖中是另外複製一份解包結果，只修正目錄分隔符後手動重開的畫面。
+
+</KnownIssue>
 
 內容不符或參照中斷就先停下。這個檢查不代表動畫或遊戲內表現已通過驗證。
 

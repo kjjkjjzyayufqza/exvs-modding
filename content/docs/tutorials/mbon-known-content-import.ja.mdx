@@ -1,0 +1,37 @@
+---
+title: "MBON の Known content でアーカイブを1件探して取り込む"
+description: "MBON のカタログを検索し、該当する1件を別の作業先に展開して、上書きせず開き直します。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの [練習用 5B235F61.bin](/fixtures/ps4/5B235F61.bin) を使います。以下のファイル名は検索用です。中身はオリジナルのテストデータであり、ゲームのブリーフィングや共通素材ではありません。
+
+## 入力先とワークスペースを分ける
+
+1. 新しい `MBON-Content-Workshop` に練習用アーカイブを**コピー**し、`archives/6D/6D814DBB.bin` と `archives/8A/8A1C3423.bin` に置きます。元のダウンロードはそのままにし、ゲームのインストール先は使いません。
+2. **MBON Workspace** で、別の空の **Workspace folder** を指定します。**Known content** を開き、**Game folder** に `archives` を含む `MBON-Content-Workshop` を指定します。
+
+## カタログを検索する
+
+1. `009gui` を検索し、**Show** で **In the game folder** を選びます。`briefing` と `ac_common` が表示されます。Known content はカタログ内のハッシュを照合する機能で、ローカルファイルを全件走査する機能ではありません。
+
+![GUI 配下で利用できる2件に絞った MBON Known content の実画面](/shots/en/mbon-known-content-available.webp)
+
+2. **Show** を **Missing from the game folder** に変え、`C5774849` を検索します。`continue` が **Missing** と表示され、**Extract** は無効になります。実際に不足しているゲームファイルを、無関係なファイルで置き換えないでください。
+
+![Missing の項目と無効な Extract を示す実画面](/shots/en/mbon-known-content-missing.webp)
+
+## 選んだ1件だけを展開する
+
+1. **In the game folder** に戻し、`6D814DBB` を検索して `briefing` の行を1回クリックします。選択だけでは書き込まれません。その行の **Extract** を押すと、ワークスペースに `009gui/briefing` と隣の構造 JSON が作られます。もう一方は展開されません。
+
+![対象の1件を選んだ状態と Extract ボタンを表示した実画面](/shots/en/mbon-known-content-selected.webp)
+
+2. **Known content** を開き直し、**Show** を **Extracted** にして `briefing` を検索します。その行の **Open** で、再展開せず既存のパッケージを開きます。
+
+![1件の展開済みパッケージと Open ボタンを表示した実画面](/shots/en/mbon-known-content-existing.webp)
+
+3. **Package entries** で `004.list` > **Preview** を選びます。練習用テーブル `WorkshopMarkerList` に `17, 401` と `21, 503` の2行が表示されます。
+
+![開き直したパッケージの練習用テーブルを表示した MBON の実画面](/shots/en/mbon-known-content-readback.webp)
+
+この練習の対象はカタログの1件だけです。SCharacterList からのユニット索引、ゲーム内動作、再梱包は対象外です。テーブルの選択展開は [MBON Data init](./mbon-data-init-select.mdx) を参照してください。

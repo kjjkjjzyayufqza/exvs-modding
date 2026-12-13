@@ -19,7 +19,13 @@ description: "選對解包命名方式，核對原配的資料夾與結構檔，
 
 ![原生介面阻止打包沒有相鄰結構檔的副本](/shots/zh/single-structure-missing.webp)
 
-- 如果旁邊剛好有另一包可讀的結構檔，按鈕仍可能啟用。再建一個空的父資料夾，只把 `workshop-pair` 資料夾複製進去。將 [0x6F5AFFDC.fhm2d](/fixtures/fhm2d/0x6F5AFFDC.fhm2d) 以 `other-workshop` 為名稱解包到這個新父資料夾。回到 **重打包**，選新位置的 `workshop-pair` 副本。
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+如果旁邊剛好有另一包可讀的結構檔，按鈕仍可能啟用。
+
+</KnownIssue>
+
+- 再建一個空的父資料夾，只把 `workshop-pair` 資料夾複製進去。將 [0x6F5AFFDC.fhm2d](/fixtures/fhm2d/0x6F5AFFDC.fhm2d) 以 `other-workshop` 為名稱解包到這個新父資料夾。回到 **重打包**，選新位置的 `workshop-pair` 副本。
 - 本例的 **已解析结构** 會顯示 `validated_other`、`other-workshop_structure.json` 和另一包的雜湊。**不要打包。** 能讀取 JSON 不代表配對正確。
 
 ![原生畫面顯示配到別的結構檔和輸出雜湊，應在此停下](/shots/zh/single-structure-fallback.webp)

@@ -30,6 +30,10 @@ Open **Config** in the sidebar, fill the paths, then click **Save paths**.
 
 Set each game's **Workspace folder**, **Game folder**, and **Mod folder** separately. Keep the workspace and mod folders outside the read-only game folder.
 
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
 Before confirming **Repack changes**, check its **Mod output folder**. For recognized hash-named PS4 containers, both games write `XX/HASH.bin` inside that folder in v0.1.18. MBON help text in **Config** and the batch repack dialog still mentions `archives/XX/HASH.bin`. Check the output file under your chosen folder after repacking.
+
+</KnownIssue>
 
 **Raw settings** shows the saved keys as JSON. [FHM2D Init](../workflow/init.mdx) uses the same EXVS2 Workspace folder.

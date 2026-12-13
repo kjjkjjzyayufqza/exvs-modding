@@ -1,0 +1,37 @@
+---
+title: "Find and import one MBON archive from Known content"
+description: "Search the MBON catalog, extract one matched file into an isolated workspace, then reopen that package without overwriting it."
+---
+
+Use EXVS Mod Project v0.1.18 and the original [5B235F61.bin practice archive](/fixtures/ps4/5B235F61.bin). These exercise names tell the editor where to look. The file contains only original test content, not the game's briefing or common assets.
+
+## Prepare a separate source and workspace
+
+1. In a new `MBON-Content-Workshop` folder, place two **copies** of the practice archive at `archives/6D/6D814DBB.bin` and `archives/8A/8A1C3423.bin`. Do not rename the download or use a game installation.
+2. In **MBON Workspace**, choose a different, empty **Workspace folder**. Click **Known content** and set **Game folder** to `MBON-Content-Workshop`, the folder that contains `archives`.
+
+## Search the catalog
+
+1. Search `009gui` and set **Show** to **In the game folder**. The two matches are `briefing` and `ac_common`. Known content looks up catalog hashes; it is not a scan of every local file.
+
+![Actual MBON Known content filtered to two available archives under the GUI route](/shots/en/mbon-known-content-available.webp)
+
+2. Switch **Show** to **Missing from the game folder** and search `C5774849`. The `continue` row is **Missing** and **Extract** is disabled. Do not substitute an unrelated source file for an actual missing game archive.
+
+![Actual missing catalog match with disabled Extract](/shots/en/mbon-known-content-missing.webp)
+
+## Extract only the selected row
+
+1. Switch back to **In the game folder**, search `6D814DBB`, and click the `briefing` row once to highlight it. Selection alone writes nothing. Use the row's **Extract** to write `009gui/briefing` and its sibling structure JSON into the workspace. The other available archive remains unextracted.
+
+![Actual selected MBON catalog row with Extract enabled and zero extracted packages](/shots/en/mbon-known-content-selected.webp)
+
+2. Open **Known content** again, set **Show** to **Extracted**, and search `briefing`. The row now offers **Open**. Click it to use the existing workspace package without extracting it again.
+
+![Actual catalog showing one extracted package and its Open action](/shots/en/mbon-known-content-existing.webp)
+
+3. In **Package entries**, select `004.list` > **Preview**. The original table `WorkshopMarkerList` shows rows `17, 401` and `21, 503`.
+
+![Native MBON preview reads the practice table from the reopened package](/shots/en/mbon-known-content-readback.webp)
+
+This exercise tests one catalog archive, not unit indexing from SCharacterList, game loading, or repacking. For the curated table batch workflow, see [MBON Data init](./mbon-data-init-select.mdx).
