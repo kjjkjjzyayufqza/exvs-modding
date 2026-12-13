@@ -1,0 +1,39 @@
+---
+title: "檢查已解包的模型資源包與連結檔案"
+description: "在 EXVS2 Workspace 核對模型資料夾及結構檔，再用 Unit Model Editor 追查 NUMDLB 參照，不儲存任何變更。"
+---
+
+請使用已解包的 Over Boost 角色模型資源包副本。讓最外層的模型資料夾和對應的 `_structure.json` 保持同層，並保留資料夾內的相對路徑。
+
+## 找到模型資料夾與結構檔
+
+1. 在 [EXVS2 Workspace](../workflow/workspace.mdx) 展開 `002chara`，找到 `workshop_fixture` 和旁邊的 `workshop_fixture_structure.json`。左側檔案樹列出磁碟上的內容，因此也會顯示不屬於資源包的 `workshop-notes.txt`。
+2. 在 v0.1.18 中，在這裡選取 JSON 不會開啟通用的 **项目结构** 編輯器。右鍵選單的 **打开文件** 與 App 內的模型結構檢視是不同入口。
+
+![原生工作區檔案樹顯示模型資料夾、同層的結構 JSON，以及未列入資源包的筆記檔](/shots/zh/workspace-pack-structure-workspace-tree.webp)
+
+3. 如要直接檢查，在工作區檔案樹選取 `models/workshop_core/workshop_core.numdlb`。App 會開啟 NUMDLB 編輯器，可查看檔案參照，不儲存就關閉。
+
+![由工作區實際檔案列開啟的 NUMDLB 編輯器，顯示網格、骨架和材質參照](/shots/zh/workspace-pack-structure-workspace-payload.webp)
+
+## 開啟專用的結構檢視
+
+1. 前往 **Unit Model Editor > 文件 > 打开模型文件夹**，選同一個 `workshop_fixture` 資料夾，不要選 JSON 或內層的 `workshop_core` 資料夾。
+
+![原生 Unit Model Editor 文件選單中的打开模型文件夹命令](/shots/zh/workspace-pack-structure-open-folder.webp)
+
+2. 在 **结构** 中按需要展開 **Package root > models > workshop_core**。本例的結構列出八個資源包檔案，不包含未列入清單的筆記檔。
+
+![原生機體模型結構檢視顯示資源清單摘要及各模型項目的檔案類型](/shots/zh/workspace-pack-structure-unit-tree.webp)
+
+## 追查一個連結的檔案
+
+1. 在帶有 `.numdlb` 標籤的 `workshop_core` 列按右鍵，選 **编辑 NUMDLB……**。編輯器會開啟剛才從工作區檢查過的同一個檔案。
+
+![結構清單裡的 NUMDLB 條目有原生的编辑 NUMDLB 命令](/shots/zh/workspace-pack-structure-structure-menu.webp)
+
+2. 核對 **Mesh file name**、**Skeleton file name** 和 **Material file names**。本例分別指向 `workshop_core.numshb`、`workshop_core.nusktb` 及 `workshop_core__maya__.numatb`。
+
+![原生 NUMDLB 編輯器顯示選定的檔案路徑及對應的網格、骨架和材質檔名](/shots/zh/workspace-pack-structure-linked-payload.webp)
+
+同一包也有 `workshop_core__nust__.numatb`，但這個 NUMDLB 沒有列出它。點 **关闭** 即可，不用儲存；這項檢查既不變更檔案，也不產生重打包檔。

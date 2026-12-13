@@ -1,0 +1,65 @@
+---
+title: GUI フォントパック一つに不足グリフを追加する
+description: Over Boost のフォントを展開し、少数のグリフ追加と別フォルダーへの再パックを確認する。
+icon: Type
+---
+
+使い捨ての Over Boost ワークスペースのコピーと、使用権のあるアウトラインフォントを使う。**OB dplcache** に元のアーカイブがあるフォルダーを、**OB Mod** に別の空のテスト出力先を設定する。
+
+## 対象フォントを初期化する
+
+**EXVS2 Workspace → GUI → Fonts** を開く。**Font ac_common**（`0x8A1C3423`）がまだワークスペースにない場合は **Init pack** を押す。
+
+![実際の Fonts タブに三つのパックと、展開前の ac_common の Init pack が表示されている](/shots/en/font-extend-catalog.webp)
+
+対象 ID、グリフ数、アトラスのサイズ、カーニングペア数を確認する。自作の練習パックは、グリフ 2 個、64 × 32 のアトラス、カーニングペア 1 個で始まる。
+
+![初期化した ac_common のグリフは 2 個で、ほかの二つのパックは未展開のまま](/shots/en/font-extend-before.webp)
+
+## 小さな拡張設定を選ぶ
+
+設定、アウトラインフォント、UTF-8 のテキストを `009gui/font` の `ac_common_structure.json` の隣に置く。設定内の相対パスは、設定ファイルのフォルダーを基準にする。
+
+まず短い文字列を試す。この例では `workshop-add.txt` に `一二` を書き、自作のアウトラインフォントを使う。
+
+```json
+{
+  "version": 1,
+  "fonts": [{"structure":"ac_common_structure.json","style":{"pixelSize":24,"baselineShift":0,"weight":null,"embolden":0,"outlineRadius":1,"shadow":null}}],
+  "sources": [{"font":"WorkshopOutline.ttf","charsets":[],"textFiles":["workshop-add.txt"]}]
+}
+```
+
+対象がワークスペースのコピーであることを確認し、**Font extension spec** で JSON を選んで **Extend fonts** を押す。ワークスペースのアトラスとグリフテーブルが書き換わり、両方の元ファイルが `.orig` として残る。
+
+![実際の Font extension spec 欄に練習用 JSON が選ばれている](/shots/en/font-extend-spec.webp)
+
+## 結果とエラーを確認する
+
+要求は 2 コードポイントだが、追加されたのは不足していた `二` だけ。この例では、グリフ数が 2 から 3、アトラスの高さが 32 から 48 になり、カーニングペアは 1 のままだった。
+
+![実際のレポートに 2 コードポイントの要求、1 グリフの追加、アトラスの高さの増加が表示されている](/shots/en/font-extend-added.webp)
+
+グリフの描画に失敗した場合は、新しい通知にあるコードポイントを読み、元のアウトラインフォントを確認する。比較用の要求 `一二三` は、フォントに `三` がないため `U+4E09` で失敗した。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+新しい設定で失敗しても、その欄の下に前回成功時のレポートが残る場合がある。最新の通知を読み、エディターを開き直して保存済みの数を確認する。
+</KnownIssue>
+
+![最新の通知に U+4E09 が不足と表示され、以前の 2 コードポイントのレポートが残っている](/shots/en/font-extend-missing.webp)
+
+`.orig` ファイルを残しておく。再実行では前回の結果に追加せず、この元ファイルから作り直す。
+
+## 確認したパックだけを再パックする
+
+同じカードの **Repack table** を押す。**Repack changes** で `009gui/font/ac_common` だけが選ばれていることを確かめ、同名の `.vgsht2` を削除するオプションをオフにする。
+
+![実際の再パックダイアログでは ac_common のみ選択し、同名ファイルの削除をオフにしている](/shots/en/font-extend-pack-plan.webp)
+
+**Repack** を押し、テスト出力先に `0x8A1C3423.fhm2d` があることを確認する。別フォルダーに展開し、アトラス、グリフテーブル、カーニングテーブルを確認済みのワークスペースファイルと比べる。
+
+![実際のエディターが ac_common のアーカイブを別のテストフォルダーへ書き出したと通知している](/shots/en/font-extend-packed.webp)
+
+エディターを終了して開き直し、元のワークスペースコピーを再確認する。この自作サンプルは Linux のテスト環境のエディターで検証したが、Windows とゲーム内では試していない。
+
+![再起動した実際のエディターで、グリフ 3 個とカーニングペア 1 個の ac_common を読み直している](/shots/en/font-extend-reopened.webp)

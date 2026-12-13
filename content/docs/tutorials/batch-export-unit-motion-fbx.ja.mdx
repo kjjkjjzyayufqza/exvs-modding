@@ -1,0 +1,36 @@
+---
+title: "機体モーションを FBX に一括書き出しする"
+description: "一つの EXVS2 モデルに複数の NUANMB を選び、個別の 60 FPS FBX を書き出して結果を確認する。"
+---
+
+EXVS Mod Project v0.1.18 の **EXVS2 Unit Model Editor** を使い、モデルフォルダーと隣の構造 JSON のコピー、互換性のある `.nuanmb` を二つ以上用意します。一括書き出しには対象モデルの NUMDLB と NUSKTB、動作する Blender 実行ファイルが必要です（本例は Blender 5.2.4）。
+
+## クリップを読み込んで選ぶ
+
+1. **File** > **Open model folder** を選択します。**Motion** で **Target model** を選び、**Source** > **Open folder** からクリップのあるフォルダーを開きます。
+2. **Convert** で **Batch motion FBX export** を開きます。Blender が検出されない場合は **Blender executable path** を指定し、同時に書き出すクリップには重複しないベース名を使います。
+
+検索で変わるのは表示される一覧だけです。Workshop で `lift` を検索して **None** を押すと、表示中の `workshop-lift` は選択解除されますが、非表示の `workshop-sweep` は選択されたままです。
+
+![実際の検索一覧では lift が未選択でも、選択数は 1/2 のまま](/shots/en/motion-batch-search.webp)
+
+検索を消して書き出すクリップを確認します。この例では二つ選択しているため、ボタンは **Export all to folder (2)** と表示されます。
+
+![実際の一括書き出し画面で二つの Workshop クリップが選択済み](/shots/en/motion-batch-selected.webp)
+
+## 書き出してクリップごとの結果を確認する
+
+1. **Export all to folder (2)** を押し、別の空フォルダーを指定します。フォルダー選択画面で **Cancel** を押すと書き出しは始まりません。
+2. レポートが出たらクリップごとの状態を確認します。この実行は **2 exported, 0 failed** で、`workshop-lift.fbx` と `workshop-sweep.fbx` が個別に作成されました。
+
+![実際のレポートには Workshop の二つのクリップが書き出し済みと表示され、失敗はない](/shots/en/motion-batch-report.webp)
+
+失敗したクリップがあれば、その行のエラーと、表示されていれば **Process log** を確認します。本例で確認したのは出力先を選ぶ画面でのキャンセルで、実行中の停止は検証していません。
+
+3. 読み戻すには **Source** に戻って現在のクリップを消し、**Preview animation FBX** から出力を一つ開きます。新しい一時クリップが表示されたら、対応するボーンの数を確認します。
+
+![出力済み FBX を一時クリップとして読み戻した実際の Motion パネルでボーンの互換性を確認できる](/shots/en/motion-batch-reopen.webp)
+
+Blender で両方を開き直すと、リグと二つのメッシュは共通で動きのサンプルは異なり、どちらも 60 FPS で 60 フレーム分でした。元のファイルは変わっていませんが、可視性トラックの維持、ゲーム内再生、FBX の一括読み込みは検証していません。
+
+一つの FBX を NUANMB に戻す手順は[機体モーションを FBX と交換する](./exchange-unit-motion-fbx.mdx)を参照してください。

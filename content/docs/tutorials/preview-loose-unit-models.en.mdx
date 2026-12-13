@@ -1,0 +1,45 @@
+---
+title: "Preview two loose unit models"
+description: "Open and add on-disk .numdlb models in the Unit Model Editor, then compare them without changing their source files."
+---
+
+Open the [Unit Model Editor](../editors/unit-model.mdx), not **GVS Unit Model Editor**. Keep each loose `.numdlb` and its referenced files in their original relative locations.
+
+## Open one model and add a second
+
+1. In the viewport toolbar, choose **Open .numdlb** and select `workshop_teal.numdlb`. This is a preview; do not use **File** → **Open model folder** for this step.
+
+![The native viewport shows the teal loose file in the preview Collection](/shots/en/loose-unit-model-open.webp)
+
+**Collection** lists what is in the preview. The separate package **Validation** area can report missing structure because this loose example has no package JSON.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+In the tested native Linux build, package Validation reported `Unit model root is not a directory` for the existing loose-file folder. The preview still loaded; this does not establish how Windows behaves.
+</KnownIssue>
+
+2. Choose **Add .numdlb** and select `workshop_amber.numdlb`. In **Inspect** → **Preview** → **Collection**, both examples are now listed; **Reset view** fits the viewport.
+
+![The same native collection and viewport contain the teal model and the added amber model](/shots/en/loose-unit-model-add.webp)
+
+## Change only what is visible
+
+1. Click the eye beside `workshop_amber` to **Hide model**. The amber model disappears from the viewport but stays in the collection; click **Show model** to bring it back.
+
+![The amber row is still in the native collection while only the teal model is rendered](/shots/en/loose-unit-model-hide.webp)
+
+2. Click the amber model’s name and choose **Active only** under **View range**, not under **Control range**. Only the active model is drawn; the teal model stays in the list.
+
+![The native collection retains two rows while Active only displays the amber model](/shots/en/loose-unit-model-active.webp)
+
+## Replace or clear the preview
+
+1. Restore **All models** under **View range**. **Reload** reads the loaded loose models from disk again.
+2. With both loaded, selecting the amber file via **Open .numdlb** leaves only the amber entry in the preview. **Add .numdlb**, by contrast, kept the first model.
+
+![Opening the amber file again replaces the native preview collection with one row](/shots/en/loose-unit-model-replace.webp)
+
+3. Select the remaining model in **Collection**, then click **Clear scene** to unload the preview. The disk files are not deleted.
+
+![The native viewport is empty after Clear scene](/shots/en/loose-unit-model-clear.webp)
+
+The two original Workshop model sets were unchanged on disk. This example does not verify **Memory Preview**, scene-config import or export, or alternate render styles.

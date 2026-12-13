@@ -1,0 +1,39 @@
+---
+title: "展開したモデルパックと参照ファイルを確認する"
+description: "EXVS2 Workspace でモデルフォルダーと構造ファイルを探し、Unit Model Editor で NUMDLB の参照先を保存せずに確認します。"
+---
+
+展開済みの Over Boost キャラクターモデルパックをコピーして使います。モデルの最上位フォルダーと対応する `_structure.json` を同じ階層に置き、フォルダー内の相対パスを維持します。
+
+## フォルダーと構造ファイルを探す
+
+1. [EXVS2 Workspace](../workflow/workspace.mdx) で `002chara` を展開し、`workshop_fixture` とその隣の `workshop_fixture_structure.json` を探します。左のファイルツリーはディスク上の一覧なので、パックに含まれない `workshop-notes.txt` も表示されます。
+2. v0.1.18 では、ここで JSON を選んでも汎用の **Project structure** エディターは開きません。右クリックメニューの **Open file** とアプリ内のモデル構造ビューは別の入口です。
+
+![アプリの作業領域にモデルフォルダー、その隣の構造 JSON、パック外のメモが表示される](/shots/en/workspace-pack-structure-workspace-tree.webp)
+
+3. ファイルを直接確認するには、作業領域のツリーで `models/workshop_core/workshop_core.numdlb` を選びます。NUMDLB エディターで参照先を確認し、保存せずに閉じます。
+
+![作業領域のファイル行から開いた NUMDLB エディターでメッシュ、スケルトン、マテリアルの参照先を確認](/shots/en/workspace-pack-structure-workspace-payload.webp)
+
+## 専用の Structure を開く
+
+1. **Unit Model Editor > File > Open model folder** で同じ `workshop_fixture` フォルダーを選びます。JSON ファイルや内部の `workshop_core` ではありません。
+
+![アプリの Unit Model Editor で File メニューにある Open model folder](/shots/en/workspace-pack-structure-open-folder.webp)
+
+2. **Structure** で必要に応じて **Package root > models > workshop_core** を展開します。この例ではパックの八つのファイルが表示され、構造ファイルに書かれていないメモは表示されません。
+
+![アプリのモデル用 Structure にパックの概要とモデル項目の種類が表示される](/shots/en/workspace-pack-structure-unit-tree.webp)
+
+## 参照先ファイルを確認する
+
+1. `.numdlb` バッジがある `workshop_core` の行を右クリックし、**Edit NUMDLB…** を選びます。作業領域のツリーから確認したものと同じファイルが開きます。
+
+![NUMDLB の構造項目の右クリックメニューに Edit NUMDLB が表示される](/shots/en/workspace-pack-structure-structure-menu.webp)
+
+2. **Mesh file name**、**Skeleton file name**、**Material file names** を確認します。この NUMDLB は順に `workshop_core.numshb`、`workshop_core.nusktb`、`workshop_core__maya__.numatb` を参照します。
+
+![アプリで開いた NUMDLB のパスと、リンクされたメッシュ、スケルトン、マテリアルのファイル名](/shots/en/workspace-pack-structure-linked-payload.webp)
+
+同じパックに `workshop_core__nust__.numatb` もありますが、この NUMDLB の参照先には含まれません。**Close** で保存せずに閉じれば、展開ファイルの変更や再パックは発生しません。

@@ -1,0 +1,65 @@
+---
+title: 在單一 GUI 字體包補上缺字
+description: 初始化一個 Over Boost 字體包，核對少量字形變更，再驗證另存的重打包結果。
+icon: Type
+---
+
+使用可丟棄的 Over Boost 工作區副本及你有權使用的輪廓字體。將 **OB dplcache** 設到來源封包資料夾，並把 **OB Mod** 設到另一個空白測試輸出資料夾。
+
+## 初始化目標字體
+
+開啟 **EXVS2 Workspace → GUI → Fonts**。若 **Font ac_common**（`0x8A1C3423`）尚未在工作區，按 **初始化包**。
+
+![原生 Fonts 頁列出三個字體包，尚未解包的 ac_common 可按初始化包](/shots/zh/font-extend-catalog.webp)
+
+核對目標 ID、字形數、圖集大小和字距對數量。原創練習包起初有兩個字形、64 × 32 圖集及一個字距對。
+
+![初始化後的 ac_common 顯示兩個字形，另外兩個包仍未解包](/shots/zh/font-extend-before.webp)
+
+## 選擇小範圍擴字配置
+
+把配置、輪廓字體和 UTF-8 文字檔放在 `009gui/font` 的 `ac_common_structure.json` 旁。配置內的相對路徑是以配置檔所在的資料夾為準。
+
+先用一小段文字測試。本例把 `一二` 寫入 `workshop-add.txt`，並使用原創的輪廓字體。
+
+```json
+{
+  "version": 1,
+  "fonts": [{"structure":"ac_common_structure.json","style":{"pixelSize":24,"baselineShift":0,"weight":null,"embolden":0,"outlineRadius":1,"shadow":null}}],
+  "sources": [{"font":"WorkshopOutline.ttf","charsets":[],"textFiles":["workshop-add.txt"]}]
+}
+```
+
+先確認配置指向工作區副本，再於 **扩字配置** 選取 JSON 並按 **扩字**。這會寫入工作區的圖集和字形表，並以 `.orig` 保留兩者的原始檔。
+
+![原生扩字配置欄已選取測試用 JSON](/shots/zh/font-extend-spec.webp)
+
+## 檢查結果和失敗提示
+
+配置請求兩個碼位，但報告只新增原本缺少的 `二`。本例字形數從 2 增至 3，圖集高度從 32 增至 48，字距對仍為 1。
+
+![原生報告顯示請求兩個碼位、新增一個字形，並提高圖集高度](/shots/zh/font-extend-added.webp)
+
+若字形繪製失敗，先看最新錯誤中的碼位，再核對源字體。對照配置 `一二三` 在 `U+4E09` 失敗，因為本例的輪廓字體沒有 `三`。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+新配置執行失敗後，欄位下方仍可能顯示上次成功的報告。請看最新通知，並重新開啟編輯器核對已存的數量。
+</KnownIssue>
+
+![最新錯誤指出缺少 U+4E09，配置欄下仍顯示前一次的兩個碼位報告](/shots/zh/font-extend-missing.webp)
+
+保留 `.orig` 檔。再次執行會用這些原始檔重建，不會疊加在上次的結果上。
+
+## 只重打包已核對的字體包
+
+在同一張卡片按 **重打包此表**。在 **重新打包更改** 確定只選 `009gui/font/ac_common`，並關閉刪除同名 `.vgsht2` 的選項。
+
+![原生重打包視窗只選 ac_common，同名檔案刪除選項未勾選](/shots/zh/font-extend-pack-plan.webp)
+
+按 **重新打包**，在測試輸出資料夾確認 `0x8A1C3423.fhm2d`。把它解到另一個資料夾，與已核對的工作區圖集、字形表和字距表逐一比對。
+
+![原生編輯器通知 ac_common 封包已寫到獨立測試資料夾](/shots/zh/font-extend-packed.webp)
+
+關閉並重新開啟編輯器，再檢查原工作區副本。原創練習包只在 Linux 編輯器測試環境驗證，沒有驗證 Windows 或遊戲內顯示。
+
+![重新啟動的原生編輯器從磁碟讀到 ac_common 的三個字形及一個字距對](/shots/zh/font-extend-reopened.webp)

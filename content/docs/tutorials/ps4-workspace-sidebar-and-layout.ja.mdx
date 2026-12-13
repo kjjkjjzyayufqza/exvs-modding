@@ -1,0 +1,47 @@
+---
+title: "MBON／GVS の作業先を切り替え、画面の配置を変える"
+description: "PS4 サイドバーでゲームと作業先を確認し、ファイルを編集せずにプレビューの配置を変えます。"
+---
+
+EXVS Mod Project v0.1.18 を使います。ここで変更するのは画面表示だけです。画像は英語版の実画面です。
+
+## サイドバーの表示を選ぶ
+
+**Options** > **Settings** > **MBON / GVS (PS4) tools** を開きます。
+
+- **Grouped by game**：**MBON · PS4** と **GVS · PS4** を別々のグループに表示。
+- **Game switcher**：選択した **OB**、**MBON**、**GVS** のツールだけを表示。**MBON** または **GVS** を選ぶと、その作業画面が開きます。
+- **One list**：両ゲームのツールを同じ一覧に表示。
+- **OB only**：PS4 ツールをサイドバーから隠すだけで、作業先は削除しません。PS4 ツールを戻すには **Grouped by game** を選びます。
+
+![PS4 サイドバーの4つのモードと表示設定が並ぶ実画面](/shots/en/ps4-sidebar-settings.webp)
+
+## 作業を始める前にゲームと作業先を確認する
+
+1. **Game switcher** で **MBON**、**GVS** を順に選び、ツールバーのゲーム表示と **Workspace folder** を確認します。**GVS Unit Model Editor** は GVS にだけ表示されます。
+2. ゲームごとに別の作業フォルダを指定します。未指定だと **Known content** と **Repack changes** は無効です。ゲームの入力元、`archives`、または `archives/5B` のような16進数2桁のアーカイブフォルダは作業先にしません。
+
+![MBON の作業先が未選択で、Known content と Repack changes が無効の実画面](/shots/en/ps4-sidebar-no-workspace.webp)
+
+アーカイブフォルダを指定すると拒否され、作業先は未指定のままです。
+
+![練習用のアーカイブフォルダを作業先に選んだときの MBON の実画面](/shots/en/ps4-sidebar-source-bucket.webp)
+
+ゲームのファイルを使わずにプレビューを練習するには、オリジナルの [MBON 練習用アーカイブ](/fixtures/ps4/5B235F61.bin) を使います。[MBON アーカイブのガイド](./mbon-archive-roundtrip.mdx) の **Unpack** のみを行い、別の空フォルダに展開します。**Open in workspace** を押し、`5B235F61` の行を選びます。GVS の作業先には別の空フォルダを指定します。ゲームを切り替えても作業先や MBON のパッケージは移動しません。
+
+![GVS 側の独立した空の作業先と GVS Unit Model Editor が表示された実画面](/shots/en/ps4-sidebar-gvs.webp)
+
+![OB only がサイドバーの PS4 ツールを隠しても、開いている GVS 作業画面はそのまま](/shots/en/ps4-sidebar-ob-only.webp)
+
+## 編集せずに表示を変える
+
+1. MBON 練習用パッケージの `003.nut` を選んで **Preview** を開きます。**MBON / GVS (PS4) tools** の **Preview and details** で **Stacked** にすると、画像の下に詳細が並びます。
+2. **Side by side** にすると、同じ画像が詳細の横に並びます。窮屈なら境界線を左にドラッグして検査パネルを広げます。
+
+![MBON の実画面で練習用テクスチャが詳細の上に表示される](/shots/en/ps4-sidebar-mbon-stacked.webp)
+
+![同じテクスチャと同じ GIDX を、詳細の横に表示した実画面](/shots/en/ps4-sidebar-mbon-split.webp)
+
+3. **Density** の **Comfortable** にすると項目行が高くなります。PS4 の設定欄で **Reset** を押すと **Grouped by game**、**Auto**、**Compact** に戻り、両方の作業フォルダはそのままです。
+
+この手順では、パッケージの編集、移動、再パック、変換は行いません。

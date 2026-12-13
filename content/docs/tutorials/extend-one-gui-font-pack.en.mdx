@@ -1,0 +1,65 @@
+---
+title: Add missing glyphs to one GUI font pack
+description: Initialize an Over Boost font pack, check a small glyph addition, and verify a separate repack.
+icon: Type
+---
+
+Use a disposable Over Boost workspace copy and an outline font you can use. Set **OB dplcache** to the source archive folder and **OB Mod** to a separate empty test output folder.
+
+## Initialize the target font
+
+Open **EXVS2 Workspace → GUI → Fonts**. On **Font ac_common** (`0x8A1C3423`), click **Init pack** if it is not in the workspace.
+
+![The native Fonts tab shows three catalog packs and Init pack for the uninitialized ac_common](/shots/en/font-extend-catalog.webp)
+
+Check the target ID, glyph count, atlas size, and kerning count. The original practice pack starts with two glyphs, a 64 × 32 atlas, and one kerning pair.
+
+![The ac_common card shows two glyphs after initialization; the other two packs are still absent](/shots/en/font-extend-before.webp)
+
+## Choose a small extension spec
+
+Place the spec, outline font, and UTF-8 text file next to `ac_common_structure.json` under `009gui/font`. The spec resolves relative paths from its own folder.
+
+Use a short request text first. This sample puts `一二` in `workshop-add.txt` and uses its own outline font.
+
+```json
+{
+  "version": 1,
+  "fonts": [{"structure":"ac_common_structure.json","style":{"pixelSize":24,"baselineShift":0,"weight":null,"embolden":0,"outlineRadius":1,"shadow":null}}],
+  "sources": [{"font":"WorkshopOutline.ttf","charsets":[],"textFiles":["workshop-add.txt"]}]
+}
+```
+
+Check that the spec targets your workspace copy, pick it in **Font extension spec**, and click **Extend fonts**. The action writes the atlas and glyph table in the workspace and keeps their originals as `.orig`.
+
+![The selected JSON appears in the native Font extension spec field](/shots/en/font-extend-spec.webp)
+
+## Check the result and failures
+
+The report requests two code points but adds only the missing `二`. In this test the glyph count rose from 2 to 3 and the atlas height from 32 to 48, while the kerning count stayed at 1.
+
+![The native report shows two requested code points, one added glyph, and the larger atlas](/shots/en/font-extend-added.webp)
+
+If a glyph fails to render, read the code point in the newest error and check the source font. The control request `一二三` failed at `U+4E09` because this outline font does not contain `三`.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+After a failed run, the report below the newly selected spec can still show the previous successful run. Check the newest notification and reopen the editor to read the saved counts.
+</KnownIssue>
+
+![The newer missing U+4E09 error is visible while the old two-code-point report remains](/shots/en/font-extend-missing.webp)
+
+Keep the `.orig` files. A rerun rebuilds from those originals rather than adding onto the previous run.
+
+## Repack only the verified pack
+
+On the same card, click **Repack table**. In **Repack changes**, check that only `009gui/font/ac_common` is selected and turn off removal of matching `.vgsht2` files.
+
+![The native repack dialog selects only ac_common with matching-file deletion turned off](/shots/en/font-extend-pack-plan.webp)
+
+Click **Repack** and find `0x8A1C3423.fhm2d` in the test output folder. Extract it to a different folder and compare its atlas, glyph table, and kerning table with the verified workspace files.
+
+![The native editor reports the packed ac_common archive in the separate test folder](/shots/en/font-extend-packed.webp)
+
+Close and reopen the editor to check the original workspace copy again. This original fixture was tested in the Linux editor harness, not on Windows or in game.
+
+![A fresh native process reads the saved three-glyph ac_common pack and one kerning pair](/shots/en/font-extend-reopened.webp)

@@ -1,0 +1,47 @@
+---
+title: "Switch MBON and GVS workspaces and change their layout"
+description: "Use the PS4 sidebar modes, confirm the active edition and workspace folder, and adjust the inspector without editing a package."
+---
+
+Use EXVS Mod Project v0.1.18. These settings change the app's presentation, not the contents of a PS4 package.
+
+## Choose how the sidebar shows editions
+
+Open **Options** > **Settings** > **MBON / GVS (PS4) tools**.
+
+- **Grouped by game** shows separate **MBON · PS4** and **GVS · PS4** sections.
+- **Game switcher** shows the tools for the selected **OB**, **MBON**, or **GVS**. Selecting **MBON** or **GVS** opens its workspace.
+- **One list** shows both editions' tools in a single list.
+- **OB only** hides PS4 tools from the sidebar. It does not delete their workspaces. Return to **Grouped by game** if you want the PS4 links back.
+
+![Actual PS4 preferences show all four sidebar modes and the inspector and density choices](/shots/en/ps4-sidebar-settings.webp)
+
+## Confirm the workspace before you work
+
+1. In **Game switcher**, select **MBON**, then **GVS**. Check the badge and **Workspace folder** in the toolbar before working. **GVS Unit Model Editor** is listed under GVS, not MBON.
+2. Choose a separate working folder for each edition. Until a workspace is selected, **Known content** and **Repack changes** are disabled. Do not choose the source game folder, its `archives` folder, or a two-character hex archive bucket such as `archives/5B`.
+
+![Native MBON workspace awaiting its own folder, with Known content and Repack changes disabled](/shots/en/ps4-sidebar-no-workspace.webp)
+
+The app rejects an archive bucket and leaves the workspace unselected.
+
+![Native MBON rejection of the original practice source bucket as a workspace](/shots/en/ps4-sidebar-source-bucket.webp)
+
+Use the original [MBON practice archive](/fixtures/ps4/5B235F61.bin) if you want to follow the preview exercise without game files. Follow only **Unpack** in the [MBON archive guide](./mbon-archive-roundtrip.mdx), using its own empty workspace. Click **Open in workspace**, then the hash row `5B235F61`. For GVS, select a different, empty folder. Switching editions leaves both folders and the MBON package in place.
+
+![GVS is active, with a separate empty workspace folder and the GVS Unit Model Editor link](/shots/en/ps4-sidebar-gvs.webp)
+
+![OB only hides the PS4 sidebar links while the already-open GVS workspace remains on screen](/shots/en/ps4-sidebar-ob-only.webp)
+
+## Arrange the inspector without editing
+
+1. In the MBON practice package, select `003.nut` for **Preview**. In **MBON / GVS (PS4) tools**, choose **Stacked** under **Preview and details**. The preview is above the details.
+2. Switch to **Side by side** to put the same preview next to the details. If needed, drag the inspector divider left to give it more room.
+
+![Native MBON inspector shows the original practice texture above its details](/shots/en/ps4-sidebar-mbon-stacked.webp)
+
+![The same texture and GIDX are visible next to the details after changing layout](/shots/en/ps4-sidebar-mbon-split.webp)
+
+3. Try **Comfortable** under **Density** for taller package entry rows. **Reset** in the PS4 section restores **Grouped by game**, **Auto**, and **Compact** without changing either workspace folder.
+
+This exercise does not edit, move, repack, or convert either edition's packages.

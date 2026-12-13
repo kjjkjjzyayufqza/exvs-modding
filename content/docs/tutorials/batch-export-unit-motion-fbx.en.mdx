@@ -1,0 +1,36 @@
+---
+title: "Batch-export unit motions as FBX"
+description: "Select several NUANMB clips for one EXVS2 model, export separate 60 FPS motion FBX files, and check the batch report."
+---
+
+Use the **EXVS2 Unit Model Editor** in EXVS Mod Project v0.1.18 with a copied model folder, its adjacent structure JSON, and at least two compatible `.nuanmb` clips. Batch export needs the active model's NUMDLB and NUSKTB plus a working Blender executable; this example used Blender 5.2.4.
+
+## Load and select the clips
+
+1. Choose **File** > **Open model folder**. In **Motion**, select the intended **Target model**, then choose **Source** > **Open folder** and open the folder containing the clips.
+2. Switch to **Convert** and expand **Batch motion FBX export**. Set **Blender executable path** if it was not detected. Keep different base filenames for clips you intend to export together.
+
+Search only filters the visible list. In the Workshop example, searching `lift` and clicking **None** deselects the visible `workshop-lift` but leaves the hidden `workshop-sweep` selected.
+
+![Native batch search for lift shows it unchecked while the selected count remains 1/2](/shots/en/motion-batch-search.webp)
+
+Clear the search and check the exact clips you want. Both Workshop clips are checked for this export, so the button shows **Export all to folder (2)**.
+
+![The real batch panel has both Workshop clips checked and an export count of 2](/shots/en/motion-batch-selected.webp)
+
+## Export and check each result
+
+1. Click **Export all to folder (2)** and choose a separate empty output folder. Clicking **Cancel** in the folder picker starts no export.
+2. Wait for the report and check each clip's status. This run reported **2 exported, 0 failed** and wrote `workshop-lift.fbx` and `workshop-sweep.fbx`, one file per clip.
+
+![The actual batch report lists workshop-lift and workshop-sweep as exported, with no failures](/shots/en/motion-batch-report.webp)
+
+If a clip fails, read its own error line and check **Process log** when available. This example tested canceling the destination picker before writing, not stopping a running batch.
+
+3. For a quick readback, return to **Source**, clear the active clip, and use **Preview animation FBX** on one output. Wait for the new temporary clip and check the compatible bone count.
+
+![The actual Motion panel reports compatible bones after reopening an exported FBX as a temporary clip](/shots/en/motion-batch-reopen.webp)
+
+Both outputs reopened in Blender with the same rig and two meshes, distinct motion samples, and a 60-frame span at 60 FPS. The source files stayed unchanged; this verifies offline export and preview loading, not visibility-track preservation, in-game playback, or batch FBX import.
+
+For single-file conversion back to NUANMB, see [Exchange unit motions with FBX](./exchange-unit-motion-fbx.mdx).

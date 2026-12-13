@@ -1,0 +1,39 @@
+---
+title: "Inspect an extracted model pack and its linked files"
+description: "Pair a model folder with its structure file in EXVS2 Workspace, then trace a linked NUMDLB in Unit Model Editor without saving changes."
+---
+
+Use a copy of an extracted Over Boost character model pack. Keep the top-level model folder beside its matching `_structure.json` and preserve the paths inside the folder.
+
+## Find the folder and its structure file
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), expand `002chara` and find `workshop_fixture` next to `workshop_fixture_structure.json`. The file tree shows what is on disk; `workshop-notes.txt` is visible even though it is not a pack member.
+2. In v0.1.18, selecting the JSON here does not open a general **Project structure** editor. The context menu's **Open file** is separate from the in-app model structure view.
+
+![The native workspace file tree shows the model folder, its sibling structure JSON, and the unlisted notes file](/shots/en/workspace-pack-structure-workspace-tree.webp)
+
+3. For a direct inspection, select `models/workshop_core/workshop_core.numdlb` in the workspace tree. The app opens the NUMDLB editor; inspect the references and close it without saving.
+
+![The NUMDLB editor opened through the actual workspace file row, with the mesh, skeleton and material references](/shots/en/workspace-pack-structure-workspace-payload.webp)
+
+## Open the dedicated Structure view
+
+1. Go to **Unit Model Editor > File > Open model folder** and choose the same `workshop_fixture` folder, not the JSON or the nested `workshop_core` folder.
+
+![The actual Unit Model Editor File menu and its Open model folder command](/shots/en/workspace-pack-structure-open-folder.webp)
+
+2. In **Structure**, expand **Package root > models > workshop_core** as needed. The structure lists eight pack files in this example and omits the unlisted notes file.
+
+![The native model Structure view shows the manifest summary and the model's typed entries](/shots/en/workspace-pack-structure-unit-tree.webp)
+
+## Follow one linked payload
+
+1. Right-click the `workshop_core` row with the `.numdlb` badge and choose **Edit NUMDLB…**. The editor opens the same file you inspected from the workspace tree.
+
+![The real context menu on the NUMDLB structure entry offers Edit NUMDLB](/shots/en/workspace-pack-structure-structure-menu.webp)
+
+2. Check **Mesh file name**, **Skeleton file name**, and **Material file names**. This NUMDLB links to `workshop_core.numshb`, `workshop_core.nusktb`, and `workshop_core__maya__.numatb` respectively.
+
+![The actual linked NUMDLB shows the selected file path and its exact mesh, skeleton and material filenames](/shots/en/workspace-pack-structure-linked-payload.webp)
+
+The package also contains `workshop_core__nust__.numatb`, but this descriptor does not list it. Use **Close** without saving; this inspection does not change the extracted files or produce a repacked archive.

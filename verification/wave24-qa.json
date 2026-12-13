@@ -1,0 +1,840 @@
+{
+  "gate": "PASS_SCOPED",
+  "pinnedEditor": "bfa501ad9b49e449606a7f27e405e5a41ba29dac",
+  "offlineNativeSHA256": "c558c4bf45fe904b960795cb856edaa8503ee19a01fa7780a23460c84a3c83b4",
+  "verifiedUTC": "2026-12-13T10:38:06.870323+00:00",
+  "files": 82,
+  "aggregateSha256": "ff24b79d8eed4654d1dfbc01603109a4ec0947e7a337647922033bfb56de2839",
+  "manifestRule": "SHA-256 of lexical repository path, TAB, actual Git blob SHA-1, LF, UTF-8. Directly verified final exact files.",
+  "scope": "Original authored practices and native v0.1.18 editor only. No user-disk/vendor assets, gameplay, push, or deployment.",
+  "slugs": {
+    "inspect-workspace-pack-structure": {
+      "gate": "PASS_SCOPED",
+      "ledger": "W04",
+      "nativeCrops": 12,
+      "confirmedIssueBlocksPerLocale": 0,
+      "observation": "Native read-only EXVS2 Workspace physical tree and manual Unit Model Structure open the exact same descriptor in both locales. Eight distinct members, undeclared note and sidecar distinguished; actual typed links to mesh, skeleton and Maya, Nust present but not linked; 10 files unchanged and Save disabled. Generic Workspace Project structure navigator is intentionally hidden; no edit, pack, or runtime verification.",
+      "sha256OfPathGitBlobs": "741a04fa48a9121bec4351471b7e6614dd939baaee07654abbf8a31ff231219c",
+      "files": [
+        {
+          "path": "content/docs/tutorials/inspect-workspace-pack-structure.en.mdx",
+          "blob": "610b336815386818f1d0a559830cc88b1a56641c",
+          "sha256": "8e49bd74a77abb0a9277439f98e9f887b5c6f13dd8c9bdc81668a8781cbac589",
+          "bytes": 2938
+        },
+        {
+          "path": "content/docs/tutorials/inspect-workspace-pack-structure.ja.mdx",
+          "blob": "0536ba00025139a50c3be3ce38a82a42d35dc8bd",
+          "sha256": "feaa4d2d6fb7239363516f76994c748bd7c5231b0c42aa91b36a27ba1141066a",
+          "bytes": 3485
+        },
+        {
+          "path": "content/docs/tutorials/inspect-workspace-pack-structure.zh.mdx",
+          "blob": "81c44ae99e5526ee89563fe3600bb40bcded6701",
+          "sha256": "e95d3fee288550f9d18b5ed1ca28b643e658717123836788468edc75432e3674",
+          "bytes": 2847
+        },
+        {
+          "path": "public/shots/en/workspace-pack-structure-linked-payload.webp",
+          "blob": "47bedd1586fce3f65738966d025ad8d3a49df9c4",
+          "sha256": "90f3376cdc2b85a6d1cb1ef6332d443dcff3709310c31810a7c07f016b0511fb",
+          "bytes": 32790
+        },
+        {
+          "path": "public/shots/en/workspace-pack-structure-open-folder.webp",
+          "blob": "ba911b3e2cadf4c52274714547325efa0229a9d3",
+          "sha256": "08e954e410c2777e16018c79969942205aedfc87c295e08e43f4416bf3da901b",
+          "bytes": 13108
+        },
+        {
+          "path": "public/shots/en/workspace-pack-structure-structure-menu.webp",
+          "blob": "241db2227747e8f726c1f65219c181593123b081",
+          "sha256": "632ddccd8ecdfd2645d4bec902e80b5db8b924c8a902c455979dcc10d6283722",
+          "bytes": 18568
+        },
+        {
+          "path": "public/shots/en/workspace-pack-structure-unit-tree.webp",
+          "blob": "dc40cb36d082c6503fc7180c0f716d5f34d33e25",
+          "sha256": "36f81f7ad126963921186f4d6b09eb438c70d8e5bd5ef5ab8089a5dbfa642a78",
+          "bytes": 19922
+        },
+        {
+          "path": "public/shots/en/workspace-pack-structure-workspace-payload.webp",
+          "blob": "94ee4cdbf2f92ed5b49e82e2540d6c32c76574a2",
+          "sha256": "c45741efdc244b88707599c4adeeb666652dbca75aa425739fffa723a0056ff1",
+          "bytes": 32058
+        },
+        {
+          "path": "public/shots/en/workspace-pack-structure-workspace-tree.webp",
+          "blob": "4d9e3db2754eb85829d62d22151cd5e4caf36577",
+          "sha256": "4426de17ff87caa4b545f60121ca81ab3ac0c28f5018bc3b269aa4f7032064e2",
+          "bytes": 25892
+        },
+        {
+          "path": "public/shots/zh/workspace-pack-structure-linked-payload.webp",
+          "blob": "db1a79e2047eabdd3b6f60a102f47c7d0f0d9aa4",
+          "sha256": "f6ac6772fcc2a3a8e146d5a2e5ae4e36d57e1e47771deb3c4dfbdfbca9f7d5b3",
+          "bytes": 33414
+        },
+        {
+          "path": "public/shots/zh/workspace-pack-structure-open-folder.webp",
+          "blob": "bc9493c40607bd3e1f1133297f19c272982c290b",
+          "sha256": "c003bb617bab20ee903de3c6d54f5ff07806fb64f95851d5d9d3a6122bf78640",
+          "bytes": 14050
+        },
+        {
+          "path": "public/shots/zh/workspace-pack-structure-structure-menu.webp",
+          "blob": "b6ea5c2abadabde7ca577217c280610b363fdb56",
+          "sha256": "eb2bca4228751ab74b0177b041476b25bda5ae6bd7b490037fa9feaeefbc459b",
+          "bytes": 19820
+        },
+        {
+          "path": "public/shots/zh/workspace-pack-structure-unit-tree.webp",
+          "blob": "5dc63e8b23a0cc4dedb2535445abaa4208d5fb11",
+          "sha256": "b1c9e77a15fc98113041b4e5a38a367564561d0e807e4777cf9c61a9d751fc61",
+          "bytes": 19458
+        },
+        {
+          "path": "public/shots/zh/workspace-pack-structure-workspace-payload.webp",
+          "blob": "2f2980a0ef5cfb68e1b7ffca4ba619d8d6b49a72",
+          "sha256": "14ac887b1b29cd3bc5e2f7e5b2a5f475e0fcb35ced1fb2acb5d9260c17e43849",
+          "bytes": 32862
+        },
+        {
+          "path": "public/shots/zh/workspace-pack-structure-workspace-tree.webp",
+          "blob": "282d04d46e40ce1966cabcbbe91de38949648c88",
+          "sha256": "fb5e72231107f1ad0d0302c898268f5428725d16f309bc27ab34ae0d4ce0180f",
+          "bytes": 25982
+        }
+      ]
+    },
+    "preview-loose-unit-models": {
+      "gate": "PASS_SCOPED",
+      "ledger": "UM21",
+      "nativeCrops": 12,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Unmodified native EXVS2 loose .numdlb Open/Add, eye Hide/Show, active-only view, actual disk Reload, replacing collection and Clear. Real viewport counts 11321/14894 → 11321/0 → 0/14894 → 0/0 both locales and distinct authored SSbh 2/3 meshes. 10 payloads plus 8 source SHA/nanosecond mtimes unchanged each. Yellow Linux-only false existing directory validator warning proven unadapted; legitimately absent structure JSON distinct. Memory FHM2D, config I/O, and alternate renderer unverified.",
+      "sha256OfPathGitBlobs": "74a7381949194ecf593188bbaa8067d40aa583b8764ece5b18a3778da2a5fdfa",
+      "files": [
+        {
+          "path": "content/docs/tutorials/preview-loose-unit-models.en.mdx",
+          "blob": "a87a68bab0d534de2ad6f894dfbe5bb3f4bed829",
+          "sha256": "b08022dc67482f3e115533587e0c768ab4c64d2009953f82ad5c8fcffb56c5e5",
+          "bytes": 2908
+        },
+        {
+          "path": "content/docs/tutorials/preview-loose-unit-models.ja.mdx",
+          "blob": "debc34025665e257964ffbfd503fdf5f5dd493b9",
+          "sha256": "5bb35ff1ed36303e79e7af73cc6add110ab78f66a99282df854f273f57768594",
+          "bytes": 3505
+        },
+        {
+          "path": "content/docs/tutorials/preview-loose-unit-models.zh.mdx",
+          "blob": "ef87cfc92e0a7cd02db707399c618755f5b7d04b",
+          "sha256": "9fd0fd3e5291a25c5cee6bb0d2f361d3b7edae84b73b1a4f0aba959ba2bd34ea",
+          "bytes": 2802
+        },
+        {
+          "path": "public/shots/en/loose-unit-model-active.webp",
+          "blob": "a38bb60915e4ee3bf46af5d0d052103ec3de8a8c",
+          "sha256": "28a4ccfc2e77f1229a61223a906a35f95c1ccdefef9b42862d358d9ed21bc892",
+          "bytes": 67170
+        },
+        {
+          "path": "public/shots/en/loose-unit-model-add.webp",
+          "blob": "89fc33e818c047508140e8f53ac328c1e86535e4",
+          "sha256": "01d658ca8322246927e95ae05901ca39507770f38663e0cdc998073b2b9db395",
+          "bytes": 73844
+        },
+        {
+          "path": "public/shots/en/loose-unit-model-clear.webp",
+          "blob": "f8903ee0e4e8a4a247496c11463636d0c008c4b3",
+          "sha256": "61dc3b2e03e17b0cc39300194895b03b1677215ae865308594ba609c2f7d902d",
+          "bytes": 55830
+        },
+        {
+          "path": "public/shots/en/loose-unit-model-hide.webp",
+          "blob": "6587b5abe4393a9cbfe54da5ba1d077b452f06a5",
+          "sha256": "929e3700ff98c7ffe268e5c7406728366352a33a127127f06099b03a31beee54",
+          "bytes": 64978
+        },
+        {
+          "path": "public/shots/en/loose-unit-model-open.webp",
+          "blob": "cfbf72ebb8aa5b42fa1afb4c0b61c96747bd8520",
+          "sha256": "06787a4b3859e681a46ae9a4484bdd2f5c74b18c27d5649ba28e04fe3597c5ab",
+          "bytes": 65220
+        },
+        {
+          "path": "public/shots/en/loose-unit-model-replace.webp",
+          "blob": "57a1cfef154f1872876f779edefa045497e837f5",
+          "sha256": "977acd9321db999acb9486bfa7e35878fecb2676f4ece020e25304f233d6f870",
+          "bytes": 67790
+        },
+        {
+          "path": "public/shots/zh/loose-unit-model-active.webp",
+          "blob": "936203c7bf3b483885fa12593517736ec80a5503",
+          "sha256": "5030ac4b5b54216f9fd8409483178454f7ee4366a2a06c198310620eb85bce40",
+          "bytes": 67570
+        },
+        {
+          "path": "public/shots/zh/loose-unit-model-add.webp",
+          "blob": "11a44f08b9a3e1d183816b18031da19cb7fc3fde",
+          "sha256": "c9bb9f44e84ea55f165d11320b28a2ffabd4a0fa5043988bdbcc4670b50f3fdc",
+          "bytes": 74558
+        },
+        {
+          "path": "public/shots/zh/loose-unit-model-clear.webp",
+          "blob": "18bfa566543593cbbc0c9ac1883f256b2a00c22c",
+          "sha256": "88485fe808ea07c60b4394f80c0e45da742a5f4d1750e08db3d2ac93118d3d6b",
+          "bytes": 56370
+        },
+        {
+          "path": "public/shots/zh/loose-unit-model-hide.webp",
+          "blob": "b0077f108d2c59e5085c125cc40d4a80a57eb83d",
+          "sha256": "0d27bb87bb4d20ee446657016eae1df41cae4079cd6e6346cecb8f3c60df4bc2",
+          "bytes": 65282
+        },
+        {
+          "path": "public/shots/zh/loose-unit-model-open.webp",
+          "blob": "1f6e430ac0f35c46a47e8a5ce46938b9582a9144",
+          "sha256": "c111d2f6e49bb2d7f084528aaad44ef58aa80360053cfffdae6e887683ce2252",
+          "bytes": 64944
+        },
+        {
+          "path": "public/shots/zh/loose-unit-model-replace.webp",
+          "blob": "01fe33a4ecef0bc2f019a9778a64388c8cf7c021",
+          "sha256": "a99db580acb1f31e7534163c25ac65509bcb5d279baadae57d0bd7351df3a566",
+          "bytes": 67688
+        }
+      ]
+    },
+    "extend-one-gui-font-pack": {
+      "gate": "PASS_SCOPED",
+      "ledger": "G05",
+      "nativeCrops": 16,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "True v0.1.18 Fonts Init of original-only ac_common, U+4E8C only adds a 25×15 tile at (0,32) with two ink bands, old 32 atlas rows exact and exact KERN; old glyphs only redundant search metadata byte changes. Rerun exact and fresh cold counts. Native U+4E09 no-write refusal intentional; previous successful report misleadingly remains under failed new spec after prior toast expired in both locales, one yellow. Real isolated 641 B archive independently decompresses exact 3248/1200/16 three members, no .orig, source font or shipped assets; Linux path-only harness.",
+      "sha256OfPathGitBlobs": "a6cfcefeb7ec7d3c2dd2721ece3a12f7afbe2f654611cc48b0af0e5f53b423e3",
+      "files": [
+        {
+          "path": "content/docs/tutorials/extend-one-gui-font-pack.en.mdx",
+          "blob": "5a27d7ddfdac8a2843acb65cd0a9712bcb819e5b",
+          "sha256": "83faabf78424afdd2b56e531c1403cf27ab2c11788fe682a942f8a5b6fbdfca4",
+          "bytes": 3845
+        },
+        {
+          "path": "content/docs/tutorials/extend-one-gui-font-pack.ja.mdx",
+          "blob": "7d956b68c15984bd480659c092cc471f01058fbe",
+          "sha256": "b93e456a5b8f3c07d1d6ec28f0fc47e60625dada6e9b4ed5c3c10d2dad592f50",
+          "bytes": 4890
+        },
+        {
+          "path": "content/docs/tutorials/extend-one-gui-font-pack.zh.mdx",
+          "blob": "c0fb6977e96dee26f36f92a0375f42d05877b58d",
+          "sha256": "bf6d8e6926f6e0ba986fe1fcdf44ad99be833a3da6f762a5670a4e7ce93337a0",
+          "bytes": 3611
+        },
+        {
+          "path": "public/shots/en/font-extend-added.webp",
+          "blob": "821c94fc7fce9469a6baf657b77c00beac37b104",
+          "sha256": "c006dcf82eb74a6ba4e2c783e100d790709e4655f9a7632fe9834a5111e71ff2",
+          "bytes": 27250
+        },
+        {
+          "path": "public/shots/en/font-extend-before.webp",
+          "blob": "a6b07ef85b18a4e467064624e05ffac4113dcb7c",
+          "sha256": "a8e765ab6920fc807f80b3bd3cc2a065a3a6f81ee10477eba4ad5ba9dc064bee",
+          "bytes": 18440
+        },
+        {
+          "path": "public/shots/en/font-extend-catalog.webp",
+          "blob": "5422d7d30148b79923d6a2b23da13cc42dbc7c52",
+          "sha256": "531491e6b8b2c1e6167f90e7a79e968d0abfcc019567b5073d699901e3986f89",
+          "bytes": 40888
+        },
+        {
+          "path": "public/shots/en/font-extend-missing.webp",
+          "blob": "93e8976915ee9478a215e48fa4aacc75388f2304",
+          "sha256": "cdff59935ace8bc73270f4039f7e8bcd583ac6ba1e5e8624104332fad4199aeb",
+          "bytes": 28756
+        },
+        {
+          "path": "public/shots/en/font-extend-pack-plan.webp",
+          "blob": "2f3c70c6692a64bba16a3c7e652cd3a76fc8da43",
+          "sha256": "edf94adeddb6170875d2d05238eb68321f360b19f86d02157ec13b1241fb9eba",
+          "bytes": 18042
+        },
+        {
+          "path": "public/shots/en/font-extend-packed.webp",
+          "blob": "03e4e3f54621e50b67f2f241ca797247bcae952d",
+          "sha256": "f1b0883bc0aba9cd36e93f30b2431eb0e404693adf79668e293cfc8199065c28",
+          "bytes": 29694
+        },
+        {
+          "path": "public/shots/en/font-extend-reopened.webp",
+          "blob": "0adbf68fe4e97fe20b4f12dd53f25859a519371c",
+          "sha256": "5db83887cc80c3e5ecce9b74c969ed3370a92ec141d30bd9835af3fbf3e07a35",
+          "bytes": 18746
+        },
+        {
+          "path": "public/shots/en/font-extend-spec.webp",
+          "blob": "7f32f47d707418d9c1ca06b948308471f84443f3",
+          "sha256": "26c0a76c877b037a649fac4aa62e4f4d890176c6aef682ed13234ba03d234d65",
+          "bytes": 21382
+        },
+        {
+          "path": "public/shots/zh/font-extend-added.webp",
+          "blob": "ff0e6dced455c2e1dde6dd25db754228a0856884",
+          "sha256": "c060e641b04649fc596c99862e76f78a439c2f6a5ade7bb4294fca38b2d05ac2",
+          "bytes": 31878
+        },
+        {
+          "path": "public/shots/zh/font-extend-before.webp",
+          "blob": "a18ef1e8437236bde28fdd07dc7de37109832a95",
+          "sha256": "49b6b6e4ce6c8a66676dbb5500a609005ce435c09c0bfe776adaaf1b63c18666",
+          "bytes": 22628
+        },
+        {
+          "path": "public/shots/zh/font-extend-catalog.webp",
+          "blob": "b9af3342676ae46de3405805dbe085b68cacfe5f",
+          "sha256": "640ba85e20ff978c4644c3e7da243533556152cb0c9650f31c743022d5ae74d4",
+          "bytes": 46120
+        },
+        {
+          "path": "public/shots/zh/font-extend-missing.webp",
+          "blob": "1ead1093e001b187d318a23f007ed33ce769f6d6",
+          "sha256": "64b5e0f4dd0b9aff1ad65797dec63f73af4665181fe20f63358318b9ea3e2416",
+          "bytes": 32928
+        },
+        {
+          "path": "public/shots/zh/font-extend-pack-plan.webp",
+          "blob": "d7c9019c1a9f272ab91962df43a1e6cfdb3c6401",
+          "sha256": "d0787f2e2a07217d1d93a5e2886e0a7fca2ed3a91944b99d06fdacd25ffe45a5",
+          "bytes": 19988
+        },
+        {
+          "path": "public/shots/zh/font-extend-packed.webp",
+          "blob": "b32a16a18e8decb50bc7cb31dcfbbbab75bd4f51",
+          "sha256": "3363e88a4f21d13c6b2f4d63f6ed77aef26e4fd5de58e4261b9b4113dfe75fca",
+          "bytes": 34458
+        },
+        {
+          "path": "public/shots/zh/font-extend-reopened.webp",
+          "blob": "45e6659e90810cd6d5075204f1c5006ec81f0f70",
+          "sha256": "440014abecbc12be8b8cdbffc708d144342838ae62fbd10b2b08056787cb951f",
+          "bytes": 23018
+        },
+        {
+          "path": "public/shots/zh/font-extend-spec.webp",
+          "blob": "d93ecf9742b2d4bef5ea7d0522161872298521ab",
+          "sha256": "6e8d72ac94bf1fdbc908ca98f66397ca72da2d4f617be6780a570b3fad765c29",
+          "bytes": 25410
+        }
+      ]
+    },
+    "ps4-workspace-sidebar-and-layout": {
+      "gate": "PASS_SCOPED",
+      "ledger": "PL03",
+      "nativeCrops": 14,
+      "confirmedIssueBlocksPerLocale": 0,
+      "observation": "True native four display modes, isolated badge/routes and remembered MBON/GVS working folders, no-workspace disabled and native source-bucket refusal. Existing 83,024 B approved original MBON example only unpacked during setup; later protected seven live files unchanged. Same 64×64 GIDX A17B39C2 and four decoded swatch RGBAs visibly retained in both layouts, row density 34→28 and group/auto/compact Reset retains folders. GVS deliberately empty, no writes to source or runtime.",
+      "sha256OfPathGitBlobs": "3921f15214fd7f52be0f8c9e1ca7eae361be54ce33f1cc89d9a6b4621ee6ea41",
+      "files": [
+        {
+          "path": "content/docs/tutorials/ps4-workspace-sidebar-and-layout.en.mdx",
+          "blob": "6fb81937d549ebbdb62facbdff48f652f3214386",
+          "sha256": "c51c102324a7d0651e2d654eee68c6c0e940e335895deb63812a25193f186488",
+          "bytes": 3374
+        },
+        {
+          "path": "content/docs/tutorials/ps4-workspace-sidebar-and-layout.ja.mdx",
+          "blob": "f5fe27a5959874cd89c07ed7e620c46b88bf2087",
+          "sha256": "53f25102484f6ce5d74fa3dd88a1eda27239f274f93a6aa2063a8f48f95aa511",
+          "bytes": 3850
+        },
+        {
+          "path": "content/docs/tutorials/ps4-workspace-sidebar-and-layout.zh.mdx",
+          "blob": "a010f6c2003348ab18cca074741c3c4220124f17",
+          "sha256": "8b666e893e2452820516358c8587387aeb7f74522769d3b3a8c5b2ed85a963b5",
+          "bytes": 3177
+        },
+        {
+          "path": "public/shots/en/ps4-sidebar-gvs.webp",
+          "blob": "21ea4263d64389c3f4bba76c6aa8eecc655be0c1",
+          "sha256": "2569e14fac980b4a4bac33b7733f7c03813169c82b8d49b1cf54ddef54077204",
+          "bytes": 15952
+        },
+        {
+          "path": "public/shots/en/ps4-sidebar-mbon-split.webp",
+          "blob": "ba073c066ed53a0bfd5d0e42a13e5272446d2a03",
+          "sha256": "7462e66f9f9d18b9ef293b629efdf2fa421641d103a235860ab5ebbb8d518072",
+          "bytes": 14818
+        },
+        {
+          "path": "public/shots/en/ps4-sidebar-mbon-stacked.webp",
+          "blob": "7646b0d9b216cd8243fb26129c30d770008b4c87",
+          "sha256": "4da64087704e4bd74d9500458c4f2869f9cd139976baab5e150f15b3c25738af",
+          "bytes": 9556
+        },
+        {
+          "path": "public/shots/en/ps4-sidebar-no-workspace.webp",
+          "blob": "f5eefd2e12f633987dfc9dbe0f8cc530fe1ed602",
+          "sha256": "b7ad274a99f4169ddfa06e5cec4ecb657b130b3241e1d2ec4889bfb4dd0a6bdb",
+          "bytes": 22016
+        },
+        {
+          "path": "public/shots/en/ps4-sidebar-ob-only.webp",
+          "blob": "9e376a8357072389bfd769d57bd01e927427d065",
+          "sha256": "45733ea85cf3eeb7615504b26265bf274c3a49e3e3d47f636a7144bc666767e7",
+          "bytes": 15554
+        },
+        {
+          "path": "public/shots/en/ps4-sidebar-settings.webp",
+          "blob": "179fba9830a3fbfbe7a07d610ab10ac5157b44e4",
+          "sha256": "215ff14ac195c95ade35a02a231a0e61d1eb434d7477db603d741260a5807ff8",
+          "bytes": 17416
+        },
+        {
+          "path": "public/shots/en/ps4-sidebar-source-bucket.webp",
+          "blob": "3c15a078587742edf58d98d48ffb43c5902fa5be",
+          "sha256": "3c5de7a2a0a8136478f97454f96f5ec43ec8290e63522f5def1f20ba4027514a",
+          "bytes": 4332
+        },
+        {
+          "path": "public/shots/zh/ps4-sidebar-gvs.webp",
+          "blob": "d79e38d74da0263a249bf520249ef8c232ff0281",
+          "sha256": "755b2a91c41f12dfbfc099de0ee7dc7fe1b0d5314b28deb8fbc5bfeaccc0b816",
+          "bytes": 16352
+        },
+        {
+          "path": "public/shots/zh/ps4-sidebar-mbon-split.webp",
+          "blob": "f67ae4e32dd538001e5b1f66fd4937264f5a45f5",
+          "sha256": "3a7c2b0656805a34248de7d27f5016388923bd88c4d477f427adda2ab49feb76",
+          "bytes": 16492
+        },
+        {
+          "path": "public/shots/zh/ps4-sidebar-mbon-stacked.webp",
+          "blob": "7f0cc401ab3061f4d271b859c7027d7c9c19bf04",
+          "sha256": "884a5658ab68ee4796ff71fed6464ac86f17276b057f46c01b6ffb01555647ce",
+          "bytes": 10564
+        },
+        {
+          "path": "public/shots/zh/ps4-sidebar-no-workspace.webp",
+          "blob": "4f6972b462c09fd9378e90ba8cb19d15aba045b1",
+          "sha256": "4ba60175529afab0688263d7ff860068924b5832210da593ffb20da8468d595a",
+          "bytes": 24734
+        },
+        {
+          "path": "public/shots/zh/ps4-sidebar-ob-only.webp",
+          "blob": "31be4817a3ab9182ad7cec19628f281ed759db4f",
+          "sha256": "1f908153ef30c401e322c28e03a5d75bc26255193b6b2d348a4ef37785b236f8",
+          "bytes": 16006
+        },
+        {
+          "path": "public/shots/zh/ps4-sidebar-settings.webp",
+          "blob": "577b8ddff8574cc5ed380fd127d5a2f94d61b524",
+          "sha256": "5a25de17c75d56168a54d596528d49a65d1fb23cc46ae629ee8b96bd066a206b",
+          "bytes": 20092
+        },
+        {
+          "path": "public/shots/zh/ps4-sidebar-source-bucket.webp",
+          "blob": "76146617411cd00b8694b3ca1e0d693819d1bebb",
+          "sha256": "77b1188f12764bfae939e0caea963a151cdadc5fa8044e0ff58b8832e8a190c4",
+          "bytes": 4526
+        }
+      ]
+    },
+    "batch-export-unit-motion-fbx": {
+      "gate": "PASS_SCOPED",
+      "ledger": "MOT-16",
+      "nativeCrops": 8,
+      "confirmedIssueBlocksPerLocale": 0,
+      "observation": "Native EXVS2 source-folder selections including filtered None, exact two report successes and 2/2 temporary lift readback. 11 source SHA and timestamps stable. Independently parsed four actual FBXs: 36 normalized transform channels each 61 samples at 60 FPS inclusive / 1 s, geometry and bone hierarchy match and clips differ. Native ZH destination picker Cancel no new output, no in-flight Stop/failure tested. Eight focused native contiguous captures, GVS/runtime/batch import/track parity not claimed.",
+      "sha256OfPathGitBlobs": "3834111157789be75d359b56a26fe89094b45c2816861d1e31169b4284d8c603",
+      "files": [
+        {
+          "path": "content/docs/tutorials/batch-export-unit-motion-fbx.en.mdx",
+          "blob": "42660999217a57a51ef3e31ce6a308fc6500a611",
+          "sha256": "32c50cf1d85fe1edb7ead149aca87c125346b5fae81e30b1251718a5ce5cb8f1",
+          "bytes": 2853
+        },
+        {
+          "path": "content/docs/tutorials/batch-export-unit-motion-fbx.ja.mdx",
+          "blob": "a24dac1716ea159463a7f58ce4b201f135570181",
+          "sha256": "4a6828e9be62bea5f691e20175fbce8405bf88f949bcc9067b903d00f7436a1c",
+          "bytes": 3445
+        },
+        {
+          "path": "content/docs/tutorials/batch-export-unit-motion-fbx.zh.mdx",
+          "blob": "9ff592527002a3170f2092ec31a06908e6eada11",
+          "sha256": "0e66253e6758eb73d5ca7815ad8033de41f218309bcdc485697d74cb8eb77cac",
+          "bytes": 2701
+        },
+        {
+          "path": "public/shots/en/motion-batch-reopen.webp",
+          "blob": "2a4c7b04d8ec8347e6abe02508b60883b31b4638",
+          "sha256": "ceef2a3e785ef40b9b241fc68f7874ffa3efffe6bc313463206e769d50ad289f",
+          "bytes": 3948
+        },
+        {
+          "path": "public/shots/en/motion-batch-report.webp",
+          "blob": "46196d95e5ea9e0858487e4e0604dff01f56228a",
+          "sha256": "2efac001f827128e3e7e1c60599be247d492427918b7947c75749b2d7df6561e",
+          "bytes": 1188
+        },
+        {
+          "path": "public/shots/en/motion-batch-search.webp",
+          "blob": "766513a98b397898001dd4b2d7863b9e74c7040e",
+          "sha256": "183c51cc17ada184fcf67d3bdeb36350ad4591b60842c613042823b079669844",
+          "bytes": 2298
+        },
+        {
+          "path": "public/shots/en/motion-batch-selected.webp",
+          "blob": "a4722928e66afdf1498b605e045e9c45b295d2fe",
+          "sha256": "7129d3b0d39330b0fe13be2b6e627a818ee14119f43d962155d257221bd86fb7",
+          "bytes": 2782
+        },
+        {
+          "path": "public/shots/zh/motion-batch-reopen.webp",
+          "blob": "284076a0722358d795032a28cfe3997b548812ba",
+          "sha256": "68726138cb05609ae4bd6ad683b61dd2bc53eb34ff222de900457fe891aad3b8",
+          "bytes": 4350
+        },
+        {
+          "path": "public/shots/zh/motion-batch-report.webp",
+          "blob": "874cd660ccc7a6e182da3cac656c6e38e3fcd86d",
+          "sha256": "127d17fcf7dabbf751962c5d20a6d0b3a5f1440af5fb771276b4e9dd4d66ca38",
+          "bytes": 1222
+        },
+        {
+          "path": "public/shots/zh/motion-batch-search.webp",
+          "blob": "8a6489823a57f2c1c20adf55386390c235b60dd6",
+          "sha256": "d1092cde770f93335084b6dd7e5629d6c670d0eb85895f1feab6cf1d6c677ded",
+          "bytes": 2760
+        },
+        {
+          "path": "public/shots/zh/motion-batch-selected.webp",
+          "blob": "f81a7af94baf66ca021dd3cb7b105cc58a81932c",
+          "sha256": "b6e9a54a429813b4d8670ea0ca53a1a992a75b8b57131e5f548186625ad72a7b",
+          "bytes": 3236
+        }
+      ]
+    }
+  },
+  "integration": [
+    {
+      "path": "content/docs/tutorials/meta.ja.json",
+      "blob": "908573a4074ed50b75727e34bdb7ebdeb05bd3db",
+      "sha256": "13717cb78433cbae52bbdd519581929b04a285e3e2de595507ae8c92ec0416da",
+      "bytes": 3688
+    },
+    {
+      "path": "content/docs/tutorials/meta.json",
+      "blob": "d7f7887ac9cd9394d808ffcfdd087f40dbe4e900",
+      "sha256": "7cce9fe69092adc95cbe058aa9bac6c10112ac1b04d77df9b01b384f25f94eaa",
+      "bytes": 3676
+    },
+    {
+      "path": "content/docs/tutorials/meta.zh.json",
+      "blob": "454c42113fa90ca9743cc4088ce96c05008bf9b8",
+      "sha256": "ba97071255e3a152243d946d462a40f4077aa1792a44f3c460153ab4e6d0965e",
+      "bytes": 3673
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.md",
+      "blob": "2763dac3a7e64de836450c832b8a9629a2877de6",
+      "sha256": "725e47eaba2a7ffa0cd1a07f082c595aff60678dd6172d80bc1e9957b48bd9bf",
+      "bytes": 19436
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.tsv",
+      "blob": "77e4b0ef53eb50a42a7382f4404d604c65a29189",
+      "sha256": "e8654bd0a1ebae083e31bbb1d381356e0df1d3ea10173fac5a025eb649f3775e",
+      "bytes": 127826
+    }
+  ],
+  "newFixtures": [],
+  "existingApprovedOriginalFixture": {
+    "path": "public/fixtures/ps4/5B235F61.bin",
+    "blob": "76cdeb5e82462079101635d2d6048ada459511a6",
+    "sha256": "4ba2fe09f8dfa33a1dce38975e6e01d4ab2f6c1181d31b328e9f0e3998b5640f",
+    "bytes": 83024
+  },
+  "nativeSourceReceipts": {
+    "W04": {
+      "authorReceiptSha256": "f3ac4ed3dbdecd69da94df7a579b5414df7ee417d3fe4039019b84b2d1bbb917",
+      "stageManifestSha256": "aa315bc8a4d647506e450d2dd32efcb541d796fe4d14cdef8de73a9a9363cc68"
+    },
+    "UM21": {
+      "authorReceiptSha256": "e33c6e88a0b5920b0a1bfb6452051b789e17301722d29ef4d259c81d124e5d80",
+      "stageManifestSha256": "8545fca4e9de1a6d19674597bdc782ff90b17636981aef087b5893a361c35190"
+    },
+    "G05": {
+      "authorReceiptSha256": "2bc383d92c52049acf02f2d0f1935d535b00abec33f9f235f9af2403c49d4f1e",
+      "stageManifestSha256": "ccf2b00683ca0cafe781bffe4a6dfeffcc75712fad39a2dd5188e3122c17feaf"
+    },
+    "PL03": {
+      "authorReceiptSha256": "cae592962a656ba393e6da8fa22aac26f3a7e3533143f643d91c368dbf3cd461",
+      "stageManifestSha256": "db1365eb110a91ac3b95684a3dd02fed69b98de668a703557d10729559b9853c"
+    },
+    "MOT-16": {
+      "authorReceiptSha256": "e6b7d01248e51589b5de0b43c977e7b28a35c0df87349a83ca5e99baf2283ae7",
+      "stageManifestSha256": "065503ab976fd58a81f09d073521f2cca6de8b27ac9e4ccf4c73fb2470f4479f"
+    }
+  },
+  "checks": {
+    "staticBuildPages": 855,
+    "untouchedPriorTrackedFiles": 1672,
+    "nativeCropFiles": 62,
+    "uniqueScreenshotBytes": 62,
+    "maxBodyLines": 59,
+    "orderedSidebarEntries": 128,
+    "exportedLocalizedPages": 15,
+    "exportedShotRefs": 93,
+    "authoredLinks": 15,
+    "internalLinks": 2190,
+    "missingLinks": 0,
+    "documentedCaptureByteDuplicates": [],
+    "scopedNarrowCropSizes": {
+      "motion-batch-reopen": [
+        [
+          434,
+          92
+        ]
+      ],
+      "motion-batch-report": [
+        [
+          394,
+          74
+        ]
+      ],
+      "motion-batch-search": [
+        [
+          415,
+          154
+        ],
+        [
+          415,
+          155
+        ]
+      ],
+      "motion-batch-selected": [
+        [
+          415,
+          173
+        ],
+        [
+          415,
+          174
+        ]
+      ],
+      "ps4-sidebar-source-bucket": [
+        [
+          374,
+          154
+        ]
+      ],
+      "workspace-pack-structure-structure-menu": [
+        [
+          438,
+          468
+        ]
+      ],
+      "workspace-pack-structure-unit-tree": [
+        [
+          438,
+          539
+        ]
+      ]
+    },
+    "ledgerStatuses": {
+      "UM21": "partial: native loose NUMDLB Open/Add/visibility/Reload/Clear without writes; memory FHM2D, config interchange and alternative renderers unverified",
+      "MOT-16": "partial: native two selected Motion FBX exports, search and reports, dual verification and destination-picker Cancel; in-flight Stop/failure, batch import and GVS unverified",
+      "G05": "published: native original font Init and missing-glyph-only extension, missing outline refusal, cold read and verified selected repack; no publisher font or gameplay claim",
+      "W04": "partial: native Workspace tree payload and Unit Model Structure cross-entry read-only inspection, exact linked payloads; generic Structure edit and pack output unverified",
+      "PL03": "published: native four PS4 sidebar modes and MBON/GVS distinct workspace selection; layout/density/reset applied without changes to prepared workspaces or original packs"
+    },
+    "responsiveGuideBrowser": {
+      "pages": 108,
+      "links": 270,
+      "sidebar": 30,
+      "actualScreens": 558
+    },
+    "knownIssues": {
+      "previous": 141,
+      "new": 6,
+      "total": 147,
+      "perLocale": {
+        "en": {
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "ja": {
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "zh": {
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        }
+      },
+      "titles": {
+        "en": "Known issue in v0.1.18",
+        "zh": "v0.1.18 已知缺陷",
+        "ja": "v0.1.18 の既知の不具合"
+      },
+      "status": {
+        "en": "Planned fix: next version.",
+        "zh": "預計於下一版修復。",
+        "ja": "次のバージョンで修正予定。"
+      },
+      "themeComputed": {
+        "pages": 18,
+        "blocks": 30,
+        "contrast": 11.39245122890002
+      },
+      "themePixels": {
+        "light": {
+          "rgb": [
+            255,
+            243,
+            191
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "d12b2f2ea9ec76715039d75d5269d922b8254ec305002f00748b2b984d0784a2"
+        },
+        "dark": {
+          "rgb": [
+            59,
+            44,
+            0
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "ff2d2f3c57ec1e28844e225c7fd2438ee0c57997117699a05f88aae5b0115b17"
+        }
+      }
+    }
+  }
+}
