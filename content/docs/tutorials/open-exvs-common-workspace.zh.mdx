@@ -1,0 +1,37 @@
+---
+title: "提取并重新打开 EXVS Common 工作区"
+description: "打开独立的 OB v27 Common 工作区，直接使用已提取文件，并查看不完整副本为何不能回包。"
+---
+
+本 OB v27 示例使用可丢弃工作区内的一份原创 Workshop 资源包。在 **Config** 中，将 **OB DPLCache Path** 指向源文件夹，**Extract Output Path** 指向单独的工作文件夹。
+
+## 没有工作副本时才提取
+
+1. 在[机体模型编辑器](../editors/unit-model.mdx)选择**文件** → **打开／提取 EXVS Common**。确认源文件为 `0xCB665375.fhm2d`，且**工作区**指向你要用的副本。
+2. 点击**取消**会关闭窗口，不会创建工作区。看到**已找到源文件**和**没有现有工作区**时，点击**提取 EXVS Common**。
+
+![实际 Common 提取窗口显示源文件已找到，尚无现有工作区](/shots/zh/common-workspace-extract.webp)
+
+编辑器打开 `002chara/000common_000common_001`，并在旁边生成 `000common_000common_001_structure.json`。请保留该文件夹及其配套 JSON。
+
+![提取后，实际 Common 工作区显示两个原创样本纹理](/shots/zh/common-workspace-opened.webp)
+
+## 不写入，直接复用已提取的副本
+
+再次打开相同窗口，已有副本时点击**打开现有工作区**。本例暂时移开原始源文件后仍能打开已有副本，**重新提取并备份**不可用，工作区文件逐字节不变。
+
+![在源文件暂时缺失的情况下，实际界面允许打开现有工作区，并禁止重新提取](/shots/zh/common-workspace-reuse.webp)
+
+只想检查副本时请选**打开现有工作区**。在任一状态点击**取消**都不会改动源文件或工作副本。
+
+## 查看 Common 的回包限制
+
+样本只有两张纹理和一份只读摄像机资源，因此验证报告缺少模型和 SHL。Common 回包窗口首先显示缺少模型，**重新打包 Common**不可用。
+
+点击**取消**会关闭窗口，并且不生成输出文件。
+
+![实际回包窗口显示缺少模型，重新打包 Common 按钮不可用](/shots/zh/common-workspace-repack-guard.webp)
+
+这是 Common 工作流，不是[普通机体模型回包](./verify-repacked-model.mdx)。本例未验证重新提取和备份、成功回包 Common 或游戏内运行。
+
+Linux 截图使用了[保存新场景对象](./save-new-scene-object.mdx)中说明的、仅用于测试样本的路径适配。

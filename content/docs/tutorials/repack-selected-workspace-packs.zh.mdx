@@ -1,0 +1,42 @@
+---
+title: "只重新打包選取的工作區資源包"
+description: "核對 Over Boost 的輸出資料夾，只打包選取的已修改資源包，再解包驗證結果。"
+---
+
+請使用 [EXVS2 工作區](../workflow/workspace.mdx)的副本，輸出目的地也應在遊戲安裝目錄之外。保留解包資料夾及同層的 `_structure.json`，並先備份任何要保留的既有輸出。
+
+## 先核對輸出目的地
+
+1. 在 **Config > VS2 · Over Boost**，把 **OB mod 目录** 指向新的測試資料夾，再點 **保存路径**。即使設定名稱寫著 Mod，也不要把測試輸出指到遊戲的 Mod 資料夾。
+2. 回到 **EXVS2 Workspace** 並儲存要打包的修改。本例已儲存兩個包：`012list/character_list` 和 `041cpm/0xFF832E7F`。
+
+![原生配置頁面的 OB mod 目录指向獨立的測試輸出資料夾](/shots/zh/workspace-selected-repack-destination.webp)
+
+## 核對清單，只保留一個勾選
+
+1. 點 **重新打包更改**，逐一核對包的結構檔路徑。預期輸出檔名看 `HashName`，不是工作區資料夾名稱。
+2. 確認前，先查看輸出資料夾裡有沒有 `0xDFD38C70.fhm2d`。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+清單不會提示輸出資料夾裡已有同名檔案。如果檔案已存在，請點 **取消** 並改用新的輸出資料夾。
+</KnownIssue>
+
+![原生打包清單列出兩個已儲存的包及結構檔，此時尚未寫入](/shots/zh/workspace-selected-repack-checklist.webp)
+
+3. 只勾選 `012list/character_list`，關閉刪除同名 `.vgsht2` 的選項。那個選項會刪除另一個檔案，不是回復變更。
+
+![原生清單中只勾選 Character List，未勾選 Character Cost，也未勾選刪除 .vgsht2](/shots/zh/workspace-selected-repack-selection.webp)
+
+## 寫入並驗證產物
+
+1. 點 **重新打包**，到測試輸出資料夾確認有 `0xDFD38C70.fhm2d`。再開啟 **重新打包更改**，未勾選的 Character Cost 仍會留在清單上。
+
+![原生工作區確認已將所選的雜湊歸檔寫入測試資料夾](/shots/zh/workspace-selected-repack-written.webp)
+
+![重新開啟原生清單，只有未選取的 Character Cost 還待打包](/shots/zh/workspace-selected-repack-remaining.webp)
+
+2. 開啟 **Single FHM2D**，選擇新歸檔和另一個解包目的地，使用 **通用（无特殊命名）** 後點 **解包**。本例解出的 `0.bin` 與已修改的 Character List 完全一致。
+
+![原生 Single FHM2D 開啟並解包新歸檔，驗證資料夾與打包輸出分開](/shots/zh/workspace-selected-repack-readback.webp)
+
+EXVS common 請走專用的 Common bundle 打包流程。本例只驗證一般包的單選打包，未測 Common、開啟清理、不同包共用同一雜湊或遊戲載入。

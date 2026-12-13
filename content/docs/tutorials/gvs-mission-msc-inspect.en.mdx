@@ -1,0 +1,36 @@
+---
+title: "Inspect a GVS mission MSC without converting it"
+description: "Find a mission script in GVS Workspace, distinguish a missing archive, and inspect the conversion targets without writing them."
+---
+
+Use EXVS Mod Project v0.1.18 and the original [GVS Mission MSC practice ZIP](/fixtures/ps4/gvs-mission-msc-fixture.zip). It contains one inert script and a Scene ID Table with two invented entries. No game installation is needed.
+
+## Find the mission that has an archive
+
+1. In **GVS Workspace** > **Data init**, select the unzipped `GVS-Mission-MSC-Workshop` folder that contains `archives` as the source. Use a different empty folder for the workspace. Leave **Overwrite existing packages** off.
+2. Search for `A073DA71`, then click **Extract** and **Open** on **Scene ID Table**.
+3. Go to **MISSION** > **Triad** > **Mission scripts** and search for `R991`. **Open** is enabled for `R991_001` (`8D8D05B7`). `R991_002` intentionally has no archive in the practice source, so its disabled control reads **Not in game**.
+
+![Actual GVS Mission scripts list shows the available R991_001 archive and the disabled R991_002 row](/shots/en/gvs-mission-msc-scenes.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+A search for only `R991_002` still says **Press Enter to open R991_002**. If the row shows **Not in game**, ignore that hint: Enter does not open or extract the archive.
+</KnownIssue>
+
+![Actual GVS search shows the misleading Enter hint above the disabled R991_002 row](/shots/en/gvs-mission-msc-missing.webp)
+
+## Inspect the script and cancel conversion
+
+1. Click **Open** on `R991_001`. Its first open extracts a copy into your workspace, then switches to **Mission MSC**. Choose `.mismsexc` in the file-type picker and confirm `r991_001.mismsexc` appears under **Source scripts**.
+
+![Actual Mission MSC Workspace shows the typed r991_001.mismsexc member after opening the selected mission](/shots/en/gvs-mission-msc-native.webp)
+
+2. Use that row's **Convert** button to inspect the proposed `r991_001.c` and `r991_001.txt` targets. Click **Cancel**, not **Continue**.
+
+![Actual Convert to C dialog shows both output paths and the Cancel button before any write](/shots/en/gvs-mission-msc-cancel.webp)
+
+3. Return to **Triad** > **Mission scripts** and open `R991_001` again. The original script still appears; neither output file was created. The source archives, extracted files and structure manifests did not change after initial extraction.
+
+![Actual Mission MSC reopened with the same single script and no decompiled output](/shots/en/gvs-mission-msc-reopen.webp)
+
+This guide does not run the script, confirm conversion, perform **Verify**, or repack. **Unit MSC** and **Traditional MSC** are separate modes; the practice source contains neither.

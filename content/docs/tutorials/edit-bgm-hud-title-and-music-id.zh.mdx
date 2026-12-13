@@ -1,0 +1,47 @@
+---
+title: 編輯 BGM 的 HUD 標題與 musicId
+description: 更改標題及需要調整的 musicId，同時保留已儲存的 BGM cue 引用。
+icon: ListMusic
+---
+
+使用有目標 BGM 列表記錄及對應 BGM cue 的解包工作區副本。**SOUND → HUD** 編輯曲目資料，不是戰鬥 HUD 外觀。
+
+## 核對已儲存的 cue
+
+開啟 **EXVS2 Workspace → SOUND → HUD**，然後選取目標列。記下 `musicId` 和 `cueHash`。
+
+![原生 BGM 列表顯示 Workshop Wren A、musicId 49081 與既有 cueHash](/shots/zh/hud-label-before.webp)
+
+按 **cueHash (bgm_table record_id)** 下方的箭頭，開啟已儲存的 cue 選擇器。核對選中的 cue 與目標列相符，再按 **Esc**，不要改選其他 cue。
+
+![原生 cue 選擇器顯示兩筆已儲存的 BGM，並標示既有的 0x6B712052 引用](/shots/zh/hud-label-picker.webp)
+
+## 編輯標題，並在需要時調整 ID
+
+編輯 **标题**。若 **带音符的标题** 已以 `♪` 開頭，編輯器會更新文字並保留該前綴。
+
+![標題及帶音符的標題改為 Workshop Wren B，musicId 仍是 49081](/shots/zh/hud-label-title.webp)
+
+草稿尚未儲存時，流程列仍顯示上一次儲存的標題。
+
+若只想改曲名，保持 `musicId` 不變。若要調整，先確認新的非零 ID 未被使用，並另外檢查引用舊 ID 的位置。
+
+本例將 `musicId` 從 `49081` 改為 `49181`。`cueHash` 仍為 `0x6B712052`。
+
+![原生 HUD 草稿顯示新標題和 musicId，cueHash 保持不變](/shots/zh/hud-label-id.webp)
+
+## 儲存、重開，並前往對應的 BGM
+
+確認 `cueHash` 未變，再按 **保存文件**。編輯器會直接寫入 `bgm_list.bin`，不會跳出確認視窗。
+
+![原生編輯器顯示 BGM 列表變更已保存](/shots/zh/hud-label-saved.webp)
+
+本次測試的 `bgm_list.bin.orig` 保留了原檔。關閉編輯器，再重開同一工作區及同一筆記錄，確認兩個新值。
+
+![新開的原生編輯器顯示 Workshop Wren B 及 musicId 49181](/shots/zh/hud-label-reopened.webp)
+
+在右側流程列按 **BGM**。確認已開啟預期的 BGM 記錄，且 `cueHash (entryId)` 相同。
+
+![原生 BGM 表開啟對應的 cue，cueHash 仍為 0x6B712052](/shots/zh/hud-label-linked.webp)
+
+本次測試只使用自製中繼資料，未更動 BGM 路由或音訊，未重新打包，也未驗證遊戲內播放。

@@ -1,0 +1,37 @@
+---
+title: "EXVS Common ワークスペースを展開して開き直す"
+description: "独立した OB v27 Common ワークスペースを開き、展開済みのファイルを再利用し、不足したコピーが再パックできない理由を確認します。"
+---
+
+この OB v27 の例では、独立したワークスペースに置いたオリジナルの Workshop アーカイブを使います。**Config** で **OB DPLCache Path** をソースフォルダー、**Extract Output Path** を別の作業フォルダーに設定します。
+
+## 作業用コピーがないときだけ展開する
+
+1. [Unit Model Editor](../editors/unit-model.mdx) の **File** → **Open / Extract EXVS Common** を選びます。ソースが `0xCB665375.fhm2d` で、**Workspace** が対象のコピーを指すことを確認します。
+2. **Cancel** ではワークスペースを作らずに閉じます。**Source found** と **No existing workspace** が表示されたら **Extract EXVS Common** を選びます。
+
+![実際の展開ダイアログにソースが存在し既存ワークスペースがないと表示される](/shots/en/common-workspace-extract.webp)
+
+エディターは `002chara/000common_000common_001` を開き、隣に `000common_000common_001_structure.json` を作ります。フォルダーと JSON は一組で管理します。
+
+![展開した実際の Common ワークスペースに自作のサンプルテクスチャが 2 枚表示される](/shots/en/common-workspace-opened.webp)
+
+## 書き込まずに展開済みのコピーを再利用する
+
+同じダイアログを開き、既存のワークスペースには **Open Existing** を選びます。ソースファイルを一時的に外してもコピーを開けましたが、**Re-extract + Backup** は無効で、作業ファイルは変更されませんでした。
+
+![ソースファイルがない実際のダイアログでは Open Existing だけが利用できる](/shots/en/common-workspace-reuse.webp)
+
+コピーを調べるだけなら **Open Existing** を使います。どちらの状態でも **Cancel** ではソースや作業用コピーを変えません。
+
+## Common の再パック制限を確認する
+
+この例にはテクスチャ 2 枚と読み取り専用のカメラリソース 1 件だけがあり、検証ではモデルと SHL の不足が報告されます。Common の画面にはモデル不足が最初に出て、**Repack Common** は無効のままです。
+
+**Cancel** で閉じても、出力ファイルは作成されません。
+
+![実際の再パック画面にモデル不足の表示と無効な Repack Common が表示される](/shots/en/common-workspace-repack-guard.webp)
+
+これは Common の手順であり、[通常のユニットモデルの再パック](./verify-repacked-model.mdx)とは別です。バックアップ付き再展開、Common の再パック成功、ゲーム内動作は未検証です。
+
+Linux での撮影には、[新しいシーンオブジェクトの保存](./save-new-scene-object.mdx)で説明したテスト用のパス補正だけを使用しました。

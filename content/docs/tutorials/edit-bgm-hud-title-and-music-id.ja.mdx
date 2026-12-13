@@ -1,0 +1,47 @@
+---
+title: BGM の HUD タイトルと musicId を編集する
+description: BGM キューの参照を保ったまま、タイトルと必要に応じて musicId を変更する。
+icon: ListMusic
+---
+
+対象の BGM リスト行と対応する BGM キューを含む、展開済みワークスペースのコピーを使う。**SOUND → HUD** は曲の情報を編集するタブで、戦闘 HUD のスキンは編集しない。
+
+## 保存済みのキューを確認する
+
+**EXVS2 Workspace → SOUND → HUD** を開いて対象の行を選ぶ。`musicId` と `cueHash` を控える。
+
+![実際の BGM リストに Workshop Wren A、musicId 49081、既存の cueHash が表示されている](/shots/en/hud-label-before.webp)
+
+**cueHash (bgm_table record_id)** の下の矢印を押して保存済みキューの選択画面を開く。選択済みのキューが対象の行と一致することを確認し、別のキューを選ばずに **Esc** キーを押す。
+
+![実際の選択画面に保存済みの BGM 行が 2 件表示され、既存の参照 0x6B712052 が選択されている](/shots/en/hud-label-picker.webp)
+
+## タイトルと必要に応じて ID を編集する
+
+**Title** を編集する。**Title with note** がもともと `♪` で始まっている場合は、音符を残したまま後ろの文字が更新される。
+
+![タイトルと音符付きタイトルが Workshop Wren B になり、musicId は 49081 のまま](/shots/en/hud-label-title.webp)
+
+下書きの編集中は、ワークフローに最後に保存したタイトルが表示される。
+
+曲名だけを変える場合は `musicId` を変更しない。変更する場合は、新しい 0 以外の ID が未使用であることを確認し、元の ID を参照する箇所も別途確認する。
+
+この例では `musicId` を `49081` から `49181` に変える。`cueHash` は `0x6B712052` のままにする。
+
+![実際の HUD 編集画面に新しいタイトルと musicId が表示され、cueHash は変更されていない](/shots/en/hud-label-id.webp)
+
+## 保存して開き直し、BGM の参照先を確認する
+
+`cueHash` が変わっていないことを確認して **Save File** を押す。確認ダイアログを表示せずに `bgm_list.bin` を書き込む。
+
+![実際のエディターに BGM リストの変更を示す Saved が表示されている](/shots/en/hud-label-saved.webp)
+
+このテストでは `bgm_list.bin.orig` に元のファイルが残った。エディターを閉じて同じワークスペースと行を開き直し、新しい値を確認する。
+
+![新しく起動したエディターに Workshop Wren B と musicId 49181 が表示されている](/shots/en/hud-label-reopened.webp)
+
+右側のワークフローにある **BGM** を押す。目的の BGM 行が同じ `cueHash (entryId)` で開くことを確認する。
+
+![実際の BGM テーブルが元の cueHash 0x6B712052 に対応するキューを開く](/shots/en/hud-label-linked.webp)
+
+このテストでは自作のメタデータのみを使用した。BGM のルートと音声の変更、再パック、ゲーム内での再生確認は行っていない。

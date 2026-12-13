@@ -1,0 +1,36 @@
+---
+title: "GVS のミッション MSC を変換せずに確認する"
+description: "GVS Workspace でミッションスクリプトを選び、アーカイブの有無と変換先をファイルに書き込まず確認します。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの [GVS Mission MSC 練習用 ZIP](/fixtures/ps4/gvs-mission-msc-fixture.zip) を使います。ゲームの機能を呼び出さないスクリプト1本と、架空の2件を収めた Scene ID Table が入っています。ゲームのインストールは不要です。画像は英語版の実画面です。
+
+## アーカイブがあるミッションを探す
+
+1. **GVS Workspace** > **Data init** で、`archives` を含む解凍済みの `GVS-Mission-MSC-Workshop` を入力先に、別の空フォルダを作業先に指定します。**Overwrite existing packages** はオフにします。
+2. `A073DA71` を検索し、**Scene ID Table** の行で **Extract**、続けて **Open** を押します。
+3. **MISSION** > **Triad** > **Mission scripts** で `R991` を検索します。`R991_001`（`8D8D05B7`）の **Open** は有効です。`R991_002` は練習用データにアーカイブを入れていないため、**Not in game** と表示されます。
+
+![実際の GVS のミッション一覧で、開ける R991_001 と欠けている R991_002 を確認する](/shots/en/gvs-mission-msc-scenes.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+`R991_002` だけを検索した場合も **Press Enter to open R991_002** と出ます。**Not in game** の行では Enter を押しても開いたり展開したりしません。
+</KnownIssue>
+
+![実際の GVS 画面で、操作できない行にも Enter の案内が表示される](/shots/en/gvs-mission-msc-missing.webp)
+
+## スクリプトを確認して変換をキャンセルする
+
+1. `R991_001` の **Open** を押します。初回はコピーが作業先に展開され、**ミッション MSC**（**Mission MSC**）に切り替わります。種類を `.mismsexc` に絞り、**Source scripts** に `r991_001.mismsexc` があることを確認します。
+
+![実際の Mission MSC ワークスペースで、型を絞り込んだスクリプトを確認する](/shots/en/gvs-mission-msc-native.webp)
+
+2. 行の **Convert** を押して、出力先の `r991_001.c` と `r991_001.txt` を確認します。**Continue** ではなく **キャンセル**（**Cancel**）を押します。
+
+![実際の変換画面に2つの出力先とキャンセルボタンが表示される](/shots/en/gvs-mission-msc-cancel.webp)
+
+3. **Triad** > **Mission scripts** に戻り、`R991_001` を開き直します。同じスクリプトが表示され、出力は2つとも作られていません。最初の展開以降、元のアーカイブ、展開ファイル、構造マニフェストは変わっていません。
+
+![同じ1本のスクリプトを再表示し、変換出力がないことを確認した GVS の実画面](/shots/en/gvs-mission-msc-reopen.webp)
+
+スクリプトの実行、変換の確定、**Verify**、再パックは行いません。**ユニット MSC** と **従来型 MSC** は別のモードで、今回の練習データには含まれません。

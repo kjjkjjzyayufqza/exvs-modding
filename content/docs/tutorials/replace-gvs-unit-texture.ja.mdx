@@ -1,0 +1,32 @@
+---
+title: "PNG で GVS の機体テクスチャを1枚置き換える"
+description: "GVS の機体モデルパッケージで選んだテクスチャを PNG で置き換え、展開済みフォルダを開き直して確認します。"
+---
+
+EXVS Mod Project v0.1.18 の **GVS Unit Model Editor** を使います。[GVS の機体モデルパッケージを開く](./gvs-open-model-package.mdx) の手順で、オリジナルの練習用アーカイブを `Workshop-GVS` に展開します。
+
+編集前に展開済みフォルダと、隣にある `Workshop-GVS_structure.json` をバックアップし、元の `.bin` は元の場所に置いたまま変更しません。練習用に、元の市松模様とは明らかに異なる色で 48 × 48 の PNG を用意します。
+
+## 選択したテクスチャを置き換える
+
+1. 左側の **Textures** で `workshop_checker.nutexb` を右クリックして操作を表示します。**Preview** で元の画像とサイズ、形式を確認してから閉じます。
+
+![GVS のテクスチャ行を右クリックすると Preview と Replace が表示される](/shots/en/gvs-texture-replace-row.webp)
+
+![GVS のテクスチャプレビューに表示された元の市松模様](/shots/en/gvs-texture-replace-before.webp)
+
+2. 同じ行の **Replace** を押します。**Add texture** ではなく、ダイアログが `workshop_checker.nutexb` を示すことを確認し、この練習では検出された `Rgba8UnormSrgb` をそのまま使います。
+
+![GVS の置き換えダイアログに対象名と検出された Rgba8UnormSrgb が表示される](/shots/en/gvs-texture-replace-confirm.webp)
+
+3. **Select & Replace** を押して PNG を選びます。ファイルを選ぶと展開済みフォルダに直接書き込まれるので、別の保存操作は不要です。
+
+## 編集したフォルダを開き直す
+
+1. エディターを起動し直し、**File** > **Open model folder** で同じ `Workshop-GVS` を選びます。元の `.bin` は再展開せず、**Textures** で同じファイル名をプレビューして色が変わったことを確認します。
+
+![GVS を起動し直した後も、元のファイル名のプレビューに新しい色が表示される](/shots/en/gvs-texture-replace-reopened.webp)
+
+この例ではファイル名、テクスチャの内部名、形式は変わりません。選んだ NUTEXB の内容だけが変わり、モデル、材質、元のアーカイブ、構造 JSON の内容は変わりませんでした。
+
+この市松模様はメッシュに割り当てられていないので、ビューポートではなく **Preview** で確かめます。材質への再割り当て、モデルの置き換え、再梱包、ゲーム内での動作は検証していません。

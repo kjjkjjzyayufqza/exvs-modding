@@ -1,0 +1,32 @@
+---
+title: "用 PNG 替換一張 GVS 機體貼圖"
+description: "只替換 GVS 模型包內選定的貼圖，再重新開啟已提取的資料夾，驗證儲存後的影像。"
+---
+
+使用 EXVS Mod Project v0.1.18 的 **GVS Unit Model Editor**。依照[開啟 GVS 機體模型包](./gvs-open-model-package.mdx)，把原創練習包提取到 `Workshop-GVS`。
+
+編輯前先備份已提取的資料夾和旁邊的 `Workshop-GVS_structure.json`，並將原始 `.bin` 保留在原路徑，不要改動。練習時自製一張 48 × 48 PNG，配色要和原有方格圖明顯不同。
+
+## 替換單筆貼圖
+
+1. 在左側 **纹理** 右鍵點 `workshop_checker.nutexb`，查看該列操作。點 **预览** 核對原有影像、尺寸和格式，確認後關閉預覽。
+
+![GVS 貼圖列的右鍵選單顯示預覽和替換](/shots/zh/gvs-texture-replace-row.webp)
+
+![GVS 貼圖預覽顯示原有的 Workshop 方格圖](/shots/zh/gvs-texture-replace-before.webp)
+
+2. 在同一列點 **替换**，不要點 **添加纹理**。確認視窗標示的是 `workshop_checker.nutexb`，這個練習保留偵測到的 `Rgba8UnormSrgb` 格式。
+
+![GVS 替換視窗顯示目標 workshop_checker.nutexb 和偵測到的 Rgba8UnormSrgb 格式](/shots/zh/gvs-texture-replace-confirm.webp)
+
+3. 點 **选择并替换**，選取你的 PNG。選檔後直接把新影像寫進已提取的資料夾，不用再另外儲存貼圖。
+
+## 重新開啟已編輯的資料夾
+
+1. 在新開的編輯器用 **文件** > **打开模型文件夹**，選回同一個 `Workshop-GVS`，不要重新提取原始 `.bin`。回到 **纹理** 預覽同名檔案，確認已換成新的配色。
+
+![全新啟動的 GVS 編輯器中，原檔名下的貼圖預覽顯示新的配色](/shots/zh/gvs-texture-replace-reopened.webp)
+
+本例保留貼圖的檔名、內部名稱及格式。只有選中的 NUTEXB 內容改變，模型檔、材質、原始封包及結構 JSON 的內容不變。
+
+這張方格圖沒有綁定到網格，所以請在 **预览** 驗證，不要在模型視窗找材質變化。本篇沒有測試材質重新指派、替換模型、重新打包或實際遊戲。

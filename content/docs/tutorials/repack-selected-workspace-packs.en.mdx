@@ -1,0 +1,42 @@
+---
+title: "Repack only selected Workspace packs"
+description: "Check the output folder, choose which changed Over Boost packs to repack, and unpack the result to verify it."
+---
+
+Use a copy of your [EXVS2 Workspace](../workflow/workspace.mdx) and a separate output folder outside the game installation. Keep each unpacked pack next to its `_structure.json` and back up any output you want to keep.
+
+## Check the destination before opening the list
+
+1. In **Config > VS2 · Over Boost**, set **OB mod directory** to a new test folder and click **Save paths**. The name of this setting does not require putting the test output in the game's mod folder.
+2. Return to **EXVS2 Workspace** and save the edits you want to pack. The example has two saved packs: `012list/character_list` and `041cpm/0xFF832E7F`.
+
+![The native Config page sets the OB mod directory to a separate disposable output folder](/shots/en/workspace-selected-repack-destination.webp)
+
+## Check the list and select one pack
+
+1. Click **Repack changes**. Check each pack's structure path and use its `HashName` to identify the expected output, not its workspace folder name.
+2. Check the output folder for `0xDFD38C70.fhm2d` before you confirm.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+The checklist does not flag an existing file with the same output name. If that file is already present, click **Cancel** and use a fresh output folder.
+</KnownIssue>
+
+![The native checklist lists two saved packs and their structure files before any write](/shots/en/workspace-selected-repack-checklist.webp)
+
+3. Leave only `012list/character_list` selected. Turn off the option to remove the matching `.vgsht2`; that option deletes a separate file and is not rollback.
+
+![The Character List is selected, Character Cost is unchecked, and matching .vgsht2 cleanup is off](/shots/en/workspace-selected-repack-selection.webp)
+
+## Write and check the actual file
+
+1. Click **Repack** and check for `0xDFD38C70.fhm2d` in the test folder. The unchecked Character Cost pack still appears if you reopen **Repack changes**.
+
+![The native Workspace reports the selected hash archive was written to the chosen test folder](/shots/en/workspace-selected-repack-written.webp)
+
+![Reopening the checklist shows only the unchecked Character Cost pack still pending](/shots/en/workspace-selected-repack-remaining.webp)
+
+2. Open **Single FHM2D**, select the new archive and a different unpack destination, choose **Generic (no special naming)**, and click **Unpack**. In this example the extracted `0.bin` matched the edited Character List.
+
+![The native Single FHM2D tool opens and unpacks the new archive to a separate verification folder](/shots/en/workspace-selected-repack-readback.webp)
+
+For EXVS common, use the dedicated Common bundle repack. This check covers one ordinary selected pack and does not test Common, cleanup with the option on, conflicting pack hashes, or loading the game.

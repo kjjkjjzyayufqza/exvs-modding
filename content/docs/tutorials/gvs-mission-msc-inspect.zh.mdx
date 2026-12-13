@@ -1,0 +1,36 @@
+---
+title: "查看 GVS 關卡 MSC，不執行轉換"
+description: "在 GVS 工作區選擇關卡腳本、辨認缺少的封包，並在不寫出檔案的情況下查看轉換目標。"
+---
+
+使用 EXVS Mod Project v0.1.18 與原創 [GVS 關卡 MSC 練習 ZIP](/fixtures/ps4/gvs-mission-msc-fixture.zip)。裡面只有一個不呼叫遊戲功能的腳本，以及包含兩筆虛構資料的 Scene ID Table，不必安裝遊戲。
+
+## 找到有來源封包的關卡
+
+1. 在 **GVS Workspace** > **数据初始化**，選解壓後包含 `archives` 的 `GVS-Mission-MSC-Workshop` 作為來源。另選一個空資料夾作為工作區，不要勾選 **覆盖已有工作包**。
+2. 搜尋 `A073DA71`，在 **Scene ID Table** 那列點 **解包**，再點 **打开**。
+3. 到 **MISSION** > **Triad** > **任务脚本**，搜尋 `R991`。`R991_001`（`8D8D05B7`）可以按 **打开**；練習來源刻意不含 `R991_002` 的封包，因此該列顯示灰色的 **游戏里没有**。
+
+![GVS 原生任務腳本列表顯示可開啟的 R991_001 封包，以及無法開啟的 R991_002](/shots/zh/gvs-mission-msc-scenes.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+精確搜尋 `R991_002` 時，畫面仍提示 **按 Enter 打开 R991_002**。如果該列顯示 **游戏里没有**，請忽略提示：按 Enter 不會開啟或解包。
+</KnownIssue>
+
+![GVS 原生畫面的缺少封包列已停用，但上方仍顯示誤導的 Enter 提示](/shots/zh/gvs-mission-msc-missing.webp)
+
+## 查看腳本，取消轉換
+
+1. 點 `R991_001` 的 **打开**。第一次開啟會將副本解包到工作區，再切換到 **关卡 MSC**。在檔案類型中選 `.mismsexc`，確認 **Source scripts** 下方出現 `r991_001.mismsexc`。
+
+![GVS 原生關卡 MSC 工作區顯示 r991_001.mismsexc 成員及選取的檔案類型](/shots/zh/gvs-mission-msc-native.webp)
+
+2. 按該列的 **转换**，查看預計寫出的 `r991_001.c` 和 `r991_001.txt`。按 **取消**，不要按 **继续**。
+
+![GVS 原生轉換對話框顯示兩個輸出目標和取消按鈕，尚未寫出檔案](/shots/zh/gvs-mission-msc-cancel.webp)
+
+3. 回到 **Triad** > **任务脚本**，再開啟 `R991_001`。原腳本仍在，兩個輸出都沒有產生。第一次解包完成後，來源封包、解包檔案與結構清單均未改動。
+
+![GVS 原生關卡 MSC 重新開啟後仍只有同一個腳本，沒有反編譯輸出](/shots/zh/gvs-mission-msc-reopen.webp)
+
+這個練習未執行腳本、未確認轉換，也未進行 **校验** 或重打包。**机体 MSC** 和 **传统 MSC** 是不同模式，練習來源不含這兩類腳本。

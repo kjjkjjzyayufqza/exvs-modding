@@ -1,0 +1,42 @@
+---
+title: "Workspace で選択したパックだけを再パックする"
+description: "Over Boost の出力先を確認して変更済みのパックを選び、再パック後に展開して確認します。"
+---
+
+[EXVS2 Workspace](../workflow/workspace.mdx) のコピーを使い、出力先はゲームのインストール先と分けます。展開したフォルダーと同階層の `_structure.json` を揃え、残したい出力済みファイルは先にバックアップします。
+
+## 書き込み先を確認する
+
+1. **Config > VS2 · Over Boost** の **OB mod directory** に新しいテスト用フォルダーを指定し、**Save paths** を押します。設定名に Mod とあっても、テスト出力をゲーム側の Mod フォルダーに入れる必要はありません。
+2. **EXVS2 Workspace** に戻り、再パックしたい編集を保存します。この例では `012list/character_list` と `041cpm/0xFF832E7F` を保存済みです。
+
+![設定画面で OB mod directory に独立したテスト用フォルダーが指定されている](/shots/en/workspace-selected-repack-destination.webp)
+
+## 一覧を確認して一つのパックを選ぶ
+
+1. **Repack changes** を押して、各パックの構造ファイルのパスを確認します。出力名は Workspace のフォルダー名でなく `HashName` で判断します。
+2. 確定する前に、出力先に `0xDFD38C70.fhm2d` がないことを確認します。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+出力先に同名ファイルがあっても、一覧には警告が出ません。同名ファイルがあれば **Cancel** を押し、新しい出力先を使ってください。
+</KnownIssue>
+
+![書き込み前の native アプリの一覧に二つの保存済みパックと構造ファイルが表示されている](/shots/en/workspace-selected-repack-checklist.webp)
+
+3. `012list/character_list` だけを選び、同名の `.vgsht2` を削除するオプションをオフにします。これは別のファイルを削除するオプションで、変更を元に戻す機能ではありません。
+
+![Character List だけを選び、Character Cost と同名 .vgsht2 の削除を選択していない](/shots/en/workspace-selected-repack-selection.webp)
+
+## 書き込んで実際のファイルを確認する
+
+1. **Repack** を押し、テスト用フォルダーに `0xDFD38C70.fhm2d` があることを確認します。**Repack changes** を開き直すと、選ばなかった Character Cost は一覧に残ります。
+
+![指定したテスト出力先へのアーカイブ書き込み完了を native アプリが知らせる](/shots/en/workspace-selected-repack-written.webp)
+
+![一覧を開き直すと、選ばなかった Character Cost だけが再パック待ちと分かる](/shots/en/workspace-selected-repack-remaining.webp)
+
+2. **Single FHM2D** を開いて新しいアーカイブと別の展開先を指定して **Generic (no special naming)** を選び、**Unpack** を押します。この例では展開した `0.bin` が編集済みの Character List と一致しました。
+
+![Single FHM2D で新しいアーカイブを開き、別の確認用フォルダーに展開した画面](/shots/en/workspace-selected-repack-readback.webp)
+
+EXVS common には専用の Common bundle 再パックを使います。この例では通常の一パックだけを検証し、Common、削除をオンにした場合、複数パックのハッシュ競合、ゲームでの読み込みは検証していません。

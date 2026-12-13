@@ -1,0 +1,47 @@
+---
+title: Edit a BGM HUD title and its music ID
+description: Change a title and, if needed, its music ID while keeping the saved BGM cue reference.
+icon: ListMusic
+---
+
+Use an extracted workspace copy that contains the target BGM List row and its matching BGM cue. **SOUND → HUD** edits track metadata, not battle HUD skins.
+
+## Check the saved cue
+
+Open **EXVS2 Workspace → SOUND → HUD** and select the target. Note its `musicId` and `cueHash`.
+
+![The native BGM list shows Workshop Wren A at musicId 49081 with its existing cueHash](/shots/en/hud-label-before.webp)
+
+Click the arrow under **cueHash (bgm_table record_id)** to open the saved cue picker. Check that the selected cue matches your row, then press **Esc** without choosing a different cue.
+
+![The native cue picker shows two saved BGM rows and highlights the existing 0x6B712052 reference](/shots/en/hud-label-picker.webp)
+
+## Edit the title and, if needed, its ID
+
+Edit **Title**. If **Title with note** already starts with `♪`, the editor updates its text and keeps that prefix.
+
+![The title and its note-prefixed companion change to Workshop Wren B while musicId is still 49081](/shots/en/hud-label-title.webp)
+
+The workflow rail still shows the last saved title while the edit is a draft.
+
+If you only want to rename the track, leave `musicId` alone. To change it, confirm that the new nonzero ID is unused and check for references to the old ID separately.
+
+In this test, `musicId` changes from `49081` to `49181`. The `cueHash` remains `0x6B712052`.
+
+![The native HUD draft shows the updated title and musicId alongside the same cueHash](/shots/en/hud-label-id.webp)
+
+## Save, reopen, and follow the BGM link
+
+Check that `cueHash` is unchanged, then click **Save File**. It writes `bgm_list.bin` without a confirmation dialog.
+
+![The native editor shows Saved for the BGM List changes](/shots/en/hud-label-saved.webp)
+
+In this test, `bgm_list.bin.orig` kept the original. Close the editor and reopen the same workspace and row to check both saved values.
+
+![A fresh native editor process shows Workshop Wren B and musicId 49181](/shots/en/hud-label-reopened.webp)
+
+Click **BGM** in the right-hand workflow rail. Check that the expected BGM row opens at the same `cueHash (entryId)`.
+
+![The native BGM table opens the matching cue at unchanged cueHash 0x6B712052](/shots/en/hud-label-linked.webp)
+
+This test used original metadata only. It did not change BGM routing or audio, repack a file, or verify playback in the game.

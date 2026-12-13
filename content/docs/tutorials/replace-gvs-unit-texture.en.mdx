@@ -1,0 +1,32 @@
+---
+title: "Replace one GVS unit texture from a PNG"
+description: "Replace a selected GVS model texture with a PNG, then reopen the extracted package to verify the saved image."
+---
+
+Use **GVS Unit Model Editor** in EXVS Mod Project v0.1.18. Follow [Open a GVS unit model package](./gvs-open-model-package.mdx) to extract the original practice archive into `Workshop-GVS`.
+
+Back up the extracted folder and its sibling `Workshop-GVS_structure.json` before editing, and leave the source `.bin` unchanged at its original path. For this exercise, make a 48 × 48 PNG with visibly different colors from the original checker.
+
+## Replace the selected texture
+
+1. In the left **Textures** tab, right-click `workshop_checker.nutexb` to see its actions. Use **Preview** to check the old image and verify its size and format, then close the preview.
+
+![The context menu on the GVS texture row shows Preview and Replace](/shots/en/gvs-texture-replace-row.webp)
+
+![The original Workshop checker in the GVS texture preview](/shots/en/gvs-texture-replace-before.webp)
+
+2. On the same row click **Replace**, not **Add texture**. Confirm that the dialog names `workshop_checker.nutexb` and keep the detected `Rgba8UnormSrgb` format for this sample.
+
+![The GVS replacement dialog names workshop_checker.nutexb and shows the detected Rgba8UnormSrgb format](/shots/en/gvs-texture-replace-confirm.webp)
+
+3. Click **Select & Replace** and choose your PNG. Selecting the file here writes the replacement to the extracted folder immediately; there is no separate Save step for the texture.
+
+## Reopen the edited folder
+
+1. In a new editor session, choose **File** > **Open model folder** and select that same `Workshop-GVS` folder, not the original `.bin`. In **Textures**, preview the same filename and check that the new colors appear.
+
+![An actual GVS texture preview in a fresh session shows the new colors under the original filename](/shots/en/gvs-texture-replace-reopened.webp)
+
+The example kept the same filename, internal texture name and format. Only the selected NUTEXB contents changed; the model files, material, source archive and structure JSON contents stayed identical.
+
+This particular checker is not bound to the mesh, so verify it in **Preview**, not by looking for a material change in the viewport. Material reassignment, model replacement, repacking and in-game behavior were not tested here.

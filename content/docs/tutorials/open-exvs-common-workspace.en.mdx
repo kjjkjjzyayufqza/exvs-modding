@@ -1,0 +1,37 @@
+---
+title: "Extract and reopen an EXVS Common workspace"
+description: "Open a separate OB v27 Common workspace, reuse the extracted files without re-extracting, and check why an incomplete copy cannot repack."
+---
+
+This OB v27 walkthrough uses an original Workshop archive in a disposable workspace. In **Config**, point **OB DPLCache Path** at your source folder and **Extract Output Path** at a separate working folder.
+
+## Extract only when no working copy exists
+
+1. In [Unit Model Editor](../editors/unit-model.mdx), go to **File** → **Open / Extract EXVS Common**. Confirm that the source is `0xCB665375.fhm2d` and that **Workspace** names the intended copy.
+2. **Cancel** closes the dialog without making a workspace. When it shows **Source found** and **No existing workspace**, use **Extract EXVS Common**.
+
+![The actual Common extraction dialog shows the source present and no existing workspace](/shots/en/common-workspace-extract.webp)
+
+The editor opens `002chara/000common_000common_001` and creates a sibling `000common_000common_001_structure.json`. Keep the folder and that JSON together.
+
+![The real Common workspace displays two original sample textures after extraction](/shots/en/common-workspace-opened.webp)
+
+## Reuse the extracted copy without writing
+
+Open the same dialog again and choose **Open Existing** if a workspace is already present. In this test the extracted copy reopened even with the source file temporarily absent; **Re-extract + Backup** was disabled and no workspace bytes changed.
+
+![The native dialog enables Open Existing and disables Re-extract + Backup with the source file absent](/shots/en/common-workspace-reuse.webp)
+
+Use **Open Existing** when you only want to inspect the copy. **Cancel** in either state leaves the source and working copy unchanged.
+
+## Check the Common repack guard
+
+The sample contains two textures and one read-only camera resource, so validation flags the missing model and SHL. The Common repack dialog shows the model error first and leaves **Repack Common** disabled.
+
+**Cancel** closes that dialog without writing an output.
+
+![The actual repack dialog shows the missing model validation message and inactive Repack Common](/shots/en/common-workspace-repack-guard.webp)
+
+This is the Common workflow, not the [ordinary Unit Model repack](./verify-repacked-model.mdx). Backup and re-extraction, successful Common repack, and in-game behavior were not tested.
+
+The Linux captures use the test-only path normalization described under [saving a new scene object](./save-new-scene-object.mdx).
