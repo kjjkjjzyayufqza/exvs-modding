@@ -1,0 +1,43 @@
+---
+title: "批次轉換圖像為 NUTEXB"
+description: "用同一格式與 mip 設定轉換兩張測試圖片，再逐一核對輸出。"
+---
+
+## 先準備獨立的輸出資料夾
+
+1. 在遊戲目錄以外建立空資料夾。來源檔的主檔名要不同，例如 `workshop-batch-grid.png` 和 `workshop-batch-bars.png`。
+2. 在 **Misc Tools** 點 **打开图像转 Nutexb**。把 **输出目录** 設為剛建立的空資料夾。
+3. 點 **浏览文件**，一次選取兩張圖。在 **已选图像** 核對各自預計寫出的 `.nutexb` 檔名。
+
+主檔名相同的圖像可能會寫到同一個輸出檔。請用不同名稱，不要把目的地指到既有材質貼圖。
+
+## 批次壓縮並產生 mipmap
+
+1. 這組不透明色塊在 **图像格式（应用于全部文件）** 選 **BC1RgbaUnormSrgb**。勾選 **生成 Mipmaps**。
+2. 核對兩項設定後，點 **全部转换为 Nutexb**。
+
+![畫面顯示選取三個檔案，設定為 BC1 sRGB 並勾選生成 Mipmaps](/shots/zh/batch-nutexb-settings.webp)
+
+若只轉換成功一部分，先查失敗檔名與實際存在的輸出。本次寫出兩個檔案，刻意放入的無效 `invalid-swatch.png` 沒有產生輸出。
+
+![批次警告指出 invalid-swatch.png 轉換失敗](/shots/zh/batch-nutexb-partial.webp)
+
+若仍顯示上一批的清單，先點 **重置**，下一批只選兩張有效的圖片。
+
+## 重開並比對輸出
+
+1. 關閉轉換器。點 **打开 Nutexb 视图**，再用 **打开文件夹** 選剛寫出的資料夾。
+2. 逐一選取貼圖。範例都顯示 **BC1Srgb**，64 × 64 方格為 **Mips 7**，48 × 32 條紋為 **Mips 6**。
+
+![重開 64 × 64 的壓縮方格，顯示七層 mip](/shots/zh/batch-nutexb-bc1-grid.webp)
+
+![重開 48 × 32 的壓縮條紋，顯示六層 mip](/shots/zh/batch-nutexb-bc1-bars.webp)
+
+3. 再做一批對照，輸出到另一個空資料夾。選取相同的兩張有效圖、改用 **Rgba8UnormSrgb**，並取消勾選 **生成 Mipmaps**。
+4. 在 **Nutexb 视图** 核對兩個檔案都顯示 **R8G8B8A8Srgb** 和 **Mips 1**。比對壓縮版和未壓縮版的顏色與尺寸。
+
+![重開未壓縮方格，顯示只有一層 mip](/shots/zh/batch-nutexb-rgba-grid.webp)
+
+此次測試的 BC1 檔案較小，但顏色有少許差異。這不能驗證特定的遊戲內貼圖可用哪些設定。
+
+需要不同設定的檔案要分批處理。只需轉換一張時，可看[轉換一張自製 PNG](./image-to-nutexb.mdx)。

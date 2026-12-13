@@ -1,0 +1,43 @@
+---
+title: "Batch-convert images to NUTEXB"
+description: "Convert two test images with a shared format and mip setting, then check each output."
+---
+
+## Prepare a separate output folder
+
+1. Make an empty folder outside the game directory. Choose source images with different names before the extension, such as `workshop-batch-grid.png` and `workshop-batch-bars.png`.
+2. In **Misc Tools**, click **Open Image to Nutexb**. Set **Output Directory** to the empty folder.
+3. Click **Browse Files** and select both images together. Check each planned `.nutexb` filename in **Selected Images**.
+
+Files with the same base name can target the same output. Keep the names distinct and do not point this tool at existing textures.
+
+## Generate mipmaps in a compressed batch
+
+1. Set **Image Format (applied to all files)** to **BC1RgbaUnormSrgb** for this opaque-color example. Turn on **Generate Mipmaps**.
+2. Check both settings and click **Convert All to Nutexb**.
+
+![The actual batch shows three selected files, BC1 sRGB and Generate Mipmaps on](/shots/en/batch-nutexb-settings.webp)
+
+If the app reports partial success, check the failed filenames and which outputs exist. This test wrote two files but no output for the deliberately invalid `invalid-swatch.png`.
+
+![The batch warning identifies invalid-swatch.png as the failed input](/shots/en/batch-nutexb-partial.webp)
+
+If the previous list is still shown, click **Reset** before choosing just the two valid images for the next batch.
+
+## Reopen and compare the output
+
+1. Close the converter. Use **Open Nutexb View** and **Open folder** to open the new output folder.
+2. Select each texture. In this example, both show **BC1Srgb**. The 64 × 64 grid has **Mips 7** and the 48 × 32 bars have **Mips 6**.
+
+![The compressed 64 by 64 grid reopened with seven mip levels](/shots/en/batch-nutexb-bc1-grid.webp)
+
+![The compressed 48 by 32 bars reopened with six mip levels](/shots/en/batch-nutexb-bc1-bars.webp)
+
+3. To compare, run another batch into a different empty folder. Choose the same two valid sources, set **Rgba8UnormSrgb**, and turn off **Generate Mipmaps**.
+4. In **Nutexb View**, verify **R8G8B8A8Srgb** and **Mips 1** for both outputs. Compare the colors and dimensions with the compressed files.
+
+![The uncompressed grid reopened with one mip level](/shots/en/batch-nutexb-rgba-grid.webp)
+
+The BC1 files were smaller in this test, but the colors changed slightly. This does not verify the settings for a particular in-game texture.
+
+Split files that need different settings into separate batches. For one file, see [Convert an original PNG](./image-to-nutexb.mdx).

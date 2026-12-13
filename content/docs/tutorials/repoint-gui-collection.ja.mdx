@@ -1,0 +1,38 @@
+---
+title: "GUI コレクションの参照先を変更する"
+description: "テーブルとパックの種類を確認し、スキルアイコンの参照を 1 件保存します。"
+---
+
+Over Boost の破棄できる作業用コピーで試してください。自作のサンプルアイコンを使い、テクスチャや画面配置ではなくテーブルの参照先を変更します。
+
+パックを検索する前に **Config** で EXVS2 ワークスペースと OB dplcache のフォルダーを設定しておきます。
+
+## 対象のテーブルを選ぶ
+
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)で **GUI > Collections** を開きます。**Table** の選択欄を使い、その上に表示されたファイルのパスを確認します。
+2. 選択肢は `shougou_list`（file 0〜3）、`tag_list`（file 0〜2）、`stamp_list`、`skill_list`、報酬画像（`0x89407144`、file 0 と 1）、番号付き画像（`0x1E21646B`）です。最後の項目は一覧を下にスクロールすると見つかります。
+
+![EXVS2 ワークスペースの Collections 選択欄と読み込んだ称号テーブル](/shots/en/workspace-gui-collections-families.webp)
+
+3. **skill_list: skills** を選び、番号 `42`、行 ID `0x0000D842` を探します。サンプルのファイル名は `skill_0_sample.bin` で、**icon (31)** の参照は `0x75080031` です。
+
+![行 42 に元のリングアイコン、行 43 に比較用アイコンがあるスキルテーブル](/shots/en/workspace-gui-collections-before.webp)
+
+## パックの種類を確認して保存する
+
+編集前に、対象テーブルの展開先フォルダーと同じ階層の `_structure.json` をバックアップします。インストール済みのゲームファイルには触れません。
+
+1. 対象行の **icon (31)** で二本矢印の **Repoint to another pack** を押します。候補の名前または 8 桁の 16 進数 ID を検索します。
+2. LMB パック（型 `1000`）は画像列（型 `31`）に合わず、解決できない ID も使えません。例の空の LMB パックは確認用で、選ぶと **Use pack** が無効になります。
+
+![画像列に LMB パックを選ぶと Use pack が無効になった画面](/shots/en/workspace-gui-collections-wrong-type.webp)
+
+3. **Workspace · image** と表示された `workshop_kite`（`0x75080032`）を選び、**Use pack** を押します。対象行だけが変わり、変更が 1 セルと表示されることを確認します。
+
+![Save 前に新しいアイコンと 1 セルの未保存変更を確認した画面](/shots/en/workspace-gui-collections-draft.webp)
+
+4. **Save** の後に **Reload** を押します。同じ行が `0x75080032` を参照し、次の行が `0x75080033` のままなら完了です。
+
+![再読み込み後も新しいアイコン参照と隣の比較行が保たれた画面](/shots/en/workspace-gui-collections-reload.webp)
+
+検証済みなのはオフラインの画像参照 1 件です。再パック、LMB 編集、ゲーム内の動作は未検証です。

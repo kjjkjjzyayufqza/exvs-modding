@@ -1,0 +1,32 @@
+---
+title: "重新載入或重置機體動作預覽"
+description: "分辨重新載入、T-pose 和清除，並辨認片段無法在所選骨架播放的情況。"
+---
+
+在 EXVS2 機體模型編輯器[開啟片段或動作資料夾](./preview-unit-motion.mdx)。Workshop 範例在 **动作** > **源文件** 下列出 `workshop-reload.nuanmb` 和 `workshop-spare.nuanmb`。
+
+## 保留片段，或回到靜止姿勢
+
+1. 選取 `workshop-reload.nuanmb`，跳到第 `30` 幀。在 **片段操作** 點選 **重新加载**，同一片段會從第 0 幀重新載入。
+2. 確認片段名稱與清單都沒變。**片段元数据** 仍顯示末幀索引 60，骨骼匹配為 2/2。
+
+![重新載入後仍選中 workshop-reload.nuanmb，片段元資料可見](/shots/zh/motion-reload-retained.webp)
+
+3. 再跳到第 `30` 幀，然後點選 **T-pose**。預覽會回到骨架的靜止姿勢，並保留所選片段。
+4. Workshop 骨架的靜止 `NODE` Y 是 `0.5000`，但 **骨骼** 仍顯示所選片段第 0 幀的取樣值 `0.8000`。取樣列不是當前的靜止姿勢。
+
+![T-pose 保留片段並回到第 0 幀；骨骼區仍顯示片段的取樣值](/shots/zh/motion-preview-tpose.webp)
+
+## 清除目前目標的預覽
+
+在 **片段操作** 點選 **清除**。這會清空目前目標的片段清單並停止播放，不會刪除模型或動作檔。
+
+![清除後仍選中目標模型，但沒有目前片段](/shots/zh/motion-preview-cleared.webp)
+
+## 辨認不相容骨架
+
+另一個片段 `workshop-unmatched.nuanmb` 使用名為 `UNRELATED` 的動畫骨骼，但目標骨架沒有這根骨骼。若編輯器顯示 **Playback blocked**，請改用彼此匹配的片段及骨架。
+
+![不相容片段在原生預覽報出 UNRELATED 和 Playback blocked](/shots/zh/motion-preview-unmatched.webp)
+
+本例驗證預覽狀態與取樣值，未驗證蒙皮變形或遊戲內相容性。

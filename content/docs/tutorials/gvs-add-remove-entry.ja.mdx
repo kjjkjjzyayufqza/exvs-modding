@@ -1,0 +1,40 @@
+---
+title: "GVS アーカイブに1ファイルを追加・削除する"
+description: "練習用ファイルをルートに追加して再展開し、コピーからその項目だけを削除します。"
+---
+
+EXVS Mod Project v0.1.18、練習用の [A4E76371.bin](/fixtures/ps4/A4E76371.bin) と [workshop-gvs-added.bin](/fixtures/ps4/workshop-gvs-added.bin) を使います。どちらもオリジナルのテキストデータのみで、ゲーム素材は含みません。ゲームフォルダの外で作業します。
+
+## ルートに1ファイルを追加する
+
+1. [GVS の Unpack 手順](./gvs-archive-roundtrip.mdx) で、新しいワークスペースに `gvs-entry-workshop` として展開します。**Open in workspace** を押し、左側の `A4E76371` を選んで `0.bin` と `1.bin` を確認します。
+2. **Add file** を押します。**Folder** は `/` のまま、**Choose** で `workshop-gvs-added.bin` を指定し、**Type id** は **Auto (from the file extension)** のままにします。**Add** は1回だけ押します。
+
+![ルート、練習用ファイル、自動 Type id を表示した GVS の実画面](/shots/en/gvs-entry-add.webp)
+
+3. **Package entries** に `workshop-gvs-added.bin` があることを確認します。**Info** の **Type id** は `0x00000000` です。追加後も一覧が2件のままなら **Workspace folder** で同じワークスペースを選び直し、既存の `A4E76371` の行を開き直します。再展開や追加のやり直しは不要です。
+
+![元の2項目と追加した練習用ファイルを表示した GVS の実画面](/shots/en/gvs-entry-added.webp)
+
+## 別の場所に保存して再展開する
+
+1. パッケージ欄の **Repack** の隣にある **Repack as** を押します。別の空フォルダに `A4E76371.bin` として保存します。確認画面に出力先が表示されるので、間違いがないことを確認します。
+2. ワークスペースのツールバーから別のコピーを作るには **Repack changes** を押します。**Repack packages** で別の空の **Mod output folder** を指定します。一覧は最初は未選択なので、`A4E76371` だけを選び、**Repack 1 package** を押します。出力先を確認して確定し、その中の `A4/A4E76371.bin` を確認します。この練習では両方の出力がバイト単位で一致します。
+
+![1件だけ選択し、別の出力先を指定した GVS パッケージ再梱包の実画面](/shots/en/gvs-entry-batch.webp)
+
+3. **GVS Single FHM2D** > **Unpack** で、どちらかの新しいアーカイブを別の空ワークスペースに `gvs-entry-reopened` として展開します。ワークスペースで `2.bin` > **Hex** を開きます。再展開した3番目の項目は数字の名前になり、ASCII 欄に `GVS workshop addition only.` と表示されます。ASCII 欄が見えないときは右にスクロールします。
+
+![新しい GVS アーカイブの3番目の項目を Hex で確認した実画面](/shots/en/gvs-entry-reopened.webp)
+
+## 追加した項目だけを削除する
+
+1. `gvs-entry-reopened` の **Package entries** で `2.bin` を選び、検査欄で **Remove** を押します。**Remove file** に `2.bin` だけが表示されていることを確認して確定します。共有されていないこのファイルは展開先から削除されます。
+
+![テスト用の 2.bin だけを指定した GVS の削除確認画面](/shots/en/gvs-entry-remove-confirm.webp)
+
+2. **Repack as** でさらに別の空フォルダに保存します。その新しいファイルを別の空ワークスペースへ展開し、`0.bin` と `1.bin` だけが残っていることを確認します。この練習では両項目と最後のアーカイブは元のバイト列と一致します。
+
+![追加した項目だけを削除した後、残り2件を確認した実画面](/shots/en/gvs-entry-removed.webp)
+
+対象はルートの未共有ファイル1件です。元のアーカイブと3件入りのコピーは変更しません。共有項目、入れ子構造、ゲーム内の読み込みは検証していません。

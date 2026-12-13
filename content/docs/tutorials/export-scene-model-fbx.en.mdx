@@ -1,0 +1,36 @@
+---
+title: "Export one Scene model as FBX"
+description: "Export one visible OB Scene model and verify the resulting FBX and textures without saving the stage."
+---
+
+Open a copy of an extracted OB stage in [Scene Edit](../editors/scene.mdx). This example uses the original synthetic Workshop scene with a target called `base` and a separate object called `companion`.
+
+## Select the model to export
+
+1. In **Outliner**, make sure the model is visible. If the eye is crossed out, show that model first; exporting the hidden `base` was rejected without writing a file.
+2. Right-click the visible `base` row and choose **Export Model...**. Confirm the export dialog names the model you selected.
+
+![The native Outliner menu shows Export Model for the visible base model](/shots/en/scene-fbx-export-menu.webp)
+
+## Write the FBX outside the stage
+
+1. In **Output Directory**, choose a new folder outside the stage. Clear **DAE** and leave **FBX** checked.
+2. For this example, keep **Up Axis** at **Y-Up** and check **Export referenced textures**. Keep the generated images alongside the FBX.
+
+![The native export dialog shows only FBX enabled, Y-Up, and referenced textures enabled](/shots/en/scene-fbx-export-options.webp)
+
+3. Click **Export**. The editor reports one FBX, and the chosen folder contains `base.fbx` with the referenced PNGs, not a second FBX for `companion`.
+
+![The native Scene Editor confirms that one FBX was exported](/shots/en/scene-fbx-export-result.webp)
+
+## Check the exported file
+
+For an editor-side check, open `base.fbx` with **Import static mesh** and read **Source Analysis**. This file shows two meshes; cancel rather than converting or adding it.
+
+![The native Source Analysis for base.fbx shows two meshes, 32 vertices and zero bones](/shots/en/scene-fbx-export-analysis.webp)
+
+You can also open it with **File** → **Import** → **FBX** in Blender and check the actual textures, size and orientation. The Workshop FBX uses generic mesh and material names, so do not rely on the original labels.
+
+The Workshop export reopened with two meshes, each using its own PNG. The current translation, rotation and scale were retained after the inspector applied the file's axis and unit conversion.
+
+Exporting the FBX did not save or repack the stage. This example does not verify DAE, batch export, collision or game behavior.

@@ -1,0 +1,40 @@
+---
+title: "Add and remove one GVS archive entry"
+description: "Append a practice file at the root, verify the newly packed archive, then remove only the test entry from a separate copy."
+---
+
+Use EXVS Mod Project v0.1.18 and save [A4E76371.bin](/fixtures/ps4/A4E76371.bin) and [workshop-gvs-added.bin](/fixtures/ps4/workshop-gvs-added.bin). These original examples contain only text, not game assets. Work outside the game folder.
+
+## Add one file at the root
+
+1. Follow [the GVS Unpack steps](./gvs-archive-roundtrip.mdx) with a fresh workspace. Name the extracted folder `gvs-entry-workshop`. Click **Open in workspace**, then select `A4E76371` in the left tree to see the existing `0.bin` and `1.bin`.
+2. Click **Add file**. Keep **Folder** on `/`, use **Choose** to pick `workshop-gvs-added.bin`, and keep **Type id** on **Auto (from the file extension)**. Click **Add** once.
+
+![Native GVS Add file dialog showing the FHM2D root, practice file and automatic Type id](/shots/en/gvs-entry-add.webp)
+
+3. Look for `workshop-gvs-added.bin` in **Package entries**. In **Info**, its **Type id** is `0x00000000`. If the list still shows two items after Add finishes, click the **Workspace folder** path and choose the same workspace root, then select the existing `A4E76371` row. Do not add the file a second time or unpack again.
+
+![Native GVS structure showing the original entries and the appended practice file](/shots/en/gvs-entry-added.webp)
+
+## Save a separate archive and reopen it
+
+1. In the package panel, use the **Repack as** save icon next to **Repack**. Select a separate empty folder and save as `A4E76371.bin`. Check the displayed destination before confirming.
+2. To save another copy using the workspace toolbar, click **Repack changes**. In **Repack packages**, pick a different empty **Mod output folder**. The list starts unchecked; select only `A4E76371` and click **Repack 1 package**. Confirm the output folder, then find `A4/A4E76371.bin` inside it. For this example, both methods produce the same bytes.
+
+![Actual GVS Repack packages dialog, with one selected package and a separate empty output folder](/shots/en/gvs-entry-batch.webp)
+
+3. Use **GVS Single FHM2D** > **Unpack** on either new archive, into a different empty workspace as `gvs-entry-reopened`. Open it in the workspace and select `2.bin` > **Hex**. The repacked third entry has a numbered name; the ASCII column reads `GVS workshop addition only.`. Scroll right if the ASCII column is hidden.
+
+![Native Hex readback from the rebuilt GVS archive showing its third member](/shots/en/gvs-entry-reopened.webp)
+
+## Remove only the addition
+
+1. In `gvs-entry-reopened`, select `2.bin` in **Package entries**, then click **Remove** in the inspector. Confirm only when **Remove file** names `2.bin`. This deletes the unshared file from the extracted working copy.
+
+![Native GVS confirmation naming only the disposable 2.bin](/shots/en/gvs-entry-remove-confirm.webp)
+
+2. Use **Repack as** again, in a new empty folder. Unpack that new file into another empty workspace and confirm only `0.bin` and `1.bin` remain. In this example, both members and the new archive match the original bytes.
+
+![Native GVS readback after removing only the original practice addition](/shots/en/gvs-entry-removed.webp)
+
+This exercise covers a single unshared root file. It leaves the source and saved three-entry copies untouched. No game installation, shared-entry removal or nested structure edit is tested.

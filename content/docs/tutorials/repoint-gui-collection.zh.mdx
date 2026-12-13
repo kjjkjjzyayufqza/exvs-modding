@@ -1,0 +1,38 @@
+---
+title: "更改 GUI 收集表的包參照"
+description: "選對收集表與包類型，儲存並重載一筆技能圖示參照。"
+---
+
+請用可丟棄的 Over Boost 工作區副本。示範使用自製圖示，只改表格參照，不改貼圖或畫面配置。
+
+先在 **Config** 設定 EXVS2 工作區與 OB dplcache 資料夾，才能查找包。
+
+## 選對收集表
+
+1. 在 [EXVS2 工作區](../workflow/workspace.mdx) 開啟 **GUI > Collections**。展開表格選單，核對選單上方顯示的檔案路徑。
+2. 選項分為 `shougou_list`（file 0 至 3）、`tag_list`（file 0 至 2）、`stamp_list`、`skill_list`、獎勵圖片（`0x89407144`，file 0 與 1），以及編號圖片（`0x1E21646B`）。向下捲動可看到最後一項。
+
+![EXVS2 工作區的收集表選單與目前載入的稱號表](/shots/zh/workspace-gui-collections-families.webp)
+
+3. 選 **skill_list：技能**，找到編號 `42`、行 ID `0x0000D842`。示範的檔名是 `skill_0_sample.bin`，**icon (31)** 目前指向 `0x75080031`。
+
+![技能表第 42 筆的原始環形圖示和第 43 筆的對照圖示](/shots/zh/workspace-gui-collections-before.webp)
+
+## 確認包類型，再儲存
+
+編輯前，先備份目標解包表格的資料夾與同層的 `_structure.json`。不要動已安裝的遊戲原檔。
+
+1. 在該列的 **icon (31)** 欄按雙箭頭 **改指向其他包**。用候選包名稱或 8 位十六進位 ID 搜尋。
+2. 清單中的 LMB 包（類型 `1000`）不適用於圖片欄（類型 `31`），查不到的 ID 也不能用。示範用空的 LMB 包當對照，選到它時 **使用此包** 無法按下。
+
+![原生視窗在圖片欄選中 LMB 包時不允許套用](/shots/zh/workspace-gui-collections-wrong-type.webp)
+
+3. 選標示 **工作区 · image** 的 `workshop_kite`（`0x75080032`），再按 **使用此包**。確認只改目標列，畫面也只顯示一個單元格修改。
+
+![按儲存前，畫面顯示新圖示及一筆尚未儲存的變更](/shots/zh/workspace-gui-collections-draft.webp)
+
+4. 按 **保存**，再按 **重新加载**。確認同一列仍是 `0x75080032`，下一列維持 `0x75080033`。
+
+![重載技能表後，新參照仍在，旁邊的對照列不變](/shots/zh/workspace-gui-collections-reload.webp)
+
+本例只驗證一個離線圖片參照，未驗證重新打包、LMB 編輯或遊戲內行為。

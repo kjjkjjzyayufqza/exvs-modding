@@ -1,0 +1,32 @@
+---
+title: "ユニットのモーションプレビューを再読み込み・解除する"
+description: "Reload、T-pose、Clear の違いと、対象スケルトンで再生できない場合の表示を確認します。"
+---
+
+EXVS2 の Unit Model Editor で[モーションのフォルダーまたはファイルを開きます](./preview-unit-motion.mdx)。例では **Motion** > **Source** に `workshop-reload.nuanmb` と `workshop-spare.nuanmb` が並びます。
+
+## クリップを残す・レストポーズに戻す
+
+1. `workshop-reload.nuanmb` を選び、フレーム `30` に移動します。**Clip actions** の **Reload** を押すと、同じクリップを読み込み直してフレーム 0 に戻ります。
+2. 選択中の名前とリストが変わっていないことを確認します。**Clip metadata** の最終フレームは 60、アニメーション付きボーンの一致は 2/2 のままです。
+
+![Reload 後も workshop-reload.nuanmb が選択され、メタデータを確認できる](/shots/en/motion-reload-retained.webp)
+
+3. もう一度フレーム `30` に移動し、**T-pose** をクリックします。プレビューはスケルトンのレストポーズに戻り、現在のクリップは選択されたままです。
+4. Workshop のレストポーズでの `NODE` の Y は `0.5000` ですが、**Bones** はクリップのフレーム 0 のサンプル `0.8000` を表示します。この行は現在のレストポーズの値ではありません。
+
+![T-pose 後もクリップが選択され、フレーム 0 のサンプルが Bones に表示される](/shots/en/motion-preview-tpose.webp)
+
+## 対象モデルのプレビューをクリアする
+
+**Clip actions** の **Clear** をクリックします。選択中のモデルのクリップ一覧を消して再生を止める操作で、モデルやモーションのファイルは削除しません。
+
+![Clear 後、対象モデルは選択されているがアクティブなクリップはない](/shots/en/motion-preview-cleared.webp)
+
+## スケルトンが一致しない場合
+
+`workshop-unmatched.nuanmb` には対象スケルトンにない `UNRELATED` というアニメーション付きボーンがあります。**Playback blocked** が表示された場合は、クリップに対応するスケルトンを選ぶか、合うクリップを開き直します。
+
+![実際のプレビューが UNRELATED と Playback blocked を表示している](/shots/en/motion-preview-unmatched.webp)
+
+確認したのはプレビューの状態とサンプル値です。スキン変形の見え方やゲーム内での互換性は確認していません。

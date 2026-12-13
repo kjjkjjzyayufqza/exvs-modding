@@ -1,0 +1,27 @@
+---
+title: "シーンモデルのスケルトンを確認する"
+description: "Scene Edit で、モデルを変更せずにボーン名、インデックス、直接の親を確認します。"
+---
+
+[Scene Edit](../editors/scene.mdx) の **File** > **Open Stage Folder** から、展開済み EXVS2 シーンのローカルコピーを開きます。例にはオリジナルの Workshop シーンの `base` モデルを使います。
+
+この Workshop 検証用データにはユニット用 JNTTBL が含まれているため、この例ではシーンを保存できません。読み取り専用の確認に使い、保存やリパックは試していません。
+
+## スケルトンを開く
+
+1. **Outliner** で対象モデルを右クリックし、**Properties** を選びます。
+2. **Skeleton** を開いて **Bone Count** を確認します。Workshop には 4 本のボーンがあり、枝を閉じても総数は変わりません。
+3. 必要なら `ROOT` を展開します。`NODE` を閉じても、同じ階層の `BRACKET` は表示されます。
+
+![実際の Skeleton タブで総数は 4。NODE は閉じていて BRACKET は表示されている](/shots/en/scene-skeleton-collapsed.webp)
+
+## 直接の親を読む
+
+1. `NODE` を展開します。`MARKER` は 1 段深く表示されるので、その直接の親は `ROOT` ではなく `NODE` です。
+2. `BRACKET` は `NODE` と同じ階層なので、どちらも `ROOT` の直接の子です。`#0` から `#3` はボーンのインデックスで、枝を閉じても変わりません。
+
+![展開した実際のツリーで、MARKER は NODE の子、BRACKET は NODE と同じ階層](/shots/en/scene-skeleton-expanded.webp)
+
+**Skeleton** は読み取り専用で、NUSKTB の階層を表示します。
+
+別名ハッシュが参照するボーンを確認または変更する場合は [Unit Model Editor の JNTTBL](./edit-model-tables.mdx) を使います。この対応表でボーンの親子関係は変わりません。

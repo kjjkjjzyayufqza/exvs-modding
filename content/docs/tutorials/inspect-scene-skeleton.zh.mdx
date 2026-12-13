@@ -1,0 +1,25 @@
+---
+title: "檢查場景模型骨架"
+description: "在場景編輯中查看骨骼名稱、索引及直接父骨骼，不改動模型。"
+---
+
+在[場景編輯](../editors/scene.mdx)選擇 **文件** > **打开场景文件夹**，開啟已解包 EXVS2 場景的本機副本。範例使用原創 Workshop 測試場景的 `base` 模型。
+
+這個原創 Workshop 測試副本含有機體用的 JNTTBL，因此這個範例無法儲存場景。它只用於檢查，未嘗試儲存場景或重新打包。
+
+## 開啟骨架
+
+1. 在 **大纲** 中對模型點右鍵，選 **属性**。
+2. 開啟 **骨骼** 頁籤並確認 **骨骼数量**。Workshop 模型有 4 根骨骼，不會因為摺疊分支而變少。
+3. 找到 `ROOT`，必要時先展開它。摺疊 `NODE` 時，仍可看見與它同層的 `BRACKET`。
+
+![原生骨骼頁籤顯示總數 4，NODE 已摺疊而 BRACKET 仍可見](/shots/zh/scene-skeleton-collapsed.webp)
+
+## 確認直接父骨骼
+
+1. 展開 `NODE`。`MARKER` 往內縮一層，所以它的直接父骨骼是 `NODE`，不是 `ROOT`。
+2. `BRACKET` 和 `NODE` 同層，兩者的直接父骨骼都是 `ROOT`。列上的 `#0` 至 `#3` 是骨骼索引，摺疊分支不會重新編號。
+
+![展開原生骨骼樹後，MARKER 位於 NODE 下，BRACKET 則與 NODE 同層](/shots/zh/scene-skeleton-expanded.webp)
+
+**骨骼** 頁籤唯讀，顯示 NUSKTB 的父子階層。若需查看或修改某個別名雜湊對應的骨骼，使用[機體模型編輯器的 JNTTBL](./edit-model-tables.mdx)；那是另一種對應關係，不會改父骨骼。

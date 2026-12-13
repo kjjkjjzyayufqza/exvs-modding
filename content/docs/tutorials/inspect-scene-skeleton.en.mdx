@@ -1,0 +1,25 @@
+---
+title: "Inspect a scene model’s skeleton"
+description: "Read bone names, indices and direct parents in Scene Edit without changing the model."
+---
+
+In [Scene Edit](../editors/scene.mdx), choose **File** > **Open Stage Folder** and open a local copy of an extracted EXVS2 scene. This example uses the synthetic Workshop scene’s `base` model.
+
+This synthetic Workshop fixture contains a unit-style JNTTBL, so Stage saving is blocked for this sample. It was opened only for inspection; no stage save or repack was attempted.
+
+## Open the skeleton
+
+1. In **Outliner**, right-click the model and select **Properties**.
+2. Open **Skeleton** and check **Bone Count**. The Workshop model has four bones even when some of its branches are collapsed.
+3. Find `ROOT` and expand it if needed. With `NODE` collapsed, `BRACKET` is still visible at the same depth as `NODE`.
+
+![The native Skeleton tab shows four total bones, with NODE collapsed and BRACKET still visible](/shots/en/scene-skeleton-collapsed.webp)
+
+## Read the direct parent
+
+1. Expand `NODE`. `MARKER` appears one level deeper, so its direct parent is `NODE` rather than `ROOT`.
+2. `BRACKET` sits at the same depth as `NODE`; both are direct children of `ROOT`. The row labels `#0` through `#3` are bone indices and do not change when you collapse a branch.
+
+![The expanded native tree identifies MARKER as the child of NODE and BRACKET at the same depth as NODE](/shots/en/scene-skeleton-expanded.webp)
+
+**Skeleton** is read-only and shows the NUSKTB hierarchy. To inspect or change which bone an alias hash maps to, use [JNTTBL in the Unit Model Editor](./edit-model-tables.mdx); that binding is separate from a bone’s parent.

@@ -1,0 +1,32 @@
+---
+title: "Reload or reset a unit motion preview"
+description: "Tell Reload, T-pose, and Clear apart, and recognize when a clip cannot play on the selected skeleton."
+---
+
+[Open a motion folder or clip](./preview-unit-motion.mdx) in the EXVS2 Unit Model Editor. In this example, **Motion** > **Source** lists `workshop-reload.nuanmb` and `workshop-spare.nuanmb`.
+
+## Keep the clip, or return to rest
+
+1. Select `workshop-reload.nuanmb` and go to frame `30`. Click **Reload** under **Clip actions** to load the same clip again at frame 0.
+2. Check that the active filename and clip list stay the same. **Clip metadata** still shows final frame index 60 and a skeleton match of 2/2 animated bones.
+
+![Reload keeps workshop-reload.nuanmb selected and its clip metadata available](/shots/en/motion-reload-retained.webp)
+
+3. Go to frame `30` again and click **T-pose**. The preview returns to the skeleton’s rest pose and keeps the clip selected.
+4. The Workshop rig’s rest `NODE` Y is `0.5000`, but **Bones** still shows the active clip’s frame-0 sample of `0.8000`. The sampled row does not describe the current rest pose.
+
+![T-pose keeps the active clip and moves the playhead to frame 0; the Bones row still reports the clip sample](/shots/en/motion-preview-tpose.webp)
+
+## Clear the current target’s preview
+
+Click **Clear** under **Clip actions**. This removes the clip list for the selected target and stops playback without deleting the model or motion files.
+
+![The model is still selected, with no active motion clip after Clear](/shots/en/motion-preview-cleared.webp)
+
+## Recognize a mismatched skeleton
+
+The separate `workshop-unmatched.nuanmb` contains an animated bone named `UNRELATED` that is not on the target skeleton. When the editor reports **Playback blocked**, select a clip and skeleton that match.
+
+![The native preview reports UNRELATED and Playback blocked for the unmatched clip](/shots/en/motion-preview-unmatched.webp)
+
+This test verified preview state and sampled values, not visible skin deformation or in-game compatibility.

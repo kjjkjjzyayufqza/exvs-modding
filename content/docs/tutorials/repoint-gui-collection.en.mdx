@@ -1,0 +1,38 @@
+---
+title: "Repoint a GUI Collection entry"
+description: "Find the right Collection table, match its pack type, and save one skill icon reference."
+---
+
+Work on a disposable Over Boost workspace copy. This example uses original sample icons and changes a table reference, not a texture or a screen layout.
+
+Set the EXVS2 Workspace and OB dplcache folders in **Config** before looking up packs.
+
+## Choose the correct table
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open **GUI > Collections**. Use the **Table** dropdown and check the loaded file path above it.
+2. The choices group into `shougou_list` (files 0 to 3), `tag_list` (files 0 to 2), `stamp_list`, `skill_list`, reward images (`0x89407144`, files 0 and 1), and numbered images (`0x1E21646B`). Scroll the dropdown to see the last choice.
+
+![The Collections table dropdown and the loaded title table in EXVS2 Workspace](/shots/en/workspace-gui-collections-families.webp)
+
+3. Choose **skill_list: skills** and find number `42`, row ID `0x0000D842`. In this example the loaded file ends in `skill_0_sample.bin` and **icon (31)** points to `0x75080031`.
+
+![The skill table shows the original ring icon in row 42 and the control icon in row 43](/shots/en/workspace-gui-collections-before.webp)
+
+## Check the pack type before saving
+
+Back up the extracted destination table folder and its matching `_structure.json` before editing. Keep the installed game files untouched.
+
+1. In the row's **icon (31)** cell, click the two-arrow **Repoint to another pack** button. Search by the candidate's name or eight-digit hex ID.
+2. A listed LMB pack (type `1000`) does not fit an image cell (type `31`), and an unresolved ID cannot be used. The empty LMB pack is a test marker, and selecting it disables **Use pack**.
+
+![The real picker disables Use pack for an LMB candidate in an image column](/shots/en/workspace-gui-collections-wrong-type.webp)
+
+3. Select `workshop_kite` (`0x75080032`), marked **Workspace · image**, and click **Use pack**. Verify that only the target row changes and the editor reports one changed cell.
+
+![The new icon and one unsaved change are shown before Save](/shots/en/workspace-gui-collections-draft.webp)
+
+4. Click **Save**, then **Reload**. The same row should still show `0x75080032`, and the next row should still point to `0x75080033`.
+
+![The skill table after Reload retains the new reference and the neighboring control](/shots/en/workspace-gui-collections-reload.webp)
+
+This example verifies one offline image reference. It does not verify repacking, LMB editing, or in-game behavior.
