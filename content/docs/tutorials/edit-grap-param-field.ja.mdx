@@ -1,0 +1,39 @@
+---
+title: "Grap Param の型付きフィールドを 1 つ編集する"
+description: "Grap Param の読み込みチェックを確認し、名前付き整数を編集して、未対応の項目データが開き直した後も残ることを確かめます。"
+---
+
+展開した Over Boost の `grapparam.bin` を複製して使います。画面内の行と値は検証用に作ったもので、ゲーム向けの設定例ではありません。
+
+## テーブルを読み込めることを確認する
+
+1. [EXVS2 Workspace](../workflow/workspace.mdx) で **PARAM > Param** を開きます。**Table type** で **Grap param** を選び、**File** で複製したファイルを開きます。
+2. `param command kind mismatch` と表示されたら、作業を止めてファイルの出所と選択したテーブルの種類を確認します。下は意図的に型を間違えたサンプルで、行は読み込まれず、**Save** も使用できません。
+
+![既知フィールドの宣言型が違うファイルをネイティブの Grap Param が拒否した状態](/shots/en/workspace-grap-type-guard.webp)
+
+## 名前付き整数だけを編集し、未対応のデータは残す
+
+1. 正常な複製で `0x6A2B4042` を選び、`startupFrame` でフィルタリングします。この例では符号付き整数 **I32** が表示され、10 進数の値は `18` です。
+
+![選択した Grap Param 項目の startupFrame が 18 と表示されたネイティブ画面](/shots/en/workspace-grap-field-before.webp)
+
+2. **JSON** を開いて選択中の項目を確認します。このファイルの `extraCommands` には、未対応のコマンド `2801696813` と値 `811` も残っているので、変更しません。
+
+![ネイティブの読み取り専用 JSON に未対応のコマンドと名前付きフィールドが表示された状態](/shots/en/workspace-grap-unmapped.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+Grap Param のフィールド一覧では、項目の JSON に値があっても `extraCommands` が **I32** の `0` と表示されます。別の使い捨ての検証用コピーで、このセルの編集を保存すると元の値が `0` に上書きされることを確認したため、セルを変更せず **JSON** で確認してください。
+</KnownIssue>
+
+![ネイティブのフィールド一覧が extraCommands を I32 のゼロと誤って表示](/shots/en/workspace-grap-misleading-field.webp)
+
+3. **Entry JSON** を閉じ、もう一度 `startupFrame` で絞り込んでその項目を選択します。型が **I32**、10 進数の値が `18` であることを確認してから `31` に変え、**Save** を押します。項目 ID や未対応の値は変更しません。
+
+![ネイティブの Save の前に startupFrame だけを 31 と入力した状態](/shots/en/workspace-grap-field-draft.webp)
+
+4. 新しいエディターセッションで保存済みのファイルを開き、同じ行を選びます。変更した値が `31`、`extraCommands` 内の値が `811` のままで、もう一方の行の `startupFrame` が `9` のままであることを確認します。
+
+![新しいネイティブセッションで同じ Grap Param 項目を開き直し、startupFrame が 31 と表示された状態](/shots/en/workspace-grap-cold-reopen.webp)
+
+これは保存されたデータの確認であり、未対応のコマンドの意味を示すものではありません。再パックやゲーム内での効果は検証していません。

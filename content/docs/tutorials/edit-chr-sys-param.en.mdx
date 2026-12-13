@@ -1,0 +1,42 @@
+---
+title: "Edit one cell in the Chr sys Param action table"
+description: "Open the dedicated Chr sys param mode, check one authored action row, and verify a saved value after reopening."
+---
+
+Use a disposable copy of an Over Boost workspace and keep the original `chrsysparam.csyspm` backed up. This example uses an original practice table with no linked scripts.
+
+## Open the dedicated table
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), go to **PARAM > Param** and set **Table type** to **Chr sys param**. This is separate from **Character param** and the action table in **MSC Workspace**.
+
+![The native Param Editor offers Chr sys param in the Table type list](/shots/en/workspace-chrsys-param-choose.webp)
+
+2. Use **File** to pick the copied `chrsysparam.csyspm`, then use **Load** if it does not open automatically. A file with the right name but the wrong format is refused; if you see **ChrSysParam invalid magic**, stop and check the selected file.
+
+![The native editor rejects a deliberately invalid practice file with the same name](/shots/en/workspace-chrsys-param-schema.webp)
+
+## Edit a single practice cell
+
+1. Check that **Actions** and **Transitions** are both visible, and stay on **Actions**. Select row `1` with hash `0xA17E0001`, then scroll the right pane to **Unread columns** and find **Unused** `0x00`.
+
+![Actions row 1 with the practice hash and initial Unused value 17](/shots/en/workspace-chrsys-param-before.webp)
+
+2. If you enter letters, the field is marked invalid and pressing Enter restores the prior value. With no valid change made, **Save** remains disabled.
+
+![The original editor flags nonnumeric input before a save can occur](/shots/en/workspace-chrsys-param-bad-number.webp)
+
+3. In this practice row only, change `17` to `29` and press Enter. Confirm **Unsaved changes** and click the top **Save** button to write the copy.
+
+![A valid value of 29 is staged in the intended row before the disk write](/shots/en/workspace-chrsys-param-draft.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+In the Simplified Chinese interface, the action tabs are translated but the shared Param toolbar and the **Unsaved changes** and **Saved** messages still appear in English. Saving still works.
+</KnownIssue>
+
+## Verify the saved file
+
+1. Click **Reload**, then reopen the copied file in a fresh app session and recheck the same row and column. The practice row still reads `29`, while row `2` stays at `41` and the **Transitions** table is unchanged.
+
+![A fresh native session reads 29 from the saved practice file](/shots/en/workspace-chrsys-param-cold.webp)
+
+**Reload** discards unsaved edits, so use it only when you are ready to lose the current draft. These values verify the editor’s save and readback only, not what **Unused** does in another file or how an action behaves in a game.

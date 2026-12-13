@@ -1,0 +1,31 @@
+---
+title: "查看 MBON VBN 附加骨骼和局部變換"
+description: "在 MBON 的 VBN 預覽讀取動畫骨數、附加骨數、直接父骨與局部位移旋轉。"
+---
+
+使用 EXVS Mod Project v0.1.18，準備含有 VBN 的 MBON 封包副本。下方 Workshop 是另一份含兩個成員的原創練習封包。
+
+## 開啟唯讀骨架表
+
+1. 在 **MBON Single FHM** 選擇封包副本及另一個輸出資料夾，再點 **解包**。點 **在工作区中打开**，選取已解包的封包。
+2. 選 `.vbn` 成員，在 **检查器** 開啟 **预览**。開啟封包的詳細步驟請見[查看 MBON 封包條目](./mbon-inspect-entries.mdx)。
+
+![原生 MBON VBN 預覽顯示 001.vbn 的兩個動畫骨、兩個附加骨和四筆局部變換](/shots/zh/mbon-vbn-attachment-hierarchy.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+中文 VBN 預覽的骨架摘要與欄名仍顯示英文，例如 **Animated bones**、**Attachment bones** 和 **Parent**。骨數及各列資料仍會正常載入。
+
+</KnownIssue>
+
+## 讀取骨數、直接父骨與局部數值
+
+- `001.vbn` 的摘要顯示 **2** 個動畫骨和 **2** 個附加骨。此例的 **Type** `0` 是動畫骨，`1` 是附加骨。
+- **Parent** 指直接父骨，不一定是根骨。`lamp_mount` 的父骨是 `workshop_pivot`，而 `panel_mount` 直接接到 `workshop_root`。
+- **Translation** 和 **Rotation** 依 X、Y、Z 顯示局部數值，不是世界座標。`lamp_mount` 的位移是 `0.500, 0.000, -0.125`，旋轉是 `0.250, 0.000, 0.000` 弧度，畫面顯示到小數第三位。
+
+切到同一封包的 `002.vbn` 比較。它有 **1** 個動畫骨、**0** 個附加骨，且根骨沒有父骨。
+
+![原生 MBON 預覽顯示 002.vbn 只有一個根骨，附加骨為 0](/shots/zh/mbon-vbn-no-attachment-control.webp)
+
+VBN 表是唯讀的，不能掛上物件、改骨架或播放動作。本次檢查未改動兩個已解包成員。

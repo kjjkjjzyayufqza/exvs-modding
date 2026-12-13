@@ -1,0 +1,39 @@
+---
+title: "Edit one typed Grap Param field"
+description: "Check the Grap Param load guard, edit a named integer, and confirm the unmapped entry data is still present after reopening."
+---
+
+Use a disposable copy of an extracted Over Boost `grapparam.bin`. The figures show original test rows and numbers, not game settings to copy.
+
+## Confirm that the table loads
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open **PARAM > Param**. Under **Table type**, choose **Grap param**, then use **File** to open the copy.
+2. If the editor reports `param command kind mismatch`, stop and check the source and selected table type. The deliberately invalid copy below has no loaded rows, and **Save** stays disabled.
+
+![Native Grap Param refuses a known field with a wrong declared type](/shots/en/workspace-grap-type-guard.webp)
+
+## Edit a named integer and leave unmapped data alone
+
+1. On the valid copy, select `0x6A2B4042` and filter for `startupFrame`. In this example it is shown as a signed integer (**I32**) with a decimal value of `18`.
+
+![Native editor shows startupFrame 18 on the selected Grap Param entry](/shots/en/workspace-grap-field-before.webp)
+
+2. Open **JSON** to inspect the selected entry. The valid test file also has an unmapped command, `2801696813`, with value `811` under `extraCommands`; leave it unchanged.
+
+![Native read-only entry JSON shows the unmapped command and the named field](/shots/en/workspace-grap-unmapped.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+The Grap Param grid displays `extraCommands` as an **I32** value of `0` even though this entry’s JSON has a stored value. A separate disposable test confirmed the stored value was reset to `0` if an edit to this cell was saved; inspect in **JSON** and leave the grid cell alone.
+</KnownIssue>
+
+![Native grid misleadingly shows extraCommands as I32 with a zero value](/shots/en/workspace-grap-misleading-field.webp)
+
+3. Close **Entry JSON** and filter for `startupFrame` again. Select that field and confirm **I32** and decimal `18` before changing it to `31`. Click **Save**. Do not edit the entry ID or the unmapped value.
+
+![Only startupFrame is entered as 31 before native Save](/shots/en/workspace-grap-field-draft.webp)
+
+4. Reopen the saved file in a new editor session and select the same row. Check `31` in the field and `811` under `extraCommands` again; the other test row still has `9` for `startupFrame`.
+
+![Fresh native session opens the same Grap Param entry with startupFrame 31](/shots/en/workspace-grap-cold-reopen.webp)
+
+The check confirms what was stored, not what the unmapped command means. It does not test repacking or any in-game effect.

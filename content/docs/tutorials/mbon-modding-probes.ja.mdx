@@ -1,0 +1,34 @@
+---
+title: "MBON Modding の索引と4種類のレポートを確認する"
+description: "フォルダ索引の対象を確認し、Model・Scene・Detail・MSC の固定レポートをファイルに書き込まずに試します。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの [MBON Modding 練習用 ZIP](/fixtures/ps4/mbon-modding-workshop.zip) を使います。ゲームのフォルダ外に解凍してください。**MBON Modding** はレポート用の画面で、MBON Workspace の検査パネルとは別です。画像は英語版の実画面です。
+
+## 確認を始める前に索引を開く
+
+1. サイドバーの **MBON Modding** を開き、**Open folder** で `No-Index` を選びます。`Unlisted.bin` があっても `empty` と **Empty index** が表示されます。索引は全ファイルの一覧ではありません。
+2. **Open folder** で今度は親の `MBON-Modding-Workshop` を選びます。**Index seed** は `init`、**Index members** には3項目がファイルの順番で表示されます。項目はクリックできない文字列です。操作前の数値0は初期表示です。
+
+![索引にない練習ファイルがあっても Empty index が表示される実画面](/shots/en/mbon-modding-empty.webp)
+
+![練習用フォルダの init の3項目と4つの操作を表示した MBON Modding の実画面](/shots/en/mbon-modding-index.webp)
+
+## 固定レポートを順に表示する
+
+1. `Members/Workshop-Wedge.nud` の**フルパス**を **Model** の横の欄に貼り、**Model** ボタンを押します。`Vertices 6 X 1` と表示されます。`X 1` は境界球の中心の試算値で、モデルは移動も保存もされません。
+2. **Scene** を押すと、決められた `marker` が座標 `(1, 0, 0)` で**レポート**に追加されます。シーンファイルへの書き込みはありません。
+3. 共通の **Model** 欄を `Members/Workshop-Detail.list` のフルパスに変え、**Detail** を押します。`WorkshopMarkerList 1` は固定の試算結果です。元データの最初の値は `17` のままです。
+4. 同じ欄に `Members/Workshop-Header.msc` のフルパスを入れ、**MSC** を押します。`Scripts 5` はヘッダーの件数です。練習ファイルにはヘッダーしかなく、スクリプトは実行しません。
+
+![実際の Model レポートに6頂点と境界球の中心の試算値が表示される](/shots/en/mbon-modding-model.webp)
+
+![パッケージの書き出しや保存をせず、4種類の結果を表示した実画面](/shots/en/mbon-modding-report.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+存在しないファイルで **Model** が失敗したあと、有効な NUD から新しい結果が出ても、以前のファイルエラーが残る場合があります。**Open folder** で練習フォルダを開き直し、正しいパスで **Model** を再実行します。開き直しで古いエラーとレポートが消えますが、ファイルは変更されません。
+</KnownIssue>
+
+![Vertices 6 X 1 と、以前のファイルエラーが同時に残る MBON Modding の実画面](/shots/en/mbon-modding-stale.webp)
+
+この練習は書き込み、書き出し、再パック、ゲームファイルの実行を行いません。メッシュやテクスチャの表示には [MBON Workspace の検査手順](./mbon-inspect-entries.mdx) を使います。

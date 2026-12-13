@@ -1,0 +1,42 @@
+---
+title: "編輯 Chr sys Param 動作表中的一個欄位"
+description: "開啟 Chr sys param 專用模式，核對原創動作列，存檔後重新開啟驗證。"
+---
+
+請使用 Over Boost 工作區的練習副本，另行備份原本的 `chrsysparam.csyspm`。本例使用未連結腳本的原創練習表。
+
+## 開啟專用動作表
+
+1. 在 [EXVS2 Workspace](../workflow/workspace.mdx) 開啟 **PARAM > Param**，將 **Table type** 設為 **Chr sys param**。這和 **Character param**、**MSC Workspace** 裡的動作表是不同入口。
+
+![原生 Param Editor 的 Table type 清單顯示 Chr sys param](/shots/zh/workspace-chrsys-param-choose.webp)
+
+2. 點 **File** 選取副本中的 `chrsysparam.csyspm`，未自動開啟時再點 **Load**。即使檔名正確，格式不符仍會被拒絕；若出現 **ChrSysParam invalid magic**，請停下核對所選檔案。
+
+![原生編輯器拒絕同名但刻意不合格式的練習檔](/shots/zh/workspace-chrsys-param-schema.webp)
+
+## 只修改練習表中的一欄
+
+1. 確認有 **动作表** 和 **转移表**，停留在 **动作表**。選取雜湊為 `0xA17E0001` 的第 `1` 行，將右側捲動到 **未读列**，找到 **Unused** `0x00`。
+
+![原生動作表選取帶有練習雜湊的第 1 行，Unused 原值為 17](/shots/zh/workspace-chrsys-param-before.webp)
+
+2. 輸入英文字母時，欄位會顯示無效，按 Enter 就會還原原值。沒有有效變更時，**Save** 仍不可按。
+
+![輸入非數字內容後，原生編輯器在寫檔前標示無效](/shots/zh/workspace-chrsys-param-bad-number.webp)
+
+3. 只在這筆練習資料把 `17` 改成 `29`，再按 Enter。確認出現 **Unsaved changes** 後，點上方 **Save** 寫入副本。
+
+![實際存檔前，目標欄位顯示已暫存的練習值 29](/shots/zh/workspace-chrsys-param-draft.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+簡體中文介面已翻譯動作表分頁，但 Param 上方工具列及 **Unsaved changes**、**Saved** 提示仍顯示英文。存檔功能正常。
+</KnownIssue>
+
+## 重開核對存檔
+
+1. 點 **Reload**，再重新啟動 App 開啟同一個練習檔，核對相同的行與欄位。練習欄位仍是 `29`，第 `2` 行保持 `41`，**转移表** 也不變。
+
+![重新啟動原生 App 後，已存的練習檔仍讀到 29](/shots/zh/workspace-chrsys-param-cold.webp)
+
+**Reload** 會捨棄未儲存的變更，確認不需保留草稿再點。本例只驗證編輯器存檔與讀回，不代表其他檔案的 **Unused** 欄有相同含義，也不驗證遊戲內動作。

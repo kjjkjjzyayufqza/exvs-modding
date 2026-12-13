@@ -1,0 +1,42 @@
+---
+title: "Chr sys Param のアクション表でセルを一つ編集する"
+description: "Chr sys param 専用モードで自作の行を確認し、値を保存して開き直します。"
+---
+
+Over Boost のワークスペースは練習用コピーを使い、元の `chrsysparam.csyspm` はバックアップしておきます。この例はスクリプトをリンクしていない自作の表を使います。
+
+## 専用の表を開く
+
+1. [EXVS2 Workspace](../workflow/workspace.mdx) の **PARAM > Param** を開き、**Table type** を **Chr sys param** にします。**Character param** や **MSC Workspace** のアクション表とは別の入口です。
+
+![実際の Param Editor の Table type に Chr sys param が表示される](/shots/en/workspace-chrsys-param-choose.webp)
+
+2. **File** でコピー内の `chrsysparam.csyspm` を選び、自動で開かない場合は **Load** を押します。同名でも形式が異なると読み込めないので、**ChrSysParam invalid magic** が表示されたら選んだファイルを確認します。
+
+![実際のエディターが同名の形式不一致の練習ファイルを拒否する](/shots/en/workspace-chrsys-param-schema.webp)
+
+## 練習用のセルだけを編集する
+
+1. **Actions** と **Transitions** が見えることを確認し、**Actions** のまま作業します。ハッシュ `0xA17E0001` の行 `1` を選び、右側を **Unread columns** までスクロールして **Unused** `0x00` を見つけます。
+
+![Actions の行 1 に練習用のハッシュと Unused の初期値 17 が表示される](/shots/en/workspace-chrsys-param-before.webp)
+
+2. 文字を入力すると無効と表示され、Enter を押すと元の値に戻ります。有効な変更がなければ **Save** は押せません。
+
+![数値でない入力が保存前に無効と表示される](/shots/en/workspace-chrsys-param-bad-number.webp)
+
+3. この練習行だけで `17` を `29` に変え、Enter を押します。**Unsaved changes** を確認し、上部の **Save** でコピーに書き込みます。
+
+![保存する前の対象セルに 29 が入力され、未保存と表示される](/shots/en/workspace-chrsys-param-draft.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+簡体字中国語の画面ではアクション表のタブは翻訳されていますが、共通の Param ツールバーと **Unsaved changes**、**Saved** の通知は英語のままです。保存は正常に機能します。
+</KnownIssue>
+
+## 保存した値を確認する
+
+1. **Reload** を押してからアプリを再起動し、同じ練習ファイルの同じ行と列を確認します。対象は `29`、行 `2` は `41` のままで、**Transitions** に変更はありません。
+
+![アプリを再起動して保存済みの練習ファイルから 29 を読み取る](/shots/en/workspace-chrsys-param-cold.webp)
+
+**Reload** は未保存の変更を捨てるので、下書きを残す必要がないときだけ押します。この例は保存と再読み込みの確認だけで、他のファイルの **Unused** の意味やゲーム内の動作は検証していません。

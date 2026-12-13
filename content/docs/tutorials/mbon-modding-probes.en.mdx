@@ -1,0 +1,34 @@
+---
+title: "Read the MBON Modding index and run its report probes"
+description: "Check what the folder index lists, then run fixed Model, Scene, Detail and MSC reports without writing a package."
+---
+
+Use EXVS Mod Project v0.1.18 and the original [MBON Modding practice ZIP](/fixtures/ps4/mbon-modding-workshop.zip). Unzip it outside any game directory. **MBON Modding** is a report page, not the full MBON Workspace inspector.
+
+## Open the index before running a probe
+
+1. Open **MBON Modding** in the sidebar. Use **Open folder** to select `No-Index`. It contains `Unlisted.bin`, but the page shows `empty` and **Empty index**. The index is not a list of every file.
+2. Use **Open folder** again for `MBON-Modding-Workshop` itself. **Index seed** shows `init` and **Index members** shows three entries in file order. These entries are plain text, not buttons. The zero values shown before running probes are placeholders.
+
+![Native no-index case shows Empty index even though the original practice subfolder has an unlisted file](/shots/en/mbon-modding-empty.webp)
+
+![MBON Modding shows the selected original practice folder, the four probe buttons and the three init entries](/shots/en/mbon-modding-index.webp)
+
+## Run the fixed reports
+
+1. Paste the **full local path** to `Members/Workshop-Wedge.nud` into the small field labeled **Model**, then click the **Model** button. It reports `Vertices 6 X 1`. `X 1` is a trial bounding-center value; it does not move or save the model.
+2. Click **Scene**. It adds the fixed `marker` at `(1, 0, 0)` to the **report**, not to a scene file.
+3. Replace the shared **Model** field with the full path to `Members/Workshop-Detail.list`, then click **Detail**. `WorkshopMarkerList 1` is the fixed trial result, not a saved edit. The original first value remains `17`.
+4. In the same field, paste the full path to `Members/Workshop-Header.msc`, then click **MSC**. `Scripts 5` is a header count. This practice file contains only a header; no script is run.
+
+![The native Model probe reports six vertices and the trial bounding-center value](/shots/en/mbon-modding-model.webp)
+
+![Actual MBON Modding report shows the four separate probe results, without exporting or saving a package](/shots/en/mbon-modding-report.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+After **Model** fails on an absent file, the old missing-file alert can remain even when a valid NUD produces a new result. Use **Open folder** to reopen the practice folder, then rerun **Model** with the valid path. Reopening clears the old alert and report; it does not alter the files.
+</KnownIssue>
+
+![Native report shows Vertices 6 X 1 beside the retained alert from the earlier missing file](/shots/en/mbon-modding-stale.webp)
+
+The exercise does not write, export, repack or run game files. For the actual mesh or texture preview, use [the MBON Workspace inspector](./mbon-inspect-entries.mdx).

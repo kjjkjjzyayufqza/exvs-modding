@@ -1,0 +1,39 @@
+---
+title: "編輯一個有明確型別的 Grap Param 欄位"
+description: "核對 Grap Param 的載入防護，只改一個已命名整數，並在重新開啟後確認未對應的項目資料仍在。"
+---
+
+在 Over Boost 解包後的 `grapparam.bin` 副本操作。圖中是原創測試列和數值，不是應套用的遊戲設定。
+
+## 確認表格能載入
+
+1. 在 [EXVS2 Workspace](../workflow/workspace.mdx) 開啟 **PARAM > Param**。在 **Table type** 選 **Grap param**，再用 **File** 開啟副本。此處保留 App 實際顯示的英文按鈕名稱；共用工具列的翻譯缺陷見 [Chr sys Param](./edit-chr-sys-param.mdx)。
+2. 若畫面出現 `param command kind mismatch`，先停止並核對檔案來源和選取的表格類型。下面是故意做錯型別的副本，沒有載入任何列，**Save** 仍無法使用。
+
+![原生 Grap Param 拒絕已知欄位宣告了錯誤型別的檔案](/shots/zh/workspace-grap-type-guard.webp)
+
+## 只改已命名的整數，保留未對應資料
+
+1. 在有效副本選 `0x6A2B4042`，篩選 `startupFrame`。本例顯示有號整數 **I32**，十進位值為 `18`。
+
+![原生編輯器顯示所選 Grap Param 項目的 startupFrame 為 18](/shots/zh/workspace-grap-field-before.webp)
+
+2. 選 **JSON** 檢查目前項目。有效測試檔的 `extraCommands` 另外保留一個未對應的指令 `2801696813`，值為 `811`，不要改動。
+
+![原生唯讀項目 JSON 顯示未對應的指令與已命名欄位](/shots/zh/workspace-grap-unmapped.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+Grap Param 欄位表將 `extraCommands` 顯示為 **I32** 的 `0`，但這筆項目的 JSON 中確實存有其他值。另一份可丟棄的測試副本確認，編輯該格後儲存會讓原有值被清為 `0`；請用 **JSON** 查看，不要改動該格。
+</KnownIssue>
+
+![原生欄位表把 extraCommands 誤顯示成 I32 的零值](/shots/zh/workspace-grap-misleading-field.webp)
+
+3. 關閉 **条目 JSON**，再次篩選並選中 `startupFrame`。確認型別是 **I32**、十進位欄位顯示 `18`，才將它改成 `31` 並按 **Save**。不要更改項目 ID 或未對應的值。
+
+![原生 Save 之前，只將 startupFrame 輸入為 31](/shots/zh/workspace-grap-field-draft.webp)
+
+4. 在新的編輯器工作階段開啟儲存後的檔案，再選同一列。重新確認欄位是 `31`，`extraCommands` 中的值仍是 `811`；另一個測試列的 `startupFrame` 仍是 `9`。
+
+![全新原生工作階段重新開啟同一個 Grap Param 項目，startupFrame 為 31](/shots/zh/workspace-grap-cold-reopen.webp)
+
+這只確認實際儲存的資料，不代表已知道未對應指令的用途。未測試重新打包或遊戲內效果。

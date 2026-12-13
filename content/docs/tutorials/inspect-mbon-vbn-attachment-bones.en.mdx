@@ -1,0 +1,31 @@
+---
+title: "Inspect MBON VBN attachment bones and local transforms"
+description: "Read animated and attachment bone counts, direct parents, and local translations and rotations in the MBON VBN Preview."
+---
+
+Use EXVS Mod Project v0.1.18 with a copy of an MBON archive containing a VBN. The Workshop example below is a separate original two-member practice archive.
+
+## Open the read-only skeleton table
+
+1. In **MBON Single FHM**, select the copied archive and a separate output folder, then click **Unpack**. Choose **Open in workspace** and select the extracted package.
+2. Select the `.vbn` member and open **Preview** in the **Inspector**. For more about opening packages, see [Inspect MBON entries](./mbon-inspect-entries.mdx).
+
+![Actual MBON VBN Preview for 001.vbn, with two animated and two attachment bones and four local transform rows](/shots/en/mbon-vbn-attachment-hierarchy.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+The Chinese VBN Preview still shows its skeleton labels in English, including **Animated bones**, **Attachment bones**, and **Parent**. The counts and row values still load correctly.
+
+</KnownIssue>
+
+## Read counts, direct parents, and local values
+
+- In `001.vbn`, the summary shows **2** animated bones and **2** attachment bones. In these rows, **Type** `0` indicates an animated bone and `1` indicates an attachment bone.
+- **Parent** is the direct parent, not necessarily the root. `lamp_mount` is attached to `workshop_pivot`, while `panel_mount` is attached directly to `workshop_root`.
+- Read **Translation** and **Rotation** in X, Y, Z order as local values, not world coordinates. For `lamp_mount`, the translation is `0.500, 0.000, -0.125` and the rotation is `0.250, 0.000, 0.000` radians, displayed to three decimals.
+
+Switch to `002.vbn` in the same package to check the contrast. It has **1** animated bone and **0** attachment bones, and its root has no parent.
+
+![Actual MBON VBN Preview for 002.vbn, showing one root and zero attachment bones](/shots/en/mbon-vbn-no-attachment-control.webp)
+
+The VBN table is read-only. It does not attach objects, change the skeleton, or play animation; neither extracted member changed during this inspection.

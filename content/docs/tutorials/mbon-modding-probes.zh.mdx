@@ -1,0 +1,34 @@
+---
+title: "查看 MBON Modding 索引並執行四種檢查"
+description: "先確認資料夾索引列出哪些檔案，再查看模型、場景、明細與 MSC 的固定報告，不改寫工作包。"
+---
+
+使用 EXVS Mod Project v0.1.18 與原創 [MBON Modding 練習 ZIP](/fixtures/ps4/mbon-modding-workshop.zip)，解壓到遊戲目錄以外。**MBON Modding** 是查看報告的頁面，不是完整的 MBON 工作區檢查器。
+
+## 先開啟索引
+
+1. 從側欄開啟 **MBON Modding**，點 **打开文件夹** 選 `No-Index`。它有 `Unlisted.bin`，但畫面顯示 `empty` 和 **空索引**。索引並非列出所有檔案。
+2. 再點 **打开文件夹**，這次選 `MBON-Modding-Workshop` 本身。**索引来源** 顯示 `init`，**索引成员** 依順序列出三項。這些是文字，不是可點的按鈕。還未執行檢查時，報告中的數字零只是初始值。
+
+![原生 App 中，含有未列入索引檔案的練習子資料夾仍顯示空索引](/shots/zh/mbon-modding-empty.webp)
+
+![原生 MBON 修改頁顯示練習資料夾、四個檢查按鈕和 init 的三個條目](/shots/zh/mbon-modding-index.webp)
+
+## 執行固定檢查
+
+1. 將 `Members/Workshop-Wedge.nud` 的**完整本機路徑**貼到 **模型** 旁的小欄位，再按 **模型** 按鈕。會顯示 `Vertices 6 X 1`；`X 1` 是試算的包圍球中心值，並未移動或儲存模型。
+2. 按 **场景**。它會把固定的 `marker` 和座標 `(1, 0, 0)` 加到**報告**，不會寫入場景檔。
+3. 把共用的 **模型** 欄位改填 `Members/Workshop-Detail.list` 的完整路徑，按 **明细**。`WorkshopMarkerList 1` 是固定的試算結果，並未保存。原始的第一個值仍是 `17`。
+4. 在同一欄貼入 `Members/Workshop-Header.msc` 的完整路徑，按 **MSC**。`Scripts 5` 是檔頭記錄的數量。這份練習檔只有檔頭，沒有執行腳本。
+
+![原生模型檢查顯示六個頂點和包圍球中心的試算值](/shots/zh/mbon-modding-model.webp)
+
+![原生 MBON 修改頁列出四個檢查結果，沒有匯出或儲存工作包](/shots/zh/mbon-modding-report.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+**模型** 因檔案不存在而失敗後，即使後續用有效 NUD 得到新結果，頁面仍可能留著舊的找不到檔案提示。用 **打开文件夹** 重開練習資料夾，再用正確路徑執行 **模型**。重開會清除舊提示和報告，不會改動檔案。
+</KnownIssue>
+
+![原生報告已出現 Vertices 6 X 1，但仍顯示上一次檔案不存在的提示](/shots/zh/mbon-modding-stale.webp)
+
+這項練習不寫入、匯出、重打包或執行遊戲檔。要看網格或貼圖，請到 [MBON 工作區檢查器](./mbon-inspect-entries.mdx)。

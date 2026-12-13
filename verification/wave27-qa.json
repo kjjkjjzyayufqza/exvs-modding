@@ -1,0 +1,659 @@
+{
+  "gate": "PASS_SCOPED",
+  "pinnedEditor": "bfa501ad9b49e449606a7f27e405e5a41ba29dac",
+  "offlineNativeSHA256": "c558c4bf45fe904b960795cb856edaa8503ee19a01fa7780a23460c84a3c83b4",
+  "verifiedUTC": "2026-12-13T11:12:31.819894+00:00",
+  "files": 56,
+  "aggregateSha256": "d864e8b6edcb0e912dec7e3a2b13461c05f6a468743582e43ab213f80e8d932d",
+  "manifestRule": "SHA-256 of lexical repository path, TAB, actual Git blob SHA-1, LF, UTF-8. Directly verified final exact files.",
+  "scope": "Original authored practices and native v0.1.18 editor only. No user-disk/vendor assets, gameplay, push, or deployment.",
+  "slugs": {
+    "mbon-modding-probes": {
+      "gate": "PASS_SCOPED",
+      "ledger": "PL31",
+      "nativeCrops": 10,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Native MBON Modding read-only report lane in both locales. The exact original 1182-B ZIP contains a text index plus three indexed inert data items and an unlisted harmless text control. App only renders the original indexed rows and fixed Model vertices6, report X1, Scene marker (1,0,0), Detail 1 from disk17, MSC count5-only header without executable bytes. All files SHA/mtime and source ZIP exact; no output. Native stale alert despite correct rerun, opens same folder to clear, marked narrowly. No runtime, startup archive branch, broader editor or GVS claim.",
+      "sha256OfPathGitBlobs": "420bedb13aac7f2246f2129fc14a36416b53005732bc7d71ec1467cc47e6c8fa",
+      "files": [
+        {
+          "path": "content/docs/tutorials/mbon-modding-probes.en.mdx",
+          "blob": "272c482744645fd5250e67761adc6da660bfb620",
+          "sha256": "5f98e9eab18a883e1221716b7349c604daac7da71aef27ff71e23570911de7be",
+          "bytes": 2941
+        },
+        {
+          "path": "content/docs/tutorials/mbon-modding-probes.ja.mdx",
+          "blob": "7c0fc4784bec8a8b131512397961969e966d02db",
+          "sha256": "d6817cf7f8ed4b2f5c708d84512f0ea491d064127eaf8917bf3557ec5beb13c1",
+          "bytes": 3495
+        },
+        {
+          "path": "content/docs/tutorials/mbon-modding-probes.zh.mdx",
+          "blob": "caa28bc655bdf0ef96ce10a33787007892c97367",
+          "sha256": "51e4748a3fbad9645d698d87a999370974f0efefc6c29fa9f7b1e3b13460481d",
+          "bytes": 2763
+        },
+        {
+          "path": "public/fixtures/ps4/mbon-modding-workshop.zip",
+          "blob": "9b92745db18b39af9f4d4d231636d054e6d721b7",
+          "sha256": "ce54a0b4e9fad9efe4a3a1ef7ad43b5503e477f059031b160d7dc9f4da0ef1e3",
+          "bytes": 1182
+        },
+        {
+          "path": "public/shots/en/mbon-modding-empty.webp",
+          "blob": "a38f3ff951ad92b6b0122c80c7d9922dc8b825e3",
+          "sha256": "f15de2af601abc62abbe40870e9c883e68d0628ab85952661be1b5bb96171ede",
+          "bytes": 7040
+        },
+        {
+          "path": "public/shots/en/mbon-modding-index.webp",
+          "blob": "a670c1ebc6358f6916dfc1bcb5eba69dc4c49525",
+          "sha256": "e1e2666fdb6b5aaa850897be5b7bf1b8c20e49dcd51cfbdbd55354b24c808b99",
+          "bytes": 18758
+        },
+        {
+          "path": "public/shots/en/mbon-modding-model.webp",
+          "blob": "e7e02b1c1f5822a1a13396cb52e7bf99b3fc4160",
+          "sha256": "513a2cb90dfe85f39c7431ae2efd15c7a01abaa1a6b0a68d1ac44889cb59d922",
+          "bytes": 9086
+        },
+        {
+          "path": "public/shots/en/mbon-modding-report.webp",
+          "blob": "b8a3b2a2f3b3177845d47c1e3996c791ae39c3b3",
+          "sha256": "2e3a61c19ed7d1d7dc4b657af4e44388c8017ecd9a3bb91a3fe8b0551e583ac9",
+          "bytes": 11150
+        },
+        {
+          "path": "public/shots/en/mbon-modding-stale.webp",
+          "blob": "5e4160b286c4ef5988c386c3ee23d297446a224a",
+          "sha256": "039eac1a5193cb263c1508964e6dd3ba978d704215e0aab93867de96be9dba43",
+          "bytes": 6640
+        },
+        {
+          "path": "public/shots/zh/mbon-modding-empty.webp",
+          "blob": "bec744f8df345d1a65199948969e48aa4f2f74cd",
+          "sha256": "88930e61653c13728546114f490fcc2daaa757a3bf3157225e97dc17ae9d22ba",
+          "bytes": 7334
+        },
+        {
+          "path": "public/shots/zh/mbon-modding-index.webp",
+          "blob": "a6e9713be89c87da6425f4ce0d0c34c718f9411f",
+          "sha256": "1b336247cedecb0ccbb4374e9b13d518f71b7f91ffd196f21d8c20f80b0feb39",
+          "bytes": 19940
+        },
+        {
+          "path": "public/shots/zh/mbon-modding-model.webp",
+          "blob": "a72c5cf863752c3978547ade6513ee34f2e60c45",
+          "sha256": "b77736414a6d078e7a8d45566f22b506a892f0ba3a2f8f09f63b476c467f35ad",
+          "bytes": 10432
+        },
+        {
+          "path": "public/shots/zh/mbon-modding-report.webp",
+          "blob": "607b3e191d0822b631a8138e0d5a08972a27740c",
+          "sha256": "c2263ead0f4cf912c95bf9f144dbf100d869b8ae7b707d388e561e8157e5219d",
+          "bytes": 12624
+        },
+        {
+          "path": "public/shots/zh/mbon-modding-stale.webp",
+          "blob": "87499f62b6c48fb16338613b2d845a2a9ca9ad73",
+          "sha256": "923972cfc34375b352346990de3916be8fc3999ae193388ef05fb24c01671ac2",
+          "bytes": 7394
+        }
+      ]
+    },
+    "inspect-mbon-vbn-attachment-bones": {
+      "gate": "PASS_SCOPED",
+      "ledger": "MOT-32",
+      "nativeCrops": 4,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "True native MBON Single FHM Unpack and read-only Inspector Preview show original 784/224-B skeletons, counts 2+2 and 1+0, precise direct parents; lamp local translation (.5,0,-.125), rotation (.25,0,0) differs from measured world Y1.75. Both members, source and sidecar SHA/mtime exact. Chinese Skeleton internal labels untranslated despite localized outer inspector, confirmed yellow. No attach/write/3D/playback or game.",
+      "sha256OfPathGitBlobs": "f7b42290bbdd7d0a773999ff20bfb5513ee49e19275d141634529c1ca0bea991",
+      "files": [
+        {
+          "path": "content/docs/tutorials/inspect-mbon-vbn-attachment-bones.en.mdx",
+          "blob": "7aef2217248787f048690df3f14f70769e4ce495",
+          "sha256": "3c376558d19576138ef04af9ca22799f8477c16a8f5795100dee97c1f17581df",
+          "bytes": 2238
+        },
+        {
+          "path": "content/docs/tutorials/inspect-mbon-vbn-attachment-bones.ja.mdx",
+          "blob": "9fd32b1ca2ec02b177857958057188aaeb804fc2",
+          "sha256": "12703fa167d1f905ac13dfd9f9fb848fd2206521af891759aba7422d24694f22",
+          "bytes": 2657
+        },
+        {
+          "path": "content/docs/tutorials/inspect-mbon-vbn-attachment-bones.zh.mdx",
+          "blob": "e0bc153c67f61130e37c826f0db611f94150ccd3",
+          "sha256": "b0df941586e4d16f3b3d692cab02bedcff57f84e67760e3d37d891af43586f75",
+          "bytes": 1953
+        },
+        {
+          "path": "public/shots/en/mbon-vbn-attachment-hierarchy.webp",
+          "blob": "6f2bceccdc7510440beb95b4515b609f53525d4a",
+          "sha256": "3ab597b4656e8229140ee81b27f80447b441bc3fb43de5478d8fe19b7b28c55f",
+          "bytes": 9178
+        },
+        {
+          "path": "public/shots/en/mbon-vbn-no-attachment-control.webp",
+          "blob": "3277d6c760b4ee59d1b8f81b49bf8b5e9ced9ee8",
+          "sha256": "db69ced77121b4f2721ff2b1451067c3a0577d8c2d3e1484405e17ac51839eb7",
+          "bytes": 6940
+        },
+        {
+          "path": "public/shots/zh/mbon-vbn-attachment-hierarchy.webp",
+          "blob": "b87d3d0f87e7b4a08976c3a849ec081edae1fa52",
+          "sha256": "54e9a3007a712bcdd837dd136999a9798bc22eb538f0b4cc3ef41a6318b5958c",
+          "bytes": 9616
+        },
+        {
+          "path": "public/shots/zh/mbon-vbn-no-attachment-control.webp",
+          "blob": "2cefa5626030d6af298fa3edc5e773578f349ddd",
+          "sha256": "7a1f6b31a07473bee599040afb4424c9b5c8042e05812840f25b55ca6a0f372f",
+          "bytes": 7366
+        }
+      ]
+    },
+    "edit-grap-param-field": {
+      "gate": "PASS_SCOPED",
+      "ledger": "P06",
+      "nativeCrops": 12,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Both native original Grap Param: signed target startupFrame 18→31 at one offset400 only; unknown keys values 409/811, controls and fresh current container entirely preserved. Correct declared-kind guard no write. Separate disposable EN/ZH negative shows fake grid scalar extraCommands printed zero despite actual structured 811; native Save+readback cleared only two bytes in that copy. Yellow tells inspect JSON only; corrected three locales explicitly reselect startupFrame I32/18 before Save. Shared zh UI language issue links actual P10. No negative result published, game or repack.",
+      "sha256OfPathGitBlobs": "9aae3ea070809b38b09c55c17b6fd5fb56196f412d00a2eb20240aa8e58f0da7",
+      "files": [
+        {
+          "path": "content/docs/tutorials/edit-grap-param-field.en.mdx",
+          "blob": "b3b146baac22995417ff41e09d561de7ae526313",
+          "sha256": "9007620b966281735d738ae5935565c6bc05c626393a9b127d00c5b8c60d1120",
+          "bytes": 2698
+        },
+        {
+          "path": "content/docs/tutorials/edit-grap-param-field.ja.mdx",
+          "blob": "7364084af2313ee9d20ea863efd33406cfac186d",
+          "sha256": "b5141889f3c080492ceb9cefc57bf7ba6c70a643ef2755d7f8437c078444ad3b",
+          "bytes": 3591
+        },
+        {
+          "path": "content/docs/tutorials/edit-grap-param-field.zh.mdx",
+          "blob": "8938425bd50e9e96a6c509ed76bf54c059d0d745",
+          "sha256": "9a8576c435a8b1d0ac7849c7ffdd586463422ed4e0b7822dc4b817d26d056325",
+          "bytes": 2747
+        },
+        {
+          "path": "public/shots/en/workspace-grap-cold-reopen.webp",
+          "blob": "c59d54f3d510623d236a45c50027f57b2d83eb86",
+          "sha256": "9e4cd1940f63f2042a77e28fcac41750aebc3c47c193436a0414a6fb2fa19a1e",
+          "bytes": 18056
+        },
+        {
+          "path": "public/shots/en/workspace-grap-field-before.webp",
+          "blob": "2d532ef0e66ad3b79824e6026884b0e40a0b55d2",
+          "sha256": "b77488417780932d5065ddfc0db6b0801ea70fe66b287e639f2a98a420e45616",
+          "bytes": 18062
+        },
+        {
+          "path": "public/shots/en/workspace-grap-field-draft.webp",
+          "blob": "847f2ea3636471004a2f4ea56dc9eea594f252a4",
+          "sha256": "732eb147a44e54239e01a00c92be6aa127440ea20e652582d4b4e4c2e404744d",
+          "bytes": 19798
+        },
+        {
+          "path": "public/shots/en/workspace-grap-misleading-field.webp",
+          "blob": "bcb46f00c4273a82afa0e0a3ac428536b8eb0f2e",
+          "sha256": "34a472bd30c42b306e689fff410f8a0dabd24e36b07c1170c9bc6af3a36d07be",
+          "bytes": 17686
+        },
+        {
+          "path": "public/shots/en/workspace-grap-type-guard.webp",
+          "blob": "3ce9c0598929b9ba2d08a295ca26bc08514c6893",
+          "sha256": "b9e9428a8469ff4b339f481d02150f916e4c7137e61ab1c66039dcae5c836a8d",
+          "bytes": 12500
+        },
+        {
+          "path": "public/shots/en/workspace-grap-unmapped.webp",
+          "blob": "4a47e61de03dd1d4c585bd3a25a7699403035697",
+          "sha256": "aa65f138b13f2f4b582ddc1a7236025b6b7a4f57e4cbf40c864509ecc55d6ab5",
+          "bytes": 16244
+        },
+        {
+          "path": "public/shots/zh/workspace-grap-cold-reopen.webp",
+          "blob": "709747bc89df26b6d52a02d9b576f54ea9f3cced",
+          "sha256": "9c2ed93a96bd18a4ae801eca9405c63b046d28fd715d7efeb81ce28678a8c776",
+          "bytes": 18844
+        },
+        {
+          "path": "public/shots/zh/workspace-grap-field-before.webp",
+          "blob": "9db70a566b39d0d86a2f97dc1dfcd01d3ff9ee81",
+          "sha256": "3dae755553ace1bfd720ca9dcc6d7a71d3d4e34f4f79dc48c57203e8174e1480",
+          "bytes": 18876
+        },
+        {
+          "path": "public/shots/zh/workspace-grap-field-draft.webp",
+          "blob": "a243420f2d17e4a3968d9d65fa7c83dee7842192",
+          "sha256": "4bce28345d4628c9b9882bce13a654a725121ac5a99fe68ab2888e3515a10e61",
+          "bytes": 20822
+        },
+        {
+          "path": "public/shots/zh/workspace-grap-misleading-field.webp",
+          "blob": "95ea15679e6c270b37e721aa3474579aae12edae",
+          "sha256": "c26952755e6974087dc1cb80b578fe89d98a26e57591a531db0364a2c29513e6",
+          "bytes": 18590
+        },
+        {
+          "path": "public/shots/zh/workspace-grap-type-guard.webp",
+          "blob": "fbd344ec6acf1139ac72c0ad7daada22ff6a7461",
+          "sha256": "fe0df1f849aa08756889884b0d1be31c5cacd8f8d601de2162f43a87a79331a4",
+          "bytes": 12668
+        },
+        {
+          "path": "public/shots/zh/workspace-grap-unmapped.webp",
+          "blob": "5cbb33d65848fac29a5a87cceafaf635fb261fbe",
+          "sha256": "31e3a87ff056b87ce97a5d0ba1f841b88b766f44bd6bc7a070cef3a6baa6c2f7",
+          "bytes": 19142
+        }
+      ]
+    },
+    "edit-chr-sys-param": {
+      "gate": "PASS_SCOPED",
+      "ledger": "P10",
+      "nativeCrops": 12,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Genuine dedicated workspace Chr sys Actions row1 Unused 0x00 17→29, exact 1 of 1828 bytes at 556. Row2 stays41, headers/transition table and two files exact. Actual malformed same-name and invalid numeric correct refusal with no writes, Reload discards 33, separate clean processes verify byte-exact copies of the native save. Canonical warning only untranslated shared Param toolbar and states in zh-CN, controls and writes work. No transition write/script/runtime claim.",
+      "sha256OfPathGitBlobs": "7d38064e9e338ff8f25a8f27b3ac5ccdcafe7a6eba35683399d2b3ac8d794105",
+      "files": [
+        {
+          "path": "content/docs/tutorials/edit-chr-sys-param.en.mdx",
+          "blob": "84d7935d3392f9af1dc8081d88d081d08d59074b",
+          "sha256": "6661d906e0ecfa7031e965460745b84c873d746fb500ea515ec876e583f4a8ec",
+          "bytes": 2868
+        },
+        {
+          "path": "content/docs/tutorials/edit-chr-sys-param.ja.mdx",
+          "blob": "e863696585799b2a486db7a42c060ef524415d75",
+          "sha256": "8c60e1e3ba0e816f890e537bca5b3aa7b45285e575f1a0736202893d374a9a09",
+          "bytes": 3231
+        },
+        {
+          "path": "content/docs/tutorials/edit-chr-sys-param.zh.mdx",
+          "blob": "141de79caaa7e5b599cb42f9d4931482f3af184c",
+          "sha256": "02bd65ecbd37ed40bf1f8531d1e8c3762bc37057b2a14aa458e6f96c3788fd47",
+          "bytes": 2593
+        },
+        {
+          "path": "public/shots/en/workspace-chrsys-param-bad-number.webp",
+          "blob": "7330c738fb7026f55ddbb5b063e798e64772c64d",
+          "sha256": "488ee46fd2f5ca00bdf8c08d622581732d27401fc9fcfced8fb93937b3ce03c3",
+          "bytes": 36056
+        },
+        {
+          "path": "public/shots/en/workspace-chrsys-param-before.webp",
+          "blob": "02e450ba3b7df1c07550946a97d7c7e3148ee37d",
+          "sha256": "9b6f7002da0f90ae7ea955c3373052f2a22f1de6a6ce15670641591e9f68b897",
+          "bytes": 34882
+        },
+        {
+          "path": "public/shots/en/workspace-chrsys-param-choose.webp",
+          "blob": "7f9be0568369ce077f2f7415dd26137652aa2ea4",
+          "sha256": "9db5ffed3f621f046d7c672db5d463720184ca70131dba33a2be4e4099d8ca58",
+          "bytes": 16874
+        },
+        {
+          "path": "public/shots/en/workspace-chrsys-param-cold.webp",
+          "blob": "3cb8fc7e7578bbd356f82be3b2bb68f23ce4d08b",
+          "sha256": "151c1abc02458a95a17fdf6c2ddebb57b932e9b5078b6df2bd4db4cb387e16c9",
+          "bytes": 35280
+        },
+        {
+          "path": "public/shots/en/workspace-chrsys-param-draft.webp",
+          "blob": "346116aad15593b271fccfcdee76ee85963182d0",
+          "sha256": "be57abe55b76b2684e12fca62a15ad525696cc5224fb43bad6cd84a7de121cf6",
+          "bytes": 36010
+        },
+        {
+          "path": "public/shots/en/workspace-chrsys-param-schema.webp",
+          "blob": "9143951f17798e6d2614f95b28c152778d794770",
+          "sha256": "509cb51155e61188db27cc3c0a541c40b0cc05805f3dfd3fb53b14563a7eda2c",
+          "bytes": 17396
+        },
+        {
+          "path": "public/shots/zh/workspace-chrsys-param-bad-number.webp",
+          "blob": "08355ff16acafe0a1b30148cd972281e085139dd",
+          "sha256": "a36cf8b420a47ac6a68265c7da222877adbb2043d720239afa34e74b3955a7ba",
+          "bytes": 35810
+        },
+        {
+          "path": "public/shots/zh/workspace-chrsys-param-before.webp",
+          "blob": "5e53d0234d9332b4d3d11de839ad20ce42983be0",
+          "sha256": "c001967201bfe62d65400c7c7d4182f31f31bf330bacefca78709b5ea886555e",
+          "bytes": 34798
+        },
+        {
+          "path": "public/shots/zh/workspace-chrsys-param-choose.webp",
+          "blob": "7f9be0568369ce077f2f7415dd26137652aa2ea4",
+          "sha256": "9db5ffed3f621f046d7c672db5d463720184ca70131dba33a2be4e4099d8ca58",
+          "bytes": 16874
+        },
+        {
+          "path": "public/shots/zh/workspace-chrsys-param-cold.webp",
+          "blob": "5c80fd1b6f6fc721f48fb4eb34ef79757f4004a9",
+          "sha256": "be6b4f93391b48ebe0a7eff2a65b5118426378518a32d404e52280a0a5e70cb4",
+          "bytes": 35126
+        },
+        {
+          "path": "public/shots/zh/workspace-chrsys-param-draft.webp",
+          "blob": "f625d7b9db61f11fcb303ea4aa1820f7b4090121",
+          "sha256": "f517568b1af3596e4e75e98f626233dfa0fad914e5e8d2c37967ade763743c60",
+          "bytes": 35714
+        },
+        {
+          "path": "public/shots/zh/workspace-chrsys-param-schema.webp",
+          "blob": "88323721c7195d0f4546c2cf564a34c651dfe40d",
+          "sha256": "89bb3611e931eca07633ecffcdaa93fe8601e062c6f5e0a797106a8ed556aa81",
+          "bytes": 17370
+        }
+      ]
+    }
+  },
+  "integration": [
+    {
+      "path": "content/docs/tutorials/meta.ja.json",
+      "blob": "441b01fecbaa0a63abcc1f2d2687db36ff70119a",
+      "sha256": "b1f22b832c04422a8d76a8cb91a0e9fc9d8126a1ccf3646d53476e22d5aa1a03",
+      "bytes": 4112
+    },
+    {
+      "path": "content/docs/tutorials/meta.json",
+      "blob": "8f6039afabef4c346e32e9e533345962168e85ff",
+      "sha256": "877d2894babf200abf1c6c7469be3639324e0f84d21d48979518c114b72eb132",
+      "bytes": 4100
+    },
+    {
+      "path": "content/docs/tutorials/meta.zh.json",
+      "blob": "0453ec1fc42e3a5eabe4c4d51651dbec2417d533",
+      "sha256": "c71faeb613a258b401bc7b2e65a77117ddb6fcdf82c91b3b58df92fb57c24389",
+      "bytes": 4097
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.md",
+      "blob": "62cd4a4a793499a55ef3c4e4abd4b319aa786e9c",
+      "sha256": "acc05a831815ae3d2ecb01a4b671bae36dec9892e7f1a4db93a880667d80915b",
+      "bytes": 21455
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.tsv",
+      "blob": "d939108ca5d592a69ffeecafbb58507adfa86f00",
+      "sha256": "2f1640edb1fa40b06032e81313e8736bb40f6fab2b7adacc98e9e31b34dd99af",
+      "bytes": 130244
+    }
+  ],
+  "newFixtures": [
+    {
+      "path": "public/fixtures/ps4/mbon-modding-workshop.zip",
+      "blob": "9b92745db18b39af9f4d4d231636d054e6d721b7",
+      "sha256": "ce54a0b4e9fad9efe4a3a1ef7ad43b5503e477f059031b160d7dc9f4da0ef1e3",
+      "bytes": 1182
+    }
+  ],
+  "nativeSourceReceipts": {
+    "PL31": {
+      "authorReceiptSha256": "af41666dfc84117a5e38166022ea63f947b0285a241248a1f422f1d3055162bb",
+      "finalStageManifestSha256": "a958c6e88465f114f7fcca848372587d10f3d650a8ccbca0261d60a625ec69dd"
+    },
+    "MOT-32": {
+      "authorReceiptSha256": "e383dda5050b8b409d928e851db75b907a6b8441e32cc9446946292f434af9a4",
+      "finalStageManifestSha256": "c37bead1acd5e08d314bc4374898a91902ecf1d858e65c10add936a896395b42"
+    },
+    "P06": {
+      "authorReceiptSha256": "91128814abafce107ef398f6bf1f492d890cdd9ffb84b1aabf17031a793e4ec3",
+      "finalStageManifestSha256": "6392527267fdebd30f5c860e8060cd0ffadb69439464f8243c3aeb85e329abc9",
+      "proofUnaffectedByTextOnlyIntegration": true
+    },
+    "P10": {
+      "authorReceiptSha256": "ce98191d73f45976d74e11bf2e41733fe5a07a8d3aabe9fdfa6749a68f10d366",
+      "finalStageManifestSha256": "2a13604697aec07d3261ea9bc3275852d2d202dcaa5ca3088588c44aac4d6cb9",
+      "proofUnaffectedByTextOnlyIntegration": true
+    }
+  },
+  "checks": {
+    "staticBuildPages": 939,
+    "untouchedPriorTrackedFiles": 1890,
+    "nativeCropFiles": 38,
+    "uniqueScreenshotBytes": 37,
+    "maxBodyLines": 37,
+    "orderedSidebarEntries": 142,
+    "exportedLocalizedPages": 12,
+    "exportedShotRefs": 57,
+    "authoredLinks": 16,
+    "internalLinks": 1924,
+    "missingLinks": 0,
+    "documentedCaptureByteDuplicates": [
+      [
+        "public/shots/en/workspace-chrsys-param-choose.webp",
+        "public/shots/zh/workspace-chrsys-param-choose.webp"
+      ]
+    ],
+    "scopedNarrowCropSizes": {},
+    "ledgerStatuses": {
+      "MOT-32": "published: native two original MBON VBN skeleton previews, direct parents and local transforms; zero-attachment control; no editing or playback claim",
+      "P06": "published: original typed Grap Param exact local startupFrame write, reload and fresh reopen; wrong declared type guarded, untouched extraCommands and second row retained; known misleading extraCommands grid warned; no repack or gameplay",
+      "P10": "published: native dedicated Chr sys action table one field saved and retained on Reload and fresh app; format and numeric guards, other rows and transitions unchanged; no transition writes, script links, JSON, or gameplay",
+      "PL31": "published: original native MBON index plus all four read-only report probes; none writes, executes scripts, or edits assets; stale alert noted"
+    },
+    "priorLedgerPrecision": {
+      "MOT-26": "partial: native preview scene JSON export/import and exact re-export; visibility and grid proven with original meshes; import refits view, camera pose persistence, arbitrary poses and motions not verified"
+    },
+    "responsiveGuideBrowser": {
+      "pages": 90,
+      "links": 234,
+      "sidebar": 24,
+      "actualScreens": 342
+    },
+    "knownIssues": {
+      "previous": 171,
+      "new": 12,
+      "total": 183,
+      "perLocale": {
+        "en": {
+          "edit-chr-sys-param": 1,
+          "edit-grap-param-field": 1,
+          "inspect-mbon-vbn-attachment-bones": 1,
+          "mbon-modding-probes": 1,
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "ja": {
+          "edit-chr-sys-param": 1,
+          "edit-grap-param-field": 1,
+          "inspect-mbon-vbn-attachment-bones": 1,
+          "mbon-modding-probes": 1,
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "zh": {
+          "edit-chr-sys-param": 1,
+          "edit-grap-param-field": 1,
+          "inspect-mbon-vbn-attachment-bones": 1,
+          "mbon-modding-probes": 1,
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        }
+      },
+      "titles": {
+        "en": "Known issue in v0.1.18",
+        "zh": "v0.1.18 已知缺陷",
+        "ja": "v0.1.18 の既知の不具合"
+      },
+      "status": {
+        "en": "Planned fix: next version.",
+        "zh": "預計於下一版修復。",
+        "ja": "次のバージョンで修正予定。"
+      },
+      "themeComputed": {
+        "pages": 30,
+        "blocks": 42,
+        "contrast": 11.39245122890002
+      },
+      "themePixels": {
+        "light": {
+          "rgb": [
+            255,
+            243,
+            191
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "d12b2f2ea9ec76715039d75d5269d922b8254ec305002f00748b2b984d0784a2"
+        },
+        "dark": {
+          "rgb": [
+            59,
+            44,
+            0
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "ff2d2f3c57ec1e28844e225c7fd2438ee0c57997117699a05f88aae5b0115b17"
+        }
+      }
+    }
+  }
+}
