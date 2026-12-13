@@ -1,0 +1,41 @@
+---
+title: "Phase Trace で直線型ミッションをステップ実行する"
+description: "オフラインの Phase debugger で経過フレームの条件、カウントダウン、フェーズ遷移とリセットを確認する。"
+---
+
+EXVS Mod Project v0.1.18 の **Mission Node Editor** と、対応する Over Boost ミッションの `.c` のコピーを使います。Workshop の例は経過フレームで進む二つのフェーズだけで、アクションやゲーム内実行はありません。
+
+## 保存せずデバッガーを開く
+
+1. **Open mission .c** で作業コピーを開きます。対応するソースの条件は[直線型ミッションの遅延を一つ変更する](./edit-linear-mission-delay.mdx)を参照してください。
+2. エディター下部の **Phase Trace** を開きます。プレビューを作り直す場合は **Preview changes** を押し、**Phase Trace** に戻ります。
+
+## トリガーとカウントダウンを分けて確認する
+
+1. **Elapsed frames** に `119` を入力して **Step 1 frame** を押します。この例の条件は `120` フレームなので、フェーズ `0` のままでイベントはありません。
+
+![最初のステップ後の実際の Phase Trace：フェーズ 0、残り 0、経過フレーム 120](/shots/en/mission-phase-debugger-before-trigger.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+英語表示では最初のステップ後に `1 ticks` と表示されます。カウント自体は正しく 1 tick です。
+
+</KnownIssue>
+
+2. **Step 1 frame** をもう一度押します。2 秒の遅延が始まり、`global24` に 60 Hz で残り `120` tick と表示されます。
+
+![実際の Phase debugger で条件成立後のフェーズ 0 と残り 120 tick が表示される](/shots/en/mission-phase-debugger-countdown.webp)
+
+3. **Step 60 frames**、**Step 1 frame**、**Step 60 frames** の順に押します。最後の操作は残りの 59 tick だけ進め、シミュレーションの **Tick 122** でフェーズ `1` に移ります。
+
+![実際のトレースではフェーズ 1 が選ばれ、フェーズ 0 の遷移が tick 122 に記録される](/shots/en/mission-phase-debugger-advanced.webp)
+
+## ログを読んでリセットする
+
+矢印がゼロから始まるフェーズ番号の現在位置を示します。**Elapsed frames** は入力する判定値で、別の tick カウンターとログがステップ実行の結果を示します。
+
+この例ではさらに **Step 60 frames** を 5 回押すと、**Tick 422** で終端に達します。ステップボタンが無効になり、**Reset simulation** でログが消えてフェーズ `0` と経過フレーム 0 に戻ります。
+
+![実際の終端ログには tick 122 と tick 422 での遷移が表示される](/shots/en/mission-phase-debugger-terminal.webp)
+
+ソースのコピーは変わりませんでした。この例は手動の直線型フェーズトレースに限り、ゲーム呼び出し、実際の登場時刻、他のトリガー、コンパイル、再パックは検証していません。

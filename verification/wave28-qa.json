@@ -1,0 +1,712 @@
+{
+  "gate": "PASS_SCOPED",
+  "pinnedEditor": "bfa501ad9b49e449606a7f27e405e5a41ba29dac",
+  "offlineNativeSHA256": "c558c4bf45fe904b960795cb856edaa8503ee19a01fa7780a23460c84a3c83b4",
+  "verifiedUTC": "2026-12-13T11:25:11.513763+00:00",
+  "files": 60,
+  "aggregateSha256": "5f95fe288f43b4a1d5fa4e825ee9c8c493ba0c5819aaf9d7dd1e0e0f24a557d8",
+  "manifestRule": "SHA-256 of lexical repository path, TAB, actual Git blob SHA-1, LF, UTF-8. Directly verified final exact files.",
+  "scope": "Original authored practices and native v0.1.18 editor only. No user-disk/vendor assets, gameplay, push, or deployment.",
+  "slugs": {
+    "gvs-modding-probes": {
+      "gate": "PASS_SCOPED",
+      "ledger": "PL47",
+      "nativeCrops": 10,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Genuine two-locale GVS Modding open and exact original inert 1427 B five-member ZIP. Empty control remains empty; init reports four named paths including intentionally absent row. First of two authored meshes shows 4 vertices X2.25 from file X1.25, scene fixed point (1,0,0), NUTEXB report-only name while original remains exact T05 pixels, and MSC 48 B header counts seven with no script body. All files/mtime/ctime and source unchanged, no outputs. One true stale alert after valid Model, clears at same-folder reopen. No game, broad GUI editor or other edition claim.",
+      "sha256OfPathGitBlobs": "935e25236ad542120381690f1fec41b84b319fa41c828536803b23f85758f9d4",
+      "files": [
+        {
+          "path": "content/docs/tutorials/gvs-modding-probes.en.mdx",
+          "blob": "0a045c5050f3b2dafa28d003ea0dbc80a3dddca2",
+          "sha256": "ae35a081471527fcb66b4af05650973958119e4d416ca7c5521d9db62c61e978",
+          "bytes": 3001
+        },
+        {
+          "path": "content/docs/tutorials/gvs-modding-probes.ja.mdx",
+          "blob": "7e97d7fc39c56ddd4f7b762659801730ffba548b",
+          "sha256": "ff467b0c8ac0f1021aef68cc4f57f357ac091d7ba76611f1b150ae0fab79385d",
+          "bytes": 3799
+        },
+        {
+          "path": "content/docs/tutorials/gvs-modding-probes.zh.mdx",
+          "blob": "23d958fdb4f4f3c97655cdd9b03cabe445b027e9",
+          "sha256": "bee090be5041da87babb2f5f0adeecce771185c34abebd0bab75abc72f8fc17d",
+          "bytes": 2856
+        },
+        {
+          "path": "public/fixtures/ps4/gvs-modding-workshop.zip",
+          "blob": "42801b087b97823c19de8818befc66dfe134cadc",
+          "sha256": "168cc1ec9d0144275ed83babccfc03185b6319690846de380cd0635a1b695988",
+          "bytes": 1427
+        },
+        {
+          "path": "public/shots/en/gvs-modding-empty.webp",
+          "blob": "a126c56cad101f21c4295801815a3b245272ab91",
+          "sha256": "d990830176b2930a61ce103d20384f54521bac9d311441f512428ed557de3c12",
+          "bytes": 8446
+        },
+        {
+          "path": "public/shots/en/gvs-modding-index.webp",
+          "blob": "035f408636b6465f44413eac855f85c19237db77",
+          "sha256": "92a0f1ddc2c5bb0b71cbd5d6f8407d40f69ee188b207bb799b788000e6dd25e6",
+          "bytes": 20564
+        },
+        {
+          "path": "public/shots/en/gvs-modding-model.webp",
+          "blob": "b527be0e016f8d06a7a1d28946a8abdc275c245a",
+          "sha256": "96801fe9b021932bbc70a207406bd78577ee2027633561a379f22aa924041d30",
+          "bytes": 11390
+        },
+        {
+          "path": "public/shots/en/gvs-modding-report.webp",
+          "blob": "c04b2db60296039e44e85459873d0bd8b00549ac",
+          "sha256": "dbbfa0c9cb333ec594ad1e6f5b1713326ede3918b4193e3b5d7cdecb99ba5537",
+          "bytes": 12912
+        },
+        {
+          "path": "public/shots/en/gvs-modding-stale.webp",
+          "blob": "c459c9adc493e7edd94aaa2ad012624aaa95b16c",
+          "sha256": "dd03d139fd44109609b1e5326d9de676cb6793ca97a63df99fa504494c988e7d",
+          "bytes": 14456
+        },
+        {
+          "path": "public/shots/zh/gvs-modding-empty.webp",
+          "blob": "00020ea50ca6649a7ed4708e00bea6de8615f6e9",
+          "sha256": "56e68d820b8f162df4c887fe85ca89f64625198d7b3652a43d229b51a6d3285c",
+          "bytes": 8762
+        },
+        {
+          "path": "public/shots/zh/gvs-modding-index.webp",
+          "blob": "62a324a081d4e0bca2129a129db8686c4ab5a7c1",
+          "sha256": "f691541b6dd579f596b6e51d721de60cb28276dd20c569c711023bbcc1bdf6ef",
+          "bytes": 21812
+        },
+        {
+          "path": "public/shots/zh/gvs-modding-model.webp",
+          "blob": "c7245bcddd8f187dec1c98c892b392708afd1c1d",
+          "sha256": "6df8b0451c2e4c22d6a412c3cd163645854fa8f6090e7af87d6664067b45546f",
+          "bytes": 12750
+        },
+        {
+          "path": "public/shots/zh/gvs-modding-report.webp",
+          "blob": "9bea2cb204dbb45b091340872793a6a753b41086",
+          "sha256": "765bf6839c517a0b0dac35667a4a21a4974e6dbca8b54d3f1fba66d23619650a",
+          "bytes": 14382
+        },
+        {
+          "path": "public/shots/zh/gvs-modding-stale.webp",
+          "blob": "010c37ac8ad9c2a358ebd93b5aeb2948cfbe6e67",
+          "sha256": "0911398f024364914f1fe7f493a08ddb4e3e06216104fea7365d7cea8b422885",
+          "bytes": 16022
+        }
+      ]
+    },
+    "debug-linear-mission-phase-trace": {
+      "gate": "PASS_SCOPED",
+      "ledger": "M05",
+      "nativeCrops": 8,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Real desktop Phase Trace opens compatible original no-action source. Exact 13 discrete states and four independently recaptured matches: threshold 119 stays false; 120 arms 120 ticks; one 60 request stops after 59 at exact transition tick122; terminal tick422; Reset clears. Native Preview changes in memory only, exact source bytes and timestamps. Locale-scoped one-tick English grammar only, not faulty simulation. No code output, app-local Save/Pack, gameplay or other triggers.",
+      "sha256OfPathGitBlobs": "03e9fa416537fb0edb4f52aab955f1b9c2d15d6c8f2ef7a636f52ec7d44b3a13",
+      "files": [
+        {
+          "path": "content/docs/tutorials/debug-linear-mission-phase-trace.en.mdx",
+          "blob": "a9f91dff68f5c528196cba8628386623fecd593b",
+          "sha256": "51507a59b69a65fb6f9a0b2e9e7f82b0bb3fa4b874da2c56ae7ded7ea1a4458d",
+          "bytes": 2551
+        },
+        {
+          "path": "content/docs/tutorials/debug-linear-mission-phase-trace.ja.mdx",
+          "blob": "8a521366d758278359ab8ca30b790090ec7258d8",
+          "sha256": "a8fb0e493d7b7bd24458e476b63a58c8b3c089d5af4e619ccf4e4dfa9f061262",
+          "bytes": 3181
+        },
+        {
+          "path": "content/docs/tutorials/debug-linear-mission-phase-trace.zh.mdx",
+          "blob": "06b8a50ccd5569bc26e314548544a129d6627848",
+          "sha256": "4df21e72704714efe356edc622af4b2fdc3fec9d367132595c2b8b34a477bcfe",
+          "bytes": 2394
+        },
+        {
+          "path": "public/shots/en/mission-phase-debugger-advanced.webp",
+          "blob": "96123093c8957ca28faeafe61e0fa356e67db571",
+          "sha256": "0a78c4dd3b4d0fa7c9cd799e95253b5d5aba774cc0998bfc5f9e9b4aa56cf27d",
+          "bytes": 5568
+        },
+        {
+          "path": "public/shots/en/mission-phase-debugger-before-trigger.webp",
+          "blob": "b51ed06354d9b30824daafb493180e5e9c90aff1",
+          "sha256": "49efab9d69fafbd394d64ecec28080c7519151ddd7d995fcd91401b5b0becdcc",
+          "bytes": 6102
+        },
+        {
+          "path": "public/shots/en/mission-phase-debugger-countdown.webp",
+          "blob": "96e47e9210de76508484aa0e8980e739a45e4faf",
+          "sha256": "61c637166aeefcf6e6e343763a57353e2fe4c78853135891599df2488c4b1dbd",
+          "bytes": 6128
+        },
+        {
+          "path": "public/shots/en/mission-phase-debugger-terminal.webp",
+          "blob": "4df89c80c873b78af09f8cf91cfdefcaaeb1317a",
+          "sha256": "8ca25e3382528a9c1cf809468b6c462ddec7994e5e10a5f31fa62a1669afdfd8",
+          "bytes": 6082
+        },
+        {
+          "path": "public/shots/zh/mission-phase-debugger-advanced.webp",
+          "blob": "a9686499f9e2f6aacd30e904ff9eb69ab2625999",
+          "sha256": "5b23e66a6d85eb03d0a8ecad090aa63723487ebdb2654d8ed24b741bf1e39bbe",
+          "bytes": 6112
+        },
+        {
+          "path": "public/shots/zh/mission-phase-debugger-before-trigger.webp",
+          "blob": "2c7f4f3cbe52e2d021d3b4d3367224c9c667afc5",
+          "sha256": "c1760785300f07457fd5766d0ad0a96a02395be9940935a4c94e4cfeaf57fde1",
+          "bytes": 11808
+        },
+        {
+          "path": "public/shots/zh/mission-phase-debugger-countdown.webp",
+          "blob": "898e6fb162d5fb5cc15bf0851763a94b8e35bfc4",
+          "sha256": "ada4a846bbc001f25544a88eff7451d70369cb2444cc399aff1854f695c8dc56",
+          "bytes": 11844
+        },
+        {
+          "path": "public/shots/zh/mission-phase-debugger-terminal.webp",
+          "blob": "f98515d16a8d6bf71680bbeec3331b8c1365860a",
+          "sha256": "a4fc8de8e0e46d1eae4a920149d53dd87a31da3e453409913572b6321e9712f5",
+          "bytes": 7118
+        }
+      ]
+    },
+    "recompile-ob-msc-practice-copy": {
+      "gate": "PASS_SCOPED",
+      "ledger": "M07",
+      "nativeCrops": 10,
+      "confirmedIssueBlocksPerLocale": 0,
+      "observation": "Real Over Boost Unit MSC requires recognized original control; Preview read-only, working C changed outside App, original sample and overwrite pair guarded. Native Repack All continues one C only after no-collision; new 96 B exact output differs from separately held original only at global count byte28. Same single harmless return-only function. Genuine fresh process Verify exact current binary, unmodified other files and disabled FHM2D auto-repack. No sources/binaries staged, no execution or action scripts/game.",
+      "sha256OfPathGitBlobs": "1ba35be5162a666c251cd871a64ca4f038e22978304fa182387f373210adcc9f",
+      "files": [
+        {
+          "path": "content/docs/tutorials/recompile-ob-msc-practice-copy.en.mdx",
+          "blob": "94c1b2f3c426ef657188d30920df36fa703f4c7f",
+          "sha256": "b3d3f7e7a71c6324897159374daa8692c8f8e9d3b40825e28c7df136f1cf747d",
+          "bytes": 3010
+        },
+        {
+          "path": "content/docs/tutorials/recompile-ob-msc-practice-copy.ja.mdx",
+          "blob": "c562fefb0cff4d7e243ed00524e610d9b2d3ea57",
+          "sha256": "67e312da6d1e4cdde7683c2116243484bcd04e17bf179a62d3eefdd20096abd9",
+          "bytes": 3669
+        },
+        {
+          "path": "content/docs/tutorials/recompile-ob-msc-practice-copy.zh.mdx",
+          "blob": "e0740783debde81027c4a4944366cdffda642638",
+          "sha256": "d5af7fc306c6c4f6660ed8f40aad9986be5fcf2a5897745a0d4bb03cf20eae23",
+          "bytes": 2738
+        },
+        {
+          "path": "public/shots/en/ob-msc-recompile-cancel.webp",
+          "blob": "0af072fdc39872086663ede396c7b996283ee9a2",
+          "sha256": "b0c378c6c77011ab138a6357a6f4b6c6a3282d42a5930d6a9a39a1f14d75efcd",
+          "bytes": 7308
+        },
+        {
+          "path": "public/shots/en/ob-msc-recompile-confirm.webp",
+          "blob": "19722878b309f14f1a589821b87bdfc285c92df4",
+          "sha256": "9543890b68700640bb4482b301f1b57ac15ccf6df72d1fd9434a77f404674ab8",
+          "bytes": 4050
+        },
+        {
+          "path": "public/shots/en/ob-msc-recompile-output.webp",
+          "blob": "d452d2310978dd1fed257c5d26142908ce07c9b4",
+          "sha256": "9fcb5f51a382132652077f927a6cc867b26798dfe7aa0bdaa07d6d6d6acb1b6b",
+          "bytes": 18784
+        },
+        {
+          "path": "public/shots/en/ob-msc-recompile-preview.webp",
+          "blob": "1c79d8e28eebef659bccd9377e732cc3af476a13",
+          "sha256": "f80abdb17a6be9a3f7c8b42626c3d1b52eb3006aad62d22d31b4b9c02e76cdb5",
+          "bytes": 20674
+        },
+        {
+          "path": "public/shots/en/ob-msc-recompile-readback.webp",
+          "blob": "9798c4d1a571bad55839b62536fff3a2be456879",
+          "sha256": "232a4c966580faabf62c923151da08643b2aac7a309e1867b4c8954ed4876c96",
+          "bytes": 21252
+        },
+        {
+          "path": "public/shots/zh/ob-msc-recompile-cancel.webp",
+          "blob": "ff498091c08e26e070414fb34d8f44a49cb97cb9",
+          "sha256": "303deba58ac6f7335a864f320134d5c35a9bc7ac242ef3acb48d489ff3e525fa",
+          "bytes": 8106
+        },
+        {
+          "path": "public/shots/zh/ob-msc-recompile-confirm.webp",
+          "blob": "a2040ce8c7f397e2362fe00c71d1d43be45c9f7a",
+          "sha256": "89913ebc0b08fd4ac05db5f814f76bc9e440cbfcc5b065e73b98a1c6b3b8528f",
+          "bytes": 4964
+        },
+        {
+          "path": "public/shots/zh/ob-msc-recompile-output.webp",
+          "blob": "7b79ade8f61ffe270948e2da58983e158a0a3a04",
+          "sha256": "cb13b479a938359e10c241eb46622684ba927546dfcda8f898250a71d09b4b17",
+          "bytes": 19654
+        },
+        {
+          "path": "public/shots/zh/ob-msc-recompile-preview.webp",
+          "blob": "7528c4311e0f703edcf2bb49ffdbbeb8c10089b7",
+          "sha256": "f3d4dc30616e3ae34268d0d196553c3324952dd85a5bf9acdf0c7595974edb00",
+          "bytes": 21608
+        },
+        {
+          "path": "public/shots/zh/ob-msc-recompile-readback.webp",
+          "blob": "39dc7018c2ab542d8b70d8f3da66e97f949cf481",
+          "sha256": "a269b0753dfd9d61c412d4c9600a06aa9c9c436cdf023fd9a9b0cb13b02fe115",
+          "bytes": 22260
+        }
+      ]
+    },
+    "migrate-unit-model-metadata": {
+      "gate": "PASS_SCOPED",
+      "ledger": "UM10",
+      "nativeCrops": 14,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Real metadata-only migration of already grouped unit copy with no-hash disabled guard and known-hash Skip preserving full scratch; native rename and sidecar leave original hash number unchanged and affect Name/HashName and nine JSON root links only; nine member payloads/indices, eleven controls and outside full backup exact. Fresh readback opens actual Shell and Vernier unchanged. One yellow covers actual dropped underscore on keystroke and untranslated Chinese modal/success title; file operations still correct. No flat regroup, mislabeled control repair, packaging or runtime.",
+      "sha256OfPathGitBlobs": "ec12424dc0a1e113b1125222a72cebcb3304c00126ff255a5a1cffdc9924b010",
+      "files": [
+        {
+          "path": "content/docs/tutorials/migrate-unit-model-metadata.en.mdx",
+          "blob": "826a49cfb70442ae1182cced0938b26856e861f9",
+          "sha256": "4b226648fd1efa3b850f726a550e4a22a53bd5821fcb721b8fb30d6e6ad67c5b",
+          "bytes": 3526
+        },
+        {
+          "path": "content/docs/tutorials/migrate-unit-model-metadata.ja.mdx",
+          "blob": "a839851d9db9f50f1d94ef777a7c7d1f955879f7",
+          "sha256": "4ad4360bd58150fb013498aacc00ab0caa7294a965f09ba46fb7bb0f2cecf637",
+          "bytes": 4206
+        },
+        {
+          "path": "content/docs/tutorials/migrate-unit-model-metadata.zh.mdx",
+          "blob": "8636b1787d22a8fe28cb4fbd01b6fe70aa0cde23",
+          "sha256": "c3acc19a50f5d1b62b99e2e936dcbf254e3d7d84a69a706be112ee93cfe9d6cf",
+          "bytes": 3286
+        },
+        {
+          "path": "public/shots/en/unit-metadata-migration-cold.webp",
+          "blob": "6af3f58d2cb40c625152cd72fe497557a54f7e60",
+          "sha256": "112dcc1b90bd40e93aef67e5bdea2e59e449b146b0d6301202dde63151629fbe",
+          "bytes": 9724
+        },
+        {
+          "path": "public/shots/en/unit-metadata-migration-no-hash.webp",
+          "blob": "d0683638fa7909a268250b850d764eb45d6a7965",
+          "sha256": "7d38b8a8ac24aa890aa1f2f4691accad780c17ea13428e0f719226f9617eedb4",
+          "bytes": 45344
+        },
+        {
+          "path": "public/shots/en/unit-metadata-migration-open.webp",
+          "blob": "9912b39aca7f613f8e86edd6fbc5ac71616fbc55",
+          "sha256": "0855c3205e0b5a177af02d43c1d78a79a43eb2130db4a927523f6f8e6dc53204",
+          "bytes": 8038
+        },
+        {
+          "path": "public/shots/en/unit-metadata-migration-preview.webp",
+          "blob": "64a3440cb6c8bc21a13e7d4c6f4881e96e91b170",
+          "sha256": "1fef69f08c3e2f9926174347fc8c96a923d84368a8ddcdd1ba902a78f769dea2",
+          "bytes": 41940
+        },
+        {
+          "path": "public/shots/en/unit-metadata-migration-shl.webp",
+          "blob": "48e52e6e2827f112f4784c48f8cfabe1de4b3020",
+          "sha256": "17617b3774d99d45f7031d75d124efc47c72aaebb32fe7f443ce588afb8eeb29",
+          "bytes": 19048
+        },
+        {
+          "path": "public/shots/en/unit-metadata-migration-skipped.webp",
+          "blob": "680f25ae2005588206272657cf0e387097094ce1",
+          "sha256": "9627c76644a526e79b38fb6757c97a03197a8ab4bf23256d2a5f99a3fa4962e3",
+          "bytes": 8558
+        },
+        {
+          "path": "public/shots/en/unit-metadata-migration-vernier.webp",
+          "blob": "6576fa78ddcbe877eef1634707877668ce51c286",
+          "sha256": "3a2ec869cf774623f644dea9e09fa73e6d148c960a3be0772e5353e77995dd75",
+          "bytes": 40154
+        },
+        {
+          "path": "public/shots/zh/unit-metadata-migration-cold.webp",
+          "blob": "274d3bb92d652752690a95bab4e6ed41987fac21",
+          "sha256": "ea30ce7a43f2f29cb10af4243eab43b53448fda4f861fc5a2e3370f6ff9f54e2",
+          "bytes": 9500
+        },
+        {
+          "path": "public/shots/zh/unit-metadata-migration-no-hash.webp",
+          "blob": "3e3dba3b72b7eb51ca4189a69223a95f835bcb1d",
+          "sha256": "659dc09211dd35d69849a3e2b13c9ebc8ecab1fdb257d278f36f9e9329ea2dbd",
+          "bytes": 42888
+        },
+        {
+          "path": "public/shots/zh/unit-metadata-migration-open.webp",
+          "blob": "7660021068240227abae7e2d5c4e62ce80517deb",
+          "sha256": "60e448775ada8c435d28a250aad3b7e34747ba24db9939ab8619e849e4fd45ac",
+          "bytes": 8354
+        },
+        {
+          "path": "public/shots/zh/unit-metadata-migration-preview.webp",
+          "blob": "5142d79ca7a49a094509f1fff748f599dfb0e589",
+          "sha256": "5949ce8d055dd67cb1e72a63541513e91bae53826b3bd703ed9d39752bb3e8dc",
+          "bytes": 42070
+        },
+        {
+          "path": "public/shots/zh/unit-metadata-migration-shl.webp",
+          "blob": "518f7bdc8ad2785c2a95016279492d6a0fbabfc7",
+          "sha256": "8f55a21f57bc82f9631c6b5a2ff406b5f3d623ba0ba5ec8e4ead86a9432bcfb8",
+          "bytes": 19660
+        },
+        {
+          "path": "public/shots/zh/unit-metadata-migration-skipped.webp",
+          "blob": "35325f6c26893993035e8684810e69664228758e",
+          "sha256": "5de4def5d75f8b53e1529847f17354aee3612681a921a7e149d99d20c25f661f",
+          "bytes": 8948
+        },
+        {
+          "path": "public/shots/zh/unit-metadata-migration-vernier.webp",
+          "blob": "5b9694241c67d2ede0ab3d6a2342444eae5891a9",
+          "sha256": "0a0fdf823de3a03bbb9b1cb3cd3f3e2c901523bb8a141b82f677b1ed1a28977d",
+          "bytes": 41914
+        }
+      ]
+    }
+  },
+  "integration": [
+    {
+      "path": "content/docs/tutorials/meta.ja.json",
+      "blob": "436f9394fb83b6c089e052121b04ba41212de70e",
+      "sha256": "2a1952dc6730f078edc8344f23bd5ff59a49bccd6bb94bcd34585f5b2359725a",
+      "bytes": 4235
+    },
+    {
+      "path": "content/docs/tutorials/meta.json",
+      "blob": "dee2fccfef5b4f1df2d6328fd51e734fd2c8bb85",
+      "sha256": "e4d364c56228e6fa89edff7d0030a9900d928fbeecbe9364166b66768c421b9d",
+      "bytes": 4223
+    },
+    {
+      "path": "content/docs/tutorials/meta.zh.json",
+      "blob": "a65001c7e6ac66c1b215c801b60e2fa2ba513d1b",
+      "sha256": "b02a5c73960e210d4308263c08c21fe6f9042ee64ef2cb7c33843409ec05981e",
+      "bytes": 4220
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.md",
+      "blob": "3f986a81425277d6b6386a2a0feb7e84e8ae5d25",
+      "sha256": "b43d6a7287f5cd1fd8e0cda2bda7f5fc3f8b1e0405969d7352bf45dfea15ffd5",
+      "bytes": 22326
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.tsv",
+      "blob": "2cba614ee5b43a8e7245d66bc9445f4fac45336c",
+      "sha256": "bdbb2e67228de97de70684f3ab24b5f4a0c7d3d122cbe29f900ac8e826e7725c",
+      "bytes": 131025
+    }
+  ],
+  "newFixtures": [
+    {
+      "path": "public/fixtures/ps4/gvs-modding-workshop.zip",
+      "blob": "42801b087b97823c19de8818befc66dfe134cadc",
+      "sha256": "168cc1ec9d0144275ed83babccfc03185b6319690846de380cd0635a1b695988",
+      "bytes": 1427
+    }
+  ],
+  "nativeSourceReceipts": {
+    "PL47": {
+      "authorReceiptSha256": "761b901ad1d8a67f8b0c962ffb6f3396d1a140845d6983d886db9babd44f98c7",
+      "authorStageManifestSha256": "2f491f151bd793d8eeaec21683ffaa432104cdd0e51d406802bcef4f091ff6d1",
+      "canonicalZhFooterOnlySha256": "bee090be5041da87babb2f5f0adeecce771185c34abebd0bab75abc72f8fc17d"
+    },
+    "M05": {
+      "authorReceiptSha256": "46b0e9fab94519c87820bcfca0d9b0dab075f03c3635664dd0f53640bd050c8f",
+      "authorStageManifestSha256": "746bd8eee4d3339d4b0ef474b8c8d7a22e5b451fed776e0b24aa54da22636edf"
+    },
+    "M07": {
+      "authorReceiptSha256": "abdc019ee4344b6718a6959c9ffddf07460cf8f630a1e0e6f32f3ff5ccec269c",
+      "authorStageManifestSha256": "a47a0bffaa2c21c950a824526c083b3395a978cc5cd56d3fb84a2f9d0c499007"
+    },
+    "UM10": {
+      "authorReceiptSha256": "54f975a7d4c398a74c30bbd290e1b65bf4e0d464e4b97349fa529c9cc0a420b8",
+      "authorStageManifestSha256": "7ad224ecb3dbf614f49ffbbc849181a2ff75e8321eeccb1c5c78bdfe76886196",
+      "visualCropSupplementSha256": "e9b192c2cf094df8a0a42e1373def827eba0dce2952cbd4db9b9ae76fba30c4e",
+      "visualStageManifestSha256": "610e4aff7542fd2da9aa4081417fbcd9df67aedee15bb45379420d89dc6f00ff"
+    }
+  },
+  "checks": {
+    "staticBuildPages": 963,
+    "untouchedPriorTrackedFiles": 1942,
+    "nativeCropFiles": 42,
+    "uniqueScreenshotBytes": 42,
+    "maxBodyLines": 43,
+    "orderedSidebarEntries": 146,
+    "exportedLocalizedPages": 12,
+    "exportedShotRefs": 63,
+    "authoredLinks": 18,
+    "internalLinks": 1974,
+    "missingLinks": 0,
+    "documentedCaptureByteDuplicates": [],
+    "scopedNarrowCropSizes": {
+      "unit-metadata-migration-cold": [
+        [
+          236,
+          218
+        ]
+      ],
+      "unit-metadata-migration-open": [
+        [
+          275,
+          203
+        ],
+        [
+          298,
+          203
+        ]
+      ],
+      "unit-metadata-migration-skipped": [
+        [
+          236,
+          197
+        ],
+        [
+          236,
+          213
+        ]
+      ]
+    },
+    "ledgerStatuses": {
+      "UM10": "partial: native legacy Name and HashName metadata migration with guarded skip, exact members and outside backup preserved, fresh SHL and Vernier readback; flat layout regroup, mislabeled-control repair and repack unverified",
+      "M05": "partial: genuine native simple linear Phase Debugger gate, countdown, early step-to-next, terminal and Reset; Preview source untouched; app-local Save/Pack and other triggers unverified",
+      "M07": "published: author-owned no-op source edited only in disposable separate folder, read-only app Preview, isolated native Repack All and fresh Verify byte-exact; no in-app source save, external editor launch, FHM2D archive rebuild, or runtime claim",
+      "PL47": "published: native original GVS index and four independent read-only report probes; no asset writes, executable program, or game claim; stale alert noted"
+    },
+    "responsiveGuideBrowser": {
+      "pages": 90,
+      "links": 252,
+      "sidebar": 24,
+      "actualScreens": 378
+    },
+    "knownIssues": {
+      "previous": 183,
+      "new": 9,
+      "total": 192,
+      "perLocale": {
+        "en": {
+          "migrate-unit-model-metadata": 1,
+          "debug-linear-mission-phase-trace": 1,
+          "gvs-modding-probes": 1,
+          "edit-chr-sys-param": 1,
+          "edit-grap-param-field": 1,
+          "inspect-mbon-vbn-attachment-bones": 1,
+          "mbon-modding-probes": 1,
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "ja": {
+          "migrate-unit-model-metadata": 1,
+          "debug-linear-mission-phase-trace": 1,
+          "gvs-modding-probes": 1,
+          "edit-chr-sys-param": 1,
+          "edit-grap-param-field": 1,
+          "inspect-mbon-vbn-attachment-bones": 1,
+          "mbon-modding-probes": 1,
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "zh": {
+          "gvs-modding-probes": 1,
+          "migrate-unit-model-metadata": 1,
+          "debug-linear-mission-phase-trace": 1,
+          "edit-chr-sys-param": 1,
+          "edit-grap-param-field": 1,
+          "inspect-mbon-vbn-attachment-bones": 1,
+          "mbon-modding-probes": 1,
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        }
+      },
+      "titles": {
+        "en": "Known issue in v0.1.18",
+        "zh": "v0.1.18 已知缺陷",
+        "ja": "v0.1.18 の既知の不具合"
+      },
+      "status": {
+        "en": "Planned fix: next version.",
+        "zh": "預計於下一版修復。",
+        "ja": "次のバージョンで修正予定。"
+      },
+      "themeComputed": {
+        "pages": 24,
+        "blocks": 36,
+        "contrast": 11.39245122890002
+      },
+      "themePixels": {
+        "light": {
+          "rgb": [
+            255,
+            243,
+            191
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "d12b2f2ea9ec76715039d75d5269d922b8254ec305002f00748b2b984d0784a2"
+        },
+        "dark": {
+          "rgb": [
+            59,
+            44,
+            0
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "ff2d2f3c57ec1e28844e225c7fd2438ee0c57997117699a05f88aae5b0115b17"
+        }
+      }
+    }
+  }
+}

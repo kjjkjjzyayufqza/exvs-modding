@@ -10,7 +10,9 @@
 
 [Open the feature inventory](./exvs-tutorial-coverage.tsv). Each row identifies the relevant UI, edition, documentation status, owner, implementation batch and exit check or blocker.
 
-**185 distinct workflow rows after merging shared features:** 18 covered, 6 need native proof, 67 have only an overview, 81 are missing, 7 are blocked, and 6 are out of scope.
+**Current delivery status (after Wave 28):** 86 covered, 84 partial, 0 queued, 9 blocked, 6 excluded. A partial row links or names work that has shipped but still has unverified branches. See the final ledger column rather than the original baseline when selecting the next case.
+
+**Original baseline for the 185 workflow rows:** 18 covered, 6 need native proof, 67 have only an overview, 81 are missing, 7 are blocked, and 6 are out of scope.
 
 - **Covered:** a specific procedure with matching evidence for the claimed operation.
 - **Needs native proof:** actionable steps exist, but applicable screenshots or the exact save/reopen result are not demonstrated.
@@ -97,5 +99,7 @@ Twenty-fifth release: [inspect scene prerequisite failures and clear the scene c
 Twenty-sixth release: [organize two scene placements and undo one actual transform](../content/docs/tutorials/group-scene-placements-and-undo.en.mdx), [move a legacy same-name Navi pair to the configured workspace path](../content/docs/tutorials/move-legacy-navi-workspace-pack.en.mdx), [save one ordinary language choice and verify restart](../content/docs/tutorials/keep-the-app-language.en.mdx), [open a read-only GVS Stage List and extract one original image asset](../content/docs/tutorials/extract-gvs-stage-image-assets.en.mdx), [export and re-open one unit preview scene configuration](../content/docs/tutorials/save-unit-preview-scene-config.en.mdx). See the ledger for editor-native scope and remaining branches.
 
 Twenty-seventh release: [read local MBON diagnostics without writing the original inputs](../content/docs/tutorials/mbon-modding-probes.en.mdx), [inspect the MBON VBN skeleton and local attachment transforms](../content/docs/tutorials/inspect-mbon-vbn-attachment-bones.en.mdx), [inspect typed Grap Param and verify one local field](../content/docs/tutorials/edit-grap-param-field.en.mdx), [edit one verified local action-table field in Chr sys Param](../content/docs/tutorials/edit-chr-sys-param.en.mdx). See the ledger for editor-native scope and remaining branches.
+
+Twenty-eighth release: [run four original GVS Modding diagnostics without writing or executing assets](../content/docs/tutorials/gvs-modding-probes.en.mdx), [step through a simple original mission trace offline](../content/docs/tutorials/debug-linear-mission-phase-trace.en.mdx), [recompile an isolated original MSC practice copy and verify readback](../content/docs/tutorials/recompile-ob-msc-practice-copy.en.mdx), [migrate one original legacy unit model Name and HashName](../content/docs/tutorials/migrate-unit-model-metadata.en.mdx). See the ledger for editor-native scope and remaining branches.
 
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

@@ -1,0 +1,48 @@
+---
+title: "Migrate an older Unit Model folder’s metadata"
+description: "Preview a readable folder name, preserve the detected HashName, and reopen the migrated package and its controls."
+---
+
+Use a disposable copy of an extracted Over Boost Unit Model package. Before opening it, back up the entire model folder and its sibling `*_structure.json` outside the workspace; this metadata action does not create a backup.
+
+## Open the legacy copy
+
+1. In [Unit Model Editor](../editors/unit-model.mdx), choose **File > Open model folder** and pick the extracted folder, not the sibling JSON. The app opens **Migrate Unit Model FHM2D structure** for the older metadata in this example.
+
+![The native Unit Model File menu offers Open model folder](/shots/en/unit-metadata-migration-open.webp)
+
+2. If the prompt says **HashName could not be detected**, stop rather than guessing a hash. **Migrate and load** is disabled; **Load without migrating** skips the metadata move.
+
+![Missing HashName in a separate practice copy disables Migrate and load](/shots/en/unit-metadata-migration-no-hash.webp)
+
+You can also use **Load without migrating** to inspect a legacy copy whose hash is known. In this test the original folder and JSON stayed in place until migration was confirmed.
+
+![After skipping migration, the old hex-named folder and sibling JSON are still open](/shots/en/unit-metadata-migration-skipped.webp)
+
+## Review the new folder and confirm
+
+1. Open the legacy folder again and set **Name** to a readable folder name such as `workshopunit`. Compare **Current JSON** with **After migration** and confirm the detected **HashName** is still `0x9A81E700` in this example.
+
+![The native preview checks both JSON paths and retained HashName before writing](/shots/en/unit-metadata-migration-preview.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+If you type an underscore at the end of **Name** while building a longer name, the editor removes it immediately. Use a name with letters and digits and check the preview before confirming.
+
+In the Simplified Chinese interface, the dialog body and buttons are translated, but the dialog title **Migrate Unit Model FHM2D structure** and the success message **FHM2D structure metadata migrated** are still in English.
+</KnownIssue>
+
+2. Confirm that neither the previewed folder nor its sibling JSON already exists. On the backed-up copy, click **Migrate and load** to rename the folder and replace the old JSON with its new name and links.
+
+## Reopen and check the controls
+
+1. Restart the app and use **Open model folder** on `workshopunit`. Confirm **Structure** opens the new JSON without asking to migrate the metadata again.
+
+![A fresh Unit Model session shows the renamed package and structure file](/shots/en/unit-metadata-migration-cold.webp)
+
+2. From **Structure**, right-click the shell row and choose **Edit SHL…**, then inspect **Edit VERNIER…** on the Vernier row. In this example both controls loaded from the new folder unchanged; close them without saving.
+
+![The migrated package’s original SHL record opens with no changes](/shots/en/unit-metadata-migration-shl.webp)
+
+![The original Vernier rows load from the renamed unit folder](/shots/en/unit-metadata-migration-vernier.webp)
+
+This covers missing metadata on an already grouped Unit Model copy. It does not regroup an older flat model, repair mislabeled controls, move a [legacy workspace Navi pack](./move-legacy-navi-workspace-pack.mdx), or test repack or gameplay.

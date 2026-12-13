@@ -1,0 +1,48 @@
+---
+title: "旧 Unit Model フォルダーのメタデータを移行する"
+description: "新しいフォルダー名と維持される HashName を確認して移行し、パックと制御ファイルを開き直します。"
+---
+
+Over Boost から展開した Unit Model の作業用コピーを使い、開く前にモデルフォルダー全体と同じ階層の `*_structure.json` を作業領域の外へバックアップします。このメタデータの移行ではバックアップは作られません。
+
+## 古いメタデータのコピーを開く
+
+1. [Unit Model Editor](../editors/unit-model.mdx) の **File > Open model folder** から展開済みフォルダーを選び、隣の JSON は選びません。この例の古いファイルでは **Migrate Unit Model FHM2D structure** が表示されます。
+
+![実際の Unit Model の File メニューに Open model folder がある](/shots/en/unit-metadata-migration-open.webp)
+
+2. **HashName could not be detected** と出たら、推測でハッシュを入れずに止めます。**Migrate and load** は押せず、**Load without migrating** ならこの移行を行わずに開けます。
+
+![別の練習用コピーで HashName が検出できず移行ボタンが無効になる](/shots/en/unit-metadata-migration-no-hash.webp)
+
+ハッシュが検出できるコピーも **Load without migrating** で先に確認できます。この例では移行を確定するまでフォルダーと JSON が元の場所に残りました。
+
+![移行せずに開くとハッシュ名のフォルダーと隣の JSON が使われる](/shots/en/unit-metadata-migration-skipped.webp)
+
+## 新しい名前を確認して移行する
+
+1. 旧フォルダーを開き直し、**Name** に `workshopunit` のような読みやすい名前を入力します。**Current JSON** と **After migration** を見比べ、この例の **HashName** が `0x9A81E700` のままか確認します。
+
+![実際のプレビューで書き込み前に新旧の JSON と保持される HashName を見比べる](/shots/en/unit-metadata-migration-preview.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+**Name** を入力中に末尾に打ったアンダースコアがすぐに消えます。英数字の名前を使い、確定する前にプレビューを確認してください。
+
+簡体字中国語の画面では本文とボタンが翻訳されていますが、ダイアログのタイトル **Migrate Unit Model FHM2D structure** と成功通知 **FHM2D structure metadata migrated** は英語のままです。
+</KnownIssue>
+
+2. 移行先のフォルダーも対応する構造 JSON もまだ存在しないことを確認します。バックアップ済みのコピーで **Migrate and load** を押すと、フォルダーの名前が変わり、構造 JSON は新しい名前とリンクのものに置き換わります。
+
+## 開き直して制御ファイルを確認する
+
+1. アプリを再起動し、**Open model folder** で `workshopunit` を開きます。**Structure** が新しい JSON を読み込み、メタデータ移行をもう一度求められないことを確認します。
+
+![アプリを起動し直すと新しい名前のモデルと構造ファイルが開く](/shots/en/unit-metadata-migration-cold.webp)
+
+2. **Structure** のシェル行を右クリックして **Edit SHL…**、Vernier の行から **Edit VERNIER…** を開きます。この例ではどちらも新しいフォルダーからそのまま読み込めるので、確認後は保存せずに閉じます。
+
+![移行したパックから元の SHL 行が変更なしで開く](/shots/en/unit-metadata-migration-shl.webp)
+
+![名前が変わったモデルフォルダーから元の Vernier 行を読み込む](/shots/en/unit-metadata-migration-vernier.webp)
+
+この例は整理済みの Unit Model コピーで不足していたメタデータだけを扱います。旧モデルのフォルダー再編成、誤った制御ファイル名の修復、[旧 Navi パックの移動](./move-legacy-navi-workspace-pack.mdx)、再パック、ゲーム内の確認は行いません。

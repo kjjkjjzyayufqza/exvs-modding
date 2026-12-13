@@ -1,0 +1,48 @@
+---
+title: "遷移舊版 Unit Model 資料夾的中繼資料"
+description: "預覽可讀的資料夾名稱，保留偵測到的 HashName，再重開資源包與控制檔核對。"
+---
+
+請使用已解包的 Over Boost 機體模型副本。開啟前，在工作區外備份整個模型資料夾及同層的 `*_structure.json`；此中繼資料遷移不會自動備份。
+
+## 開啟舊版副本
+
+1. 在 [Unit Model Editor](../editors/unit-model.mdx) 點 **文件 > 打开模型文件夹**，選取解包的資料夾，不要選旁邊的 JSON。本例的舊版結構會開啟 **Migrate Unit Model FHM2D structure** 視窗。
+
+![原生 Unit Model 的文件選單有打开模型文件夹](/shots/zh/unit-metadata-migration-open.webp)
+
+2. 若看到 **无法检测 HashName**，請停下，不要猜雜湊。**迁移并加载** 此時不可按；點 **不迁移并加载** 可以跳過中繼資料搬移。
+
+![另一份練習副本缺少可辨認的 HashName，遷移按鈕不可按](/shots/zh/unit-metadata-migration-no-hash.webp)
+
+若舊版副本已有可辨認的雜湊，也可先點 **不迁移并加载** 檢查。本例在確認遷移前，原本的資料夾與 JSON 都留在原位。
+
+![跳過遷移後，App 仍從以雜湊命名的資料夾和同層 JSON 載入](/shots/zh/unit-metadata-migration-skipped.webp)
+
+## 核對新名稱再遷移
+
+1. 再次開啟舊版資料夾，將 **Name** 設為可讀的名稱，例如 `workshopunit`。比較 **当前 JSON** 和 **迁移后** 的路徑；本例偵測到的 **HashName** 仍為 `0x9A81E700`。
+
+![原生預覽在寫入前顯示兩個結構路徑與保留的 HashName](/shots/zh/unit-metadata-migration-preview.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+逐字輸入 **Name** 時，剛打在末尾的底線會立刻被去掉。先用英文字母與數字命名，確認預覽後再遷移。
+
+簡體中文介面已翻譯視窗內文和按鈕，但主標題 **Migrate Unit Model FHM2D structure** 和成功提示 **FHM2D structure metadata migrated** 仍顯示英文。
+</KnownIssue>
+
+2. 先確認新資料夾和它同層的結構 JSON 都不存在。只在已備份的副本點 **迁移并加载**；App 會重新命名資料夾，並以新名稱和新連結取代舊 JSON。
+
+## 重開後核對控制檔
+
+1. 重新啟動 App，用 **打开模型文件夹** 開啟 `workshopunit`。確認 **结构** 使用新的 JSON，而且不再跳出中繼資料遷移提示。
+
+![重新啟動 Unit Model Editor 後載入已改名的資源包與結構檔](/shots/zh/unit-metadata-migration-cold.webp)
+
+2. 在 **结构** 對 Shell 那一列按右鍵，選 **编辑 SHL……**，再從相應的 Vernier 列進入 **编辑 VERNIER……**。本例的兩個控制檔都從新資料夾原樣載入，檢查後關閉，不存檔。
+
+![遷移後的資源包開啟原本的 SHL 資料列，沒有修改](/shots/zh/unit-metadata-migration-shl.webp)
+
+![已改名的機體資料夾仍載入原本的 Vernier 資料列](/shots/zh/unit-metadata-migration-vernier.webp)
+
+本例只處理已分組的 Unit Model 副本缺少中繼資料的情況。未驗證老式平放模型的資料夾重整、控制檔名修復、[舊版 Navi 工作區搬移](./move-legacy-navi-workspace-pack.mdx)、重打包或遊戲內運作。

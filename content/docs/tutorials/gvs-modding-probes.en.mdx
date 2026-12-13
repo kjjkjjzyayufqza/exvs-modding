@@ -1,0 +1,43 @@
+---
+title: "Read the GVS Modding index and run its report probes"
+description: "Check indexed paths and run the fixed GVS mesh, scene, texture-name and MSC header reports without writing files."
+---
+
+Use EXVS Mod Project v0.1.18 and the original [GVS Modding practice ZIP](/fixtures/ps4/gvs-modding-workshop.zip). Unzip it outside any game folder.
+
+## Check what the index lists
+
+1. Open **GVS Modding** in the GVS sidebar. Use **Open folder** to choose `No-Index` inside the practice folder.
+2. Check for `empty` and **Empty index**. The folder contains `Unlisted.bin`, but this report is not a file browser.
+3. Click the same folder field again and choose `GVS-Modding-Workshop` itself. **Index seed** shows `init` and **Index members** shows four plain-text paths.
+
+![Actual GVS Modding report shows Empty index for the practice subfolder](/shots/en/gvs-modding-empty.webp)
+
+![The GVS Modding sidebar item and the four indexed paths, including Listed-Not-Present.numshb](/shots/en/gvs-modding-index.webp)
+
+The list includes the deliberately absent `Listed-Not-Present.numshb`. An indexed name does not prove the file exists.
+
+The initial `Vertices 0 X 0` and `Scripts 0` are placeholders. Select the folder before running the reports.
+
+## Read the four fixed reports
+
+1. Paste the full local path to `Members/Workshop-Kite.numshb` in the field beside **Model**, then click the **Model** button. It shows `Vertices 4 X 2.25`.
+2. Click **Scene**. The report shows the fixed `marker` point at `(1, 0, 0)`; it does not open or render a scene file.
+3. Replace the path in the same field with the full path to `Members/Workshop-Harbor.nutexb`, then click **Detail**. `marker` is the trial internal texture name; the source name remains `WorkshopHarborSignal`.
+4. In the same field, paste the full path to `Members/Workshop-Header.msc`, then click **MSC**. `Scripts 7` is the declared entry count in the header; this sample contains no executable script.
+
+![Native GVS Model report shows four vertices and trial first-position X of 2.25](/shots/en/gvs-modding-model.webp)
+
+The Model probe counts only the first mesh object. In the report, the first position's X goes from 1.25 to 2.25 without changing the file.
+
+![Actual GVS report shows the Model value, the Scene point, the Detail trial name and the MSC header count](/shots/en/gvs-modding-report.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+After **Model** fails on the deliberately absent path, its old file error can remain beside a successful Model value.
+
+Use **Open folder** to reopen `GVS-Modding-Workshop`, then rerun **Model** with the valid mesh path. Reopening clears the alert and resets the report.
+</KnownIssue>
+
+![The successful native Model result appears below the earlier missing-file alert](/shots/en/gvs-modding-stale.webp)
+
+The exercise does not save edits, export files or run scripts. For an actual mesh or texture preview, use the [GVS Unit Model Editor](./gvs-open-model-package.mdx).

@@ -1,0 +1,43 @@
+---
+title: "GVS Modding の索引と4種類のレポートを確認する"
+description: "索引のパスを確認し、GVS のメッシュ、シーン、テクスチャ名、MSC ヘッダーの固定レポートを読み取る。"
+---
+
+EXVS Mod Project v0.1.18 とオリジナルの [GVS Modding 練習 ZIP](/fixtures/ps4/gvs-modding-workshop.zip) を使う。ゲームフォルダーの外に展開する。
+
+## 索引に載るパスを確認する
+
+1. GVS のサイドバーで **GVS Modding** を開く。**Open folder** で練習フォルダー内の `No-Index` を選ぶ。
+2. `empty` と **Empty index** が表示されることを確認する。フォルダー内に `Unlisted.bin` はあるが、このレポートはファイル一覧ではない。
+3. 同じフォルダー欄をもう一度押し、`GVS-Modding-Workshop` 自体を選ぶ。**Index seed** は `init`、**Index members** には4件のパスがプレーンテキストで表示される。
+
+![実際の GVS Modding 画面で練習用サブフォルダーが Empty index と表示される](/shots/en/gvs-modding-empty.webp)
+
+![GVS Modding のサイドバー項目と Listed-Not-Present.numshb を含む索引の4件](/shots/en/gvs-modding-index.webp)
+
+一覧には意図的に置いていない `Listed-Not-Present.numshb` もある。索引に名前があっても、ファイルが存在するとは限らない。
+
+初期表示の `Vertices 0 X 0` と `Scripts 0` は初期値。レポートのボタンを押す前にフォルダーを選ぶ。
+
+## 4種類の固定レポートを読む
+
+1. **Model** の横にある入力欄に `Members/Workshop-Kite.numshb` の完全なローカルパスを貼り付け、**Model** ボタンを押す。`Vertices 4 X 2.25` が表示される。
+2. **Scene** を押す。レポートには座標 `(1, 0, 0)` の固定点 `marker` が表示され、シーンファイルは読み込まれず描画もされない。
+3. 同じ入力欄を `Members/Workshop-Harbor.nutexb` の完全なパスに変え、**Detail** を押す。`marker` は試算上のテクスチャ内部名で、元ファイル内の名前は `WorkshopHarborSignal` のまま。
+4. 同じ入力欄に `Members/Workshop-Header.msc` の完全なパスを貼り付け、**MSC** を押す。`Scripts 7` はヘッダーが宣言する項目数で、このサンプルに実行可能なスクリプトは含まれない。
+
+![ネイティブの GVS Model レポートに4頂点と試算した最初の位置の X 2.25 が表示される](/shots/en/gvs-modding-model.webp)
+
+Model が数えるのは最初のメッシュオブジェクトだけ。最初の位置の X が 1.25 から 2.25 になるのは試算上だけで、元ファイルは変わらない。
+
+![実際の GVS レポートに Model の数値、Scene の座標点、Detail の試算名、MSC ヘッダーの項目数が表示される](/shots/en/gvs-modding-report.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+意図的に存在しないパスで **Model** が失敗すると、正常なメッシュで再実行しても古いファイルエラーが残ることがある。
+
+**Open folder** で `GVS-Modding-Workshop` を開き直し、有効なメッシュのパスで **Model** を再実行する。フォルダーの開き直しでエラーが消え、レポートが初期化される。
+</KnownIssue>
+
+![ネイティブ画面で前回のファイル不足エラーの下に Model の成功結果が表示される](/shots/en/gvs-modding-stale.webp)
+
+この練習では編集を保存せず、ファイルを書き出さず、スクリプトを実行しない。メッシュやテクスチャの実際のプレビューには [GVS Unit Model Editor](./gvs-open-model-package.mdx) を使う。

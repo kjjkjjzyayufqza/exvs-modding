@@ -1,0 +1,43 @@
+---
+title: "查看 GVS Modding 索引及執行四種報告檢查"
+description: "核對索引路徑，唯讀查看 GVS 網格、場景、材質貼圖名稱和 MSC 標頭的固定報告。"
+---
+
+使用 EXVS Mod Project v0.1.18 和原創的 [GVS Modding 練習 ZIP](/fixtures/ps4/gvs-modding-workshop.zip)。在遊戲目錄以外解壓縮。
+
+## 查看索引列出的路徑
+
+1. 在 GVS 側欄開啟 **GVS Modding**。用 **打开文件夹** 選取練習目錄下的 `No-Index`。
+2. 確認顯示 `empty` 和 **空索引**。目錄內雖有 `Unlisted.bin`，但此報告不是檔案瀏覽器。
+3. 再按同一個目錄欄位，選取 `GVS-Modding-Workshop` 本身。**索引来源** 顯示 `init`，**索引成员** 顯示四筆純文字路徑。
+
+![實際 GVS 修改介面顯示練習子目錄的空索引](/shots/zh/gvs-modding-empty.webp)
+
+![側欄的 GVS Modding 和四筆索引路徑，包括 Listed-Not-Present.numshb](/shots/zh/gvs-modding-index.webp)
+
+清單包含刻意缺少的 `Listed-Not-Present.numshb`。出現在索引中不代表檔案存在。
+
+初始的 `Vertices 0 X 0` 和 `Scripts 0` 是預設值。請先選取目錄，再執行報告檢查。
+
+## 查看四種固定報告
+
+1. 在 **模型** 旁的輸入框貼上 `Members/Workshop-Kite.numshb` 的完整本機路徑，再按 **模型** 按鈕。報告顯示 `Vertices 4 X 2.25`。
+2. 按 **场景**。報告顯示固定座標 `(1, 0, 0)` 的 `marker` 點，不會開啟或渲染場景檔。
+3. 把同一個輸入框換成 `Members/Workshop-Harbor.nutexb` 的完整路徑，再按 **明细**。`marker` 是試算的貼圖內部名稱，原檔內部名稱仍是 `WorkshopHarborSignal`。
+4. 在同一個輸入框貼上 `Members/Workshop-Header.msc` 的完整路徑，再按 **MSC**。`Scripts 7` 是標頭宣告的項目數，這個範例沒有可執行腳本。
+
+![實際 GVS 模型報告顯示四個頂點和試算的第一筆位置 X＝2.25](/shots/zh/gvs-modding-model.webp)
+
+模型檢查只計算第一個網格物件。報告把第一筆位置的 X 從 1.25 試算為 2.25，不會改動檔案。
+
+![實際 GVS 報告顯示模型數值、場景座標點、試算的貼圖名稱及 MSC 標頭計數](/shots/zh/gvs-modding-report.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+**模型** 讀取刻意缺少的路徑失敗後，即使成功讀取有效網格，上一筆檔案錯誤仍可能留在成功結果旁。
+
+請用 **打开文件夹** 重新開啟 `GVS-Modding-Workshop`，用有效網格路徑再執行 **模型**。重開目錄會清除錯誤並重設報告。
+</KnownIssue>
+
+![成功的原生模型結果出現在前一次缺檔錯誤下方](/shots/zh/gvs-modding-stale.webp)
+
+練習不會儲存修改、匯出檔案或執行腳本。要實際預覽網格或貼圖，請使用 [GVS Unit Model Editor](./gvs-open-model-package.mdx)。

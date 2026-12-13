@@ -1,0 +1,41 @@
+---
+title: "Step through a linear mission with Phase Trace"
+description: "Use the offline Phase debugger to check an elapsed-frame trigger, a countdown, a phase transition and reset."
+---
+
+Use **Mission Node Editor** in EXVS Mod Project v0.1.18 with a copy of a compatible Over Boost mission `.c`. This two-phase Workshop example uses elapsed-frame triggers and no actions; it is not a playable mission.
+
+## Open the debugger without saving
+
+1. Use **Open mission .c** to open the copy. For the required supported scaffold, see [Edit one delay in a linear mission](./edit-linear-mission-delay.mdx).
+2. Open **Phase Trace** at the bottom of the editor. To regenerate the preview, click **Preview changes**, then return to **Phase Trace**.
+
+## Separate the trigger from the countdown
+
+1. Set **Elapsed frames** to `119` and click **Step 1 frame**. In this example, the phase stays at `0` with no event because the trigger needs `120` frames.
+
+![Actual Phase Trace after the first step: phase 0, counter 0, elapsed input now 120](/shots/en/mission-phase-debugger-before-trigger.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+The English counter shows `1 ticks` after the first step. It still records exactly one simulator tick.
+
+</KnownIssue>
+
+2. Click **Step 1 frame** again. The two-second delay now starts and `global24` shows `120`, the remaining ticks at 60 Hz.
+
+![Native Phase debugger shows phase 0 with 120 ticks remaining just after the trigger becomes true](/shots/en/mission-phase-debugger-countdown.webp)
+
+3. Click **Step 60 frames**, **Step 1 frame**, then **Step 60 frames**. The last click uses only the remaining 59 ticks and advances to phase `1` at simulator **Tick 122**.
+
+![Actual trace highlights phase 1 and logs that phase 0 advanced at tick 122](/shots/en/mission-phase-debugger-advanced.webp)
+
+## Read the log and reset
+
+The right arrow marks the current zero-based phase. **Elapsed frames** is the editable trigger input; the separate tick counter and log show the simulation's steps.
+
+In this example, five more **Step 60 frames** clicks reach the terminal state at **Tick 422**. The step buttons are disabled; **Reset simulation** clears the log and returns to phase `0` with zero elapsed frames.
+
+![Native terminal trace shows both transitions logged at ticks 122 and 422](/shots/en/mission-phase-debugger-terminal.webp)
+
+The source copy stayed unchanged. This only checks a manually driven linear phase trace, not game calls, spawn timing, other triggers, compilation, or repacking.

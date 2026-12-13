@@ -1,0 +1,35 @@
+---
+title: "Recompile one Over Boost MSC practice copy"
+description: "Save original C separately, use the Unit MSC compiler on a fresh target, and verify the result in a reopened app without running it."
+---
+
+Use EXVS Mod Project v0.1.18 and an authored return-only Unit sample. Keep the original script outside the working folder. This is an offline file check, not a gameplay test. Start with a compatible Unit script and C from your own work. If needed, use the linked single-script decompile guide first.
+
+## Prepare the working folder
+
+1. Put a copy of your own `0.c` and a compatible, unedited Unit script such as `1.cscex` in a separate folder. This example has exactly one C file and no `0.bscex` yet. **Unit MSC** refuses a folder that contains only C; keep the compatible script as a control, not as another compile target.
+2. In **EXVS2 Workspace**, expand **EDITORS** if needed and open **MSC > MSC**. Select **Unit MSC**, click **Pick folder**, and choose the working copy. Leave **Auto-repack .fhm2d** off.
+3. Save the change to the working `0.c` separately in a trusted text editor. **Preview** in MSC Workspace is read-only. In the test, the only change was adding the unused `int global1;` declaration; the function still returns immediately. Open **Preview** on `0.c` again to confirm the saved text.
+
+![Native read-only Preview shows the locally saved declaration in 0.c](/shots/en/ob-msc-recompile-preview.webp)
+
+## Compile only the one C file
+
+1. Click **Repack All** only when there is **one** C file in the working folder. Check that the confirmation names only `0.c`. This is not **Repack .fhm2d**.
+2. If the confirmation lists any existing output for overwrite, click **Cancel**. Use a clean working copy with no `0.bscex` rather than replacing the original.
+
+![Actual confirmation identifies the existing 0.bscex in the guard copy; Cancel leaves it intact](/shots/en/ob-msc-recompile-cancel.webp)
+
+3. When the confirmation says no files will be overwritten, click **Continue**. Confirm that the new `0.bscex` appears beside `0.c` and that `1.cscex` is still present.
+
+![Native confirmation shows one C input and no overwrite](/shots/en/ob-msc-recompile-confirm.webp)
+
+![The native working folder lists the new 0.bscex beside 0.c and the original control 1.cscex](/shots/en/ob-msc-recompile-output.webp)
+
+## Verify after reopening
+
+Restart the app, pick the same working folder in **Unit MSC**, and click **Verify** on the **0.c** row. This example reports **byte-identical (96 bytes)** for the newly built file. Verify compares the saved C against that new binary, not against the untouched original in the other folder.
+
+![The reopened native app verifies the new 96-byte practice output](/shots/en/ob-msc-recompile-readback.webp)
+
+Only the working C and its new binary changed. This does not rebuild an FHM2D package, execute a script, or verify a game load. For the earlier decompile-only workflow, see [Inspect and verify an Over Boost MSC script](./verify-ob-msc-roundtrip.mdx).
