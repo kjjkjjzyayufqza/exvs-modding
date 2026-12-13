@@ -1,0 +1,40 @@
+---
+title: "將舊版平放的 Navi 資源包移到工作區設定的路徑"
+description: "辨認唯讀的舊版 Navi 資源包，將已備份的資料夾和結構檔移到設定的路由，再重開核對。"
+---
+
+請使用已解包的 Over Boost 工作區副本。執行移動前，在工作區外備份 `navi_list` 資料夾及同層的 `navi_list_structure.json`。
+
+## 核對來源與目標
+
+1. 在 [EXVS2 Workspace](../workflow/workspace.mdx) 開啟 **CHARACTER > Navi**。本例的 **Navi 列表** 會提示最外層的 `navi_list/navi_list.bin` 為唯讀，並顯示目標 `012list/navi_list/navi_list.bin`。
+
+![原生 Navi 列表顯示舊版平放來源、唯讀提示與移到新位置的目標](/shots/zh/workspace-legacy-navi-legacy.webp)
+
+2. 若要核對路由，可點工作區路徑旁的滑桿圖示，開啟 **工作区布局**。捲動到 `list.navi`，確認前綴為 `012list` 且 **旧版扁平读取回退** 為開啟，再直接關閉，不修改配置。
+
+![原生工作区布局顯示 Navi 路由前綴與已啟用的舊版回退](/shots/zh/workspace-legacy-navi-layout.webp)
+
+## 只移動已備份的副本
+
+1. 先確認目標資源包資料夾及同層的結構 JSON 都不存在。本例刻意占用目標資料夾，點 **移到新位置** 後 App 拒絕移動，舊版檔案仍在原位。
+
+![原生 App 拒絕把資源包移入已有資料的測試目標](/shots/zh/workspace-legacy-navi-occupied.webp)
+
+若目標已存在，請停下並改用乾淨的工作區副本。不要刪除或覆寫既有檔案來消除提示。
+
+2. 在乾淨的副本中，點唯讀提示上的 **移到新位置**。App 會立刻搬移資料夾和結構 JSON，不會另存第二份。
+
+![Navi 列表已從新路由開啟同一組資料列，舊版提示不再顯示](/shots/zh/workspace-legacy-navi-routed.webp)
+
+## 核對新路由
+
+1. 用 **搜索文件…** 找 `navi_list.bin`。確認它位於 `012list > navi_list`，就是 Navi 列表目前開啟的檔案，再清除篩選。
+
+![原生工作區檔案樹篩選後，顯示移到 012list 的 Navi 檔案](/shots/zh/workspace-legacy-navi-filter.webp)
+
+2. 點 **重新加载** 並重開工作區，確認同一組 Navi 資料列仍從新路徑載入。只搬移檔案不需要修改資料列或點 **保存文件**。
+
+![重新啟動原生 App 後，同一組原創 Navi 資料仍從設定路由載入](/shots/zh/workspace-legacy-navi-cold.webp)
+
+本例的 `navi_list` 資料夾名稱不變，清單中的相對路徑也保留原樣。未驗證搬移時改名、轉換結構檔的中繼資料、重打包或遊戲內使用。

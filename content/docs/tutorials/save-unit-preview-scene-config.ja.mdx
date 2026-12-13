@@ -1,0 +1,32 @@
+---
+title: "機体モデルのプレビューシーンを保存して開き直す"
+description: "モデルのパスとプレビュー設定を JSON に保存し、元のモデルを変更せず表示状態とグリッドを復元する。"
+---
+
+EXVS Mod Project v0.1.18 の **EXVS2 Unit Model Editor** で、ディスク上のモデルを使います。プレビュー設定であり、Scene Edit の書き出しやゲームパックではありません。
+
+## 二つのモデルとプレビュー設定を保存する
+
+1. **Open .numdlb** でメインのモデルを開き、**Add .numdlb** でもう一つを追加します。Workshop の例では `workshop_core` と `workshop_addon` を使います。
+2. **Inspect** > **Preview** > **Collection** で `workshop_addon` の目のボタンを押して非表示にします。**Display settings** では **Standard** を使い、**Grid** をオフにします。
+3. **Export scene** をクリックし、`Workshop-Preview.json` を保存します。JSON はファイルパスでモデルを参照し、モデルファイル自体は含みません。
+
+![実際の機体モデル画面に Export scene と Import scene が表示される](/shots/en/preview-scene-json-actions.webp)
+
+開き直すときはモデルを元のパスに置いておきます。共有前に JSON にローカルパスが含まれていないか確認します。
+
+## 開き直して設定を一つ試す
+
+1. Unit Model Editor を新しく開き、**Import scene** で `Workshop-Preview.json` を読み込みます。**Collection** に二つのモデルがあり、addon は非表示、**Grid** はオフのままか確認します。
+
+![起動し直した実際の画面では Workshop Core が表示され、グリッドは見えない](/shots/en/preview-scene-json-restored.webp)
+
+![実際に復元されたプレビュー設定で Grid がオフになっている](/shots/en/preview-scene-json-grid-off.webp)
+
+2. 別の設定にするには JSON をコピーして `renderSettings.showGrid` だけを `true` にします。コピーを読み込むとグリッドが戻り、addon は非表示のままです。
+
+![二つ目の JSON を実際に読み込むと同じ Workshop Core の周りにグリッドが表示される](/shots/en/preview-scene-json-grid-on-variant.webp)
+
+読み込み時にプレビューが再調整され、モデルを動かさなくても見え方が変わることがあります。この JSON でカメラ位置を保存したわけではありません。
+
+プレビュー設定を読み込んでも元のモデルファイルは変わらず、再パックも行いません。ボーンポーズ、モーション再生、ゲーム内の動作は検証していません。

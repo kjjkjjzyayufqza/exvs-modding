@@ -1,0 +1,782 @@
+{
+  "gate": "PASS_SCOPED",
+  "pinnedEditor": "bfa501ad9b49e449606a7f27e405e5a41ba29dac",
+  "offlineNativeSHA256": "c558c4bf45fe904b960795cb856edaa8503ee19a01fa7780a23460c84a3c83b4",
+  "verifiedUTC": "2026-12-13T11:00:58.585438+00:00",
+  "files": 72,
+  "aggregateSha256": "66a276bf1100ae5ef2a5788320ec12ff55d41d40ac8e49f2ae7abb7cadc6bd66",
+  "manifestRule": "SHA-256 of lexical repository path, TAB, actual Git blob SHA-1, LF, UTF-8. Directly verified final exact files.",
+  "scope": "Original authored practices and native v0.1.18 editor only. No user-disk/vendor assets, gameplay, push, or deployment.",
+  "slugs": {
+    "keep-the-app-language": {
+      "gate": "PASS_SCOPED",
+      "ledger": "PL04",
+      "nativeCrops": 6,
+      "confirmedIssueBlocksPerLocale": 0,
+      "observation": "Genuine isolated reversible normal app Language menu EN→ZH and ZH→EN; Esc with no selection leaves bytes/mtime exact. Native immediate visible selected language, only appLocale semantic change, 6 other settings, theme UI and workspace marker unchanged. Actual distinct process same profile reopens chosen locale, captures keyed by displayed language. No profiles, user settings, OS locale or package claims.",
+      "sha256OfPathGitBlobs": "4ad9113cfc015b383444325657e88ecedd60221e06b1bedc65083c290ab0fc80",
+      "files": [
+        {
+          "path": "content/docs/tutorials/keep-the-app-language.en.mdx",
+          "blob": "80287d5ebfe0f193471363363bf10697f96ea17c",
+          "sha256": "2e19b8c2ea44bf172002ee220449095a605cee3937c31eb4d4257a7245cab084",
+          "bytes": 1522
+        },
+        {
+          "path": "content/docs/tutorials/keep-the-app-language.ja.mdx",
+          "blob": "d0bea623c5190f1062507ad9f55c8c737c7e349b",
+          "sha256": "979ed7c06157f5748273927c531eb3c0bbb619a43a0cb701a2b4a148d90a45d1",
+          "bytes": 1770
+        },
+        {
+          "path": "content/docs/tutorials/keep-the-app-language.zh.mdx",
+          "blob": "c84973fc58c587138356bd08608bf0a395993667",
+          "sha256": "0fcd316eec850abc0f3a4ec7c403bee6450601499e33b80ba13a80a1b1821dd3",
+          "bytes": 1312
+        },
+        {
+          "path": "public/shots/en/app-language-cold.webp",
+          "blob": "a7a2303827733e2a94a241afb58d9dd02ab53305",
+          "sha256": "28ebb66f9c8f8187755dc467cfb7e9506f41c5deba3c58bfb256b78afe21a748",
+          "bytes": 3934
+        },
+        {
+          "path": "public/shots/en/app-language-menu.webp",
+          "blob": "2311e1b12e7dd2fb4b98440abc58eef6f39a4a1c",
+          "sha256": "89b587d31ebdbb4120d8fc421d606dd46484f008d4added5d9f53b88b1c55eb5",
+          "bytes": 7050
+        },
+        {
+          "path": "public/shots/en/app-language-options.webp",
+          "blob": "6b3d4668334d4fca13bf27c1085200fa45137b4e",
+          "sha256": "7868ce5aeec6b406abf32be070a28fe87593a3fc22051ba7c88fb44d6b397235",
+          "bytes": 1778
+        },
+        {
+          "path": "public/shots/zh/app-language-cold.webp",
+          "blob": "3b3923dc47ac0f035342c702590018253c490ca0",
+          "sha256": "6a068fcf67f181cfb1d9b7e4328c9a20c8adbd8c67722d32451a7541da2d09d4",
+          "bytes": 3836
+        },
+        {
+          "path": "public/shots/zh/app-language-menu.webp",
+          "blob": "1472f295bf1d3bb14a36fd09e75022f06d7c9fb7",
+          "sha256": "ffeab7a998b0b3fa9f93aac12982e4bbddffebb58833affb97502179bfab16e7",
+          "bytes": 8200
+        },
+        {
+          "path": "public/shots/zh/app-language-options.webp",
+          "blob": "4a54bad83a0152f3ac649e8a4408ae7a9308642a",
+          "sha256": "2c370479d896dc35ffeb34a4b3455f124977482e66ca33ca8e22c53abdd866d5",
+          "bytes": 1740
+        }
+      ]
+    },
+    "save-unit-preview-scene-config": {
+      "gate": "PASS_SCOPED",
+      "ledger": "MOT-26",
+      "nativeCrops": 6,
+      "confirmedIssueBlocksPerLocale": 0,
+      "observation": "Native EXVS2 Export→new process Import→native re-export byte-identical within each locale; actual two original source paths, addon hidden from viewer, core at neutral origin, 12 exact SHA/mtime inputs. Separate JSON changes only grid flag; actual 9116 ROI pixels changed, active models/draws unchanged and camera refit observed. Two language-neutral viewport crops are RGB-exact from separate runs and shared across docs, six unique files. No local JSON released, GVS/arbitrary pose or runtime unverified.",
+      "sha256OfPathGitBlobs": "737e44c88a62a32d79f99ad2a44d122a6b76e5a0b352aff332bbe749424d6ea4",
+      "files": [
+        {
+          "path": "content/docs/tutorials/save-unit-preview-scene-config.en.mdx",
+          "blob": "6b5099662fe8a91d498346d1e442495307ef01ba",
+          "sha256": "f07d7fdc9d2748a3825d18aad5aede83154a20a485a4c010037d9366f2f0dbd8",
+          "bytes": 2207
+        },
+        {
+          "path": "content/docs/tutorials/save-unit-preview-scene-config.ja.mdx",
+          "blob": "bf2afe9d8d30b834ca9882e09da73b93aef29c6b",
+          "sha256": "0d8f706416bb1d9c64263dd9b82ec7d5ac77eb5b3b314ac121e07237f29a8841",
+          "bytes": 2733
+        },
+        {
+          "path": "content/docs/tutorials/save-unit-preview-scene-config.zh.mdx",
+          "blob": "fb0458e11e1b05aa85f577449eef51651369e57a",
+          "sha256": "673336fd79fb62434c2cdc21c54ed9a1807a64b55a4379394a1e3e2626b9cbd5",
+          "bytes": 2084
+        },
+        {
+          "path": "public/shots/en/preview-scene-json-actions.webp",
+          "blob": "8fcdfd94d05fadbc41a49d3e4dbe34239fca868e",
+          "sha256": "57ee2c9e151a95dedce2c6847535e5d2ea04b1bd360e53768fcfc11eb239e6c1",
+          "bytes": 2778
+        },
+        {
+          "path": "public/shots/en/preview-scene-json-grid-off.webp",
+          "blob": "9cee456088648a5fc147bfd18fdee8147760bffd",
+          "sha256": "d4c3bc1873ec4ec6f79a59b433e97a1ba1b6045165284b6ef9017053c8abd559",
+          "bytes": 614
+        },
+        {
+          "path": "public/shots/en/preview-scene-json-grid-on-variant.webp",
+          "blob": "f8064690ce81d2afbe27ce377596bf5bc56c6edf",
+          "sha256": "83cfaef33d438ff8324325f18ea8d6962a8c3bb6f11d7cbe9a1a923273310cb9",
+          "bytes": 27410
+        },
+        {
+          "path": "public/shots/en/preview-scene-json-restored.webp",
+          "blob": "7aaac70fd438a7d83c0e05e7d990c4dbce796c97",
+          "sha256": "3fd116b583863a72abaaf9267f730ad2f68562a8ecc0a8a232a0b026cd87bb02",
+          "bytes": 7140
+        },
+        {
+          "path": "public/shots/zh/preview-scene-json-actions.webp",
+          "blob": "d2d69936962efca281dad583bab21be6bdccd009",
+          "sha256": "45c5975dbf6ed6c466593ec4be26c1545ca47eb0beb602dffe997cc647f4cafc",
+          "bytes": 2956
+        },
+        {
+          "path": "public/shots/zh/preview-scene-json-grid-off.webp",
+          "blob": "3743caa160e4f68daa60ce6e3db0d5dacc3f4da0",
+          "sha256": "ea00b44cfff5820ccbe69050df81f619db5efd91be543b82ec8563afb602c4a1",
+          "bytes": 690
+        }
+      ]
+    },
+    "move-legacy-navi-workspace-pack": {
+      "gate": "PASS_SCOPED",
+      "ledger": "W03",
+      "nativeCrops": 12,
+      "confirmedIssueBlocksPerLocale": 0,
+      "observation": "Native legacy read-only Navi 430 B with 3 exact typed rows and 12 commands, default list.navi 012list path and layout close no writes; occupied guard correctly refuses. Real same-basename move of folder and sidecar, 3 unrelated files preserved, no old paths afterward, relative member exact same linkage, Reload and native cold route; app-owned index cache separate and named backup verified. No path/metadata conversion of other packs or game.",
+      "sha256OfPathGitBlobs": "78729cfb4c61c50207517ea41ab086393ea267c5820bece61458638792af3eab",
+      "files": [
+        {
+          "path": "content/docs/tutorials/move-legacy-navi-workspace-pack.en.mdx",
+          "blob": "9610f0a05107aea1863996fc863f2bfb5b5d5f7f",
+          "sha256": "9f2c5f1a94b32b283fb62c9d94ea1fe1fa4464835e14be2871e2ba5352140b29",
+          "bytes": 2760
+        },
+        {
+          "path": "content/docs/tutorials/move-legacy-navi-workspace-pack.ja.mdx",
+          "blob": "e2ff0ae26beee16388dca051e032c644ff8a8dfb",
+          "sha256": "7cbc90ddddfe416051415728e020f5cb75a46375304d5008f09730ddce2948fb",
+          "bytes": 3443
+        },
+        {
+          "path": "content/docs/tutorials/move-legacy-navi-workspace-pack.zh.mdx",
+          "blob": "8fd62d68ca4c6b3f18891c3cbf90a005620ab2f7",
+          "sha256": "00bfca7e3d739c05966cbb3d852b7bf5d76a8b9db964b6925b9895e77b375892",
+          "bytes": 2590
+        },
+        {
+          "path": "public/shots/en/workspace-legacy-navi-cold.webp",
+          "blob": "1389d0100336200b96fffa45d267617256398197",
+          "sha256": "44481855d221258113052224271761df81a99f5f6a72fa7b80d956660b8d8b2c",
+          "bytes": 29640
+        },
+        {
+          "path": "public/shots/en/workspace-legacy-navi-filter.webp",
+          "blob": "951d0f42e335aa63b407f0ae7d6c78471f81a6c5",
+          "sha256": "a2a730db2422b5aafe0b7157f60537874c312248155eb70d1f0a351cbba866a4",
+          "bytes": 12594
+        },
+        {
+          "path": "public/shots/en/workspace-legacy-navi-layout.webp",
+          "blob": "20d3501baded8c3749c4930ba9f1e82efa9089bb",
+          "sha256": "aecc44c14588955b2726304e04c444a015dc5d846dfe791c7e0d95f84d3887fd",
+          "bytes": 40042
+        },
+        {
+          "path": "public/shots/en/workspace-legacy-navi-legacy.webp",
+          "blob": "57daee013f6583e4652c131b23235636f24e0f0c",
+          "sha256": "c5b3cfab97760f0c5facd2506e0665835f62597c46382772546631e2764b0edd",
+          "bytes": 36228
+        },
+        {
+          "path": "public/shots/en/workspace-legacy-navi-occupied.webp",
+          "blob": "2e53022d16e706a4785db410713ac0dd66873a15",
+          "sha256": "ee6a287d8a6d0c58206c07f8359c2879bf9b4ab4dbd943b146505668be238bd0",
+          "bytes": 6746
+        },
+        {
+          "path": "public/shots/en/workspace-legacy-navi-routed.webp",
+          "blob": "64bab6b8409e14893980cb0da411bbb50dffb752",
+          "sha256": "12dbf624a9a440efa42599c1a6832ce0854b815deba00cdf65b5debf2cba30a4",
+          "bytes": 29280
+        },
+        {
+          "path": "public/shots/zh/workspace-legacy-navi-cold.webp",
+          "blob": "bb007618eba19b75469b13db47acb9c1156b7d99",
+          "sha256": "16a2d51d77d8eafe54a179d98bad264c89f38bb32196ddfcdd551eb71721f4bc",
+          "bytes": 31770
+        },
+        {
+          "path": "public/shots/zh/workspace-legacy-navi-filter.webp",
+          "blob": "1261debf1e60b617dbffbcba7cc258a9b03ae55a",
+          "sha256": "c2f17ba42b3e62fc52fa3a173d729d5e3da913997e00166f251bdbd5e727785e",
+          "bytes": 12794
+        },
+        {
+          "path": "public/shots/zh/workspace-legacy-navi-layout.webp",
+          "blob": "d7208c3e45c534f5f551ffbcf421de8bd63e67f8",
+          "sha256": "f6e6e0fa40cb92628362e6872cb515d7bbee77b86fd1e295e4cb68c55c179cab",
+          "bytes": 40776
+        },
+        {
+          "path": "public/shots/zh/workspace-legacy-navi-legacy.webp",
+          "blob": "381017390ecf3d4c57d8ea76ecfad2155132e7a6",
+          "sha256": "5d684f38eb9ee125b98bbc2b9ecbc2de65ee86237f312979f57407651148f385",
+          "bytes": 37618
+        },
+        {
+          "path": "public/shots/zh/workspace-legacy-navi-occupied.webp",
+          "blob": "8b15bffa2efd391f6aed705908992f71febf2552",
+          "sha256": "e3e293d3a61b1c8177f5846e196f50b0ac52075405fc71ee82c44b1f1d98831d",
+          "bytes": 6976
+        },
+        {
+          "path": "public/shots/zh/workspace-legacy-navi-routed.webp",
+          "blob": "8e9f7a95c6c7550a9a7388ab22fa82a757eda2d7",
+          "sha256": "7304b8319492d6d1e2af85ac4d7c8febc2989087fbb0136a72aa5fd972a2d387",
+          "bytes": 31266
+        }
+      ]
+    },
+    "group-scene-placements-and-undo": {
+      "gate": "PASS_SCOPED",
+      "ledger": "SC05",
+      "nativeCrops": 10,
+      "confirmedIssueBlocksPerLocale": 1,
+      "observation": "Native 2-instance group after real box select, one 75px physical gizmo drag modifies only active Y (EN Teal .15→1.2162609033; ZH Amber .45→1.4236643998, exact other 17 values); Undo/Redo, Teal clone/Undo, hide/show leave other marks unchanged. Twenty-four authored payloads and sibling SHA/mtime final exact. Yellow only actual repeated native Linux Ctrl-click MapSet failure; no grouped transform, deletion or save/game proof.",
+      "sha256OfPathGitBlobs": "e6478434316feb64fc4ac92f2d3904569e1f39bede1de6cb34879fe023307f35",
+      "files": [
+        {
+          "path": "content/docs/tutorials/group-scene-placements-and-undo.en.mdx",
+          "blob": "642516d6c9bc5e222cd6fe63860f8fa53012371d",
+          "sha256": "cde49f591ba60663a5a1cae7e7ae5fca1fdc93a0ddc60b2f0a274916065d2a23",
+          "bytes": 2918
+        },
+        {
+          "path": "content/docs/tutorials/group-scene-placements-and-undo.ja.mdx",
+          "blob": "d6660f64aa0240079cf7aff72fef8084b6ad20bd",
+          "sha256": "35bd84413fac36c67108bd669b2ac647c6d2d5eca19f796bfeae287c70c2516a",
+          "bytes": 3795
+        },
+        {
+          "path": "content/docs/tutorials/group-scene-placements-and-undo.zh.mdx",
+          "blob": "11e98fe0e084dce70ba4427e6594ad8a24d432e1",
+          "sha256": "57bf37024f4d42b8e1a25adb3e3c1101ddf8a3dc0cec80f9c5585f992e1488d9",
+          "bytes": 2758
+        },
+        {
+          "path": "public/shots/en/scene-group-duplicate.webp",
+          "blob": "f82fc83a62b2869a51071c8253471a2a186c6c7c",
+          "sha256": "9ca365b6f06d0976a1366c378372ff450bc5996cb7505864b87c7005c100e468",
+          "bytes": 10732
+        },
+        {
+          "path": "public/shots/en/scene-group-hidden.webp",
+          "blob": "db89370d5c3938009153d96a805d12eb2baf8933",
+          "sha256": "48aa5af41d71cf6434d6db7a80f2c9f0a30acd7de05b1083dbb1098f82ea7dee",
+          "bytes": 71204
+        },
+        {
+          "path": "public/shots/en/scene-group-instances.webp",
+          "blob": "4a1391214f07c7c4f8908b26424efb93d643640f",
+          "sha256": "e490116c5e1cee0c8f2738d6535cba9e5fecbd7ec64f10be5106dd5311c4e197",
+          "bytes": 90208
+        },
+        {
+          "path": "public/shots/en/scene-group-primary-moved.webp",
+          "blob": "942bb565d51c178052ad08a2198deeb6fdaf9ce6",
+          "sha256": "79d85a96d45b798dea8cdc539b71bccf8334ef44445302f92d42aa15938e1f76",
+          "bytes": 93418
+        },
+        {
+          "path": "public/shots/en/scene-group-undo.webp",
+          "blob": "c0424121e883e4b32a383e0a964500be25ea4255",
+          "sha256": "0a0a28b9fa2b1075594fb006853573e957ae60c8e121d1f94075acff34606588",
+          "bytes": 90802
+        },
+        {
+          "path": "public/shots/zh/scene-group-duplicate.webp",
+          "blob": "833b312bcc8eae22729d7ba82e2a5e7a4ff6b006",
+          "sha256": "fa14da04a30ce0d492682f23e9e0faec4e4f89af3d524323826a9d7362accafe",
+          "bytes": 11014
+        },
+        {
+          "path": "public/shots/zh/scene-group-hidden.webp",
+          "blob": "a6c8ad48663acaa40e2c30c74fde3c7527fc8d95",
+          "sha256": "f60a66ba45bdc282ad1887dcde8e8e6e34dcc7855551f1dbf8b5557313ff910a",
+          "bytes": 72052
+        },
+        {
+          "path": "public/shots/zh/scene-group-instances.webp",
+          "blob": "0c137173183a0288454faeecdb74302d97300858",
+          "sha256": "b109425e53d091b9fd7d2b98e9f18500b0848765f5fed34bdf7552b83ba659ac",
+          "bytes": 91148
+        },
+        {
+          "path": "public/shots/zh/scene-group-primary-moved.webp",
+          "blob": "3d8d31e4c30c5e6fe4e229a09f985ab23315397e",
+          "sha256": "2fc74cf2e69f816433efe797e4346038fed9335ac6e4bf9f4e3a87c1a1dd7d0c",
+          "bytes": 91406
+        },
+        {
+          "path": "public/shots/zh/scene-group-undo.webp",
+          "blob": "4be0f79784c7fa66e5dd7a958f0cf02595964efc",
+          "sha256": "4cef9acaf2f88eb77d08f2d68cac48d65269ebc5e6a6280e0e4c55a4d9ccd654",
+          "bytes": 92052
+        }
+      ]
+    },
+    "extract-gvs-stage-image-assets": {
+      "gate": "PASS_SCOPED",
+      "ledger": "T05",
+      "nativeCrops": 18,
+      "confirmedIssueBlocksPerLocale": 2,
+      "observation": "Native EXVS2 read-only GVS Stage List: available indexed image referenced twice dedupes one BIN, missing image checked outside filter and geometry reference deliberately excluded. Independently parsed original 6512 B archive with exact 6320 B NUTEXB, actual 48×32 RGBA sRGB all 1536 pixels incl alpha equal both PNGs; suffix rerun keeps inode/mtime/ctime of original output, native texture view exact. Two confirmed yellow: enabled Load GVS cannot open chooser when main list absent, and successful Chinese conversion status shows English. No stock, geometry conversion or game.",
+      "sha256OfPathGitBlobs": "7be41c52de5e8dd8c61df0894c9a0203094809056184c3257620fb7a0b47eece",
+      "files": [
+        {
+          "path": "content/docs/tutorials/extract-gvs-stage-image-assets.en.mdx",
+          "blob": "dd7abba0cf23fdf93bea86edaec7c30b6218462b",
+          "sha256": "c4e04e451e01a2baf9ceee6e913eefbbc2a06d5d85b1bedcd8c919a3f869ac50",
+          "bytes": 3839
+        },
+        {
+          "path": "content/docs/tutorials/extract-gvs-stage-image-assets.ja.mdx",
+          "blob": "266657d592f3e1a07a3bd811548e16b909ec8f07",
+          "sha256": "8635f3af62beb768e174830e86bcdacd8f811e455a378ca584f4c8976480af1a",
+          "bytes": 4377
+        },
+        {
+          "path": "content/docs/tutorials/extract-gvs-stage-image-assets.zh.mdx",
+          "blob": "ab2f3fcc365a983f0dd32bb6e15bd07a4491a81b",
+          "sha256": "8c44affde76d35fc543f711892b6a3c3b214ad47be79c8f615eb86e91abf3963",
+          "bytes": 3495
+        },
+        {
+          "path": "public/shots/en/gvs-stage-assets-bins.webp",
+          "blob": "d3b007cf9b3f6e8dda2b2a3e46fcd189cad73cac",
+          "sha256": "f72b6d258f8ef6488e2108fdea68c73cf5f1cbc1f259ba2145505886f353c69b",
+          "bytes": 8594
+        },
+        {
+          "path": "public/shots/en/gvs-stage-assets-handoff.webp",
+          "blob": "8665375ef2b2715337591c2d9088929e0f65c468",
+          "sha256": "2d56fed79e4e8df5d4335bf9edd9d40ed4ee67f1705a5f2e40fb0366be81a0ff",
+          "bytes": 19328
+        },
+        {
+          "path": "public/shots/en/gvs-stage-assets-load-blocked.webp",
+          "blob": "0016c2ab3629a5f414a2fd5a4e990e80d6f2c804",
+          "sha256": "1d5c4820d30d6ea381a17b23534333bad5c2a25dc41c6acec9fe8664e1979cdd",
+          "bytes": 5816
+        },
+        {
+          "path": "public/shots/en/gvs-stage-assets-load.webp",
+          "blob": "0231702dc301bf7290fce7d65d8de01ac4d7a685",
+          "sha256": "9dbe5a92ee2538da2c84a45e9fe868ef0d7f8645d9ad01a8fc6a3c617a14e696",
+          "bytes": 11732
+        },
+        {
+          "path": "public/shots/en/gvs-stage-assets-lookup.webp",
+          "blob": "e929dad8e921f8712dae2f67feed96b2015a3427",
+          "sha256": "f86601263f03c2977896c49af86013679afd24fb82f348ece47dfdb0eca5c263",
+          "bytes": 29634
+        },
+        {
+          "path": "public/shots/en/gvs-stage-assets-missing.webp",
+          "blob": "600fe072f2d42fa97b78af5a110e528881c0ac2c",
+          "sha256": "e466c7df42aac413b20f472b451118c77d7219efc1592a82efba6fd185e100f8",
+          "bytes": 29524
+        },
+        {
+          "path": "public/shots/en/gvs-stage-assets-output.webp",
+          "blob": "1edb2c6a3f52ed7a30e0cdfab4962b3154b46565",
+          "sha256": "0d71905c6086a51a8bd62ded6d1424a475b84de0f8d2a51a548ed62656b0b62b",
+          "bytes": 18000
+        },
+        {
+          "path": "public/shots/en/gvs-stage-assets-png.webp",
+          "blob": "7fdc0fc62a3017227a3b9093e6134b241ff8ccdc",
+          "sha256": "124e72153972d026038acf813255ca80f161f958f6d16d798805c5c33d7c1454",
+          "bytes": 18756
+        },
+        {
+          "path": "public/shots/en/gvs-stage-assets-rerun.webp",
+          "blob": "95ee40f823b6c96b822992e8a2641f82fa5a621c",
+          "sha256": "3e76ff28fa1e148f54a62cd50bc6a44da39ec3fdc946fa127ff59fc8cf7fe04b",
+          "bytes": 18786
+        },
+        {
+          "path": "public/shots/zh/gvs-stage-assets-bins.webp",
+          "blob": "5897f9faf80860fc30d99bcb3c0d017f8d213e02",
+          "sha256": "0e254e8a780d1c26d3911f26a8eb771e8a1f63941e22f34abfed6ba6c2a23157",
+          "bytes": 8854
+        },
+        {
+          "path": "public/shots/zh/gvs-stage-assets-handoff.webp",
+          "blob": "b76eb4cab930341c2de6b307068341618d868e7c",
+          "sha256": "b610dcce0e1fddfba636d6a3d9f9102b31a4574d8ccd07efe9dba61a461aec7e",
+          "bytes": 20580
+        },
+        {
+          "path": "public/shots/zh/gvs-stage-assets-load-blocked.webp",
+          "blob": "3a51ceba0a805ecc940508bd4b56f6dceb13cc56",
+          "sha256": "d1f28b4d1fdfde27859e4cd343216f2a91af2194e3ebbd62b3bbcf36a84bd5b0",
+          "bytes": 6890
+        },
+        {
+          "path": "public/shots/zh/gvs-stage-assets-load.webp",
+          "blob": "e70f70f701ef1b307060dcbee3388a316456f150",
+          "sha256": "012be1bc20d15e1ac45f7a058bf506c69c2a219a5512ced299de6260e3aa520c",
+          "bytes": 11858
+        },
+        {
+          "path": "public/shots/zh/gvs-stage-assets-lookup.webp",
+          "blob": "7cee630d164a5a5a51a4c5dc8d0c8064108d97c6",
+          "sha256": "6aef3b0fe816244ac6e860a37f98c0f407fdc101336ddbc6c762f65cc7a8c390",
+          "bytes": 32320
+        },
+        {
+          "path": "public/shots/zh/gvs-stage-assets-missing.webp",
+          "blob": "d06482575269ee0afcd0ede929a1c827fcdea11d",
+          "sha256": "256e460a9842f1b81c0cf93244ca99621197c948912378cc9ed7ccfeb01688c6",
+          "bytes": 31990
+        },
+        {
+          "path": "public/shots/zh/gvs-stage-assets-output.webp",
+          "blob": "42be57567afd31a0dfc29f9052951b9c6a46dcd8",
+          "sha256": "f39dc71da9a256eb2986f9a004cecdb61d7b2d11334c474cb17d383cdadfc911",
+          "bytes": 19218
+        },
+        {
+          "path": "public/shots/zh/gvs-stage-assets-png.webp",
+          "blob": "4c848c3f74dc9694b3d6ac7fd0c0029b91bb3065",
+          "sha256": "3658e336da9a5b3552ba7f67346aaf1af0782f48ebc240b3d486c184ba34f087",
+          "bytes": 20056
+        },
+        {
+          "path": "public/shots/zh/gvs-stage-assets-rerun.webp",
+          "blob": "3037935a8596fc0d08aaa8c2eed5db0771f3064a",
+          "sha256": "f0a31ac946550c8430b043e53c8a1daf4091e18dbd54371867dddebade8304e0",
+          "bytes": 20086
+        }
+      ]
+    }
+  },
+  "integration": [
+    {
+      "path": "content/docs/tutorials/meta.ja.json",
+      "blob": "9c224fcbf487ec0632b03b3e0af31318b2be4223",
+      "sha256": "9763d855b575a65881835b079448612743ce862856c039bc88f9995fec798be9",
+      "bytes": 4005
+    },
+    {
+      "path": "content/docs/tutorials/meta.json",
+      "blob": "cf46089ef62fe6b6712460f69e23a7d987963c45",
+      "sha256": "bb8f798cbadc51eb162a78f6b02c7b09ad2364d4ce7499bed6e0b5eb06e59ead",
+      "bytes": 3993
+    },
+    {
+      "path": "content/docs/tutorials/meta.zh.json",
+      "blob": "1a4ded56e3932cf90958fb26f690839d1b38b4be",
+      "sha256": "72361fcbdbf603c08003c96410040c46315c3147c6315f88ff81ace6641b49bf",
+      "bytes": 3990
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.md",
+      "blob": "3c69742901685cedccfa29d5961e8a54c1fe61b7",
+      "sha256": "ea5a59578ead66ac0baca2e8111a83f4fb72e60144ffe3894f2145a66c777c20",
+      "bytes": 20886
+    },
+    {
+      "path": "plans/exvs-tutorial-coverage.tsv",
+      "blob": "bffd85d422e1784e7a624a2816e2055ea3a759de",
+      "sha256": "516d7be70b7cc85e6b1e54ca1763d61ec18e4c63458bbf1319b14cc2cd569473",
+      "bytes": 129488
+    }
+  ],
+  "newFixtures": [],
+  "nativeSourceReceipts": {
+    "PL04": {
+      "authorReceiptSha256": "5c42763521c662645030f483695f178259785f7f225b8a8aa7b335b2b27056bd",
+      "stageManifestSha256": "54b5609a943722e7d604e9ad1b69f3a0a965cadb881266ad2876a77a5e1b24ee"
+    },
+    "MOT-26": {
+      "authorReceiptSha256": "e6eaec7f536942ba85b5c74edc53553b960df371a7d9f9a64aea965c24ada2e9",
+      "stageManifestSha256": "fbe895421c7b0f21707e1dba43d576d481744d243a0fc7ecfa9f32aa46e8ae6e"
+    },
+    "W03": {
+      "authorReceiptSha256": "232ece136e0b2c608582cc49f4a49fc23bf2f7f3aeb4a9f8bcfe03a42daff360",
+      "stageManifestSha256": "b4d138f1aa1b7e991b25dde12715b684b8253ee2ec3fdc0ffb92ecbb5748dbd5"
+    },
+    "SC05": {
+      "authorReceiptSha256": "da0aa6d103f8afb875a2aa1315bc2fd059902d78f620face52b6a91acd3d86a1",
+      "stageManifestSha256": "f998c06d9aad9fc5f26f55ffff562c09870932ae01101ade8e8cffd6650b0955"
+    },
+    "T05": {
+      "authorReceiptSha256": "9d9927f55b9790f266cbde6b38f699ab1222f9d4dc844bd1a6b0c28fa6d00aa5",
+      "stageManifestSha256": "54bf9e021e2670ac8d05b885657c34cd0f2ce1ade4a7c40dc39b77ae3e82f0ca"
+    }
+  },
+  "checks": {
+    "staticBuildPages": 915,
+    "untouchedPriorTrackedFiles": 1822,
+    "nativeCropFiles": 52,
+    "uniqueScreenshotBytes": 52,
+    "maxBodyLines": 55,
+    "orderedSidebarEntries": 138,
+    "exportedLocalizedPages": 15,
+    "exportedShotRefs": 81,
+    "authoredLinks": 18,
+    "internalLinks": 2343,
+    "missingLinks": 0,
+    "documentedCaptureByteDuplicates": [],
+    "scopedNarrowCropSizes": {
+      "app-language-cold": [
+        [
+          574,
+          147
+        ]
+      ],
+      "app-language-options": [
+        [
+          242,
+          88
+        ]
+      ],
+      "preview-scene-json-actions": [
+        [
+          579,
+          38
+        ],
+        [
+          696,
+          38
+        ]
+      ],
+      "preview-scene-json-grid-off": [
+        [
+          203,
+          29
+        ]
+      ],
+      "scene-group-duplicate": [
+        [
+          412,
+          609
+        ]
+      ],
+      "workspace-legacy-navi-occupied": [
+        [
+          378,
+          138
+        ]
+      ]
+    },
+    "ledgerStatuses": {
+      "SC05": "partial: native box selection/grouping, one active transform only, Undo/Redo, duplicate and visibility no-writes; delete/reorder and collective transforms not verified",
+      "MOT-26": "partial: native preview scene JSON export/import and exact re-export; visibility and grid proven with original meshes; camera refit, arbitrary poses and motions not verified",
+      "T05": "published: native EXVS2 read-only GVS Stage List, original image archive discovery and NUTEXB-to-PNG conversion with diagnostic and exact non-overwrite rerun; no geometry or gameplay claim",
+      "W03": "partial: native same-basename Navi pair legacy detection, occupied-destination guard, move, exact links and refresh; other pack paths, tags and metadata conversion unverified",
+      "PL04": "published: isolated native language setting both directions with no-choice cancel, cold reopen and unchanged other preference keys; no actual user profile"
+    },
+    "responsiveGuideBrowser": {
+      "pages": 108,
+      "links": 288,
+      "sidebar": 30,
+      "actualScreens": 486
+    },
+    "knownIssues": {
+      "previous": 162,
+      "new": 9,
+      "total": 171,
+      "perLocale": {
+        "en": {
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "ja": {
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        },
+        "zh": {
+          "extract-gvs-stage-image-assets": 2,
+          "group-scene-placements-and-undo": 1,
+          "exchange-ob-camera-clip-json": 1,
+          "init-triad-pilot-name-list": 2,
+          "edit-one-raw-setting": 1,
+          "validate-stage-and-clear-scene-cache": 1,
+          "extend-one-gui-font-pack": 1,
+          "preview-loose-unit-models": 1,
+          "repack-ac27-update-02-bgm-bank": 1,
+          "gvs-workspace-param-unit-link": 1,
+          "clone-and-recolor-battle-hud-skin": 2,
+          "restore-scene-object-order": 1,
+          "trace-saved-sound-links": 1,
+          "gvs-unit-model-param-field": 1,
+          "verify-ob-msc-roundtrip": 1,
+          "check-and-edit-vernier-binding": 1,
+          "gvs-mission-msc-inspect": 1,
+          "repack-selected-workspace-packs": 1,
+          "edit-ob-triad-course-name": 1,
+          "replace-existing-scene-model": 1,
+          "batch-convert-scene-meshes": 1,
+          "edit-scene-spawn-marker": 1,
+          "edit-voice-order-cue-and-export": 1,
+          "write-gvs-motion-end-frame": 1,
+          "clone-character-gui-field": 2,
+          "open-stage-from-map-library": 1,
+          "preview-and-save-scene-lighting": 2,
+          "edit-character-list-name": 1,
+          "edit-stage-placement-row": 1,
+          "edit-series-name-and-check-icon": 1,
+          "save-new-scene-object": 2,
+          "mbon-verify-mark-clean-repack": 2,
+          "transfer-param-entry-json": 1,
+          "replace-one-card-icon": 1,
+          "edit-scene-model-properties": 1,
+          "look-up-stage-icon-pairs": 1,
+          "edit-motion-bundle": 1,
+          "export-unit-model-fbx": 1,
+          "remove-unit-model": 1,
+          "batch-initialize-exvs2-workspace": 3,
+          "gvs-add-remove-entry": 1,
+          "mbon-add-remove-entry": 1,
+          "export-fbx-name-map": 1,
+          "match-fhm2d-structure": 1,
+          "mbon-archive-roundtrip": 1,
+          "verify-repacked-model": 1,
+          "mbon-gvs": 1,
+          "setup": 1
+        }
+      },
+      "titles": {
+        "en": "Known issue in v0.1.18",
+        "zh": "v0.1.18 已知缺陷",
+        "ja": "v0.1.18 の既知の不具合"
+      },
+      "status": {
+        "en": "Planned fix: next version.",
+        "zh": "預計於下一版修復。",
+        "ja": "次のバージョンで修正予定。"
+      },
+      "themeComputed": {
+        "pages": 18,
+        "blocks": 36,
+        "contrast": 11.39245122890002
+      },
+      "themePixels": {
+        "light": {
+          "rgb": [
+            255,
+            243,
+            191
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "d12b2f2ea9ec76715039d75d5269d922b8254ec305002f00748b2b984d0784a2"
+        },
+        "dark": {
+          "rgb": [
+            59,
+            44,
+            0
+          ],
+          "sample": 68161,
+          "pixels": 77751,
+          "pngSha256": "ff2d2f3c57ec1e28844e225c7fd2438ee0c57997117699a05f88aae5b0115b17"
+        }
+      }
+    }
+  }
+}

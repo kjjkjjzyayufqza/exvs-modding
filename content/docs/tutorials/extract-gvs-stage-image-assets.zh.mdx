@@ -1,0 +1,61 @@
+---
+title: 從 GVS 關卡清單提取圖片
+description: 用唯讀 GVS 變體查找圖片 BIN，將一張原創貼圖轉成 PNG，並檢查解出的 NUTEXB。
+icon: Images
+---
+
+使用已載入主 **关卡列表** 的 [EXVS2 Workspace](../workflow/workspace.mdx) 副本。把 GVS 清單和來源 BIN 與另一個空白圖片輸出資料夾分開。
+
+## 開啟 GVS 變體
+
+在 **STAGE → Stages** 按 **加载 GVS**。這是 EXVS2 Workspace 裡的唯讀 GVS 變體，不是獨立的 [GVS Workspace 名稱編輯器](./gvs-stage-list-rename.mdx)。
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+若主關卡清單缺少，**加载 GVS** 仍可能可按，卻不會開啟選擇視窗。請改用能正常載入主關卡清單的工作區副本再試。
+</KnownIssue>
+
+![實際主關卡清單錯誤畫面中的加载 GVS 仍可用，但沒有開啟選擇視窗](/shots/zh/gvs-stage-assets-load-blocked.webp)
+
+選取 GVS 清單與 **搜索目录**，再按 **应用**。搜尋目錄要指向各索引資料夾的上層，而不是其中一個索引資料夾。
+
+![原生 GVS 變體選擇視窗顯示原創關卡清單及索引來源目錄](/shots/zh/gvs-stage-assets-load.webp)
+
+## 核對圖片索引連結
+
+選取要核對的列。本例的 **Workshop Quill** 在 `stg_vs_2` 顯示紅色 DIR，代表刻意缺少的圖片。
+
+![原生 Quill 關卡顯示缺少的 stg_vs_2 BIN 路徑](/shots/zh/gvs-stage-assets-missing.webp)
+
+搜尋 **Workshop Harbor**。它的 `stg_grd_1` 和 `stg_full` 都有綠色 DIR，兩者指向練習目錄內的 `a2/a26c4051.bin`。
+
+![原生 Harbor 結果顯示兩個已找到的圖片欄位和獨立缺少的 fileName 參照](/shots/zh/gvs-stage-assets-lookup.webp)
+
+## 轉換可用的貼圖
+
+按 **提取全部图片资源**，選擇空白 **输出目录**。即使搜尋結果僅有一列，批次仍會掃描整份已載入清單的圖片參照。
+
+![原生提取設定顯示獨立輸出目錄及一個已去重的 BIN](/shots/zh/gvs-stage-assets-output.webp)
+
+開啟 **BIN 提取状态** 核對本次納入的路徑。重複參照只計一次，缺少的圖片 BIN 會被略過；地圖的 `fileName` 不會納入此清單。
+
+![原生 BIN 狀態顯示一個存在的索引封包，並說明缺少的路徑已排除](/shots/zh/gvs-stage-assets-bins.webp)
+
+按 **开始提取并转换**。本例回報 **成功（1）**、**失败（0）**，`WorkshopHarborSignal.png` 取自貼圖內部名稱，不是 BIN 的雜湊。
+
+![原生結果列出已寫到獨立輸出目錄的原創練習 PNG](/shots/zh/gvs-stage-assets-png.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+中文介面的轉換進度仍可能顯示英文，例如 `Phase 2/2: Done 0.nutexb`。請核對 **成功**、**失败** 及輸出路徑來確認結果。
+</KnownIssue>
+
+再次執行同樣的轉換會產生 `WorkshopHarborSignal_1.png`，不會覆寫第一張 PNG。本例的兩張圖片像素相同。
+
+![第二次原生轉換的 PNG 檔名帶有編號](/shots/zh/gvs-stage-assets-rerun.webp)
+
+## 核對解出的貼圖
+
+在 **Misc Tools** 按 **打开 Nutexb 视图**，開啟輸出資料夾內的 `_gvs_extract_temp`。選 `1.nutexb`，核對圖案、內部名稱以及本例的 48 × 32 大小。
+
+![原生貼圖檢視顯示原創練習色塊以及大小和格式](/shots/zh/gvs-stage-assets-handoff.webp)
+
+這次使用原創練習素材，沒有修改清單或轉換關卡幾何。未重打包，也未在遊戲中測試。

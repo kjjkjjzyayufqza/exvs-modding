@@ -1,0 +1,40 @@
+---
+title: "旧レイアウトの Navi パックを設定済みのフォルダーへ移す"
+description: "直下にある読み取り専用の Navi パックを見つけ、バックアップ後に設定済みのルートへ移して確認します。"
+---
+
+展開済み Over Boost ワークスペースのコピーを使います。移動前に `navi_list` と同じ階層の `navi_list_structure.json` を、ワークスペースの外へバックアップします。
+
+## 移動元と移動先を確かめる
+
+1. [EXVS2 Workspace](../workflow/workspace.mdx) の **CHARACTER > Navi** を開きます。この例では **Navi List** に、直下の `navi_list/navi_list.bin` が読み取り専用で、移動先が `012list/navi_list/navi_list.bin` と表示されます。
+
+![Navi List に直下の読み取り専用ファイルと Move to new の移動先が表示される](/shots/en/workspace-legacy-navi-legacy.webp)
+
+2. 設定を確認するには、ワークスペースのパスの横にあるスライダーアイコンから **Workspace layout** を開きます。`list.navi` までスクロールし、接頭辞が `012list` で **Legacy flat read fallback** が有効であることを確認して、設定を変えずに閉じます。
+
+![アプリの Workspace layout に Navi のルートと有効な旧レイアウト読み込み設定が表示される](/shots/en/workspace-legacy-navi-layout.webp)
+
+## バックアップ済みのコピーだけを移す
+
+1. 移動先にパックのフォルダーも、対応する構造 JSON も存在しないことを確認します。移動先のフォルダーがある例では **Move to new** が拒否され、元のファイルは残ります。
+
+![アプリが使用済みの練習用フォルダーへの移動を拒否する](/shots/en/workspace-legacy-navi-occupied.webp)
+
+移動先がすでにあれば作業を止め、空いているワークスペースのコピーを使います。警告を消すために既存ファイルを削除したり上書きしたりしません。
+
+2. 移動先が空いているコピーで、読み取り専用の表示にある **Move to new** を押します。フォルダーと構造 JSON はその場で移動し、二重にコピーされません。
+
+![Navi List の読み込み先が移動先になり、内容は同じで読み取り専用の表示が消える](/shots/en/workspace-legacy-navi-routed.webp)
+
+## 新しいルートを確認する
+
+1. **Search files...** に `navi_list.bin` と入力します。`012list > navi_list` に入り、Navi List が開いているファイルと一致することを確認して、絞り込みを解除します。
+
+![アプリのファイルツリーを絞り込むと 012list へ移動した Navi ファイルが表示される](/shots/en/workspace-legacy-navi-filter.webp)
+
+2. **Reload** を押してワークスペースを開き直し、同じ Navi の行を新しいルートで確認します。パックの移動だけなら行を編集したり **Save File** を押したりする必要はありません。
+
+![アプリを起動し直しても同じ自作 Navi 行が設定済みのフォルダーから開く](/shots/en/workspace-legacy-navi-cold.webp)
+
+この例では `navi_list` のフォルダー名も構造ファイル内の相対パスも変えません。名前が変わる移動、構造メタデータの変換、再パック、ゲーム内の動作は扱いません。

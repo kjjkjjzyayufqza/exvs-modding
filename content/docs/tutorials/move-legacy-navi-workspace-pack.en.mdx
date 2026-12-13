@@ -1,0 +1,40 @@
+---
+title: "Move a legacy flat Navi pack into its workspace route"
+description: "Identify a read-only flat Navi pack, move a backed-up pair into the configured folder, and verify it after reopening."
+---
+
+Work on a copy of an extracted Over Boost workspace. Back up both `navi_list` and its sibling `navi_list_structure.json` outside the workspace before using the move command.
+
+## Confirm the source and destination
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open **CHARACTER > Navi**. In this example the **Navi List** banner says the top-level `navi_list/navi_list.bin` is read-only and shows the configured destination `012list/navi_list/navi_list.bin`.
+
+![The native Navi List shows the flat source, its read-only warning, and the destination of Move to new](/shots/en/workspace-legacy-navi-legacy.webp)
+
+2. To review the route, open **Workspace layout** using the sliders icon next to the workspace path. Scroll to `list.navi` and check the `012list` prefix and enabled **Legacy flat read fallback**, then close without changing the layout.
+
+![The real Workspace layout shows the Navi route prefix and the enabled read fallback](/shots/en/workspace-legacy-navi-layout.webp)
+
+## Move only the copied pair
+
+1. Check that neither the destination pack folder nor its sibling structure JSON already exists. In the occupied-folder test, **Move to new** is refused and the flat pair stays where it was.
+
+![The app refuses to move into an occupied practice destination](/shots/en/workspace-legacy-navi-occupied.webp)
+
+If the destination already exists, stop and use a clean workspace copy. Do not delete or overwrite existing files to clear the warning.
+
+2. On the clean copy, click **Move to new** in the read-only banner. It moves the folder and the structure JSON immediately; it does not make a second copy.
+
+![Navi List opens the same rows from the routed path and no longer shows the legacy notice](/shots/en/workspace-legacy-navi-routed.webp)
+
+## Check the new route
+
+1. Use **Search files...** to look for `navi_list.bin`. Under `012list > navi_list`, confirm it is the same payload opened by Navi List, then clear the filter.
+
+![Filtering the native workspace tree identifies the moved file under 012list](/shots/en/workspace-legacy-navi-filter.webp)
+
+2. Click **Reload** and reopen the workspace to confirm the same Navi entries at the new path. No row edits or **Save File** are needed to move this pair.
+
+![A fresh native app session shows the same original Navi rows in the configured folder](/shots/en/workspace-legacy-navi-cold.webp)
+
+This example preserves the pack's `navi_list` folder name and its existing relative file links. It does not cover a move that renames the folder, structure metadata conversion, repack, or in-game use.

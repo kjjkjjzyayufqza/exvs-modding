@@ -1,0 +1,26 @@
+---
+title: "Change the app language and keep it after restarting"
+description: "Use the normal Language control, dismiss the menu without changing anything, and confirm the selected language survives restart."
+---
+
+EXVS Mod Project v0.1.18 offers **English** and **简体中文** for the app interface. This does not change the operating system language.
+
+## Choose a language
+
+1. Open **Options** > **Settings** in the top bar. If the app is already in Simplified Chinese, use **选项** > **设置**.
+
+![The actual Options popover contains the Settings entry](/shots/en/app-language-options.webp)
+
+2. Open **Language** (**语言**) and choose **English** or **简体中文**. The app switches immediately. There is no separate Save button.
+3. To leave the current language unchanged, press **Esc** while the language list is open without selecting anything.
+
+![The native Language list shows the two supported choices and the selected language](/shots/en/app-language-menu.webp)
+
+## Verify it after restarting
+
+1. Quit the app and open it again using the same installation and profile.
+2. Open **Options** > **Settings** (or **选项** > **设置**) and confirm that **Language** still shows your choice.
+
+![Actual Settings after restarting a test profile that switched to English](/shots/en/app-language-cold.webp)
+
+The selection is saved as `appLocale` in the existing `settings.json`. There is no need to edit the file or click **Save paths**. Both test profiles kept their other preferences and workspace unchanged.

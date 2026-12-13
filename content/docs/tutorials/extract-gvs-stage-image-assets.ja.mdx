@@ -1,0 +1,61 @@
+---
+title: GVS ステージリストの画像を取り出す
+description: 読み取り専用の GVS バリアントで画像 BIN を探し、自作テクスチャを PNG に変換して NUTEXB を確認する。
+icon: Images
+---
+
+メインの **Stage List** を読み込み済みの [EXVS2 Workspace](../workflow/workspace.mdx) のコピーを使う。GVS リストと元のインデックス付き BIN は、空の画像出力先とは別に置く。
+
+## GVS バリアントを開く
+
+**STAGE → Stages** で **Load GVS** を押す。これは EXVS2 Workspace 内の読み取り専用表示であり、別の [GVS Workspace の名前編集](./gvs-stage-list-rename.mdx) ではない。
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+メインの Stage List がないと **Load GVS** を押せても選択画面が開かない場合がある。メインの Stage List を読み込めるワークスペースのコピーで開き直す。
+</KnownIssue>
+
+![実際のメイン Stage List エラー画面では Load GVS が有効だが選択画面は開いていない](/shots/en/gvs-stage-assets-load-blocked.webp)
+
+GVS リストと **Search directory** を選び、**Apply** を押す。個別のインデックスフォルダーではなく、それらの親フォルダーを検索先にする。
+
+![実際の GVS バリアント選択画面に自作リストと索引付きの検索元が表示されている](/shots/en/gvs-stage-assets-load.webp)
+
+## 画像の参照を確認する
+
+対象の行を選ぶ。この例の **Workshop Quill** では、意図的に用意していない `stg_vs_2` 画像の DIR が赤い。
+
+![実際の Quill の行に不足している stg_vs_2 の BIN パスが表示される](/shots/en/gvs-stage-assets-missing.webp)
+
+**Workshop Harbor** を検索する。`stg_grd_1` と `stg_full` の DIR が緑で、どちらも練習ディレクトリの `a2/a26c4051.bin` を指す。
+
+![実際の Harbor の行で二つの画像参照が見つかり、別の fileName は未検出](/shots/en/gvs-stage-assets-lookup.webp)
+
+## 見つかったテクスチャを変換する
+
+**Extract all image assets** を押して、空の **Output directory** を選ぶ。検索結果が一行でも、処理対象は読み込んだリスト全体の画像参照になる。
+
+![実際の抽出設定に別の出力先と重複を除いた一個の BIN が表示されている](/shots/en/gvs-stage-assets-output.webp)
+
+**BIN extraction status** で対象のパスを確認する。重複参照をまとめ、存在しない画像 BIN は除外する。この一覧には地形の `fileName` は含まれない。
+
+![実際の BIN ステータスは一つの既存ファイルと不足パス除外を表示している](/shots/en/gvs-stage-assets-bins.webp)
+
+**Start extract and convert** を押す。この例は **Success (1)** と **Failed (0)** を表示し、BIN ハッシュではなく内部名から `WorkshopHarborSignal.png` を作る。
+
+![実際の結果に別の出力先へ書き出した自作練習 PNG が表示されている](/shots/en/gvs-stage-assets-png.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+中国語インターフェースでも変換工程が `Phase 2/2: Done 0.nutexb` のように英語で表示される場合がある。**Success**、**Failed** に相当する件数と出力パスで結果を確認する。
+</KnownIssue>
+
+同じ変換を再実行すると、最初の PNG を上書きせずに `WorkshopHarborSignal_1.png` ができる。この例では二つの画像のピクセルが一致した。
+
+![再実行した実際の結果には番号付きの PNG ファイルが表示されている](/shots/en/gvs-stage-assets-rerun.webp)
+
+## 展開されたテクスチャを確認する
+
+**Misc Tools** の **Open Nutexb View** から、出力先にある `_gvs_extract_temp` を開く。`1.nutexb` を選び、絵柄、内部名、この例の 48 × 32 のサイズを確認する。
+
+![実際のテクスチャビューアーで自作色見本とそのサイズや形式を確認できる](/shots/en/gvs-stage-assets-handoff.webp)
+
+この例では自作データだけを使い、リストの編集やステージ地形の変換はしていない。再パックやゲーム内確認も行っていない。

@@ -1,0 +1,61 @@
+---
+title: Extract images from a GVS Stage List
+description: Resolve indexed image BINs in the read-only GVS variant, convert one original texture to PNG, and inspect its extracted NUTEXB.
+icon: Images
+---
+
+Use a copy of [EXVS2 Workspace](../workflow/workspace.mdx) with its main **Stage List** already loaded. Keep the GVS list and indexed source BINs separate from a new empty image output folder.
+
+## Open GVS variant
+
+In **STAGE → Stages**, click **Load GVS**. This is the read-only GVS variant inside EXVS2 Workspace, not the separate [GVS Workspace name editor](./gvs-stage-list-rename.mdx).
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+If the main Stage List is missing, **Load GVS** can remain enabled without opening the chooser. Open a workspace copy whose main Stage List loads successfully before trying again.
+</KnownIssue>
+
+![The actual main Stage List error pane has an enabled Load GVS button but no chooser](/shots/en/gvs-stage-assets-load-blocked.webp)
+
+Choose the GVS list file and its **Search directory**, then click **Apply**. Point the search directory to the parent of the indexed folders, not to a single index folder.
+
+![The native GVS variant chooser shows the original Stage List and indexed source root](/shots/en/gvs-stage-assets-load.webp)
+
+## Check the indexed image links
+
+Select the row you want to inspect. Here, **Workshop Quill** has a red DIR for an intentionally absent `stg_vs_2` image.
+
+![The native Quill stage shows the missing stg_vs_2 BIN path](/shots/en/gvs-stage-assets-missing.webp)
+
+Search for **Workshop Harbor**. Its `stg_grd_1` and `stg_full` both have a green DIR and point to `a2/a26c4051.bin` in the practice directory.
+
+![The actual Harbor result shows two present image fields and a separate missing fileName reference](/shots/en/gvs-stage-assets-lookup.webp)
+
+## Convert the available textures
+
+Click **Extract all image assets** and pick an empty **Output directory**. The batch scans image references across the entire loaded list, even if the search shows one row.
+
+![The native extraction setup targets the separate output directory and one unique BIN](/shots/en/gvs-stage-assets-output.webp)
+
+Open **BIN extraction status** to check the included paths. Duplicate links count once and missing image BINs are excluded; this list does not include the map's `fileName` reference.
+
+![The native BIN status reports one existing indexed archive and says missing paths are excluded](/shots/en/gvs-stage-assets-bins.webp)
+
+Click **Start extract and convert**. This example reports **Success (1)** and **Failed (0)**, with `WorkshopHarborSignal.png` named from the texture rather than the BIN hash.
+
+![The native result lists the original practice PNG in the separate output folder](/shots/en/gvs-stage-assets-png.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+In the Chinese interface, the conversion phase can still appear in English, such as `Phase 2/2: Done 0.nutexb`. Check **Success**, **Failed**, and the output path to confirm the result.
+</KnownIssue>
+
+Running the same conversion again creates `WorkshopHarborSignal_1.png` without replacing the first PNG. The two files have the same pixels in this test.
+
+![A second native run shows the suffixed PNG name](/shots/en/gvs-stage-assets-rerun.webp)
+
+## Inspect the extracted texture
+
+In **Misc Tools**, click **Open Nutexb View** and open the output's `_gvs_extract_temp` folder. Select `1.nutexb` and check the image, its internal name, and the 48 × 32 size in this example.
+
+![The native texture viewer displays the original practice swatch and its size and format](/shots/en/gvs-stage-assets-handoff.webp)
+
+This exercise uses original practice assets and does not edit the lists or convert stage geometry. No repack or in-game test was performed.

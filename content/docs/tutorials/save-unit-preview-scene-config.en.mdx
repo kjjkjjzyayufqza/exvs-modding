@@ -1,0 +1,32 @@
+---
+title: "Save and reopen a Unit Model preview scene"
+description: "Export preview settings and model paths as JSON, then restore model visibility and the viewport grid without changing source files."
+---
+
+Use the **EXVS2 Unit Model Editor** in EXVS Mod Project v0.1.18 with models already on disk. This is a preview preset, not a Scene Edit export or a game pack.
+
+## Save two models and their preview settings
+
+1. Click **Open .numdlb** for the main model, then **Add .numdlb** for the second model. The Workshop example uses `workshop_core` and `workshop_addon`.
+2. In **Inspect** > **Preview** > **Collection**, click the eye next to `workshop_addon` to hide it. In **Display settings**, keep **Standard** as the preview style and turn **Grid** off.
+3. Click **Export scene** and save `Workshop-Preview.json`. The JSON refers to the models by file path; it does not contain the model files.
+
+![Actual Unit Model Editor preview toolbar with Export scene and Import scene](/shots/en/preview-scene-json-actions.webp)
+
+Keep the models at the same paths when reopening the JSON. Check the file for local paths before sharing it.
+
+## Reopen the preview and test one setting
+
+1. Open a fresh Unit Model Editor and choose **Import scene** with `Workshop-Preview.json`. Check that both models are back in **Collection**, the addon remains hidden, and **Grid** is off.
+
+![A fresh native import leaves Workshop Core visible without viewport grid lines](/shots/en/preview-scene-json-restored.webp)
+
+![The actual restored preview has Grid switched off](/shots/en/preview-scene-json-grid-off.webp)
+
+2. For a separate variant, copy the JSON and change only `renderSettings.showGrid` to `true`. Import that copy: the grid returns, but the addon stays hidden.
+
+![The second native import restores grid lines around the same visible Workshop Core](/shots/en/preview-scene-json-grid-on-variant.webp)
+
+Import can refit the viewport, so camera framing can change even when the models stay in place. The JSON in this test was not a saved camera position.
+
+The source model files stayed unchanged; importing a preview preset does not repack them. This example does not test bone poses, motion playback, or in-game behavior.

@@ -1,0 +1,44 @@
+---
+title: "Group scene placements and undo a test move"
+description: "Select two scene placements, check which object the move handle changes, and undo an unsaved move or duplicate."
+---
+
+Use a copy of an extracted OB stage. This example uses two original Workshop placements, **Amber perch** and **Teal bench**, and never saves the stage.
+
+## Select two placed instances
+
+1. In [Scene Edit](../editors/scene.mdx), use **File** → **Open Stage Folder**. In **Outliner**, the `(1)` child under each model is a placed instance, not the model folder.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+In the tested native Linux build, Ctrl-clicking a second placed instance in **Outliner** left the first selected without adding the second. Use the viewport selection box below for this exercise.
+</KnownIssue>
+
+2. Click the amber instance and Shift-click the teal instance to select a range, then press **F** to frame it. Hide `base` with its eye button and scroll back enough to see both props.
+
+3. Press **Esc** to clear the range, then drag a selection box from empty viewport space around both props. Confirm both instance rows are selected and press **Ctrl+G** to put them in **Group 1**.
+
+![Two original placed instances grouped in the native Outliner](/shots/en/scene-group-instances.webp)
+
+## Move one instance, then restore it
+
+1. Check the active row under **Details** → **Placement**, then press **W** for **Move** and drag the green Y handle. Here **Teal bench** moved from Y `0.15` to about `1.22` while **Amber perch** stayed at `0.45`.
+
+![Native move handle changes Teal bench in the group](/shots/en/scene-group-primary-moved.webp)
+
+`Group 1` organizes the Outliner. The handle moves only the active placement, which need not be the same item in each selection.
+
+2. Press **Ctrl+Z** to restore the starting Y. Press **Ctrl+Y** to redo the same move, then **Ctrl+Z** again to return to the original placement values.
+
+![Native Undo restores the starting transform](/shots/en/scene-group-undo.webp)
+
+## Duplicate and hide without deleting a model
+
+1. Select only **Teal bench** in **Placement** and press **Ctrl+D**. The third row references the same model and starts with the same transform; **Ctrl+Z** returns to two rows.
+
+![Third placement row uses the same Teal bench model and transform](/shots/en/scene-group-duplicate.webp)
+
+2. Click the eye on the teal instance in **Outliner** to hide it, then click again to show it. The amber prop stays visible and **Placement** still lists both rows.
+
+![Only the amber prop remains visible and both native placement rows stay listed](/shots/en/scene-group-hidden.webp)
+
+No stage files changed in this test. The native Linux test used the [fixture-only path adjustment](./validate-stage-and-clear-scene-cache.mdx); see [restoring object order](./restore-scene-object-order.mdx) for changing the order, not grouping the view.

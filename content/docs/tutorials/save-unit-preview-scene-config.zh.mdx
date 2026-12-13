@@ -1,0 +1,32 @@
+---
+title: "儲存並重開機體模型預覽場景"
+description: "將預覽設定與模型路徑匯出為 JSON，重新載入隱藏狀態和地面格線，不修改原始模型。"
+---
+
+使用 EXVS Mod Project v0.1.18 的 **EXVS2 Unit Model Editor**，準備磁碟上的模型。本篇使用的是預覽設定，不是 Scene Edit 匯出或遊戲封包。
+
+## 儲存兩個模型和預覽設定
+
+1. 點 **打开 .numdlb** 開主模型，再點 **添加 .numdlb** 加入第二個。Workshop 範例使用 `workshop_core` 與 `workshop_addon`。
+2. 在 **检查** > **预览** > **集合** 點 `workshop_addon` 旁的眼睛把它隱藏。在 **显示设置** 使用 **标准** 預覽風格，並關閉 **网格**（地面格線）。
+3. 點 **导出场景**，儲存為 `Workshop-Preview.json`。JSON 只以路徑引用模型，不包含模型檔本身。
+
+![原生機體模型預覽工具列，顯示导出场景與导入场景](/shots/zh/preview-scene-json-actions.webp)
+
+重新載入時，模型需要留在原路徑。分享 JSON 之前先檢查它是否含有自己的本機路徑。
+
+## 重開預覽並驗證一項設定
+
+1. 新開 Unit Model Editor，用 **导入场景** 載入 `Workshop-Preview.json`。確認 **集合** 裡有兩個模型，addon 仍被隱藏，**网格** 仍關閉。
+
+![在新開的原生 App 匯入後，只顯示 Workshop Core，沒有地面格線](/shots/en/preview-scene-json-restored.webp)
+
+![原生還原的預覽中，网格開關為關閉](/shots/zh/preview-scene-json-grid-off.webp)
+
+2. 若要做另一個版本，複製 JSON，只將 `renderSettings.showGrid` 改成 `true`。匯入這份副本後，格線會出現，但 addon 仍保持隱藏。
+
+![匯入第二份 JSON 後，實際原生視口在同一個 Workshop Core 周圍顯示地面格線](/shots/en/preview-scene-json-grid-on-variant.webp)
+
+匯入時預覽可能重新取景，視角變化不代表模型位移。本例的 JSON 未保存相機位置。
+
+原始模型檔未改動，匯入預覽設定不會進行封包重打。本篇未測試骨骼姿勢、動作播放或遊戲內行為。
