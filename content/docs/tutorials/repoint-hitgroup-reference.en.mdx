@@ -1,0 +1,31 @@
+---
+title: "Repoint one Hit Group reference"
+description: "Match the paired Interaction ID table, edit one link, and verify it after reloading."
+---
+
+Work on backups in a disposable Over Boost workspace. The example uses two original synthetic tables, not game assets.
+
+## Open the definition and its paired table
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open PARAM > **Param** and select **Hit group ID def** under **Table type**. Use **File** to open the verified `hitgroupiddef.bin`.
+2. Select `0x00004B12`, expand **Related Interaction ID table**, and open the matching `interactionid.bin` under **Paired Interaction ID file**. Scroll within the panel to the **Interaction ID** reference card.
+3. **Not loaded** means there is no paired table loaded; **Missing entry** means the ID was not found in the loaded table. Stop before saving if the reference is missing, even if the paired file has the right name.
+
+![The native related panel shows Missing entry when an unrelated companion is loaded](/shots/en/workspace-hitgroup-mapping-missing.webp)
+
+The correct pair shows a green link icon for `0x00004C21`. Check the paired file again if the editor remembers a different path.
+
+![The source row's original reference resolves in the paired Interaction ID table](/shots/en/workspace-hitgroup-mapping-before.webp)
+
+## Change only the reference
+
+1. Collapse the related panel and filter for `interactionId`. For the sample row, change the left decimal input from `19489` to `19490`, which is `0x00004C22`.
+2. Leave the row ID, `boneId`, `modelHash`, and volume fields unchanged. Reopen the related panel and verify that the new ID resolves in the paired table before clicking **Save**.
+
+![The original synthetic row with its new interactionId before Save](/shots/en/workspace-hitgroup-mapping-edit.webp)
+
+3. Click **Save**, then **Reload**. Reselect `0x00004B12`, reopen the related panel, and check that `0x00004C22` still resolves.
+
+![After Reload the native related panel resolves the new reference](/shots/en/workspace-hitgroup-mapping-reload.webp)
+
+Only the reference in `hitgroupiddef.bin` changed. This verifies the offline table link, not hit behavior, repacking, or gameplay.

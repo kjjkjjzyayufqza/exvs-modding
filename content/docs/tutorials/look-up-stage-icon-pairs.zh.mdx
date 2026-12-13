@@ -1,0 +1,43 @@
+---
+title: "查找成對的 EXVS2 關卡圖示"
+description: "比對兩組圖示，並核對關卡列表的現有索引指向哪兩張圖。"
+---
+
+## 核對兩組圖示
+
+1. 用 **EXVS2 Workspace** 開啟已提取的工作區。在 **STAGE** 下開啟 **Stage icons**。
+2. 分別核對兩組的 **Structure** 路徑和 **已加载** 數量。此例的 `009gui/ms_s_s_structure.json` 有三張圖示，`009gui/ms_s_l_structure.json` 有兩張。
+
+![關卡圖標列表顯示兩組各自的結構檔和圖示](/shots/zh/stage-icons-two-groups.webp)
+
+3. 將滑鼠移到兩組都看得到的同一個 **Index**。兩邊會同時高亮，名稱和 **fileIndex** 不同也不影響對照。
+
+![兩組 Index 1 同時加框，名稱和 fileIndex 各不相同](/shots/zh/stage-icons-linked-index.webp)
+
+4. 在一組的 **按名称或索引搜索…** 輸入條件。範例右側搜尋 `1`，左側仍保留三張圖示。
+
+![只在右側搜尋索引 1，第一組沒有變動](/shots/zh/stage-icons-separate-filter.webp)
+
+## 核對關卡的現有引用
+
+1. 在 **STAGE** 下開啟 **Stages**，選取要查看的關卡。開啟 **Icon Index（同时索引两张图）** 旁的選擇器。
+2. 查看 **已选索引** 和兩張預覽。儲存的值是兩組共用、從 0 起算的清單位置，不是包內檔案的 **fileIndex**。
+3. 可用任一組的圖名搜尋。輸入 `wide-cross` 會找到相同的 **索引 1** 圖示組合。按 **Esc** 關閉，不要點選其他列。
+
+![關卡的現有索引 1 同時對應 Arc 和 Wide Cross 圖示](/shots/zh/stage-icons-stage-reference.webp)
+
+某個索引可能只有其中一組有圖。本例 **索引 2** 的第一組有圖示，較短的第二組顯示 **(empty)**。
+
+![索引 2 顯示第一組圖示，第二組對應位置為空](/shots/zh/stage-icons-stage-unpaired.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+第二組的結構檔格式不正確時，第一組即使在 **Stage icons** 能讀取，**Stage Icon Index 选择器** 也可能把兩組都隱藏。選擇器會顯示 **未知错误** 和 **没有结果**。
+
+</KnownIssue>
+
+![第二組的結構檔格式不正確，第一組仍能載入](/shots/zh/stage-icons-invalid-second-pack.webp)
+
+![同一個測試副本中，關卡圖示索引選擇器兩組預覽都不顯示](/shots/zh/stage-icons-picker-missing-groups.webp)
+
+回到 **Stage icons** 核對兩組的結構檔路徑，再重開有兩個有效資源包的工作區。這次使用自製圖示做唯讀驗證，未修改或重新打包。

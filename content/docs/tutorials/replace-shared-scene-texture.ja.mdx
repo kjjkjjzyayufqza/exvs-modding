@@ -1,0 +1,37 @@
+---
+title: "シーンの共有テクスチャを置換する"
+description: "OB シーンでテクスチャを共有するモデルを確認し、複製で置換してから開き直して検証します。"
+---
+
+展開済みの OB ステージの作業用コピーを [Scene Edit](../editors/scene.mdx) で開きます。この例では自作の Workshop シーンを使います。
+
+## テクスチャを使うモデルを確認する
+
+1. 左側の **テクスチャ** タブで、**共有テクスチャフォルダー** の `spare_frame.nutexb` を探します。`×2` は、2 つのモデルがこのテクスチャを使っていることを示します。
+2. 右側の **詳細** → **テクスチャ** で **Loaded Nutexb** の一覧を確認します。`spare_frame` は `base` と `companion (0)` が共有し、`spare_panel` は `base` だけが使っています。
+
+![実際の Loaded Nutexb 一覧には spare_frame を使う base と companion、および spare_panel を使う base が表示される](/shots/en/scene-shared-texture-users.webp)
+
+3. `spare_frame.nutexb` を右クリックします。**削除（numatb が参照中）** は無効なので、両方のモデルで同じファイルを使い続ける場合は **置換** を選びます。
+
+![実際のシーンテクスチャメニューでは spare_frame.nutexb の削除が無効になっている](/shots/en/scene-shared-texture-guard.webp)
+
+## ステージのコピー内で置換する
+
+1. **置換** を選び、ダイアログに `spare_frame.nutexb` が表示されていることを確認します。この例では **変換用 DDS 形式** を検出された `BC7RgbaUnormSrgb` のままにします。
+
+![実際の置換ダイアログに spare_frame.nutexb と検出された BC7 sRGB 形式が表示される](/shots/en/scene-shared-texture-replace.webp)
+
+2. 元のファイルを変更しない場合は、画像を選ぶ前に **キャンセル** を押します。
+3. 置換する場合は **置換** を開き直し、**選択して置換** を押して `spare_frame.png` を選びます。共有 NUTEXB はすぐに上書きされ、ステージを別途保存する必要はありません。
+
+## 開き直して確認する
+
+1. ステージのコピーを開き直し、`spare_frame.nutexb` を右クリックして **プレビュー** を選びます。この例では元の青みのある灰色が金色とオレンジに変わります。
+2. **Loaded Nutexb** に戻り、`spare_frame` に両方のモデルが引き続き表示され、`spare_panel` が変わっていないことを確認します。
+
+![ステージを開き直した実際のプレビューには金色とオレンジのピクセルが表示される](/shots/en/scene-shared-texture-reopened.webp)
+
+ピクセルを別途確認するには、同じメニューで **PNG にエクスポート** を選び、ステージの外に出力します。
+
+この例ではテクスチャの追加、キャッシュの消去、ステージの再パック、ゲーム内での動作確認は行いません。

@@ -1,0 +1,37 @@
+---
+title: "替換場景的共用紋理"
+description: "找出哪些 OB 場景模型共用紋理，在副本中替換後重新開啟驗證。"
+---
+
+在[場景編輯器](../editors/scene.mdx)開啟一份可捨棄的 OB 場景解包副本。本例使用原創合成的 Workshop 場景。
+
+## 確認哪些模型使用這張紋理
+
+1. 在左側 **纹理** 分頁的 **共享纹理文件夹** 找到 `spare_frame.nutexb`。`×2` 表示有兩個模型使用這張紋理。
+2. 在右側開啟 **详情** → **纹理** → **已加载 Nutexb**。`base` 和 `companion (0)` 共用 `spare_frame`，而 `spare_panel` 只有 `base` 使用。
+
+![實際的已加载 Nutexb 清單顯示 spare_frame 由 base 與 companion 共用，spare_panel 只有 base 使用](/shots/zh/scene-shared-texture-users.webp)
+
+3. 對 `spare_frame.nutexb` 按右鍵。**移除（被 numatb 引用）** 是停用的；若要兩個模型繼續共用同一檔案，請選 **替换**。
+
+![場景編輯器的紋理選單停用 spare_frame.nutexb 的移除項目](/shots/zh/scene-shared-texture-guard.webp)
+
+## 在場景副本中替換檔案
+
+1. 選擇 **替换**，確認對話框顯示 `spare_frame.nutexb`。本例的 **转换用 DDS 格式** 保留偵測到的 `BC7RgbaUnormSrgb`。
+
+![實際的替換對話框顯示 spare_frame.nutexb 及偵測到的 BC7 sRGB 格式](/shots/zh/scene-shared-texture-replace.webp)
+
+2. 若要保留原檔，請在選擇圖片前按 **取消**。
+3. 要套用替換時，重新開啟 **替换**，按 **选择并替换**，選取 `spare_frame.png`。編輯器會立刻覆寫磁碟上的共用 NUTEXB，不必另行儲存場景。
+
+## 重新開啟並驗證
+
+1. 重新開啟場景副本，再對 `spare_frame.nutexb` 按右鍵並選 **预览**。本例會顯示金色和橙色，取代原來的灰藍色。
+2. 回到 **已加载 Nutexb** 確認 `spare_frame` 仍列出兩個模型，而 `spare_panel` 沒有變動。
+
+![重新開啟後的實際紋理預覽顯示新的金色和橙色像素](/shots/zh/scene-shared-texture-reopened.webp)
+
+若要另外核對像素，可從同一個右鍵選單選 **导出为 PNG**，並選擇場景資料夾以外的位置。
+
+本例未新增紋理、清除快取、重新封包或在遊戲中測試。

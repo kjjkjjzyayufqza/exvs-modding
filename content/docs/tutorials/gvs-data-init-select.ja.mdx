@@ -1,0 +1,32 @@
+---
+title: "GVS の Data init でテーブルを1件だけ展開する"
+description: "GVS のカタログから Stage List だけを選び、欠落項目はそのままにし、展開した練習データを確認します。"
+---
+
+EXVS Mod Project v0.1.18 を使い、[GVS Stage List 練習セット](/fixtures/ps4/gvs-stage-init-fixture.zip) を展開します。内容はオリジナルのアーカイブ1件と架空のテーブル2行で、プレイできるステージやメーカー配布の素材ではありません。
+
+## GVS の入力先とワークスペースを指定する
+
+1. **GVS · PS4** の **GVS Workspace** > **Data init** を開きます。ダイアログの見出しが **GVS data init** であることを確認します。
+2. **Game folder** に、`archives` を含む `GVS-Stage-Init-Workshop` を指定します。**Workspace folder** は別の空フォルダを選択します。**Overwrite existing packages** はオフのままです。練習用の入力先では `1 / 32 available` と表示されます。
+3. `CE74091E` を検索し、**Stage List** の **Details** を押します。`archives/CE/` 内の入力ファイルと、ワークスペース側の `012list/stage_list` が表示されます。この時点ではまだ展開されていません。
+
+![Stage List の入力先と別の出力先を表示した GVS Data init の実画面](/shots/en/gvs-data-init-path.webp)
+
+## 選んだテーブル1件だけを展開する
+
+1. 検索を消し、**Group** を **Lists**、**Sort** を **By status** にして、**Batch** を押します。**Stage List** だけにチェックを入れます。**Boss List**（`367CF942`）は意図的に **Missing** で、チェックできません。
+2. **Overwrite existing packages** をオフのまま **Extract 1 item** を押します。**Extracted: 1** と表示され、**Stage List** だけに **Open** が出ることを確認します。
+
+![Stage List のみを選び、欠落している Boss List が無効な GVS の実画面](/shots/en/gvs-data-init-selected.webp)
+
+![1件だけの展開が完了した GVS Data init の実画面](/shots/en/gvs-data-init-result.webp)
+
+## 展開したテーブルを確認する
+
+1. **Stage List** の **Open** を押します。ワークスペースに `012list/stage_list/stage_list.bin` と、隣の `012list/stage_list_structure.json` ができます。Boss List は書き込まれません。
+2. **STAGE** グループの **Stages** を選び、**Stage list** を表示します。`120` が **Workshop Pier**、`240` が **Workshop Gate** であることを確認します。変更や保存は不要です。
+
+![展開した2行を表示した GVS の Stage list 実画面](/shots/en/gvs-data-init-readback.webp)
+
+この練習では **Known content**、テーブルの編集、ゲーム内の読み込みは検証しません。別ファイルへの再梱包は [GVS アーカイブの手順](./gvs-archive-roundtrip.mdx) を参照してください。

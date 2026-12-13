@@ -1,0 +1,32 @@
+---
+title: "用 GVS 資料初始化解包一張表格"
+description: "在 GVS 目錄只勾選 Stage List，保留缺失項，再讀回已解包的練習表格。"
+---
+
+使用 EXVS Mod Project v0.1.18，解壓 [GVS Stage List 練習包](/fixtures/ps4/gvs-stage-init-fixture.zip)。裡面只有一個原創封包和兩筆虛構表格記錄，不含可玩的關卡或發行商檔案。
+
+## 設定 GVS 來源與工作區
+
+1. 在 **GVS · PS4** 區塊開啟 **GVS Workspace** > **数据初始化**，確認視窗標題是 **GVS 数据初始化**。
+2. 在 **游戏文件夹** 選包含 `archives` 的 `GVS-Stage-Init-Workshop`。在 **工作区文件夹** 選另一個空資料夾。保持 **覆盖已有工作包** 未勾選。練習來源會顯示 `可用 1 / 32`。
+3. 搜尋 `CE74091E`，點 **Stage List** 那一列的 **详情**，核對 `archives/CE/` 下的來源以及工作區中的 `012list/stage_list`。此時還沒有解包。
+
+![GVS 原生資料初始化顯示 Stage List 來源與獨立工作區輸出路徑](/shots/zh/gvs-data-init-path.webp)
+
+## 只解包一個勾選的表格
+
+1. 清除搜尋，將 **分组** 設為 **列表**、**排序** 設為 **按状态**，再點 **批量**。只勾 **Stage List**。**Boss List**（`367CF942`）在練習中刻意留為 **缺失**，無法勾選。
+2. 確認 **覆盖已有工作包** 未勾選，再點 **解包 1 项**。完成後應顯示 **已解包：1**，只有 **Stage List** 出現 **打开**。
+
+![GVS 原生批量選取只勾 Stage List，缺失的 Boss List 無法勾選](/shots/zh/gvs-data-init-selected.webp)
+
+![GVS 原生資料初始化完成，只解包一個工作包](/shots/zh/gvs-data-init-result.webp)
+
+## 讀回練習表格
+
+1. 點 **Stage List** 那一列的 **打开**。工作區只新增 `012list/stage_list/stage_list.bin` 和同層結構檔 `012list/stage_list_structure.json`，沒有 Boss List。
+2. 在 **STAGE** 群組選 **Stages**，開啟 **关卡列表**。核對 `120` 為 **Workshop Pier**、`240` 為 **Workshop Gate**。不需要修改或儲存。
+
+![GVS 原生關卡列表顯示已解包的兩筆原創練習記錄](/shots/zh/gvs-data-init-readback.webp)
+
+這個練習不使用 **已知内容**、不修改表格，也不驗證遊戲內載入。另存封包請看 [GVS 封包解包與重打包](./gvs-archive-roundtrip.mdx)。

@@ -1,0 +1,43 @@
+---
+title: "Edit a saved motion bundle"
+description: "Rename a bound clip, change its model ID, replace its contents, and restore body-first order."
+---
+
+Use a local copy of an extracted motion pack, including its sibling structure JSON. This Workshop example uses the bundle from [Add a body-first motion bundle](./add-motion-bundle.mdx), with the starting order deliberately reversed on the copy.
+
+Before the first **Apply**, keep an untouched backup of the test folder and its sibling `<pack>_structure.json`.
+
+## Rename a clip and change its model ID
+
+1. Load the pack under PACK > **Motion** and leave the display on **LE**. Select `addon_clip.nuanmb`, then open **Edit entry** in the detail pane.
+2. Change **Name** to `addon_retuned` without the extension. Change **unk2 (LE)** to the assigned model ID `332200c1` in this example and leave the child's **unk1** at zero.
+
+![The Motion editor shows the staged new clip name and LE model ID before Apply](/shots/en/motion-entry-edit.webp)
+
+3. Click **Apply**, then **Save** before using **Refresh**. Apply renames the bound file on disk immediately; Save commits the updated name and model ID to the structure JSON.
+4. Reselect `addon_retuned.nuanmb` and verify the name and ID under **Entry identity**.
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+Using **Refresh** after **Apply** but before **Save** can bring back the old entry while leaving the file under its new name. The restored entry then points to a missing file.
+
+Click **Save** before **Refresh**. If the binding is already broken, restore the working copy from its backup.
+
+</KnownIssue>
+
+## Replace the bound file
+
+With `addon_retuned.nuanmb` selected, click **Replace .nuanmb** and choose the new source file. The example reads `addon_revision.nuanmb` and immediately replaces the contents of the existing `addon_retuned.nuanmb` without changing its name or model ID.
+
+![The native success toast confirms replacement while the binding still names addon_retuned.nuanmb](/shots/en/motion-entry-replaced.webp)
+
+Replacement alone does not require **Save**: it writes the clip file, not the structure JSON. Keep a backup before replacing.
+
+## Restore body-first order and reopen
+
+1. Search for the folder action ID `90674523` and select bundle folder `0\0\0`. In **Child order**, move `body_clip` up until it is #1.
+2. Click **Save**, then **Refresh**. Close and reopen the editor and load the same pack copy to verify `body_clip` first and `addon_retuned` second.
+
+![A fresh native app instance shows the saved body-first order and updated add-on model ID](/shots/en/motion-entry-order-saved.webp)
+
+The two unchanged clips and the replacement source matched their original bytes. This test did not delete files, repack the archive, or run the action in-game.

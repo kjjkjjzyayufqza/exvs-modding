@@ -1,0 +1,31 @@
+---
+title: "更改一筆 Hit Group 參照"
+description: "核對配對的 Interaction ID 表，修改一個參照，再重新載入確認。"
+---
+
+先備份檔案，並在可丟棄的 Over Boost 工作區副本操作。示範用兩張自製測試表，沒有使用遊戲資產。
+
+## 開啟定義表與配對表
+
+1. 在 [EXVS2 工作區](../workflow/workspace.mdx) 開啟 PARAM > **Param**，在 **Table type** 選 **Hit group ID def**。用 **File** 開啟已核對的 `hitgroupiddef.bin`。
+2. 選 `0x00004B12`，展開 **Related Interaction ID table**，從 **Paired Interaction ID file** 開啟配對的 `interactionid.bin`。在面板內捲動到 **Interaction ID** 參照卡。
+3. **Not loaded** 表示尚未載入配對表；**Missing entry** 表示已載入，但表中找不到該 ID。就算檔名相同，看到參照缺失也先停下，不要儲存。
+
+![原生面板載入不配對的表時顯示 Missing entry](/shots/zh/workspace-hitgroup-mapping-missing.webp)
+
+配對正確時，`0x00004C21` 旁會出現綠色連結圖示。若編輯器記住另一個路徑，請重新核對配對檔。
+
+![原始條目的參照在正確的 Interaction ID 表中解析成功](/shots/zh/workspace-hitgroup-mapping-before.webp)
+
+## 只修改參照
+
+1. 收合配對面板，用 `interactionId` 篩選。範例把左側十進位輸入從 `19489` 改為 `19490`，也就是 `0x00004C22`。
+2. 保留行 ID、`boneId`、`modelHash` 與體積相關欄位。再展開配對面板，確認新 ID 能解析後才按 **Save**。
+
+![儲存前，自製測試條目顯示新的 interactionId](/shots/zh/workspace-hitgroup-mapping-edit.webp)
+
+3. 按 **Save**，再按 **Reload**。重選 `0x00004B12`，展開配對面板，確認 `0x00004C22` 仍能解析。
+
+![重新載入後，原生配對面板仍可解析新參照](/shots/zh/workspace-hitgroup-mapping-reload.webp)
+
+只有 `hitgroupiddef.bin` 內的參照改變。這只驗證離線表格連結，未驗證重新打包或遊戲內的命中與玩法。

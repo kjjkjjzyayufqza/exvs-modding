@@ -1,0 +1,43 @@
+---
+title: "Look up paired EXVS2 stage icons"
+description: "Compare the two icon groups and check which images an existing Stage List index refers to."
+---
+
+## Match the two icon groups
+
+1. Open the extracted folder in **EXVS2 Workspace**. Under **STAGE**, open **Stage icons**.
+2. Check the **Structure** path and **Loaded** count for each group. This example has three icons in `009gui/ms_s_s_structure.json` and two in `009gui/ms_s_l_structure.json`.
+
+![Stage Icon List shows both groups and their separate structures](/shots/en/stage-icons-two-groups.webp)
+
+3. Hover over a row whose **Index** is visible in both groups. Both rows with that **Index** are highlighted, even if their names and **fileIndex** numbers differ.
+
+![Both Index 1 rows are outlined together despite different names and fileIndex values](/shots/en/stage-icons-linked-index.webp)
+
+4. Filter one group using **Search by name or index...**. In this test, entering `1` on the right leaves all three icons on the left.
+
+![Searching Index 1 on the right leaves Group 1 unchanged](/shots/en/stage-icons-separate-filter.webp)
+
+## Verify the stage's existing reference
+
+1. Under **STAGE**, open **Stages** and select the stage. Open the picker next to **Icon Index (indexes two images)**.
+2. Read **Selected Index** and the two previews. The stored value is a zero-based list position shared by the two groups, not a file's **fileIndex**.
+3. Search for either preview name to narrow the results. Searching `wide-cross` finds the same **Index 1** pair. Press **Esc** without choosing another row to leave the reference unchanged.
+
+![The stage already references Index 1, which pairs the Arc and Wide Cross icons](/shots/en/stage-icons-stage-reference.webp)
+
+An existing index may have an icon in only one group. At **Index 2** in this example, Group 1 has an icon and Group 2 shows **(empty)**.
+
+![Index 2 has a Group 1 icon and an empty slot in the shorter second group](/shots/en/stage-icons-stage-unpaired.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+A malformed Group 2 structure file can hide both groups in the **Stage Icon Index Picker**, even though Group 1 still loads in **Stage icons**. The picker shows **Unknown error** and **No results**.
+
+</KnownIssue>
+
+![Group 1 loads even though the Group 2 structure file is malformed](/shots/en/stage-icons-invalid-second-pack.webp)
+
+![The same malformed control makes the Stage Icon Index Picker show neither preview](/shots/en/stage-icons-picker-missing-groups.webp)
+
+Check both structure paths in **Stage icons** and reopen the workspace with both valid packs. This read-only test used original images and did not change or repack either group.

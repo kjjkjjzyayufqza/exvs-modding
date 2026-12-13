@@ -1,0 +1,37 @@
+---
+title: "Replace a shared Scene texture"
+description: "Find which OB Scene models share a texture, replace it in a copy, and verify it after reopening."
+---
+
+Open a disposable copy of an extracted OB stage in [Scene Edit](../editors/scene.mdx). This example uses the original synthetic Workshop scene.
+
+## Check which models use the texture
+
+1. Open the left **Textures** tab and find `spare_frame.nutexb` under **Shared textures folder**. Its `×2` badge shows that the texture has two users.
+2. Open **Details** → **Texture** → **Loaded Nutexb** on the right. Here `base` and `companion (0)` share `spare_frame`; only `base` uses `spare_panel`.
+
+![The native Loaded Nutexb list names base and companion for spare_frame and base for spare_panel](/shots/en/scene-shared-texture-users.webp)
+
+3. Right-click `spare_frame.nutexb`. **Remove (referenced by numatb)** is disabled, so use **Replace** if both models should continue to use the same file.
+
+![The native Scene texture menu disables Remove for spare_frame.nutexb](/shots/en/scene-shared-texture-guard.webp)
+
+## Replace the file in the stage copy
+
+1. Choose **Replace** and confirm the dialog names `spare_frame.nutexb`. Leave **DDS Format for conversion** at the detected `BC7RgbaUnormSrgb` for this sample.
+
+![The native Replace dialog shows spare_frame.nutexb and its detected BC7 sRGB format](/shots/en/scene-shared-texture-replace.webp)
+
+2. To leave the file unchanged, click **Cancel** before selecting an image.
+3. To apply the replacement, reopen **Replace**, click **Select & Replace**, and choose `spare_frame.png`. This overwrites the shared NUTEXB on disk immediately, without saving the stage separately.
+
+## Reopen and verify
+
+1. Reopen the stage copy, then right-click `spare_frame.nutexb` and choose **Preview**. The sample now shows two warm colors instead of the original slate blue.
+2. Check **Loaded Nutexb** again. Both model names should still be listed for `spare_frame`, and `spare_panel` should be unchanged.
+
+![The native texture preview after reopening shows the new gold and orange pixels](/shots/en/scene-shared-texture-reopened.webp)
+
+For a separate pixel check, use **Export to PNG** from the same context menu and choose a folder outside the stage.
+
+This example does not add a texture, clear the cache, repack the stage, or test in-game behavior.

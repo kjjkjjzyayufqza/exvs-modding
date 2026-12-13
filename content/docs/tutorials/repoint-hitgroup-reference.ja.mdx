@@ -1,0 +1,31 @@
+---
+title: "Hit Group の参照先を 1 件変更する"
+description: "対応する Interaction ID テーブルを確認し、参照を変更して再読み込みで確認します。"
+---
+
+ファイルをバックアップし、破棄できる Over Boost の作業用コピーを使います。この例の 2 つのテーブルは自作で、ゲーム素材は使いません。
+
+## 定義と対応テーブルを開く
+
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)の PARAM > **Param** を開き、**Table type** の **Hit group ID def** を選びます。**File** で確認済みの `hitgroupiddef.bin` を開きます。
+2. `0x00004B12` を選択し、**Related Interaction ID table** を開き、**Paired Interaction ID file** から対応する `interactionid.bin` を選びます。パネル内をスクロールして **Interaction ID** の参照カードを表示します。
+3. **Not loaded** は対応テーブルが未読み込み、**Missing entry** は読み込んだ表に ID がない状態です。ファイル名が同じでも、参照が見つからなければ保存せず中止します。
+
+![対応しないテーブルを読み込んだため Missing entry が表示された画面](/shots/en/workspace-hitgroup-mapping-missing.webp)
+
+正しい組み合わせでは `0x00004C21` の横に緑色のリンクアイコンが出ます。別のパスが記憶されている場合は、対応ファイルを確認し直します。
+
+![元の行が対応する Interaction ID テーブルの参照に解決された画面](/shots/en/workspace-hitgroup-mapping-before.webp)
+
+## 参照だけを変更する
+
+1. 対応パネルを閉じて `interactionId` で絞り込みます。例では左の 10 進数欄を `19489` から `19490`（`0x00004C22`）に変えます。
+2. 行 ID、`boneId`、`modelHash`、ボリュームのフィールドは変更しません。**Save** の前に対応パネルを開き直し、新しい ID が解決されることを確認します。
+
+![Save 前の自作サンプル行に新しい interactionId が表示された画面](/shots/en/workspace-hitgroup-mapping-edit.webp)
+
+3. **Save** と **Reload** を押します。`0x00004B12` を選び直して対応パネルを開き、`0x00004C22` が解決されることを確認します。
+
+![再読み込み後にも新しい参照が解決されたネイティブ画面](/shots/en/workspace-hitgroup-mapping-reload.webp)
+
+変更したのは `hitgroupiddef.bin` の参照だけです。確認したのはオフラインのリンクで、再パックやゲーム内の判定・動作は検証していません。

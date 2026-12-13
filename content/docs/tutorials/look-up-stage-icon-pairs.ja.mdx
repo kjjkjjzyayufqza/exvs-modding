@@ -1,0 +1,43 @@
+---
+title: "EXVS2 のステージアイコンの組を調べる"
+description: "二つのアイコングループを比べ、Stage List の既存インデックスが参照する画像を確かめる。"
+---
+
+## 二つのアイコングループを比べる
+
+1. 展開済みの作業フォルダを **EXVS2 Workspace** で開く。**STAGE** の **Stage icons** を開く。
+2. グループごとに **Structure** のパスと **Loaded** の件数を確かめる。例では `009gui/ms_s_s_structure.json` に三つ、`009gui/ms_s_l_structure.json` に二つのアイコンがある。
+
+![二つのグループの構造ファイルとアイコン一覧](/shots/en/stage-icons-two-groups.webp)
+
+3. 両方に表示されている **Index** の行にマウスを合わせる。名前や **fileIndex** が違っていても、同じ **Index** の二行が強調される。
+
+![名前と fileIndex が異なる Index 1 の二行が同時に強調された画面](/shots/en/stage-icons-linked-index.webp)
+
+4. 片方の **Search by name or index...** で絞り込む。この例では右側で `1` を検索しても、左側には三つのアイコンが残る。
+
+![右側で 1 を検索しても Group 1 は変わらない](/shots/en/stage-icons-separate-filter.webp)
+
+## ステージの既存参照を確かめる
+
+1. **STAGE** の **Stages** を開き、確認するステージを選ぶ。**Icon Index (indexes two images)** の横から選択画面を開く。
+2. **Selected Index** と二つのプレビューを見比べる。保存されている値は二つの一覧に共通する 0 からの位置で、ファイルの **fileIndex** ではない。
+3. どちらかの画像名で候補を検索できる。`wide-cross` は同じ **Index 1** の組に一致する。参照を変えないよう、ほかの行を選ばず **Esc** で閉じる。
+
+![ステージの既存の Index 1 は Arc と Wide Cross の組を指している](/shots/en/stage-icons-stage-reference.webp)
+
+片方にだけアイコンが存在するインデックスもある。この例の **Index 2** では Group 1 に画像があり、短い Group 2 では **(empty)** と表示される。
+
+![Index 2 は Group 1 に画像があり、Group 2 は空](/shots/en/stage-icons-stage-unpaired.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+Group 2 の構造ファイルの形式が不正だと、**Stage icons** で Group 1 を読み込めても **Stage Icon Index Picker** では両方のプレビューが表示されないことがある。選択画面には **Unknown error** と **No results** が表示される。
+
+</KnownIssue>
+
+![Group 2 の構造ファイルが不正でも Group 1 は表示される](/shots/en/stage-icons-invalid-second-pack.webp)
+
+![同じテスト用フォルダの Stage Icon Index Picker では両方の画像が表示されない](/shots/en/stage-icons-picker-missing-groups.webp)
+
+**Stage icons** で二つの構造ファイルを確かめ、両方のパックが正常な作業フォルダを開き直す。自作画像を使った読み取り専用の確認で、編集や再パックは行っていない。

@@ -1,0 +1,32 @@
+---
+title: "Extract one GVS table with Data init"
+description: "Select Stage List from the GVS catalog, keep missing archives untouched, then read the extracted practice table."
+---
+
+Use EXVS Mod Project v0.1.18. Unzip the [GVS Stage List practice set](/fixtures/ps4/gvs-stage-init-fixture.zip). It has one original archive with two invented table rows, not playable stages or publisher files.
+
+## Set up the GVS source and workspace
+
+1. In the **GVS · PS4** section, open **GVS Workspace** > **Data init**. Confirm the dialog says **GVS data init**.
+2. In **Game folder**, choose `GVS-Stage-Init-Workshop`, the unzipped folder containing `archives`. In **Workspace folder**, choose a different, empty folder. Leave **Overwrite existing packages** off. This practice source shows `1 / 32 available`.
+3. Search `CE74091E`. Open **Details** on **Stage List** to check the archive under `archives/CE/` and the workspace destination `012list/stage_list`. Nothing has been extracted yet.
+
+![Actual GVS Data init showing the Stage List archive and its separate workspace path](/shots/en/gvs-data-init-path.webp)
+
+## Extract exactly one selected table
+
+1. Clear the search, set **Group** to **Lists**, set **Sort** to **By status**, then click **Batch**. Check **Stage List** only. **Boss List** (`367CF942`) is deliberately **Missing** and cannot be checked.
+2. With **Overwrite existing packages** still off, click **Extract 1 item**. Confirm the dialog now says **Extracted: 1** and only **Stage List** became available to **Open**.
+
+![Actual GVS batch selection with only Stage List checked and the missing Boss List disabled](/shots/en/gvs-data-init-selected.webp)
+
+![Actual GVS Data init after extracting just one package](/shots/en/gvs-data-init-result.webp)
+
+## Read the practice table back
+
+1. Click **Open** on **Stage List**. The package contains `012list/stage_list/stage_list.bin` with a sibling `012list/stage_list_structure.json`. No Boss List was written.
+2. In the **STAGE** group, choose **Stages** to see the **Stage list** editor. Verify `120` is **Workshop Pier**, and `240` is **Workshop Gate**. No edits or save are needed.
+
+![Native GVS Stage list editor displaying the two original practice rows](/shots/en/gvs-data-init-readback.webp)
+
+This exercise does not use **Known content**, edit the table, or test loading it in a game. For a separate repack exercise, see [GVS archive round-trip](./gvs-archive-roundtrip.mdx).
