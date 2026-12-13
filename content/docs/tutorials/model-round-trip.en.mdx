@@ -1,0 +1,26 @@
+---
+title: "Round-trip a static model"
+description: "Check an unchanged FBX before replacing one mesh in an offline copy."
+---
+
+Use a single unrigged model you can edit in the [Unit Model Editor](../editors/unit-model.mdx). If the model has an armature or depends on animated parts, use a different model for this exercise.
+
+## Make an unchanged control
+
+1. Make two local copies of the extracted model folder, one for the control and one for the edit. Keep each copy beside its own matching `<Name>_structure.json`.
+2. In the control copy, use **File** > **Open model folder**. Select your model in **Models** and note its facing direction, position relative to the axes, and material slots.
+3. Use **Export loaded models as FBX** and import the FBX for your model in Blender. Save a `.blend` copy.
+4. Select only that mesh and export an unchanged `control.fbx` with [Selected Objects](https://docs.blender.org/manual/en/5.0/addons/import_export/scene_fbx.html) enabled. Record the export scale and Forward and Up settings.
+5. In the control copy, use **Replace model** and choose the FBX conversion path. If the unchanged FBX changes the size, facing, placement, or materials, fix the control before editing.
+
+## Change one edge
+
+1. Open a copy of your `.blend`. In Edit Mode, bevel one edge shared by two faces with Ctrl+B and one segment.
+2. Leave the mesh origin, object transforms, and material slot names and order unchanged. Check the bevel's UVs in the UV Editor so the texture does not stretch across that edge.
+3. Export the selected mesh as `edit.fbx` using the same settings as the control. In the second folder copy, use **Replace model** and choose the FBX conversion path.
+
+## Compare the two previews
+
+1. Match **Preview render style**, camera angle, and model visibility in both copies. Use front and side views and turn on wireframe to inspect the bevel.
+2. The bevel should be the only shape change. If the outline elsewhere, orientation, or material assignment has changed, return to the FBX instead of correcting the packed file.
+3. Use **Validate for repack**. Continue to [Check a repacked model](./verify-repacked-model.mdx) only when the status reads **Ready to repack**.

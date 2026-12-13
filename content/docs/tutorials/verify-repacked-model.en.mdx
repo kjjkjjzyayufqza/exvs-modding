@@ -1,0 +1,32 @@
+---
+title: "Check a repacked model"
+description: "Reopen one written archive and compare it with the untouched model."
+---
+
+Use a local archive you are allowed to edit. Keep the original extraction and its structure JSON unchanged.
+
+## Isolate one repack
+
+1. Note the current **OB mod directory** in [Config](../start/setup.mdx). Set it to a new, empty folder outside any game directory and click **Save paths**.
+2. Open your edited model in the [Unit Model Editor](../editors/unit-model.mdx). Use **Validate for repack** and stop if the status lists any problems.
+3. Click **Repack unit model**. Check that **Repack output** is inside the test folder and that the filename matches the edited pack's `HashName`.
+4. Click **Repack** only if the destination is correct and nothing will be overwritten. Keep that output separate from the original archive.
+
+## Read the written file
+
+1. Use **File** > **Extract .fhm2d to folders** again. Pick the new output archive as **Source .fhm2d** and use a different, empty **Output directory**.
+2. Check the new extraction, not the editor tab you had open before repacking. Select the same model and match the camera, render style, and visible parts against the untouched reference.
+
+| Check | Expected |
+| --- | --- |
+| Model list | The same entries are present unless you intended to change them. |
+| Mesh and placement | Only the intended mesh or placement difference is visible in front, side, and wireframe views. |
+| Materials | The intended texture or material difference is visible without new missing surfaces. |
+
+A changed archive byte count is not proof that the correct model changed. A broken reference or unexpected difference is a reason to discard this test output and retry from your working copy.
+
+## Restore the output setting
+
+Set **OB mod directory** back to the path you wrote down and click **Save paths**. Keep your original and test archives in separate folders.
+
+This check verifies a local editor preview of the repacked file, not gameplay or animation.

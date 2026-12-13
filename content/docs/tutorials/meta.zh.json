@@ -2,5 +2,5 @@
   "title": "教學",
   "icon": "GraduationCap",
   "defaultOpen": true,
-  "pages": ["weapon-ammo", "recolor", "stage-object"]
+  "pages": ["weapon-ammo", "recolor", "stage-object", "model-round-trip", "verify-repacked-model"]
 }
