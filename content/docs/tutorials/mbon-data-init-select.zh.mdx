@@ -1,0 +1,32 @@
+---
+title: "用 MBON 資料初始化解包指定表格"
+description: "先解包一個目錄項，再批量解包兩個勾選項，確認未選及缺失項都不受影響。"
+---
+
+使用 EXVS Mod Project v0.1.18，解壓 [MBON 資料初始化練習包](/fixtures/ps4/mbon-data-init-fixture.zip)。四個檔案都是放在已知目錄路徑下的原創測試表格，不是遊戲素材，也不能拿來取代遊戲檔案。
+
+## 開啟資料初始化，先解包一項
+
+1. 開啟 **MBON Workspace** > **数据初始化**。在 **游戏文件夹** 選包含 `archives` 的 `MBON-Init-Workshop` 外層資料夾。在 **工作区文件夹** 選另一個空資料夾。不要勾 **覆盖已有工作包**。練習包應顯示 `可用 4 / 35`。
+2. 搜尋 `EB3A9691`。在 **List Info** 那一列點 **详情**，核對來源 `archives/EB/EB3A9691.bin` 和工作區下的輸出 `common/list_info`。點該列的 **解包**，不要點解包全部新項目的按鈕。
+
+![MBON 原生資料初始化，顯示單一 List Info 與來源和輸出路徑](/shots/zh/mbon-data-init-single.webp)
+
+3. 確認顯示 **已解包：1**。點該列 **打开**，再在 **工作包条目** 選 `001.list`。**预览** 顯示原創練習表格 `WorkshopInitOne`。
+
+## 只解包兩個勾選項
+
+1. 重新開啟 **数据初始化** 並清除搜尋。在 **分组** 選 **列表**，在 **排序** 選 **按状态**。點 **批量**，只勾 **Boss List**（`367CF942`）與 **Stage List**（`CE74091E`）。
+2. 不勾可用的 **Pilot List**。**Character List**（`DFD38C70`）刻意留為 **缺失**，無法勾選。保持 **覆盖已有工作包** 未勾，點 **解包 2 项**。
+
+![MBON 原生批量解包畫面：勾選 Boss 和 Stage，未勾選 Pilot，Character 缺失](/shots/zh/mbon-data-init-batch.webp)
+
+3. 確認顯示 **已解包：3**。輸出只有 `common/list_info`、`012list/boss_list` 和 `012list/stage_list`。Pilot 可用但未解包；Character 仍缺失。
+
+![MBON 原生資料初始化結果顯示共三個已解包項目](/shots/zh/mbon-data-init-result.webp)
+
+4. 在 **Stage List** 那一列點 **打开**，選 `001.list` > **预览**。`WorkshopStageBatch` 會顯示兩列 `301, 9001` 和 `302, 9002`。
+
+![MBON 原生檢查器讀回已解包的 Stage List 練習表格](/shots/zh/mbon-data-init-readback.webp)
+
+資料初始化只把選定封包解到工作區，不修改輸入檔案、不重打包。本練習未覆蓋已有工作包，也未測試遊戲內載入。另存封包請看 [MBON 封包解包與重打包](./mbon-archive-roundtrip.mdx)。

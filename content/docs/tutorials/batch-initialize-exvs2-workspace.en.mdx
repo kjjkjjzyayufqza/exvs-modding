@@ -1,0 +1,43 @@
+---
+title: "Initialize two EXVS2 packs in a batch"
+description: "Select available FHM2D packs, verify their output, and repeat the extraction without overwriting a working copy."
+---
+
+## Select only the packs you need
+
+1. Make an empty workspace outside the game folder. Open **FHM2D Init** from the top bar.
+2. Set **Source Folder** to your local `dplcache_release` or a separate folder of the matching source packs. Set **EXVS2 Workspace Folder** to the empty folder, not the game’s mod or injection folder.
+3. Turn on **Batch** and search for the target packs. This test shows two stage image packs present and **Series Image List** marked **Missing**.
+
+![FHM2D Init shows two available stage image packs and a disabled missing Series Image List](/shots/en/init-batch-available.webp)
+
+Skip disabled rows. Without **Available Only**, **Select All** can include a missing pack and the summary can still count it as a success.
+
+4. Check the two available rows. Use **Filter → Available Only** to narrow the list and confirm that the button reads **Extract 2 items**.
+5. Note the destination shown on each row, then start extraction. This test used `009gui/ms_s_s` and `009gui/ms_s_l`.
+
+![Only the two available stage image packs are checked before extraction](/shots/en/init-batch-selected.webp)
+
+![The first batch reports two successes and no failures](/shots/en/init-batch-result.webp)
+
+## Verify the files, then repeat in a fresh folder
+
+1. In each destination, check for the extracted files and the neighboring `_structure.json`. Do not rely on the batch summary alone.
+2. To repeat the extraction, set **EXVS2 Workspace Folder** to a different empty folder before selecting and extracting the same packs again. The green mark can still show a previous extraction, so check the new folder on disk.
+
+![The same two packs are selected with workspace-b as the new destination](/shots/en/init-batch-rerun.webp)
+
+3. Compare both sets of extracted files and sidecars. In this test they matched byte for byte, and the first workspace stayed unchanged.
+4. In **Misc Tools → Open Nutexb View**, use **Open folder** to open each new output folder. The two example textures reopen at 24 × 16 and 16 × 16.
+
+![Nutexb View reads the extracted 24 by 16 diagonal bands](/shots/en/init-batch-readback.webp)
+
+![Nutexb View reads the extracted 16 by 16 checker texture](/shots/en/init-batch-readback-second.webp)
+
+Changing this field also changes the folder used by **EXVS2 Workspace**. Choose your working folder again when you return to editing.
+
+Ordinary Linux paths showed 0/33 available. This build looks up Windows-style paths, so the test used separate links to the same two original image packs.
+
+The links were only part of the test; this is not an installation workaround. No game assets or Windows installation were tested.
+
+See the [Init catalog](../workflow/init.mdx) for other pack types.

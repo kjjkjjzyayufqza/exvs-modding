@@ -1,0 +1,32 @@
+---
+title: "Extract selected MBON tables with Data init"
+description: "Extract one catalog item, then two checked items, and verify what stays missing or untouched."
+---
+
+Use EXVS Mod Project v0.1.18 and unzip the [MBON Data init practice set](/fixtures/ps4/mbon-data-init-fixture.zip). Its four files are original test tables placed at known catalog paths, not game data or replacements for game files.
+
+## Open Data init and extract one item
+
+1. Open **MBON Workspace** > **Data init**. In **Game folder**, select the unzipped `MBON-Init-Workshop` folder that contains `archives`. In **Workspace folder**, choose a separate, empty folder. Keep **Overwrite existing packages** off. The practice set should show `4 / 35 available`.
+2. Search for `EB3A9691`. In the **List Info** row, **Details** shows the source `archives/EB/EB3A9691.bin` and the output `common/list_info` under the workspace. Click the row's **Extract**, not the button that extracts all new items.
+
+![Actual MBON Data init with the single List Info row and its resolved source and output paths](/shots/en/mbon-data-init-single.webp)
+
+3. Check **Extracted: 1**. Click **Open** on that row, then select `001.list` in **Package entries**. Its **Preview** shows the original practice table `WorkshopInitOne`.
+
+## Extract only two checked items
+
+1. Reopen **Data init** and clear the search. Set **Group** to **Lists** and **Sort** to **By status**. Click **Batch**. Check only **Boss List** (`367CF942`) and **Stage List** (`CE74091E`).
+2. Leave the available **Pilot List** unchecked. **Character List** (`DFD38C70`) is intentionally **Missing** and cannot be selected. Keep **Overwrite existing packages** off and click **Extract 2 items**.
+
+![Actual MBON Batch controls with Boss and Stage checked, Pilot unchecked and Character missing](/shots/en/mbon-data-init-batch.webp)
+
+3. Check **Extracted: 3**. Only `common/list_info`, `012list/boss_list` and `012list/stage_list` were extracted. Pilot remains available but unextracted; Character is still missing.
+
+![Actual MBON Data init result showing three extracted packages total](/shots/en/mbon-data-init-result.webp)
+
+4. Click **Open** on **Stage List**, then choose `001.list` > **Preview**. `WorkshopStageBatch` shows the two rows `301, 9001` and `302, 9002`.
+
+![Native MBON inspector reading back the extracted synthetic Stage List table](/shots/en/mbon-data-init-readback.webp)
+
+Data init copies selected catalog archives into the workspace. It does not change the input files or repack anything. This lesson does not overwrite an existing package or test game loading; use [the MBON archive lesson](./mbon-archive-roundtrip.mdx) for a separate repack exercise.

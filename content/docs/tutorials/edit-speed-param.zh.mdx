@@ -1,0 +1,31 @@
+---
+title: "編輯一個 Speed Param 數值"
+description: "選 Speed param 表格類型，修改一個有符號整數，並在重新載入後核對。"
+---
+
+把 Over Boost 的 `speedparam.bin` 備份後，在可丟棄的工作區副本操作。圖中的條目、標籤和數值都是自製範例，不是遊戲資料或建議的移動設定。
+
+## 開啟正確的表格
+
+1. 在 [EXVS2 工作區](../workflow/workspace.mdx) 開啟 PARAM > **Param**，再在 **Table type** 選 **Speed param**。這個流程不使用獨立的 **Speed (outdated)** 分頁。
+2. 用 **File** 開啟已核對的 `speedparam.bin`。如果編輯器拒絕欄位類型，先停下並確認該檔確實是解包後的正確表格。
+
+檔名相符並不能證明內容正確。下圖刻意使用不符合格式的範例。
+
+![Speed param 編輯器拒絕欄位類型不符的自製檔案](/shots/zh/workspace-speed-param-schema.webp)
+
+## 修改一筆，再重新載入
+
+1. 選 `0x0000E922`，對照左方清單的動作與資源標籤。用 `groundWalkSpeed` 篩選欄位，找到標示 **I32** 的 `groundWalkSpeedInitial`，它是有符號整數。
+
+![選取的 Speed Param 條目顯示原本的整數和相鄰欄位](/shots/zh/workspace-speed-param-before.webp)
+
+2. 範例只把左側輸入框的十進位數值由 `120` 改成 `125`。不要改 delta、terminal、條目 ID 或標籤。
+
+![按 Save 前的草稿顯示 groundWalkSpeedInitial 已改為 125](/shots/zh/workspace-speed-param-edit.webp)
+
+3. 按 **Save**，再按 **Reload**。重新選同一筆並套回篩選，確認 `125` 和原本的標籤都在。
+
+![重載後同一筆 Speed Param 仍是 125，其他相鄰欄位維持原值](/shots/zh/workspace-speed-param-reload.webp)
+
+本例只驗證檔案編輯，不代表數值有已知單位或會改變遊戲內移動，也不驗證重新打包或遊戲執行結果。

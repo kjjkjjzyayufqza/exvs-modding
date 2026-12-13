@@ -1,0 +1,39 @@
+---
+title: "從 OB 機體套件移除模型"
+description: "只在可丟棄的副本測試移除模型，並重新檢查 Shell 索引與共享貼圖。"
+---
+
+把解包後的 OB 模型資料夾及配對的 `<Name>_structure.json` 都複製一份，再用 [機體模型編輯器](../editors/unit-model.mdx) 開啟。不要在原始或已安裝的套件中確認移除。
+
+## 先確定要保留什麼
+
+在原創 Workshop 範例中，`workshop_core` 是可移除的 Part，`workshop_addon` 是要保留的 Body。先記下兩個 Shell 項目的 **Model id (LE)**、類型和模型資料夾。
+
+在 **纹理** 查看 **使用于**。兩個模型都用到 `spare_frame`；只有 Part 使用 `spare_panel`。
+
+![實際貼圖清單顯示四套材質設定都引用共享的 spare_frame](/shots/zh/unit-model-remove-shared.webp)
+
+## 先取消，再從副本移除測試零件
+
+1. 在 **结构** → **模型** 對 `workshop_core` 按右鍵，選 **移除模型** → **继续**。先在最後一個視窗按 **取消**，確認模型仍在清單中。
+2. 只有在可丟棄的測試副本才重做，並為 `workshop_core` 按 **永久移除**。這會立即刪除模型檔和配對的 NUHLPB，並改寫套件結構。
+
+![實際的永久移除確認視窗明確顯示要刪除的 workshop_core](/shots/zh/unit-model-remove-confirm.webp)
+
+3. 重開副本並執行 **验证是否可重新打包**。共享的 `spare_frame` 仍被引用；沒有引用的 `spare_panel` 已離開套件結構，但這個版本仍保留磁碟上的貼圖檔。
+
+## 重開後檢查 Shell
+
+**移除模型不會修復 Shell。** 範例的 Body 仍指向索引 1，但模型清單只剩下索引 0，所以模型及輔助骨的索引都被驗證擋下。
+
+![實際驗證面板在重開副本後顯示兩個失效的 Shell 索引](/shots/zh/unit-model-remove-blocked.webp)
+
+Shell 的資料夾選單可能仍顯示被移除的模型，因為磁碟上還留有空資料夾。請一起核對 **模型** 清單、事先記錄的 ID 和驗證結果，不要只看舊的資料夾名稱。
+
+只在本例中，移除 **Model id (LE)** 為 `A17DB178` 的 Part 項目。剩餘的 Body 項目保留 `CEAB3412` 及 **Body** 類型，在 **Model (folder)** 選 **0: workshop_addon**。
+
+儲存 Shell，再重開並驗證。本例最後有 1 個模型、1 個 Shell 項目且無阻擋錯誤；若無法核實索引，請停止並還原原始副本，不要重新打包。
+
+![實際重開的 Shell 顯示保留原 Body ID，模型資料夾改為 0](/shots/zh/unit-model-remove-rechecked.webp)
+
+如需刪除其他資源，先參考 [Shell 欄位](./edit-model-tables.mdx) 和 [貼圖引用檢查](./remove-unused-unit-texture.mdx)。本例沒有重新打包，也不代表遊戲內已驗證。

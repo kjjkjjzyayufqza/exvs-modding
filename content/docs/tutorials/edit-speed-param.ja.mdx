@@ -1,0 +1,31 @@
+---
+title: "Speed Param の値を 1 つ編集する"
+description: "Speed param を選び、符号付き整数を 1 つ変更して Reload で確認します。"
+---
+
+Over Boost の `speedparam.bin` をバックアップし、破棄できる作業用コピーで試してください。図の行、ラベル、値は自作のサンプルで、ゲームデータや推奨値ではありません。
+
+## 正しいテーブルを開く
+
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)で PARAM > **Param** を開き、**Table type** から **Speed param** を選びます。この手順では別タブの **Speed (outdated)** は使いません。
+2. **File** で確認済みの `speedparam.bin` を開きます。フィールドの型が拒否された場合は中止し、展開したファイルが正しいかを確認します。
+
+ファイル名が一致しても中身が正しいとは限りません。下の例は意図的に型を誤らせた検証用ファイルです。
+
+![フィールドの型が一致しないサンプルを Speed param が拒否した画面](/shots/en/workspace-speed-param-schema.webp)
+
+## 1 行を編集して読み直す
+
+1. `0x0000E922` を選び、一覧の動作ラベルとリソースラベルを確認します。`groundWalkSpeed` で絞り込み、符号付き整数の **I32** と表示された `groundWalkSpeedInitial` を探します。
+
+![編集前の選択行で整数と隣接フィールドを確認した画面](/shots/en/workspace-speed-param-before.webp)
+
+2. この例では 左側の入力欄にある 10 進数の値だけを `120` から `125` に変えます。delta、terminal、行 ID、ラベルは変更しません。
+
+![Save 前に groundWalkSpeedInitial が 125 になった編集内容](/shots/en/workspace-speed-param-edit.webp)
+
+3. **Save** を押してから **Reload** を押します。同じ行を選び直して絞り込みを戻し、値の `125` と元のラベルを確認します。
+
+![再読み込みした行で 125 と元の隣接フィールドを確認した画面](/shots/en/workspace-speed-param-reload.webp)
+
+確認したのはファイルの編集だけです。単位、ゲーム内の移動への影響、再パック、ゲーム上での実動作は検証していません。

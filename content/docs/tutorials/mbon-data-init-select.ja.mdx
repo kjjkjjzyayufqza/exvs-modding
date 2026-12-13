@@ -1,0 +1,32 @@
+---
+title: "MBON Data init で選択したテーブルを展開する"
+description: "一覧から1件、次にチェックした2件を展開し、未選択と欠落の項目が処理されないことを確認します。"
+---
+
+EXVS Mod Project v0.1.18 と [MBON Data init 練習セット](/fixtures/ps4/mbon-data-init-fixture.zip) を使います。ZIP 内の4ファイルは、カタログに載っている場所へ入れたオリジナルのテストデータです。ゲーム素材や交換用のゲームファイルではありません。
+
+## Data init を開き、1件だけ展開する
+
+1. **MBON Workspace** > **Data init** を開きます。**Game folder** に、ZIP を展開してできた `archives` を含む `MBON-Init-Workshop` を指定します。**Workspace folder** は別の空フォルダを選びます。**Overwrite existing packages** はオフのままにします。`4 / 35 available` と表示されます。
+2. `EB3A9691` を検索します。**List Info** の **Details** で入力先 `archives/EB/EB3A9691.bin` とワークスペース内の出力先 `common/list_info` を確認します。一覧全体の新規項目を展開するボタンではなく、その行の **Extract** を押します。
+
+![List Info 1件の入力先と出力先を表示した MBON Data init の実画面](/shots/en/mbon-data-init-single.webp)
+
+3. **Extracted: 1** を確認します。その行の **Open** を押し、**Package entries** で `001.list` を選びます。**Preview** には練習用テーブル `WorkshopInitOne` が表示されます。
+
+## チェックした2件だけ展開する
+
+1. **Data init** を開き直して検索を消します。**Group** を **Lists**、**Sort** を **By status** にし、**Batch** を押します。**Boss List**（`367CF942`）と **Stage List**（`CE74091E`）だけをチェックします。
+2. **Pilot List** は利用可能でもチェックしません。**Character List**（`DFD38C70`）は意図的に **Missing** にしてあり、チェックできません。**Overwrite existing packages** をオフのまま **Extract 2 items** を押します。
+
+![Boss と Stage だけを選び、Pilot は未選択、Character は欠落している MBON の実画面](/shots/en/mbon-data-init-batch.webp)
+
+3. **Extracted: 3** を確認します。展開先は `common/list_info`、`012list/boss_list`、`012list/stage_list` の3か所だけです。Pilot は展開されず、Character は引き続き欠落しています。
+
+![合計3件が展開された MBON Data init の実画面](/shots/en/mbon-data-init-result.webp)
+
+4. **Stage List** の行の **Open** を押し、`001.list` > **Preview** を選びます。`WorkshopStageBatch` の2行には `301, 9001` と `302, 9002` が表示されます。
+
+![展開した Stage List の練習用データを実際の MBON 検査欄で確認](/shots/en/mbon-data-init-readback.webp)
+
+Data init は選択した項目をワークスペースへ展開します。入力ファイルを変更したり再梱包したりしません。この練習では既存のパッケージを上書きせず、ゲーム内での動作も検証していません。別ファイルへの再梱包は [MBON アーカイブの手順](./mbon-archive-roundtrip.mdx) を参照してください。

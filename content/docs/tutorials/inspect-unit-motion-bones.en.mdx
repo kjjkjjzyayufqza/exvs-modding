@@ -1,0 +1,35 @@
+---
+title: "Inspect sampled bone transforms"
+description: "Filter bones, jump to transform changes, and distinguish a sampled value from a key marker."
+---
+
+In the EXVS2 Unit Model Editor, [open a motion clip](./preview-unit-motion.mdx) and pause it. This read-only Workshop example uses `workshop-inspector.nuanmb`.
+
+## Filter and compare bones
+
+1. Open **Bones** below the timeline and enter `nOd` in **Filter bone name**. The filter matches part of a name without regard to case.
+2. Select `1 NODE` and go to frame `20`. **Translation** Y is `0.7500`; the Translation, Rotation (Quat), and Scale values are local to the bone's parent, not world coordinates.
+
+![The nOd filter shows only NODE, with Y 0.7500 at frame 20 and four marks in the inspector](/shots/en/motion-bones-filter.webp)
+
+## Jump to a changed sample
+
+From frame `20`, **Next Key** jumps to `23` and pauses, where Y is `1.2500`. **Prev Key** from there returns to `7`, not `22`.
+
+![After Next Key, NODE is at frame 23 with Y 1.2500 and quaternion Z 0.60000](/shots/en/motion-bones-next-change.webp)
+
+The four markers are the first sample and the frames where NODE's local transform changes: `0`, `7`, `23`, and `41`. **Keys** does not count the keys originally authored in an FBX or animation tool.
+
+Use **Go to** to return to frame `23`, then clear the filter and select `0 ROOT`. This parent stays constant and has only one marker, at frame `0`.
+
+![The unchanged ROOT has one marker, while the playhead is still at frame 23](/shots/en/motion-bones-root-control.webp)
+
+## Read a value between frames
+
+Reselect `1 NODE` and make sure playback is paused at frame `23`. Drag the playhead back to about `22.4`, just before the midpoint between `22` and `23`, and hold it there.
+
+At this position, the inspector blends the two samples and **Frame** rounds to `22`. **Go to** still shows the last committed frame, `23`.
+
+![While scrubbing, the sampled NODE Y is between 0.7500 and 1.2500 even though the label reads frame 22](/shots/en/motion-bones-between-samples.webp)
+
+Releasing at the shown position snaps to frame `22`, where Y is `0.7500`. These controls do not edit the source files; this test did not verify skin deformation or in-game behavior.

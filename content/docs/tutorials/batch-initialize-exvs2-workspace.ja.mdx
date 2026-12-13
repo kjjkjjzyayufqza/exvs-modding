@@ -1,0 +1,43 @@
+---
+title: "EXVS2 の二つのパックを一括で初期化する"
+description: "利用できる FHM2D を選んで出力を確かめ、作業コピーを上書きせずにもう一度展開する。"
+---
+
+## 必要なパックだけを選ぶ
+
+1. ゲームフォルダの外に空の作業フォルダを作る。上部の **FHM2D Init** を開く。
+2. **Source Folder** に手元の `dplcache_release`、または対象の元パックを置いた別フォルダを指定する。**EXVS2 Workspace Folder** にはゲームへの注入先ではなく、空のフォルダを指定する。
+3. **Batch** をオンにして対象を検索する。この例ではステージ画像パック二つがあり、**Series Image List** は **Missing** と表示される。
+
+![二つのステージ画像パックは利用でき、Series Image List は選べない](/shots/en/init-batch-available.webp)
+
+無効な行は飛ばす。**Available Only** で絞り込まずに **Select All** を使うと、欠損項目も選ばれ、成功件数に誤って含まれることがある。
+
+4. 利用できる二行を選ぶ。**Filter → Available Only** で絞り込み、ボタンが **Extract 2 items** になっていることを確かめる。
+5. 各行の出力先を確かめてから展開する。この例は `009gui/ms_s_s` と `009gui/ms_s_l` に出力した。
+
+![展開前に利用可能な二つだけを選んだ画面](/shots/en/init-batch-selected.webp)
+
+![最初の一括処理は成功二件、失敗零件と表示された](/shots/en/init-batch-result.webp)
+
+## ファイルを確かめ、別の空フォルダでやり直す
+
+1. 各出力先で展開ファイルと、隣の `_structure.json` を確かめる。一括処理の件数表示だけでは判断しない。
+2. 再実行する前に **EXVS2 Workspace Folder** を別の空フォルダに変更し、同じ二つを選んで展開する。緑の印は前回の結果の場合もあるので、新しいフォルダを直接確かめる。
+
+![新しい workspace-b を選び、同じ二つを選択した画面](/shots/en/init-batch-rerun.webp)
+
+3. 二回分の展開ファイルと構造 JSON を比べる。この例では出力がバイト単位で一致し、最初の作業フォルダは変わらなかった。
+4. **Misc Tools → Open Nutexb View** の **Open folder** で、新しい出力先を一つずつ開く。例では 24 × 16 と 16 × 16 の画像が開けた。
+
+![展開した 24 × 16 の斜め模様を Nutexb View で開いた画面](/shots/en/init-batch-readback.webp)
+
+![展開した 16 × 16 の格子模様を Nutexb View で開いた画面](/shots/en/init-batch-readback-second.webp)
+
+この欄を変えると **EXVS2 Workspace** で使うフォルダも変わる。編集に戻るときは元の作業フォルダを選び直す。
+
+通常の Linux パスでは利用可能数が 0/33 と表示された。この版は Windows 形式のパスで探すため、テストでは同じ二つの自作パックを指す別のリンクを使った。
+
+リンクはテスト専用で、インストールの回避策ではない。ゲーム素材は使わず、Windows では検証していない。
+
+他の形式は [Init の一覧](../workflow/init.mdx)を参照する。

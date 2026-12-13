@@ -1,0 +1,39 @@
+---
+title: "Remove an OB model from a unit package"
+description: "Test a model removal on a disposable copy, then review Shell indices and shared texture references."
+---
+
+Copy the extracted OB model folder and its matching `<Name>_structure.json` before opening them in the [Unit Model Editor](../editors/unit-model.mdx). Never confirm removal in your original or installed package.
+
+## Know what must stay
+
+The original synthetic Workshop example treats `workshop_core` as a disposable Part and `workshop_addon` as the Body. Record each Shell row's **Model id (LE)**, type and folder before removing anything.
+
+In **Textures**, check **used by**. Both models use `spare_frame`; only the Part uses `spare_panel`.
+
+![The native texture list reports four references to the shared spare_frame texture](/shots/en/unit-model-remove-shared.webp)
+
+## Cancel first, then remove the test Part
+
+1. In **Structure** → **Models**, right-click `workshop_core` and choose **Remove model** → **Continue**. Choose **Cancel** on the final screen to check that the model still appears in the list.
+2. Repeat only on the disposable copy and confirm **Permanently remove** for `workshop_core`. This writes immediately; it deletes the model files and paired NUHLPB and rewrites the package structure.
+
+![The actual irreversible removal confirmation names the disposable workshop_core model](/shots/en/unit-model-remove-confirm.webp)
+
+3. Reopen the copy and run **Validate for repack**. The shared `spare_frame` is still in use; the unreferenced `spare_panel` leaves the package structure but its image file stays on disk in this build.
+
+## Review Shell in the reopened copy
+
+**Remove does not repair Shell.** The test Body kept index 1 after the model list shrank to index 0, so validation blocked both its model and helper indices.
+
+![The native validator reports two stale Shell index issues after reopening](/shots/en/unit-model-remove-blocked.webp)
+
+The Shell folder list may still display the removed model because its empty folder remains on disk. Use the **Models** list, the recorded IDs and validation together; do not identify a row by the stale folder label alone.
+
+For this fixture, remove the Part row with **Model id (LE)** `A17DB178`. On the remaining Body row, keep `CEAB3412` and type **Body**, then set **Model (folder)** to **0: workshop_addon**.
+
+Save the Shell, reopen and validate again. The test ends with one model, one Shell row and no blockers; if your indices cannot be verified, stop and restore the original copy rather than repacking.
+
+![Native Shell readback shows the unchanged Body ID with the surviving model at folder 0](/shots/en/unit-model-remove-rechecked.webp)
+
+See [Shell fields](./edit-model-tables.mdx) and [texture reference checks](./remove-unused-unit-texture.mdx) before deleting other resources. This example does not verify game behavior or repack the package.

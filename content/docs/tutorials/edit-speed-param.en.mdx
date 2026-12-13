@@ -1,0 +1,31 @@
+---
+title: "Edit one Speed Param value"
+description: "Select the Speed param table type, change one signed integer, and verify it after Reload."
+---
+
+Use a backup of an Over Boost `speedparam.bin` in a disposable workspace. The figures use invented rows, labels, and values, not game data or recommended movement settings.
+
+## Open the correct table
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open PARAM > **Param** and choose **Speed param** under **Table type**. Do not use the separate **Speed (outdated)** tab for this workflow.
+2. Use **File** to open your verified `speedparam.bin`. If the editor rejects a field type, stop and check that you have the correct extracted table.
+
+A matching filename does not validate the contents. The example below is deliberately invalid.
+
+![The Speed param editor rejects a synthetic file with a field-type mismatch](/shots/en/workspace-speed-param-schema.webp)
+
+## Edit and reload a single entry
+
+1. Select `0x0000E922` and check its action and resource labels in the list. Filter the fields for `groundWalkSpeed` and find `groundWalkSpeedInitial` marked **I32**, a signed integer.
+
+![The selected Speed Param entry shows the original signed value and both neighbor fields](/shots/en/workspace-speed-param-before.webp)
+
+2. In the example, change only the decimal value in the left input from `120` to `125`. Leave the delta, terminal, entry ID, and labels alone.
+
+![The draft shows groundWalkSpeedInitial changed to 125 before Save](/shots/en/workspace-speed-param-edit.webp)
+
+3. Click **Save**, then **Reload**. Select the same entry again, reapply the filter, and check that `125` and the original labels are still there.
+
+![After Reload the same Speed Param entry shows 125 with the original neighboring fields](/shots/en/workspace-speed-param-reload.webp)
+
+This verifies the file edit only. It does not establish units, a change in movement, repacking, or game runtime behavior.
