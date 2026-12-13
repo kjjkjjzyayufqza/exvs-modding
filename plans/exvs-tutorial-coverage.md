@@ -68,4 +68,6 @@ Eleventh release: [edit a saved motion bundle](../content/docs/tutorials/edit-mo
 
 Twelfth release: [preview separate GVS archive motion members](../content/docs/tutorials/preview-gvs-motion-members.en.mdx), [edit a stage display name](../content/docs/tutorials/edit-stage-display-name.en.mdx), [edit an Interaction ID visual class](../content/docs/tutorials/edit-interaction-visual-class.en.mdx), [edit a GVS Character ID field](../content/docs/tutorials/gvs-character-id-table-field.en.mdx), [inspect Scene Properties and edit one material mapping](../content/docs/tutorials/edit-scene-model-properties.en.mdx). See the ledger for editor-native scope and remaining branches.
 
+Thirteenth release: [search a Motion Folder inventory](../content/docs/tutorials/inspect-motion-folder-inventory.en.mdx), [replace one Card Icon](../content/docs/tutorials/replace-one-card-icon.en.mdx), [transfer one Param entry as JSON](../content/docs/tutorials/transfer-param-entry-json.en.mdx), [verify, mark clean or repack an MBON package](../content/docs/tutorials/mbon-verify-mark-clean-repack.en.mdx), [save and reopen an added Scene object](../content/docs/tutorials/save-new-scene-object.en.mdx). See the ledger for editor-native scope and remaining branches.
+
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

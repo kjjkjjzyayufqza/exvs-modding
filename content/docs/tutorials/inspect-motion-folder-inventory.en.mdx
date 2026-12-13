@@ -1,0 +1,37 @@
+---
+title: "Inspect a Motion Folder inventory"
+description: "Load an extracted EXVS2 motion pack, filter its entries, and read LE and BE IDs without editing it."
+---
+
+Open [EXVS2 Workspace](../workflow/workspace.mdx) and choose PACK > **Motion**. This read-only example uses an original Workshop pack with three clips.
+
+## Load the matching folder and structure
+
+1. Under **Motion folder**, click **Browse** and choose the extracted `003motion/<pack>` folder, not the `003motion` parent. Keep its matching `<pack>_structure.json` beside the pack folder.
+2. Click **Load**. **Pack summary** shows the structure JSON and totals; this Workshop copy has `3` motions and `5` folders.
+
+![Motion Folder shows the matching Workshop structure JSON and the inventory totals](/shots/en/motion-inventory-loaded.webp)
+
+If **Load** reports a missing structure file, check the selected folder and the sibling filename. Selecting the parent makes the editor look for `003motion_structure.json` instead.
+
+## Find a clip or action ID
+
+1. Search for `ADDON_CLIP` and select `addon_clip.nuanmb`. Matching ignores letter case; its ancestor folders remain visible so you can see where the clip belongs.
+2. **Entry identity** shows this clip's model ID in **unk2**: LE `222200c1`, BE `c1002222`. In this example both spellings also find the same clip.
+
+![A name filter shows addon_clip and its ancestor folders, with the model ID in Entry identity](/shots/en/motion-inventory-filter-result.webp)
+
+3. Search for `90674523` and select the deepest folder, `0\0\0`. Switch **LE** to **BE** to display its action ID as `23456790`; the selected entry and the stored ID do not change.
+4. Search for `23456790` to find that same folder. In this example both ID spellings match regardless of the display mode.
+
+![BE display shows action 23456790 for the same folder while the search still reads its LE spelling](/shots/en/motion-inventory-endian.webp)
+
+## No rows does not mean an empty pack
+
+Search for a name that is not present. **Clear** clears the selection, not the search text, so **Pack summary** can still show the full inventory while the filtered tree is empty.
+
+![An unmatched query leaves the tree empty while the pack summary still shows three motions](/shots/en/motion-inventory-no-matches.webp)
+
+The `8 entries` label counts all three motions and five folders, not the number of matches. Erase the search text to show entries again.
+
+All three clips and the structure JSON stayed unchanged. This checked the inventory only, not clip playback or in-game behavior.

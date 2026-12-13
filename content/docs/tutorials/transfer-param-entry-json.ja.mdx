@@ -1,0 +1,51 @@
+---
+title: "Param JSON を出力し、1 件だけ取り込む"
+description: "表全体は確認用に出力し、互換性のある 1 行だけを新しい複製へ取り込みます。"
+---
+
+Over Boost の破棄できる作業用コピーを使い、元のバイナリは別に保存します。この例はゲーム素材を使わない自作の Interaction ID 表です。
+
+以下の ID は例なので、ご自身の作業用コピーでは対応する行を選びます。
+
+## 表全体は確認用として出力する
+
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)で PARAM > **Param** を開き、**Table type** で **Interaction ID** を選んで、**File** から `interactionid.bin` を開きます。
+2. **Export JSON** を押すと、開いた表の隣に `interactionid.bin.param_export.json` ができます。行ツールバーの **All JSON** は表全体をクリップボードへコピーします。
+
+![ネイティブの Export JSON が隣に作成した JSON ファイルを表示](/shots/en/workspace-param-json-export.webp)
+
+全体の JSON は確認用で、そのまま取り込むことはできません。**Import** は互換性のある 1 行のみを受け付け、表全体は仕様として拒否します。
+
+![表全体の JSON を拒否したネイティブの Import ウィンドウ](/shots/en/workspace-param-json-full-rejected.webp)
+
+## 行を複製し、互換性のある Entry JSON を取り込む
+
+1. `0x00004C27` を選び、**JSON > Copy JSON** でその行だけをコピーします。画面を閉じて行ツールバーの **Clone** を押し、`0x00004C28` が選択されたことを確認します。
+2. コピーした Entry JSON をテキストエディターに貼り付け、テーブル型やフィールドは変えずに `visualEffectClass` を `1` から数値の `2` に変えます。編集結果をコピーして **Import** を開き、**Paste clipboard** を押します。
+
+引用符で囲んだ `"2"` は文字列で、数値ではありません。型が合わないと **Apply import** が無効になります。
+
+![数値フィールドの文字列を拒否したネイティブプレビュー](/shots/en/workspace-param-json-wrong-type.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+整数フィールドに小数があっても、取り込み可能と表示される場合があります。**Save** でその下書きは拒否され、バイナリは変わりません。
+
+整数フィールドには整数だけを入力してください。無効な下書きを適用した後は、**Reload** で複製行を含む未保存の変更を破棄できます。
+
+![整数フィールドに小数があっても Ready to import と表示するネイティブプレビュー](/shots/en/workspace-param-json-fraction-preview.webp)
+
+![整数フィールドの小数をネイティブの Save が拒否した画面](/shots/en/workspace-param-json-fraction-save-error.webp)
+
+</KnownIssue>
+
+3. **Ready to import** と、貼り付けた行の ID が無視される警告を確認します。**Apply import** は選択中の複製に適用され、新しい ID は維持されます。
+
+![互換性のある 1 行を取り込む準備ができ、複製の ID は維持される](/shots/en/workspace-param-json-entry-ready.webp)
+
+4. **Save** の後に **Reload** を押します。新しい行を選び直し、その `visualEffectClass` が `2` で、元の 3 つの ID がすべて残っていることを確認します。
+
+![再読み込み後も 4 つの一意な ID と複製行の値が維持される](/shots/en/workspace-param-json-reload.webp)
+
+確認したのはオフラインでの複製と 1 行の取り込みです。他の Param 型、再パック、ゲーム内の動作は未検証です。
+
+フィールドを直接変更する場合は、[Interaction ID の表示分類を編集する](./edit-interaction-visual-class.mdx)を参照してください。

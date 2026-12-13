@@ -1,0 +1,49 @@
+---
+title: "匯出 Param JSON 並匯入一筆條目"
+description: "匯出整張表供檢查，再把一筆相容條目匯入新副本。"
+---
+
+在可丟棄的 Over Boost 工作區副本操作，並保留未修改的二進位表。示範使用不含遊戲資產的自製 Interaction ID 表，請以自己測試副本中的對應條目操作。
+
+## 匯出整表供檢查，不用來整表還原
+
+1. 在 [EXVS2 工作區](../workflow/workspace.mdx) 開啟 PARAM > **Param**，在 **Table type** 選 **Interaction ID**，再用 **File** 開啟 `interactionid.bin`。
+2. 按 **Export JSON** 會在表旁寫出 `interactionid.bin.param_export.json`。條目工具列的 **全部 JSON** 則會把整張表複製到剪貼簿。
+
+![原生 Export JSON 顯示已在表旁寫出 JSON 檔案](/shots/zh/workspace-param-json-export.webp)
+
+兩種整表 JSON 都用於檢查，不可整表匯入。**导入** 只接受一筆相容條目，拒絕整表 JSON 是預期行為。
+
+![原生導入視窗拒絕整表 JSON](/shots/zh/workspace-param-json-full-rejected.webp)
+
+## 複製一筆條目，匯入相容的 Entry JSON
+
+1. 選 `0x00004C27`，用 **JSON > 复制 JSON** 只複製該筆。關閉視窗，按條目工具列的 **克隆**，確認新選取的是 `0x00004C28`。
+2. 把已複製的 Entry JSON 貼到文字編輯器，保留原表格類型與欄位，只把 `visualEffectClass` 由 `1` 改成數字 `2`。複製改好的 JSON，開啟 **导入**，再按 **Paste clipboard**。
+
+帶引號的 `"2"` 是文字，不是數字。類型不符時，**Apply import** 無法按下。
+
+![原生預覽拒絕將字串放入數值欄位](/shots/zh/workspace-param-json-wrong-type.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+把小數填進整數欄位時，預覽可能仍顯示可匯入。按 **Save** 後會拒絕該草稿，二進位表沒有寫入。
+
+整數欄位只填整數。若已套用無效草稿，按 **Reload** 可捨棄所有未儲存的變更，包括尚未儲存的副本條目。
+
+![整數欄位填了小數，原生預覽仍顯示 Ready to import](/shots/zh/workspace-param-json-fraction-preview.webp)
+
+![原生 Save 拒絕整數欄位中的小數草稿](/shots/zh/workspace-param-json-fraction-save-error.webp)
+
+</KnownIssue>
+
+3. 確認畫面顯示 **Ready to import**，以及忽略貼入 ID 的提示。**Apply import** 會更新選中的副本，保留它自己的新 ID。
+
+![單筆相容條目可匯入，副本會保留唯一 ID](/shots/zh/workspace-param-json-entry-ready.webp)
+
+4. 按 **Save**，再按 **Reload**。重新選取新增的條目，核對它的 `visualEffectClass` 為 `2`，而原本三個 ID 都仍在。
+
+![重載後保留四個不同 ID 與副本儲存的數值](/shots/zh/workspace-param-json-reload.webp)
+
+這只驗證離線複製和單筆匯入，未驗證其他 Param 類型、重新打包或遊戲內行為。
+
+若要直接改一個欄位，參考[編輯 Interaction ID 視覺類別](./edit-interaction-visual-class.mdx)。

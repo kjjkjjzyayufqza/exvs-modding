@@ -1,0 +1,47 @@
+---
+title: "MBON の Verify、Mark clean、Repack changes を使い分ける"
+description: "比較だけ行う操作、追跡の基準を更新する操作、実際にアーカイブを保存する操作を区別します。"
+---
+
+EXVS Mod Project v0.1.18 と、練習用の [AF736BA2.bin](/fixtures/ps4/AF736BA2.bin)、[workshop-mbon-note.bin](/fixtures/ps4/workshop-mbon-note.bin) を使います。ゲームのインストール先は使いません。
+
+## 練習用ワークスペースを2つ作る
+
+[MBON アーカイブの手順](./mbon-archive-roundtrip.mdx) の **Unpack** と **Replace** だけを使います。`mark-workspace` と `repack-workspace` に別々に展開し、パッケージ名を `mark-clean-workshop` と `repack-changed-workshop` にします。どちらも `001.bin` だけを置き換え、別々の空の出力先を用意して再梱包はまだ行いません。
+
+## 最初のワークスペースで比較し、追跡の基準を更新する
+
+1. **Workspace folder** を `mark-workspace` に切り替え、`mark-clean-workshop` を選びます。**Verify** はメモリ内で再構築し、入力ファイルと異なると表示します。新しいアーカイブは作成せず、未処理の変更も消しません。
+2. **Repack changes** を押し、**Mod output folder** に最初の空フォルダを指定します。変更したパッケージだけにチェックが入り、**1 changed file** と表示されます。変更を残したまま現在の作業ファイルを新しい基準にするには、**Repack 1 package** ではなく **Mark clean** を押します。
+
+![変更した練習用パッケージを選び、Mark clean を表示した実際の MBON 画面](/shots/en/mbon-track-mark-ready.webp)
+
+3. **No pending changes** と表示されます。**Mark clean** は追跡情報を更新するだけで、変更を元に戻したりアーカイブを書き出したりしません。出力先は空のままです。
+
+![Mark clean の後に No pending changes と表示された実画面](/shots/en/mbon-track-marked-clean.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+**Mark clean** の後に表示される「Every package matches its last extract or repack.」は誤りです。作業ファイルは現在の追跡基準と一致しているだけで、入力アーカイブとの一致や再梱包の完了を示すものではありません。
+
+</KnownIssue>
+
+4. 閉じて **Verify** をもう一度押すと、入力との差は残っています。`001.bin` > **Hex** の ASCII 欄にも `Updated!` が残ります。欄が見えなければ右にスクロールします。
+
+![変更が残っていることを Verify と Hex で確認した MBON の実画面](/shots/en/mbon-track-verify.webp)
+
+## 2つ目のワークスペースで再梱包する
+
+1. **Workspace folder** で `repack-workspace` を開きます。**Repack changes** で **Mod output folder** に2つ目の空フォルダを指定し、`repack-changed-workshop` だけを選びます。**Repack 1 package** を押し、確認画面の出力先を確かめてから確定します。
+
+![別の作業コピーと出力先を指定した実際の MBON 再梱包ダイアログ](/shots/en/mbon-track-repack.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+説明には `archives/XX/HASH.bin` とありますが、この練習用のハッシュ名付きアーカイブは指定フォルダ内の `AF/AF736BA2.bin` に保存されます。実際の出力ファイルを確認し、`archives` を自分で追加したり、ゲームにコピーしたりしないでください。
+
+</KnownIssue>
+
+2. **MBON Single FHM** > **Unpack** で新しいファイルを3つ目の空ワークスペースへ展開します。`001.bin` > **Hex** に `Updated!` があり、`002.bin` が変わっていないことを確認します。元の入力アーカイブはそのままです。
+
+![別に保存された MBON アーカイブを展開し、変更した文字列を確認した実画面](/shots/en/mbon-track-readback.webp)

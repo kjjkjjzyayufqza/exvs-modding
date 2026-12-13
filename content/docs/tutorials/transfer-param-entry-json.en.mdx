@@ -1,0 +1,49 @@
+---
+title: "Export Param JSON and import one entry"
+description: "Export a whole table for review, then import one compatible entry into a new clone."
+---
+
+Work in a disposable Over Boost workspace and keep an untouched copy of the binary table. This example uses a synthetic Interaction ID file with no game assets; use the corresponding entries from your own test copy.
+
+## Export the table, not a restore file
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open PARAM > **Param**, choose **Interaction ID** under **Table type**, and use **File** to open `interactionid.bin`.
+2. Click **Export JSON** to write `interactionid.bin.param_export.json` beside the loaded file. The row toolbar's **All JSON** instead copies the full view to the clipboard.
+
+![The native Export JSON action confirms the sibling JSON file was written](/shots/en/workspace-param-json-export.webp)
+
+Both full-table versions are for review, not import. **Import** intentionally rejects full-table JSON and accepts only one compatible entry at a time.
+
+![The native Import dialog rejects the whole-file JSON payload](/shots/en/workspace-param-json-full-rejected.webp)
+
+## Clone a row and import compatible Entry JSON
+
+1. Select `0x00004C27` and use **JSON > Copy JSON** to copy just that entry. Close the viewer, click the row toolbar's **Clone**, and check that `0x00004C28` is selected.
+2. Paste the copied Entry JSON into a text editor and change only `visualEffectClass` from `1` to the number `2`; keep the table type and fields. Copy the edited JSON, open **Import**, then click **Paste clipboard**.
+
+A quoted `"2"` is text, not a number. The editor disables **Apply import** for this mismatch.
+
+![The native preview rejects a string in the numeric field](/shots/en/workspace-param-json-wrong-type.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+A fractional number can appear ready to import for an integer field. **Save** then rejects the draft and leaves the binary unchanged.
+
+Use whole numbers for integer fields. If you applied an invalid draft, **Reload** discards unsaved changes, including a draft clone.
+
+![The native preview says Ready to import for a fractional value in an integer field](/shots/en/workspace-param-json-fraction-preview.webp)
+
+![Native Save rejects a fractional draft for the integer field](/shots/en/workspace-param-json-fraction-save-error.webp)
+
+</KnownIssue>
+
+3. Confirm **Ready to import** and the warning that the pasted entry ID is ignored. **Apply import** updates the selected clone without replacing its new ID.
+
+![A single compatible entry is ready and the clone keeps its unique ID](/shots/en/workspace-param-json-entry-ready.webp)
+
+4. Click **Save**, then **Reload**. Reselect the new row and check that its `visualEffectClass` is `2` and all three original IDs are still present.
+
+![The reloaded binary has four unique rows and the saved clone's value](/shots/en/workspace-param-json-reload.webp)
+
+This verifies an offline clone and single-entry transfer. It does not validate every Param type, repacking, or game behavior.
+
+For a direct cell edit, see [Edit the Interaction ID visual class](./edit-interaction-visual-class.mdx).

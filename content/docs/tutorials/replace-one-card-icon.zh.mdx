@@ -1,0 +1,49 @@
+---
+title: "原地替換一張 EXVS2 卡片圖示"
+description: "在資源包副本替換一張 PNG，再核對貼圖與角色現有引用。"
+---
+
+## 在工作區副本開啟目標
+
+1. 把已提取的工作區複製到遊戲目錄之外。保留原件，必要時可以還原貼圖和預覽。
+2. 在副本中開啟 **EXVS2 Workspace → STAGE → Card icons**。找到原本的圖示並記下 **Index** 和 **fileIndex**。
+
+![選取原本的 workshop-iris，Index 是 1，fileIndex 是 0](/shots/zh/card-one-replace-before.webp)
+
+本次替換 **Index 1**、**fileIndex 0** 的 `workshop-iris`。不知道哪一列時，先看[查找卡片圖示索引](./look-up-card-icon-index.mdx)。
+
+## 套用一張 PNG
+
+1. 在目標列點 **编辑图片**。核對 **Target Nutexb**，等編輯器辨識原本的 **DDS Format**。
+
+![替換視窗顯示原預覽、目標 Nutexb 和偵測到的格式](/shots/zh/card-one-replace-current.webp)
+
+2. 在 **源 PNG（可选）** 明確選取要替換的 PNG。本例用和原圖相同的尺寸，並保留原格式。
+
+![套用前，workshop-iris 的對話框顯示新銅色圖示](/shots/zh/card-one-replace-ready.webp)
+
+3. 核對目標與預覽再點 **应用**。這會立即寫入目標 `.nutexb` 和 `__convert` 預覽 PNG，不必另按 **保存**。
+
+![已顯示更新通知，但畫面仍有原本的縮圖](/shots/zh/card-one-replace-applied.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+即使檔案已寫入，卡片圖示列表在 **应用** 後仍可能顯示舊縮圖。本次點 **重新加载** 也沒有更新。
+
+</KnownIssue>
+
+## 核對寫入的貼圖和引用
+
+1. 關閉並重開編輯器，在同一個副本回到 **Card icons**。新預覽應出現在同一列。
+
+![全新編輯器工作階段顯示同一個索引下的新銅色圖示](/shots/zh/card-one-replace-reopened.webp)
+
+2. 要直接檢查貼圖，開啟 **Misc Tools → 打开 Nutexb 视图**。用 **打开文件夹** 開啟卡片圖示包資料夾，再選剛寫入的 `.nutexb`。
+
+![Nutexb 視圖從寫入的貼圖讀到新圖，尺寸 96 × 48，只有一層 mip](/shots/zh/card-one-replace-disk-view.webp)
+
+3. 在 **CHARACTER → List** 查看既有的 **Card Icon Index**，不要改選。本例仍是 **Index 1**，但預覽換成新圖。
+
+![角色現有引用仍是 workshop-iris，預覽已換成新圖](/shots/zh/card-one-replace-reference.webp)
+
+結構檔和其他圖示都沒有變動。本次未重新打包，也未進遊戲測試。

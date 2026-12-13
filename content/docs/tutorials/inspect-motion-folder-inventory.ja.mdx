@@ -1,0 +1,37 @@
+---
+title: "Motion Folder の内容を調べる"
+description: "展開済み EXVS2 モーションパックを開き、エントリーを絞り込み、LE と BE の ID を読み取ります。"
+---
+
+[EXVS2 Workspace](../workflow/workspace.mdx) で PACK > **Motion** を開きます。読み取り専用の Workshop 例には、オリジナルのクリップが 3 個あります。
+
+## フォルダーと対応する構造ファイルを読み込む
+
+1. **Motion folder** の **Browse** で、展開済みの `003motion/<pack>` を選びます。`003motion` 自体ではなく、対応する `<pack>_structure.json` が同じ階層にあるパックフォルダーを指定します。
+2. **Load** を押します。**Pack summary** に構造 JSON と総数が表示され、この Workshop のコピーではモーションが `3` 個、フォルダーが `5` 個です。
+
+![Motion Folder に対応する Workshop の構造 JSON と総数が表示されている](/shots/en/motion-inventory-loaded.webp)
+
+**Load** が構造ファイルを見つけられない場合は、選んだフォルダーと同じ階層のファイル名を確認します。親フォルダーを選ぶと、`003motion_structure.json` を探しに行きます。
+
+## クリップやアクション ID を探す
+
+1. `ADDON_CLIP` で検索し、`addon_clip.nuanmb` を選びます。検索では大文字と小文字が区別されず、クリップの場所を示す上位フォルダーは残ります。
+2. **Entry identity** の **unk2** はそのクリップのモデル ID で、この例では LE が `222200c1`、BE が `c1002222` です。どちらの表記で検索しても同じクリップが見つかります。
+
+![名前で絞り込むと addon_clip とその上位フォルダーが表示され、詳細にモデル ID が出る](/shots/en/motion-inventory-filter-result.webp)
+
+3. `90674523` で検索し、一番深いフォルダー `0\0\0` を選びます。**LE** から **BE** に切り替えるとアクション ID が `23456790` と表示されますが、選択と保存済みの ID は変わりません。
+4. `23456790` でも同じフォルダーが見つかります。この例では表示モードに関係なく、両方の表記が検索に使えます。
+
+![検索欄には LE の値が残り、同じフォルダーのアクション ID は BE の 23456790 と表示される](/shots/en/motion-inventory-endian.webp)
+
+## 絞り込みで何も出ない場合
+
+存在しない名前で検索します。**Clear** は検索欄ではなく選択だけを解除するため、ツリーが空でも **Pack summary** には全体の総数が残ります。
+
+![検索結果が空でも、Pack summary のモーション総数は 3 のまま](/shots/en/motion-inventory-no-matches.webp)
+
+`8 entries` はモーション 3 個とフォルダー 5 個の総数で、検索の件数ではありません。検索欄の文字を消すとエントリーが再表示されます。
+
+3 個のクリップと構造 JSON は変更されませんでした。今回は一覧だけを確認し、クリップの再生やゲーム内動作は確認していません。

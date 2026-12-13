@@ -1,0 +1,49 @@
+---
+title: "Replace one EXVS2 card icon in place"
+description: "Apply one replacement PNG to a copied card pack, then verify the texture and its existing character reference."
+---
+
+## Open the target in a working copy
+
+1. Copy the extracted workspace outside the game directory. Keep the original untouched so you can recover both the texture and its preview.
+2. Open the copy in **EXVS2 Workspace → STAGE → Card icons**. Locate the original row and note its **Index** and **fileIndex**.
+
+![The original workshop-iris row is selected at Index 1 and fileIndex 0](/shots/en/card-one-replace-before.webp)
+
+The example replaces `workshop-iris` at **Index 1** and **fileIndex 0**. See [Look up a card icon index](./look-up-card-icon-index.mdx) if you need to find the row.
+
+## Apply one PNG
+
+1. On that row, click **Edit Image**. Check **Target Nutexb** and let the editor detect the original **DDS Format**.
+
+![The replacement dialog shows the original preview, target Nutexb and detected DDS format](/shots/en/card-one-replace-current.webp)
+
+2. In **Source PNG (optional)**, explicitly choose the replacement PNG. Use the original dimensions and keep the detected format for this test.
+
+![The new copper-colored PNG is displayed for workshop-iris before Apply](/shots/en/card-one-replace-ready.webp)
+
+3. Click **Apply** once the target and preview are correct. It writes the target `.nutexb` and its `__convert` PNG immediately, with no separate **Save** for the replacement.
+
+![The app reports the update while still displaying the old thumbnail](/shots/en/card-one-replace-applied.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+The Card Icon List thumbnail can stay old after **Apply**, even when the files were written correctly. **Reload** did not refresh it in this test.
+
+</KnownIssue>
+
+## Verify the written texture and reference
+
+1. Close and reopen the editor, and return to **Card icons** in the same copy. The new preview should appear in the same row.
+
+![The new editor session shows the copper mark in the same list slot](/shots/en/card-one-replace-reopened.webp)
+
+2. For a check that reads the texture itself, open **Misc Tools → Open Nutexb View**. Use **Open folder** to open the card pack and select the updated `.nutexb`.
+
+![Nutexb View reads the new picture from the written texture, 96 by 48 with one mip](/shots/en/card-one-replace-disk-view.webp)
+
+3. In **CHARACTER → List**, inspect the existing **Card Icon Index** without choosing a different row. This example still selects **Index 1** and shows the new image.
+
+![The existing character reference still points at workshop-iris, now with the new picture](/shots/en/card-one-replace-reference.webp)
+
+The structure and the other icons were unchanged. This check did not repack or run the game.

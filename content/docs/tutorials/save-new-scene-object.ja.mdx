@@ -1,0 +1,57 @@
+---
+title: "追加したシーンオブジェクトを保存する"
+description: "変換した FBX、テクスチャ、新しい配置行を OB の作業フォルダーに保存し、開き直して確認します。"
+---
+
+[Scene Edit](../editors/scene.mdx) の **File** → **Open Stage Folder** で、展開済みの OB ステージの作業用コピーを開きます。自作の Workshop シーンには、最初から `base` と `companion` があります。
+
+## テクスチャを追加し、モデルを変換する
+
+1. 左側の **Textures** を開き、**Add texture** を押します。`workshop_color.nutexb` を選び、選択行が 1 件で **copy as-is** と表示されていることを確認し、**Confirm & Convert (1)** を押します。
+
+![実際のテクスチャ追加ダイアログで変換済みの workshop_color NUTEXB を 1 件選択している](/shots/en/scene-new-object-texture.webp)
+
+2. **Import DAE / FBX** で `workshop_plinth.fbx` を選びます。**Convert SSBH** で **Out-of-scene conversion** と **Generate HKT Collision** はオフにします。
+3. フォルダー名を `workshop_plinth` にし、[静的メッシュの変換](./import-static-scene-mesh.mdx)の手順で割り当てと 2 つのプロファイルを確認します。どちらも **Textures** に追加した `workshop_color` を参照します。
+4. **Convert to SSBH** を押して **Outliner** で `workshop_plinth` を選びます。**Details** → **Inspect** で **Trans** を X `2.25`、Y `0.75`、Z `-0.5` にします。
+
+![実際の変換画面で Workshop モデルがステージに追加されるがまだディスクには書き込まれない](/shots/en/scene-new-object-conversion.webp)
+
+## 保存内容を確認し、開き直す
+
+1. **Save as Folder** を押します。プレビューで保存先が作業用コピーであり、新規オブジェクトが `workshop_plinth` 1 件だけであることを確認します。
+
+![実際の保存プレビューに新規オブジェクト 1 件と作業用コピーの保存先が表示される](/shots/en/scene-new-object-save-preview.webp)
+
+2. **Cancel** を押すとディスクには書き込まれません。書き込む場合はプレビューを開き直して **Save to Folder** を押します。
+
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+検証した Linux ネイティブ環境では、**Save as Folder** が **Failed** と表示され、6 個のモデルファイルとステージフォルダーの隣の構造 JSON は書き込まれましたが、配置は追加されませんでした。この場合は元のフォルダーを残し、作業用コピーだけを戻すか破棄します。
+
+</KnownIssue>
+
+成功時の Linux キャプチャは検証用コピーに限定したパス調整を使用しており、エディターの機能ではありません。
+
+![実際のフォルダー保存結果に追加モデルと書き込まれたシーンファイルが表示される](/shots/en/scene-new-object-save-complete.webp)
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+保存が成功しても、通知が翻訳済みのメッセージではなく `success.folderConverted` と表示されることがあります。通知だけに頼らず、**Complete** を確認してフォルダーを開き直します。
+
+</KnownIssue>
+
+
+3. 新しい Scene Edit セッションで **Open Stage Folder** から同じコピーを開きます。`workshop_plinth` を選んで **F** でフォーカスし、**Trans** の値を確認します。
+
+![フォルダーを開き直した実際の Scene Edit に自作の新規オブジェクトが表示される](/shots/en/scene-new-object-reopened.webp)
+
+作業用コピーに `0/0/workshop_plinth/0` のモデル、共有テクスチャ、`placement.csv` の新しい配置行が保存されます。構造 JSON がステージフォルダーの隣に作られ、`companion` の配置は変更されません。
+
+この例では両方のマテリアルプロファイルが書き込まれますが、NUMDLB が指すのは Nust です。
+
+## フォルダー保存とリパックは別
+
+このサンプルには、アーカイブ検証に必要な当たり判定、スポーン計画、ステージ情報がありません。隔離先へのリパック確認では FHM2D は生成されず、ゲーム内の動作確認も行っていません。
+
+![実際の検証画面は必要な情報がないサンプルのリパックを拒否している](/shots/en/scene-new-object-pack-refused.webp)

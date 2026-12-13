@@ -1,0 +1,47 @@
+---
+title: "Verify, mark clean, or repack changed MBON packages"
+description: "Tell an in-memory rebuild check, a tracking reset, and a batch archive write apart."
+---
+
+Use EXVS Mod Project v0.1.18 and the original [AF736BA2.bin](/fixtures/ps4/AF736BA2.bin) and [workshop-mbon-note.bin](/fixtures/ps4/workshop-mbon-note.bin) practice files. Nothing here needs a game installation.
+
+## Prepare two disposable workspaces
+
+Follow only **Unpack** and **Replace** in the [MBON archive round-trip lesson](./mbon-archive-roundtrip.mdx). Do this in two separate workspaces named `mark-workspace` and `repack-workspace`; name their extracted packages `mark-clean-workshop` and `repack-changed-workshop`. Replace only `001.bin` in both. Keep each workspace's output folder separate and empty. Do not repack yet.
+
+## Verify and mark clean in the first workspace
+
+1. Use **Workspace folder** to switch to `mark-workspace`, then select `mark-clean-workshop`. **Verify** compares an in-memory rebuild with the original and reports that the bytes differ. It does not save a new archive or clear pending changes.
+2. Click **Repack changes**. In **Mod output folder**, choose the first empty output folder. Only the edited package should be selected, with **1 changed file**. To keep the edit but accept the current working files as the new tracking baseline, click **Mark clean**, not **Repack 1 package**.
+
+![Actual MBON changed-packages dialog with the edited practice package selected for Mark clean](/shots/en/mbon-track-mark-ready.webp)
+
+3. **No pending changes** appears. **Mark clean** updates the tracking metadata; it does not revert the edit or write an archive. The output folder stays empty.
+
+![Native MBON change tracking reports no pending changes after Mark clean](/shots/en/mbon-track-marked-clean.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+After **Mark clean**, the line “Every package matches its last extract or repack.” is misleading. The files match the current tracking baseline, not necessarily the original archive. No archive was written.
+
+</KnownIssue>
+
+4. Close the dialog. **Verify** still reports a difference from the original. In `001.bin` > **Hex**, the ASCII column still shows `Updated!`. Scroll right if the ASCII column is hidden.
+
+![Native Verify still reports a changed rebuild and Hex shows the edited file](/shots/en/mbon-track-verify.webp)
+
+## Repack changes in the second workspace
+
+1. Open `repack-workspace` using **Workspace folder**. Click **Repack changes**, set **Mod output folder** to the second empty output folder, and leave only `repack-changed-workshop` selected. Click **Repack 1 package** and check the output folder in the confirmation before accepting.
+
+![Actual MBON batch repack dialog selecting the separate work copy and destination](/shots/en/mbon-track-repack.webp)
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+The MBON dialog says `archives/XX/HASH.bin`, but this hash-named practice archive is written directly under the chosen folder as `AF/AF736BA2.bin`. Check the file on disk; do not add an `archives` layer or copy the result into the game.
+
+</KnownIssue>
+
+2. In **MBON Single FHM** > **Unpack**, open that new file into a third empty workspace. Check `001.bin` > **Hex** for `Updated!` and confirm `002.bin` is unchanged. The original input archive remains untouched.
+
+![Actual MBON inspector reads the edited text from the separately repacked output](/shots/en/mbon-track-readback.webp)

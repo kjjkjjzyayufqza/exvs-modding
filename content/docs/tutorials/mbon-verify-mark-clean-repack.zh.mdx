@@ -1,0 +1,47 @@
+---
+title: "MBON 校驗、標記為無改動與重打包改動"
+description: "分清只做比較、更新追蹤基準，以及實際輸出封包的三種操作。"
+---
+
+使用 EXVS Mod Project v0.1.18 與原創練習檔 [AF736BA2.bin](/fixtures/ps4/AF736BA2.bin)、[workshop-mbon-note.bin](/fixtures/ps4/workshop-mbon-note.bin)。不需要遊戲安裝目錄。
+
+## 準備兩個可丟棄的工作區
+
+只做 [MBON 解包與重打包教學](./mbon-archive-roundtrip.mdx) 裡的解包與替換。在 `mark-workspace` 與 `repack-workspace` 各解一份，工作包分別命名為 `mark-clean-workshop` 與 `repack-changed-workshop`。兩份都只替換 `001.bin`。每個工作區都準備獨立的空輸出資料夾，先不要打包。
+
+## 在第一個工作區校驗並標記
+
+1. 用 **工作区文件夹** 切到 `mark-workspace`，再選 `mark-clean-workshop`。**校验** 在記憶體中重建並比較原始檔，顯示結果不同。它不寫出新封包，也不會清掉待打包的改動。
+2. 點 **重打包改动**。在 **Mod 输出文件夹** 選第一個空輸出資料夾。只有改過的工作包會被勾選，顯示 **1 个文件有改动**。若只想保留改動並更新追蹤基準，點 **标记为无改动**，不要點 **重新打包 1 个工作包**。
+
+![MBON 原生重打包改動畫面，勾選已修改的練習包，準備標記為無改動](/shots/zh/mbon-track-mark-ready.webp)
+
+3. 畫面顯示 **没有待打包的改动**。**标记为无改动** 更新追蹤資料，不會還原檔案或寫出封包；輸出資料夾仍是空的。
+
+![MBON 原生畫面確認標記後沒有待打包的改動](/shots/zh/mbon-track-marked-clean.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+標記後，「所有工作包都与上次解包或重新打包时一致。」這行說明有誤。工作檔只與目前的追蹤基準一致，不一定與原始封包一致。這次也沒有寫出封包。
+
+</KnownIssue>
+
+4. 關閉視窗，再按 **校验**，還是會顯示與原始檔不同。到 `001.bin` > **十六进制**，ASCII 欄仍可看到 `Updated!`。若看不到 ASCII 欄，向右捲動。
+
+![MBON 原生校驗仍顯示有差異，十六進位檢查器保留已編輯的文字](/shots/zh/mbon-track-verify.webp)
+
+## 在第二個工作區重打包改動
+
+1. 用 **工作区文件夹** 開啟 `repack-workspace`。點 **重打包改动**，在 **Mod 输出文件夹** 選第二個空輸出資料夾，只保留 `repack-changed-workshop` 勾選。點 **重新打包 1 个工作包**，確認視窗列出的輸出資料夾正確才確認。
+
+![MBON 原生批次重打包，選擇另一份工作包和獨立輸出位置](/shots/zh/mbon-track-repack.webp)
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+MBON 視窗說寫入 `archives/XX/HASH.bin`，但這個以雜湊命名的練習包實際寫在所選資料夾的 `AF/AF736BA2.bin`。請核對實際產物，不要自行加 `archives` 層，也不要將產物複製進遊戲目錄。
+
+</KnownIssue>
+
+2. 在 **MBON Single FHM** > **解包**，把新封包解到第三個空工作區。用 `001.bin` > **十六进制** 確認 `Updated!`，再確認 `002.bin` 未變。原始封包不會被改寫。
+
+![MBON 原生檢查器從另存的批次重打包輸出讀回修改文字](/shots/zh/mbon-track-readback.webp)

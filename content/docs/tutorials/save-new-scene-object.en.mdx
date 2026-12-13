@@ -1,0 +1,57 @@
+---
+title: "Save a newly added Scene object"
+description: "Save a converted FBX, its texture and one new placement to an OB Scene folder, then reopen it."
+---
+
+In [Scene Edit](../editors/scene.mdx), use **File** → **Open Stage Folder** to open a disposable copy of an extracted OB stage. The original synthetic Workshop sample starts with `base` and one existing object, `companion`.
+
+## Queue the texture and converted model
+
+1. Open **Textures** on the left and click **Add texture**. Select `workshop_color.nutexb`, confirm that the only selected row says **copy as-is**, and click **Confirm & Convert (1)**.
+
+![The native Add textures dialog queues one pre-encoded workshop_color NUTEXB](/shots/en/scene-new-object-texture.webp)
+
+2. Use **Import DAE / FBX** and select `workshop_plinth.fbx`. In **Convert SSBH**, leave **Out-of-scene conversion** and **Generate HKT Collision** off.
+3. Set the folder name to `workshop_plinth` and verify the mapping and both material profiles as in [static mesh conversion](./import-static-scene-mesh.mdx). Both sample profiles reference `workshop_color`, which was queued in **Textures**.
+4. Click **Convert to SSBH** and select `workshop_plinth` in **Outliner**. In **Details** → **Inspect**, give **Trans** the values X `2.25`, Y `0.75`, Z `-0.5`.
+
+![Native conversion queues the Workshop model in the selected stage rather than writing it immediately](/shots/en/scene-new-object-conversion.webp)
+
+## Review the save and reopen the folder
+
+1. Click **Save as Folder**. The preview should name the copied stage and list one new object, `workshop_plinth`.
+
+![The native Save preview shows exactly one added object and the stage-copy destination](/shots/en/scene-new-object-save-preview.webp)
+
+2. **Cancel** leaves the disk unchanged. To write the changes, open the preview again and click **Save to Folder**.
+
+
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+In the tested native Linux setup, **Save as Folder** reported **Failed** and did not add the placement, even though it wrote six model files and the structure JSON next to the folder. Preserve the original and reset or discard only the working copy if this happens.
+
+</KnownIssue>
+
+The successful Linux captures used a fixture-only path adapter, which is not part of the editor.
+
+![The native folder-save result shows the added model and the scene files written to disk](/shots/en/scene-new-object-save-complete.webp)
+<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+
+After a successful save, the notification can show `success.folderConverted` instead of a translated message. Check the **Complete** result and reopen the folder rather than relying on that notification.
+
+</KnownIssue>
+
+
+3. In a fresh Scene Edit session, use **Open Stage Folder** on the same copy. Select `workshop_plinth`, press **F** to focus it, and confirm its **Trans** values.
+
+![The original synthetic new object is visible in the native Scene after reopening the folder](/shots/en/scene-new-object-reopened.webp)
+
+The saved copy holds the new model under `0/0/workshop_plinth/0`, a shared texture and one new `placement.csv` row. The editor also creates a structure JSON next to the stage folder; the earlier `companion` placement stays unchanged.
+
+The sample writes both material profile files, but its NUMDLB names the Nust profile.
+
+## Folder save is not a repack
+
+This sample lacks original collision, spawn-plan, and stage information resources required by the archive validator. The isolated repack check produced no FHM2D, and no game behavior was tested.
+
+![The native archive validator rejects the incomplete synthetic stage](/shots/en/scene-new-object-pack-refused.webp)

@@ -1,0 +1,57 @@
+---
+title: "儲存新加入的場景物件"
+description: "把轉換後的 FBX、紋理和一筆新放置資料寫入 OB 場景資料夾，再重新開啟檢查。"
+---
+
+在[場景編輯器](../editors/scene.mdx)選 **文件** → **打开场景文件夹**，開啟可捨棄的 OB 場景解包副本。原創合成的 Workshop 範例原有 `base` 和一個物件 `companion`。
+
+## 排入紋理與轉換後的模型
+
+1. 開啟左側 **纹理** 分頁，按 **添加纹理**。選擇 `workshop_color.nutexb`，確認勾選的唯一一列顯示 **原样复制**，再按 **确认并转换（1）**。
+
+![實際的添加紋理視窗排入一個預先轉換好的 workshop_color NUTEXB](/shots/zh/scene-new-object-texture.webp)
+
+2. 用 **导入 DAE / FBX** 選取 `workshop_plinth.fbx`。在 **Convert SSBH**，保持場景外轉換及產生 HKT 碰撞關閉。
+3. 將模型資料夾名稱設為 `workshop_plinth`，依照[靜態網格轉換](./import-static-scene-mesh.mdx)確認材質對應與兩份設定檔。本例兩份設定檔都引用剛排入 **纹理** 的 `workshop_color`。
+4. 按 **Convert to SSBH**，再從 **大纲** 選 `workshop_plinth`。在 **详情** → **检查** 把平移設為 X `2.25`、Y `0.75`、Z `-0.5`。
+
+![實際的轉換視窗將 Workshop 模型排入場景，不會立即寫入](/shots/zh/scene-new-object-conversion.webp)
+
+## 檢查儲存預覽，再重新開啟
+
+1. 按 **保存为文件夹**。預覽的目的地應指向場景副本，並列出一個新物件 `workshop_plinth`。
+
+![實際儲存預覽顯示一個新增物件和場景副本目的地](/shots/zh/scene-new-object-save-preview.webp)
+
+2. 按 **取消** 不會寫入磁碟。要寫入時，重新開啟預覽並按 **保存到文件夹**。
+
+
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+在實測的 Linux 原生環境中，**保存为文件夹** 顯示 **Failed**，雖然寫出了六個模型檔案和場景資料夾旁的結構 JSON，卻沒有新增放置資料。若遇到這個情況，請保留原檔，只重置或捨棄工作副本。
+
+</KnownIssue>
+
+成功的 Linux 截圖使用了僅限測試副本的路徑調整，這不是編輯器的功能。
+
+![實際儲存結果顯示已寫入新增模型和場景檔案](/shots/zh/scene-new-object-save-complete.webp)
+<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+
+即使成功儲存，通知也可能直接顯示 `success.folderConverted`，而不是翻譯後的訊息。請查看 **Complete** 結果並重新開啟資料夾，不要只看通知。
+
+</KnownIssue>
+
+
+3. 在新的 Scene Edit 工作階段用 **打开场景文件夹** 開啟同一份副本。選 `workshop_plinth`，按 **F** 聚焦，再檢查平移數值。
+
+![重新開啟資料夾後，實際的場景編輯器顯示原創新增物件](/shots/zh/scene-new-object-reopened.webp)
+
+副本的 `0/0/workshop_plinth/0` 會有新模型，另外有一張共用紋理及一筆新 `placement.csv` 記錄。編輯器也會在場景資料夾旁建立結構 JSON，原本 `companion` 的放置資料保持不變。
+
+本例會寫出兩份材質設定檔，但 NUMDLB 列出的是 Nust 設定檔。
+
+## 儲存資料夾不等於重新封包
+
+本例缺少重新封包所需的碰撞、出生計畫與場景資訊資源。隔離的重新封包檢查未產生 FHM2D，也未在遊戲中測試。
+
+![實際的封包驗證器拒絕缺少必要資源的合成場景](/shots/zh/scene-new-object-pack-refused.webp)

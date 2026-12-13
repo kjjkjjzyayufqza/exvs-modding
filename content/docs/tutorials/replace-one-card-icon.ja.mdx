@@ -1,0 +1,49 @@
+---
+title: "EXVS2 のカードアイコンを一つだけ置き換える"
+description: "コピーしたパックで一つの PNG を適用し、テクスチャと既存キャラクターの参照を確かめる。"
+---
+
+## コピーした作業フォルダで対象を開く
+
+1. 展開済みの作業フォルダをゲームフォルダの外にコピーする。テクスチャとプレビューを戻せるように、元のフォルダは変更しない。
+2. コピーを **EXVS2 Workspace → STAGE → Card icons** で開く。対象行を探し、**Index** と **fileIndex** を控える。
+
+![元の workshop-iris を選んだ画面。Index は 1、fileIndex は 0](/shots/en/card-one-replace-before.webp)
+
+この例では **Index 1**、**fileIndex 0** の `workshop-iris` を置き換える。対象行の探し方は[カードアイコンのインデックスの確認](./look-up-card-icon-index.mdx)を参照する。
+
+## PNG を一枚だけ適用する
+
+1. 対象行の **Edit Image** を押す。**Target Nutexb** を確かめ、元の **DDS Format** の検出を待つ。
+
+![置き換え画面に元のプレビューと対象の Nutexb、検出された形式が表示されている](/shots/en/card-one-replace-current.webp)
+
+2. **Source PNG (optional)** で置き換え用 PNG を明示的に選ぶ。この例では元と同じ寸法を使い、検出された形式を変えない。
+
+![Apply を押す前に workshop-iris 用の銅色の PNG が表示されている](/shots/en/card-one-replace-ready.webp)
+
+3. 対象とプレビューを確かめてから **Apply** を押す。対象の `.nutexb` と `__convert` の PNG はすぐに書き込まれ、置き換えのために別の **Save** は不要。
+
+![更新通知が表示されても、一覧には元のサムネイルが残っている](/shots/en/card-one-replace-applied.webp)
+
+<KnownIssue title="v0.1.18 の既知の不具合" status="次のバージョンで修正予定。">
+
+ファイルが書き込まれていても、**Apply** の後に一覧のサムネイルが古いままの場合がある。このテストでは **Reload** でも変わらなかった。
+
+</KnownIssue>
+
+## 書き込まれたテクスチャと参照を確かめる
+
+1. エディターを起動し直し、同じコピーの **Card icons** に戻る。同じ行に新しいプレビューが表示されることを確かめる。
+
+![起動し直すと同じ行に銅色の新しい画像が表示されている](/shots/en/card-one-replace-reopened.webp)
+
+2. テクスチャ自体を読むには **Misc Tools → Open Nutexb View** を開く。**Open folder** でカードパックのフォルダを指定し、書き込んだ `.nutexb` を選ぶ。
+
+![Nutexb View が書き込まれた 96 × 48、ミップ一段の画像を表示している](/shots/en/card-one-replace-disk-view.webp)
+
+3. **CHARACTER → List** で既存の **Card Icon Index** を開き、ほかの行は選ばない。この例では参照は **Index 1** のままで、新しい画像が表示される。
+
+![キャラクターの参照先は workshop-iris のままで、新しい画像が表示されている](/shots/en/card-one-replace-reference.webp)
+
+構造ファイルとほかのアイコンは変わっていない。再パックやゲーム内での確認は行っていない。
