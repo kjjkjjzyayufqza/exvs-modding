@@ -50,4 +50,6 @@ Second release: [static Scene import](../content/docs/tutorials/import-static-sc
 
 Third release: [add a unit from FBX](../content/docs/tutorials/add-unit-model-from-fbx.en.mdx), [Character Cost rows](../content/docs/tutorials/character-cost-row-lifecycle.en.mdx), [Motion Folder](../content/docs/tutorials/manage-motion-folder.en.mdx), [preview attachments](../content/docs/tutorials/attach-preview-models.en.mdx), [FHM2D Image View](../content/docs/tutorials/read-fhm2d-images.en.mdx). Partial branches remain visible in the feature ledger. Attachment alignment is not a visible deformation or game-runtime test.
 
+Fourth release: [prepared SSBH folder](../content/docs/tutorials/replace-model-from-folder.en.mdx), [Striker slot](../content/docs/tutorials/edit-striker-slot.en.mdx), [trim and retime motion](../content/docs/tutorials/trim-retime-unit-motion.en.mdx), [standalone NUMATB](../content/docs/tutorials/edit-standalone-numatb.en.mdx), [FHM2D parser and structure selection](../content/docs/tutorials/match-fhm2d-structure.en.mdx). See the ledger for exact scope, fixture limitations and remaining branches.
+
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

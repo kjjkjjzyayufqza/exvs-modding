@@ -1,0 +1,38 @@
+---
+title: "核對 FHM2D 資料夾與結構 JSON"
+description: "選對解包命名方式，核對原配的資料夾與結構檔，配到其他包就停下。"
+---
+
+使用 EXVS Mod Project v0.1.18。另存 [0xDBCF0C5B.fhm2d](/fixtures/fhm2d/0xDBCF0C5B.fhm2d) 並保留檔名。裡面是兩個原創純文字成員。下載檔不要放在準備解包的空資料夾裡。
+
+## 選擇命名方式並解包
+
+1. 開啟 EXVS2 的 **Single FHM2D**，留在 **解包**。在 **FHM2D 文件** 選練習包，**输出文件夹** 選新的空資料夾。
+2. **归档预览** 應顯示容器 `Xboost` 與 `FileCount: 2`。編輯器從檔案辨識容器，**资源格式** 控制的是解包後的成員命名。
+3. 本例的 **资源格式** 選 **通用（无特殊命名）**。**解包名称** 填 `workshop-pair`，勾選 **使用名称创建子文件夹**，再點 **解包**。保留相鄰的 `workshop-pair` 和 `workshop-pair_structure.json`。
+
+![原生 Single FHM2D 顯示通用命名、兩個成員與解包完成](/shots/zh/single-structure-generic.webp)
+
+## 配對不符就停下
+
+- 要看缺結構檔的情況，可把 `workshop-pair` 資料夾單獨複製到新的空資料夾，再到 **重打包** > **资源文件夹** 選副本。它旁邊沒有結構 JSON，**重打包到父目录** 會停用。
+
+![原生介面阻止打包沒有相鄰結構檔的副本](/shots/zh/single-structure-missing.webp)
+
+- 如果旁邊剛好有另一包可讀的結構檔，按鈕仍可能啟用。再建一個空的父資料夾，只把 `workshop-pair` 資料夾複製進去。將 [0x6F5AFFDC.fhm2d](/fixtures/fhm2d/0x6F5AFFDC.fhm2d) 以 `other-workshop` 為名稱解包到這個新父資料夾。回到 **重打包**，選新位置的 `workshop-pair` 副本。
+- 本例的 **已解析结构** 會顯示 `validated_other`、`other-workshop_structure.json` 和另一包的雜湊。**不要打包。** 能讀取 JSON 不代表配對正確。
+
+![原生畫面顯示配到別的結構檔和輸出雜湊，應在此停下](/shots/zh/single-structure-fallback.webp)
+
+## 用正確配對打包，再解包驗證
+
+1. 選回第一次解包的 `workshop-pair`。在 **已解析结构** 核對 `preferred_structure`、原配的 `workshop-pair_structure.json`，以及新輸出 `0xDBCF0C5B.fhm2d`。確認結構檔確實來自這次解包，輸出位置不會蓋掉下載的源檔。
+2. 點 **重打包到父目录**，確認出現 **重打包完成**。
+
+![原生打包畫面顯示正確的結構檔、預期雜湊與完成通知](/shots/zh/single-structure-match.webp)
+
+3. 回到 **解包**，將新產出的包解到另一個空資料夾。核對 `0.bin` 和 `1.bin` 與第一次解出的版本一致。本例沒有改成員，整個回包也與來源逐位元組一致。
+
+![原生 Single FHM2D 從獨立輸出位置讀回打包產物](/shots/zh/single-structure-readback.webp)
+
+不要覆蓋原始包。[Single FHM2D 概覽](../workflow/single-fhm2d.mdx) 有基本控制說明；此驗證不包含遊戲內載入。

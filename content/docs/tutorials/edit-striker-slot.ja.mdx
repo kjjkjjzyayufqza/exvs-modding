@@ -1,0 +1,28 @@
+---
+title: "ストライカーのスロットを 1 つ変更する"
+description: "既存の参照を探し、対象機体の Slot1 だけを変更して読み直す。"
+---
+
+Over Boost のワークスペースをコピーし、Striker Table のフォルダーと対応する構造 JSON を残す。画面は作例用 ID だけを使い、ゲームアセットにはリンクしない。
+
+## コピー元と変更先を探す
+
+1. [EXVS2 Workspace](../workflow/workspace.mdx) で CHARACTER > **Striker** を開く。テーブルがない場合は [FHM2D Init](../workflow/init.mdx) で **Striker Table** を展開する。
+2. **Search host or slot IDs** で使いたい参照を検索する。作例では `95205103` を検索すると、機体 `9205105` の **Slot1** に見つかる。
+
+![スロット ID で検索し、コピー元の行に 95205103 が見つかった画面](/shots/en/workspace-striker-slot-lookup.webp)
+
+3. 変更先の機体を検索する。作例では `9205101` を選び、**HostUnitId**、**Slot1**、**Slot2** の値を確認する。
+
+## Slot1 を変えて再読み込みする
+
+1. **Slot1** の 10 進数欄で `95205101` を `95205103` に変える。**HostUnitId** と **Slot2** は変更しない。
+
+![ファイルを保存する前の変更先の行。Slot1 だけが変更されている](/shots/en/workspace-striker-slot-edit.webp)
+
+2. **Save File** を押して 読み込んだテーブル（作例では `strikertable.vgsht1`）に書き込む。保存済みの表示を確認してから **Reload** を押す。
+3. 同じ機体を検索して選び直す。**Slot1** が `95205103`、**Slot2** が `95205102`、**HostUnitId** が `9205101` であることを確認する。
+
+![再読み込み後の変更先。Slot1 が更新され、Slot2 は変わっていない](/shots/en/workspace-striker-slot-reload.webp)
+
+同じスロット ID が別の行にあっても、変更先の機体で使えるとは限らない。再パック前に自分のデータで参照を確認する。

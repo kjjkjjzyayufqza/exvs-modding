@@ -1,0 +1,36 @@
+---
+title: "用已備好的 SSBH 資料夾替換模型"
+description: "不轉換 FBX，直接用備好的 SSBH 檔案替換 OB 套件中指定槽位的內容。"
+---
+
+複製已解包的 OB 模型資料夾，並在同一層保留對應的 `<名稱>_structure.json`。實際 App 畫面採用自製 workshop 範例。
+
+## 選擇目標及來源
+
+1. 在 [Unit Model Editor](../editors/unit-model.mdx) 開啟套件副本，於 **模型** 對目標按滑鼠右鍵，再選 **替换模型…**。
+2. 核對目標名稱及索引，選 **完整 SSBH 文件夹**。本例替換的是索引 `0` 的 `workshop_core`，不是旁邊的 `workshop_addon`。
+3. 點 **选择已准备的 SSBH 文件夹** 並選來源模型資料夾。請把 NUMDLB、NUMSHB、NUSKTB、Maya 和 Nust 兩份 NUMATB、JNTTBL 及引用貼圖放在一起。
+
+![實際完整 SSBH 資料夾選項保留索引 0 的 workshop_core，並顯示來源選擇按鈕](/shots/zh/prepared-full-scope.webp)
+
+使用與目標骨架相容的來源，並和套件副本分開存放。需要轉換來源檔時，請改用 [FBX 替換](./replace-model-fbx.mdx)。
+
+## 替換前核對預覽
+
+1. 在 **兼容性** 比對骨名和材質標籤。本例有三個骨名相符，但名稱相符不代表綁定姿勢和保留的輔助約束一定相容。
+2. 在 **纹理提交计划** 確認哪些貼圖會複製、沿用，或找不到。本例複製兩張新貼圖，沒有缺少的引用。
+3. 理解警告並排除所有 **阻止项** 後才點 **替换内容**。本例提示 `workshop_spare` 會以 `workshop_core` 匯入，這是預期結果。
+
+![實際預覽顯示三個相符骨名、兩張會複製的貼圖，以及預期的來源到目標名稱警告](/shots/zh/prepared-full-preview.webp)
+
+## 重新開啟並驗證
+
+重新開啟同一個套件資料夾。核對目標名稱與順序、原有的其他模型及 Shell 槽位，以及替換後的網格和材質。
+
+![實際 App 重新開啟替換後的 workshop_core，仍保留 workshop_addon 和兩筆 Shell](/shots/zh/prepared-full-reopened.webp)
+
+本例槽位名稱仍是 `workshop_core`，即使部分匯入檔名以 `workshop_spare` 開頭。
+
+**完整 SSBH 文件夹** 保留目標 NUHLPB，並依來源骨架的順序重新產生 JNTTBL。來源和目標的關節別名都不會帶過去，如有需要，請先[檢查關節對應](./edit-model-tables.mdx)。
+
+只想改網格和材質時，**仅网格和材质球** 有獨立的四檔資料夾選項，會保留目標骨架和關節表。本例實測完整資料夾流程，[重打包仍須另做驗證](./verify-repacked-model.mdx)。

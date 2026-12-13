@@ -1,0 +1,36 @@
+---
+title: "用意済みの SSBH フォルダーで機体モデルを置き換える"
+description: "FBX を変換せず、用意済みの SSBH 一式で OB のモデルスロットを置き換えます。"
+---
+
+展開済み OB モデルフォルダーと対応する `<名前>_structure.json` を一緒にコピーして作業します。実際の画面には自作の workshop サンプルを使います。
+
+## 対象と置き換え元を選ぶ
+
+1. [Unit Model Editor](../editors/unit-model.mdx) でコピーを開き、**Models** の対象を右クリックして **Replace model…** を選びます。
+2. 対象名とインデックスを確認し、**Full SSBH folder** を選びます。例では `workshop_addon` ではなく、インデックス `0` の `workshop_core` を置き換えます。
+3. **Choose prepared SSBH folder** で置き換え元フォルダーを選びます。NUMDLB、NUMSHB、NUSKTB、Maya と Nust の NUMATB、JNTTBL、参照テクスチャを同じ場所に用意します。
+
+![実際の Full SSBH folder の選択でインデックス 0 の workshop_core が維持され、フォルダー選択を表示](/shots/en/prepared-full-scope.webp)
+
+対象のリグに対応するデータを用意し、パッケージのコピーとは別に保管します。元ファイルの変換が必要なら [FBX からの置換](./replace-model-fbx.mdx)を使います。
+
+## プレビューを確認して置き換える
+
+1. **Compatibility** でボーン名とマテリアルラベルを確認します。例ではボーン名が 3 つ一致しますが、名前だけではバインドポーズや補助制約の互換性は確かめられません。
+2. **Texture commit plan** でコピー、再利用、不足の内訳を確認します。例では新しいテクスチャが 2 件コピーされ、不足はありません。
+3. 警告を確認し、すべての **Blockers** を解消してから **Replace contents** を押します。この例で `workshop_spare` が `workshop_core` として読み込まれる警告は想定どおりです。
+
+![実際のプレビューに一致するボーン名 3 件、コピーするテクスチャ 2 件、対象名への置換警告を表示](/shots/en/prepared-full-preview.webp)
+
+## 開き直して確認する
+
+同じパッケージフォルダーを開き直します。対象の名前と順番、他のモデルと Shell スロット、置き換えた形状とマテリアルを確認します。
+
+![実際のエディターで置換後の workshop_core を開き直し、workshop_addon と Shell 2 件を確認](/shots/en/prepared-full-reopened.webp)
+
+一部のファイル名は `workshop_spare` のままですが、モデルスロットは `workshop_core` のままです。
+
+**Full SSBH folder** は対象の NUHLPB を保持しますが、置き換え元のボーン順から JNTTBL を作り直します。元と対象の関節別名は引き継がれないので、必要なら[ジョイントの割り当て](./edit-model-tables.mdx)を確認します。
+
+形状とマテリアルだけを変更する場合は、**Mesh and materials** に対象のスケルトンとジョイントを保持する 4 ファイルの選択肢があります。この例はフォルダー全体の置換を検証したもので、[再パックの確認](./verify-repacked-model.mdx)は別に行います。

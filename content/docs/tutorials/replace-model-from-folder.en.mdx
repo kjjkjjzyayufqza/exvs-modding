@@ -1,0 +1,36 @@
+---
+title: "Replace a unit model from a prepared SSBH folder"
+description: "Use a prepared SSBH donor to replace the contents of one OB model slot without converting an FBX."
+---
+
+Make a working copy of the extracted OB model folder and its matching `<Name>_structure.json`. The native screenshots use the original workshop sample.
+
+## Choose the target and donor
+
+1. Open the package copy in the [Unit Model Editor](../editors/unit-model.mdx). Right-click the target under **Models** and choose **Replace model…**.
+2. Check the target name and index, then select **Full SSBH folder**. The example replaces `workshop_core` at index `0`, not its sibling `workshop_addon`.
+3. Click **Choose prepared SSBH folder** and select the donor's model folder. Keep its NUMDLB, NUMSHB, NUSKTB, Maya and Nust NUMATB, JNTTBL, and any referenced textures together.
+
+![Native Full SSBH folder choice preserves workshop_core at index 0 and shows the prepared folder picker](/shots/en/prepared-full-scope.webp)
+
+Use a donor prepared for the target rig and keep it separate from the package copy. Use [FBX replacement](./replace-model-fbx.mdx) if you still need to convert the source.
+
+## Check the preview before replacing
+
+1. Under **Compatibility**, compare bone names and material labels. The example has three matching bone names, but matching names alone do not prove the bind pose or retained helpers are compatible.
+2. Under **Texture commit plan**, check which references will be copied, reused, or could not be found. In this example the two new textures are copied and nothing is missing.
+3. Read the warnings and resolve every **Blocker** before clicking **Replace contents**. The warning that `workshop_spare` will be imported as `workshop_core` is expected for this donor.
+
+![Native preview lists three matching bone names, two copied textures, and the expected donor-to-target name warning](/shots/en/prepared-full-preview.webp)
+
+## Reopen and check the replacement
+
+Reopen the same package folder. Confirm the target name and order, the untouched sibling and Shell slots, and the replacement geometry and materials.
+
+![The native editor reopens the replaced workshop_core, retaining workshop_addon and two Shell entries](/shots/en/prepared-full-reopened.webp)
+
+The sample keeps the slot name `workshop_core` even though some imported files still start with `workshop_spare`.
+
+**Full SSBH folder** keeps the target NUHLPB but regenerates JNTTBL in the donor skeleton's bone order. Donor or target joint aliases do not carry over, so [check the joint mappings](./edit-model-tables.mdx) before relying on them.
+
+If you only need geometry and material changes, **Mesh and materials** offers a separate four-file folder picker that keeps the target skeleton and joints. This example verifies the full-folder route; [run the repack checks](./verify-repacked-model.mdx) separately.

@@ -1,0 +1,35 @@
+---
+title: "Trim or retime a motion copy"
+description: "Write a separate NUANMB at 60 FPS, then reopen it to check its length and tracks."
+---
+
+Use a local copy of an EXVS2 NUANMB and the Unit Model Editor with its matching skeleton. **Range Play** and the timeline's playback speed only change the preview; **Clip tools** writes a new file.
+
+## Open the source
+
+1. In the [Unit Model Editor](../editors/unit-model.mdx), open the local model and select it in **Motion**.
+2. Under **Source**, click **Open .nuanmb** and open the local clip. Check the skeleton match and the **Final frame index** in **Clip metadata**.
+
+The Workshop source `workshop-cut-source.nuanmb` has 61 samples, from frame 0 to 60, and spans 1.000 second.
+
+## Write a trimmed copy
+
+1. Open **Edit** > **Clip tools**. Enter **Start frame** `12` and **End frame** `36`; both endpoints are included.
+2. Click **Trim** and save as a new file, such as `workshop-cut-12-36.nuanmb`. Keep the source file.
+3. In **Source**, click **Clear**, then **Open .nuanmb** to open the saved file. **Clip metadata** should show final frame 24: 25 samples spanning 0.400 seconds.
+
+![The native Clip tools panel with Workshop trim bounds 12 and 36 and Speed x set to 0.5](/shots/en/motion-clip-ops-controls.webp)
+
+![The reopened trimmed Workshop copy with one group and final frame index 24](/shots/en/motion-clip-ops-trim-reopened.webp)
+
+## Write a retimed copy
+
+1. Reopen the original `workshop-cut-source.nuanmb` rather than the trimmed copy. In **Edit** > **Clip tools**, set **Speed x** to `0.5` for half speed, or `2` for double speed.
+2. Click **Retime** and save to another filename, such as `workshop-half-speed.nuanmb`. This changes the duration while keeping the sample rate at 60 FPS.
+3. Clear the current clip and open the new file from **Source**. At `0.5`, the Workshop copy has 121 samples, with final frame 120 and a 2.000-second span.
+
+![The reopened half-speed Workshop copy with one group and final frame index 120](/shots/en/motion-clip-ops-retime-reopened.webp)
+
+Both copies contain only the Transform group. The Workshop Visibility group and `ATH_MARKER` transform track remain in the original but are not carried into either copy.
+
+Do not use these copies where the clip needs non-transform groups or animated `ATH_*` tracks. The source and skeleton were unchanged; this checks saved samples in the editor, not timing or events in the game.

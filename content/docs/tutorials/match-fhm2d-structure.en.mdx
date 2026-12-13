@@ -1,0 +1,38 @@
+---
+title: "Match an FHM2D folder to its structure JSON"
+description: "Choose the unpack naming mode, check the exact folder and sidecar, and stop if the editor has found a different pack."
+---
+
+Use EXVS Mod Project v0.1.18. Save [0xDBCF0C5B.fhm2d](/fixtures/fhm2d/0xDBCF0C5B.fhm2d) with its name unchanged. It contains two original plain-text members. Keep the download outside the empty output folder.
+
+## Choose the naming mode and unpack
+
+1. Open the EXVS2 **Single FHM2D** page and stay on **Unpack**. Choose the sample as the **FHM2D file** and an empty **Output folder**.
+2. In **Archive preview**, expect the container label `Xboost` and `FileCount: 2`. The app identifies the container from the file. **Asset format** only chooses how to name the unpacked members.
+3. Set **Asset format** to **Generic (no special naming)** for this sample. Set **Extract name** to `workshop-pair`, keep **Create subfolder using name** on, and click **Unpack**. Keep `workshop-pair` and `workshop-pair_structure.json` together.
+
+![Native Single FHM2D showing Generic naming, the two-file preview and completed Unpack](/shots/en/single-structure-generic.webp)
+
+## Stop if the pair does not match
+
+- To see the missing-sidecar case, copy only `workshop-pair` into a fresh folder and select that copy as **Repack** > **Asset folder**. With no structure JSON beside it, **Repack to parent** is disabled.
+
+![Native Repack blocks the folder-only copy](/shots/en/single-structure-missing.webp)
+
+- A different readable structure can still enable the button. Make another folder-only copy of `workshop-pair` in a different empty parent folder. Unpack [0x6F5AFFDC.fhm2d](/fixtures/fhm2d/0x6F5AFFDC.fhm2d) into this new parent as `other-workshop`. Return to **Repack** and select the new copy of `workshop-pair`.
+- Here **Resolved structure** shows `validated_other`, `other-workshop_structure.json`, and the other archive's hash. **Do not repack.** A discovered JSON is not proof the files belong together.
+
+![Native fallback points to the unrelated sidecar and a different output hash; stop here](/shots/en/single-structure-fallback.webp)
+
+## Repack and read back the correct pair
+
+1. Select the first extracted `workshop-pair` folder. In **Resolved structure**, check `preferred_structure`, the original sibling `workshop-pair_structure.json`, and the expected new output `0xDBCF0C5B.fhm2d`. Confirm the JSON came from this extraction and that the output path does not point to the downloaded source.
+2. Click **Repack to parent** and look for **Repack complete**.
+
+![Native Repack showing the matching sidecar, expected output hash and completion](/shots/en/single-structure-match.webp)
+
+3. Open the new archive in **Unpack** and extract it into a different empty folder. Check that both `0.bin` and `1.bin` match the first extraction. For this unedited sample, the rebuilt archive also matches the source byte for byte.
+
+![Native Unpack reading the rebuilt FHM2D from the isolated output folder](/shots/en/single-structure-readback.webp)
+
+Avoid overwriting source archives. The [Single FHM2D overview](../workflow/single-fhm2d.mdx) covers the basic controls; this check does not test game loading.

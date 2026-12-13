@@ -1,0 +1,38 @@
+---
+title: "FHM2D の展開フォルダと構造 JSON を確認する"
+description: "展開時の命名方式を選び、元の構造ファイルとの組み合わせを確認する。"
+---
+
+EXVS Mod Project v0.1.18 を使う。[0xDBCF0C5B.fhm2d](/fixtures/fhm2d/0xDBCF0C5B.fhm2d) を名前を変えずに保存する。自作のプレーンテキスト二件を入れた練習用データ。ダウンロードしたファイルは空の出力フォルダには置かない。
+
+## 命名方式を選んで展開する
+
+1. EXVS2 の **Single FHM2D** を開き、**Unpack** でサンプルを **FHM2D file** に、空のフォルダを **Output folder** に選ぶ。
+2. **Archive preview** に `Xboost` と `FileCount: 2` が表示される。コンテナーの種類はファイルから判定される。**Asset format** は展開した項目の命名方式を選ぶ。
+3. この例では **Generic (no special naming)** を選ぶ。**Extract name** を `workshop-pair` にし、**Create subfolder using name** をオンにして **Unpack** を押す。`workshop-pair` と横にある `workshop-pair_structure.json` を一緒に残す。
+
+![実際の Single FHM2D に表示した Generic、二件の項目、展開完了](/shots/en/single-structure-generic.webp)
+
+## 組み合わせが違えば中止する
+
+- 構造 JSON がない状態を確認するには、`workshop-pair` フォルダだけを新しい空のフォルダにコピーし、**Repack** の **Asset folder** にそのコピーを選ぶ。横に構造 JSON がなければ、**Repack to parent** は無効になる。
+
+![構造 JSON のないフォルダで再パックが無効になった実際の画面](/shots/en/single-structure-missing.webp)
+
+- 読み取れる別の構造 JSON が同じ親フォルダにあると、ボタンが有効になることもある。別の空の親フォルダに `workshop-pair` フォルダだけをコピーする。[0x6F5AFFDC.fhm2d](/fixtures/fhm2d/0x6F5AFFDC.fhm2d) をこの新しい親フォルダへ `other-workshop` として展開する。**Repack** に戻り、新しい場所の `workshop-pair` を選ぶ。
+- この例の **Resolved structure** は `validated_other`、`other-workshop_structure.json`、別のハッシュを示す。**再パックしない。** 読み取れる JSON が見つかっても、正しい組み合わせとは限らない。
+
+![別の構造ファイルと出力ハッシュが表示された実際の画面。この状態では再パックしない](/shots/en/single-structure-fallback.webp)
+
+## 正しい組み合わせで再パックして開き直す
+
+1. 最初に展開した `workshop-pair` を選ぶ。**Resolved structure** で `preferred_structure`、元の `workshop-pair_structure.json`、出力名 `0xDBCF0C5B.fhm2d` を確認する。構造 JSON が同じ展開でできたものか、出力先でダウンロード元を上書きしないかも確認する。
+2. **Repack to parent** を押し、**Repack complete** を確認する。
+
+![一致する構造 JSON と出力ハッシュを確認して再パックした実際の画面](/shots/en/single-structure-match.webp)
+
+3. **Unpack** で新しい出力を選び、別の空フォルダに展開する。`0.bin` と `1.bin` が最初に展開したものと一致することを確認する。変更していないこのサンプルでは、アーカイブ全体も元とバイト単位で一致する。
+
+![再パックした FHM2D を別のフォルダへ実際に展開した結果](/shots/en/single-structure-readback.webp)
+
+元のアーカイブは上書きしない。基本操作は [Single FHM2D の概要](../workflow/single-fhm2d.mdx) を参照。この確認にはゲーム内の読み込みを含まない。

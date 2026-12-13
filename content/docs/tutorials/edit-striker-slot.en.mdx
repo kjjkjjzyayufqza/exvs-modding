@@ -1,0 +1,28 @@
+---
+title: "Change one Striker slot"
+description: "Find an existing option, change one host's Slot1, and verify it after reopening."
+---
+
+Use a separate Over Boost workspace copy with the Striker Table folder and matching structure JSON. The screenshots show synthetic IDs and no linked game assets.
+
+## Find the source and target
+
+1. Open [EXVS2 Workspace](../workflow/workspace.mdx), then CHARACTER > **Striker**. If the table is missing, extract **Striker Table** with [FHM2D Init](../workflow/init.mdx).
+2. Use **Search host or slot IDs** to find the reference you want to transfer. The example searches `95205103` and finds it under **Slot1** for host `9205105`.
+
+![A slot-ID search finds 95205103 in the source row](/shots/en/workspace-striker-slot-lookup.webp)
+
+3. Search for the target host, `9205101` in the example. Select it and verify the **HostUnitId**, **Slot1**, and **Slot2** values.
+
+## Change Slot1 and reload
+
+1. Enter `95205103` in the decimal box for **Slot1**, replacing `95205101`. Leave **HostUnitId** and **Slot2** unchanged.
+
+![The target host with only Slot1 changed, before Save File](/shots/en/workspace-striker-slot-edit.webp)
+
+2. Click **Save File** to write the loaded table, `strikertable.vgsht1` in the example. After the saved message appears, click **Reload**.
+3. Search for the same host and select it again. Check that **Slot1** is `95205103`, **Slot2** is still `95205102`, and **HostUnitId** is still `9205101`.
+
+![The target after Reload, with Slot1 updated and Slot2 unchanged](/shots/en/workspace-striker-slot-reload.webp)
+
+A matching slot ID in another row does not prove compatibility with the target host. Use a reference you have confirmed for your own data before repacking.

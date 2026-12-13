@@ -1,0 +1,28 @@
+---
+title: "修改一個 Striker 槽位"
+description: "查找既有參照，修改指定機體的 Slot1，重新載入後核對。"
+---
+
+請在獨立的 Over Boost 工作區副本操作，保留 Striker Table 資料夾和相符的結構 JSON。截圖只使用自製 ID，沒有連結遊戲資產。
+
+## 找到來源與目標
+
+1. 開啟 [EXVS2 Workspace](../workflow/workspace.mdx)，選 CHARACTER > **Striker**。若找不到表，用 [FHM2D Init](../workflow/init.mdx) 解出 **Striker Table**。
+2. 用 **搜索主机或槽位 ID** 找要使用的參照。範例搜尋 `95205103`，在機體 `9205105` 的 **Slot1** 找到它。
+
+![以槽位 ID 搜尋，在來源列找到 95205103](/shots/zh/workspace-striker-slot-lookup.webp)
+
+3. 搜尋目標機體，範例是 `9205101`。選取後核對 **HostUnitId**、**Slot1** 和 **Slot2**。
+
+## 修改 Slot1 並重新載入
+
+1. 在 **Slot1** 的十進位欄位把 `95205101` 改成 `95205103`。不要更改 **HostUnitId** 或 **Slot2**。
+
+![儲存前的目標列，只有 Slot1 改變](/shots/zh/workspace-striker-slot-edit.webp)
+
+2. 點 **保存文件**，寫入載入的表，範例為 `strikertable.vgsht1`。出現已儲存訊息後，點 **重新加载**。
+3. 搜尋同一機體並重新選取。確認 **Slot1** 為 `95205103`，**Slot2** 仍為 `95205102`，**HostUnitId** 仍為 `9205101`。
+
+![重新載入後的目標列，Slot1 已更新，Slot2 未變](/shots/zh/workspace-striker-slot-reload.webp)
+
+其他列含有同一個槽位 ID，不代表它與目標機體相容。重新打包前，請依自己的資料確認參照。

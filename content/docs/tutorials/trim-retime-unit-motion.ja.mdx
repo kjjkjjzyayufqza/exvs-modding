@@ -1,0 +1,35 @@
+---
+title: "モーションを切り詰める・速度を変える"
+description: "60 FPS の NUANMB を別名で保存し、開き直して長さとトラックを確認します。"
+---
+
+EXVS2 の NUANMB のローカルコピーと、それに対応するスケルトンを Unit Model Editor で使います。**Range Play** とタイムラインの再生速度はプレビュー用で、**Clip tools** は新しいファイルを書き出します。
+
+## 元のクリップを開く
+
+1. [Unit Model Editor](../editors/unit-model.mdx) でローカルモデルを開き、**Motion** で対象に選びます。
+2. **Source** の **Open .nuanmb** でローカルのクリップを開きます。**Clip metadata** でボーンの一致と **Final frame index** を確認します。
+
+Workshop の元ファイル `workshop-cut-source.nuanmb` はフレーム 0〜60 の 61 サンプルで、最初から最後まで 1.000 秒です。
+
+## トリムして別名で保存する
+
+1. **Edit** > **Clip tools** を開き、**Start frame** を `12`、**End frame** を `36` に設定します。開始と終了のフレームは両方とも含まれます。
+2. **Trim** をクリックし、`workshop-cut-12-36.nuanmb` などの別名で保存します。元のファイルは残します。
+3. **Source** の **Clear** で現在のクリップを解除し、**Open .nuanmb** で保存したファイルを開き直します。**Clip metadata** の最終フレームは 24 で、25 サンプルの長さは 0.400 秒です。
+
+![実際の Clip tools 画面でトリムの範囲が 12〜36、Speed x が 0.5](/shots/en/motion-clip-ops-controls.webp)
+
+![トリムした Workshop のコピーを開き直した画面。グループは 1、最終フレームは 24](/shots/en/motion-clip-ops-trim-reopened.webp)
+
+## 速度を変えて別名で保存する
+
+1. トリム結果ではなく、元の `workshop-cut-source.nuanmb` を開き直します。**Edit** > **Clip tools** の **Speed x** は `0.5` が半速、`2` が倍速です。
+2. **Retime** をクリックし、`workshop-half-speed.nuanmb` などの別名で保存します。長さは変わりますが、サンプルレートは 60 FPS のままです。
+3. 現在のクリップを解除し、**Source** から新しいファイルを開き直します。半速の Workshop は 121 サンプル、最終フレームは 120 で、長さは 2.000 秒です。
+
+![半速の Workshop のコピーを開き直した画面。グループは 1、最終フレームは 120](/shots/en/motion-clip-ops-retime-reopened.webp)
+
+両方の出力には Transform グループだけが含まれます。Workshop の Visibility グループと `ATH_MARKER` の変換トラックは元ファイルに残り、コピーには引き継がれません。
+
+変換以外のグループやアニメーション付きの `ATH_*` トラックが必要なクリップには使わないでください。元ファイルとスケルトンは未変更で、この例は保存されたサンプルを確認したものであり、ゲーム内のタイミングやイベントは未検証です。

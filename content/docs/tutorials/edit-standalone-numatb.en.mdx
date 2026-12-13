@@ -1,0 +1,36 @@
+---
+title: "Edit a standalone NUMATB"
+description: "Change one material value on a copy, then reload the file from disk."
+---
+
+## Open a working copy
+
+1. Copy an editable `.numatb` into a folder outside the game and the model workspace. **Save** writes into the selected file, so leave the original closed.
+2. In [Misc Tools](../editors/more.mdx), click **Open Numatb Editor**. Click **Select Numatb File** and open the copy.
+3. Check the filename in the dialog title. In **Materials**, select the material to edit, here `PanelMat`.
+
+![Original copy open with PanelMat selected and CustomFloat1 at 0.5](/shots/en/numatb-before.webp)
+
+The example is a standalone version 1.6 material table. Its two materials are not attached to a model.
+
+## Change one value
+
+1. In **Attributes**, check that `CustomFloat1` is a **Float1** field. Change its value from `0.5` to `0.75` in this example.
+2. Leave the other attributes, shader and material labels alone. Confirm **Unsaved changes** before you click **Save**.
+
+![CustomFloat1 changed to 0.75 with Unsaved changes visible](/shots/en/numatb-unsaved.webp)
+
+3. To discard a change you have not saved, click **Reset**. It reloads the file from disk, so it cannot undo a saved value.
+
+## Check the file on disk
+
+1. Close the dialog. Use **Open Numatb Editor** and **Select Numatb File** again to reopen the same copy.
+2. Read `PanelMat` > `CustomFloat1` again. In the example the saved value is `0.75` and **Unsaved changes** is no longer shown.
+
+![PanelMat at 0.75 after reopening the written file](/shots/en/numatb-reloaded.webp)
+
+3. Check an untouched material. In this example `HingeMat` still reads `1.25` for `CustomFloat1`. Use **Load Different File** to open the untouched original when you need a baseline.
+
+![The other material still reads 1.25 in the reopened file](/shots/en/numatb-control.webp)
+
+This tests the saved material file, not its appearance on a model. To check material assignments in a model, use [the Unit Model Editor workflow](./edit-material-mapping.mdx).

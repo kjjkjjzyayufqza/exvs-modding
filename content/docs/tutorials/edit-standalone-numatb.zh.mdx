@@ -1,0 +1,36 @@
+---
+title: "編輯獨立的 NUMATB"
+description: "在副本中修改一個材質值，再從磁碟重開確認。"
+---
+
+## 開啟工作副本
+
+1. 把可編輯的 `.numatb` 複製到遊戲目錄與模型工作區之外。**保存** 會直接寫入選取的檔案，不要開原始檔來修改。
+2. 在 [Misc Tools](../editors/more.mdx) 點 **打开 Numatb 编辑器**。點 **选择 Numatb 文件**，開啟副本。
+3. 核對視窗標題中的檔名。在 **材质** 選取要編輯的材質，本例是 `PanelMat`。
+
+![開啟原始值尚未變更的副本，PanelMat 的 CustomFloat1 為 0.5](/shots/zh/numatb-before.webp)
+
+範例是獨立的 1.6 版材質表。其中兩個材質未連到任何模型。
+
+## 只改一個值
+
+1. 在 **属性** 確認 `CustomFloat1` 的型別為 **Float1**。範例將它從 `0.5` 改為 `0.75`。
+2. 其餘屬性、著色器和材質標籤維持不變。確認顯示 **有未保存的更改** 後，點 **保存**。
+
+![CustomFloat1 已改成 0.75，畫面顯示有未保存的更改](/shots/zh/numatb-unsaved.webp)
+
+3. 要捨棄還沒儲存的變更，點 **重置**。這會從磁碟重讀檔案，不能撤回已儲存的值。
+
+## 核對寫入的檔案
+
+1. 關掉視窗。再次點 **打开 Numatb 编辑器** 與 **选择 Numatb 文件**，重開同一份副本。
+2. 再核對 `PanelMat` 的 `CustomFloat1`。這個範例應為 `0.75`，而且不再顯示 **有未保存的更改**。
+
+![重開寫入的檔案，PanelMat 中的值仍為 0.75](/shots/zh/numatb-reloaded.webp)
+
+3. 核對未改動的材質，本例中 `HingeMat` 的 `CustomFloat1` 仍是 `1.25`。若需要對照，點 **加载其他文件** 開啟未修改的原始檔。
+
+![重開後，另一個材質的值依然是 1.25](/shots/zh/numatb-control.webp)
+
+這只驗證寫入的材質檔，不驗證模型外觀。要核對材質與模型的對應，請用 [Unit Model Editor 的材質流程](./edit-material-mapping.mdx)。

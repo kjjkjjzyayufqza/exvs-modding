@@ -1,0 +1,36 @@
+---
+title: "単体の NUMATB を編集する"
+description: "コピーのマテリアル値を一つ変更し、ディスクから開き直して確かめる。"
+---
+
+## 作業用コピーを開く
+
+1. 編集できる `.numatb` をゲームフォルダとモデルのワークスペースの外にコピーする。**Save** は選択したファイルに直接書き込むため、元のファイルは編集用に開かない。
+2. [Misc Tools](../editors/more.mdx) で **Open Numatb Editor** を押す。**Select Numatb File** からコピーを開く。
+3. ダイアログのタイトルでファイル名を確かめる。**Materials** で編集する項目を選ぶ。この例では `PanelMat`。
+
+![コピーを読み込んだ状態。PanelMat の CustomFloat1 は 0.5](/shots/en/numatb-before.webp)
+
+例はバージョン 1.6 の単体マテリアルテーブル。二つのマテリアルはどのモデルにも割り当てていない。
+
+## 値を一つ変える
+
+1. **Attributes** で `CustomFloat1` の型が **Float1** になっていることを確かめる。この例では値を `0.5` から `0.75` に変える。
+2. 他の属性、シェーダー、マテリアルのラベルは変更しない。**Unsaved changes** を確認してから **Save** を押す。
+
+![CustomFloat1 を 0.75 に変更し、Unsaved changes が出た状態](/shots/en/numatb-unsaved.webp)
+
+3. 未保存の変更を破棄するには **Reset** を押す。ディスクのファイルを読み直すため、保存済みの値は元に戻らない。
+
+## 保存したファイルを確かめる
+
+1. ダイアログを閉じる。再度 **Open Numatb Editor** と **Select Numatb File** を使い、同じコピーを開く。
+2. `PanelMat` の `CustomFloat1` を読み直す。この例では `0.75` で、**Unsaved changes** は表示されない。
+
+![保存したファイルを開き直すと PanelMat の値は 0.75](/shots/en/numatb-reloaded.webp)
+
+3. 変更しなかったマテリアルも確認する。この例では `HingeMat` の `CustomFloat1` が `1.25` のまま。元のファイルと比較するには **Load Different File** から開く。
+
+![ファイルを開き直しても、もう一方のマテリアルの値は 1.25 のまま](/shots/en/numatb-control.webp)
+
+確認できるのは保存したマテリアルファイルだけで、モデル上の見た目は対象外。モデルの割り当ては [Unit Model Editor の手順](./edit-material-mapping.mdx) で確かめる。
