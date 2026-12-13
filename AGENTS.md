@@ -45,7 +45,7 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 
 - One page, three files: `<path>.en.mdx`, `<path>.zh.mdx`, `<path>.ja.mdx`. Change all three together.
 - The page title is `title:` in frontmatter. No H1 in the body.
-- Sidebar order and folder titles live in `meta.json`, `meta.zh.json`, `meta.ja.json`.
+- Maintain sidebar metadata in localized `meta*.json` files; assign each tutorial to one category in `lib/tutorial-navigation.ts`.
 - Link pages by relative file path, e.g. `../scope.mdx`. Links resolve per locale. The IB limit is written once, on `scope`.
 - Screenshots come from the real editor in that UI language, via `scripts/editor/README.md`. Name buttons as the UI shows them.
 

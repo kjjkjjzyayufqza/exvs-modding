@@ -12,6 +12,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import { SectionCards } from '@/components/section-cards';
+import { TutorialDirectory } from '@/components/tutorial-directory';
 import { gitConfig } from '@/lib/shared';
 import { source } from '@/lib/source';
 
@@ -41,6 +42,7 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
               // Links to other pages use relative file paths, e.g. `../start/setup.mdx`.
               a: createRelativeLink(source, page),
               SectionCards: () => <SectionCards lang={lang} />,
+              TutorialDirectory: () => <TutorialDirectory lang={lang} />,
             })}
           />
         </Lightbox>

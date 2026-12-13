@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { source } from '@/lib/source';
+import { getTutorialIndexHref, tutorialCategories, tutorialLocale } from '@/lib/tutorial-navigation';
 
 interface Section {
   key: string;
@@ -15,7 +16,21 @@ export function SectionCards({ lang }: { lang: string }) {
   const sections: Section[] = [];
 
   for (const node of source.getPageTree(lang).children) {
-    if (node.type === 'folder') {
+    if (node.type === 'folder' && node.index?.url === getTutorialIndexHref(lang)) {
+      const locale = tutorialLocale(lang);
+      sections.push({
+        key: node.index.url,
+        name: node.name,
+        icon: node.icon,
+        links: [
+          { url: node.index.url, name: node.index.name },
+          ...tutorialCategories.map((category) => ({
+            url: getTutorialIndexHref(lang, category.id),
+            name: category.label[locale],
+          })),
+        ],
+      });
+    } else if (node.type === 'folder') {
       const links = node.children.flatMap((child) => (child.type === 'page' ? [child] : []));
       sections.push({ key: node.$id ?? links[0]?.url ?? '', name: node.name, icon: node.icon, links });
     } else if (node.type === 'page' && node.url !== home) {
