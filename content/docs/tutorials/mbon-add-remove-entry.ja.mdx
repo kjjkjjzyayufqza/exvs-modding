@@ -1,0 +1,36 @@
+---
+title: "MBON アーカイブの項目を一つ追加・削除する"
+description: "自作の練習用ファイルを追加して再展開し、別の作業コピーからその項目だけを削除する。"
+---
+
+EXVS Mod Project v0.1.18 を使う。自作の練習用アーカイブ [AF736BA2.bin](/fixtures/ps4/AF736BA2.bin) とテキストだけの [workshop-added.bin](/fixtures/ps4/workshop-added.bin) を保存する。ゲームの素材は含まない。ゲームフォルダの外で作業する。
+
+## FHM ルートに追加する
+
+1. [MBON の展開手順](./mbon-archive-roundtrip.mdx) に沿って空の作業領域に展開し、`entry-workshop` と名付ける。**Open in workspace** を押し、左で `AF736BA2` を選ぶ。元のパッケージには `001.bin` と `002.bin` がある。
+2. **Add file** を押す。**FHM folder** は `/` のまま、**Choose** で `workshop-added.bin` を選ぶ。**Load type** を **Auto (from the file format)** のままにし、**Add** を押す。
+
+![実際の MBON 追加画面で FHM ルート、自作ファイル、Auto を選んだ状態](/shots/en/mbon-entry-add.webp)
+
+3. **Package entries** で `003.bin` と `L0` を確認する。v0.1.18 ではファイルが書かれても一覧が更新されないことがある。MBON バッジの横にある **Workspace folder** で同じ作業ルートを選び直し、既存の `AF736BA2` 行を選ぶ。再展開や追加のやり直しはしない。
+
+![作業中のパッケージを開き直し、実際に三番目の項目と Load type 0 を表示](/shots/en/mbon-entry-added.webp)
+
+## 別のアーカイブに保存して開き直す
+
+1. パッケージ欄の **Repack** の横にある保存アイコン **Repack as** を使い、別の空フォルダに `AF736BA2.bin` として保存する。確認画面で別の出力先になっていることを確認する。
+2. **MBON Single FHM** の **Unpack** で新しいアーカイブを別の空の作業領域へ `entry-reopened` として展開する。開き直して `AF736BA2` と `003.bin` を選び、**Hex** を見る。必要なら右にスクロールし、`Workshop third entry` で始まるテキストを確認する。
+
+![再パックを展開し直し、実際の Hex ビューで追加項目を確認した状態](/shots/en/mbon-entry-reopened.webp)
+
+## 練習用の項目だけを削除する
+
+1. `entry-reopened` の **Package entries** で `003.bin` を選ぶ。インスペクターの **Remove** を押す。確認画面が `003.bin` を示す場合だけ **Remove** を押す。`001.bin` と `002.bin` は削除しない。
+
+![作業コピーの 003.bin だけを削除する実際の確認画面](/shots/en/mbon-entry-remove-confirm.webp)
+
+2. **Repack as** でさらに別の空フォルダへ保存し、最初の出力は残す。新しいアーカイブを別の作業領域に展開し、`001.bin` と `002.bin` だけが残ることを確認する。この例では二件の中身とアーカイブ全体が元とバイト単位で一致する。
+
+![練習用の項目だけを削除した出力を実際に開き直した状態](/shots/en/mbon-entry-removed.webp)
+
+この例はルートの通常項目一つだけを扱い、参照の共有はない。他の項目から参照されていない場合、削除した作業項目のファイルも消える。元のアーカイブの変更やゲーム内の読み込みは行わない。

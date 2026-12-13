@@ -1,0 +1,36 @@
+---
+title: "Check references and remove an unused unit texture"
+description: "Find which materials use a unit texture, then remove only an unreferenced entry from an extracted OB package."
+---
+
+Make a work copy of the extracted OB model folder and its matching `<Name>_structure.json`. The screenshots use an original workshop sample.
+
+## Find what uses a texture
+
+1. Open the copy in the [Unit Model Editor](../editors/unit-model.mdx) and choose **Textures** in the left pane.
+2. Select `spare_panel.nutexb`. Its **used by** links point to the Maya and Nust NUMATB files, and **Remove** is disabled.
+3. Click a link to inspect its material file without saving changes. Do not delete a referenced texture in the file manager; [check the material assignment](./edit-material-mapping.mdx) or [replace the image in place](./recolor.mdx) instead.
+
+![Native Textures panel shows two referring NUMATB files and a disabled Remove icon for spare_panel.nutexb](/shots/en/unit-texture-used-by.webp)
+
+**Remove** stays unavailable while the texture is linked from the package structure or a material. Verify both kinds of reference rather than relying on the thumbnail or filename.
+
+## Remove only the loose entry
+
+1. If a file exists in the `textures/` folder but is not listed, the chain-link button **Register orphan textures already on disk in textures/** can list it. Check what is in that folder first because this action registers all discovered orphans, not just one.
+2. Registration does not assign the image to a material. In the sample, `loose_swatch.nutexb` is marked **loose**, has no **used by** links, and has an enabled **Remove** action.
+3. Select that exact row, click **Remove**, and confirm the filename in the prompt. Use **Cancel** if the name is not the one you intend to delete.
+
+![Native pool shows the registered loose swatch above two still-referenced textures](/shots/en/unit-texture-loose.webp)
+
+![The actual desktop confirmation names only loose_swatch.nutexb](/shots/en/unit-texture-confirm.webp)
+
+Confirming removal deletes the loose file immediately and removes its entry. Cancel leaves the file and entry in place.
+
+## Reopen to verify
+
+Open the same model folder again and return to **Textures**. In the sample the loose swatch is gone, but `spare_frame.nutexb` and `spare_panel.nutexb` still have their references.
+
+![The reopened native editor retains both protected textures and their references](/shots/en/unit-texture-reopened.webp)
+
+Run **Validate for repack** and [verify the repacked package](./verify-repacked-model.mdx) before relying on the result. The loose label does not check dependencies outside the loaded package.

@@ -1,0 +1,36 @@
+---
+title: "查詢引用並安全移除機體貼圖"
+description: "在已解包的 OB 套件中查看材質引用，只移除沒有引用的貼圖。"
+---
+
+複製已解包的 OB 模型資料夾，並在同一層保留對應的 `<名稱>_structure.json`。畫面採用自製 workshop 範例。
+
+## 查貼圖被哪些材質使用
+
+1. 在 [Unit Model Editor](../editors/unit-model.mdx) 開啟副本，切換左側的 **纹理**。
+2. 點 `spare_panel.nutexb`。**使用于** 列出 Maya 和 Nust 兩份 NUMATB，而 **移除** 處於停用狀態。
+3. 點其中一個連結查看材質，完成後不儲存。不要在檔案總管強制刪除有引用的貼圖；應先[檢查材質指派](./edit-material-mapping.mdx)，或改用[原位替換貼圖](./recolor.mdx)。
+
+![實際貼圖面板列出 spare_panel.nutexb 的兩份引用材質，移除圖示呈停用狀態](/shots/zh/unit-texture-used-by.webp)
+
+只要套件結構或材質仍連到這張貼圖，**移除** 就不可用。不要只看縮圖或檔名來判斷是否能移除。
+
+## 只移除未關聯的貼圖
+
+1. 若檔案已在 `textures/` 但清單沒有顯示，可用鏈結圖示 **注册 textures/ 中磁盘上已有的孤立纹理**。先檢查資料夾，這個操作會登記找到的所有孤立貼圖，不只一張。
+2. 登記不會把貼圖指派給材質。本例的 `loose_swatch.nutexb` 標為 **未关联**，沒有 **使用于** 連結，可點 **移除**。
+3. 選中這一列，點 **移除**，再核對對話框的檔名。若不是你要刪的檔案，請取消。
+
+![實際貼圖池列出已登記但未關聯的色票，以及仍有引用的兩張貼圖](/shots/zh/unit-texture-loose.webp)
+
+![實際桌面確認視窗只列出 loose_swatch.nutexb](/shots/zh/unit-texture-confirm.webp)
+
+確認後會立即刪除工作資料夾中的貼圖及其清單項目。按取消則兩者都保留。
+
+## 重新開啟核對
+
+重新開啟同一個模型資料夾，回到 **纹理**。本例的未關聯色票已消失，`spare_frame.nutexb` 和 `spare_panel.nutexb` 仍保留引用。
+
+![實際 App 重新開啟後仍保留兩張有引用的貼圖](/shots/zh/unit-texture-reopened.webp)
+
+執行 **验证是否可重新打包**，再[核對重打包的套件](./verify-repacked-model.mdx)。**未关联** 不會檢查目前套件以外的依賴。

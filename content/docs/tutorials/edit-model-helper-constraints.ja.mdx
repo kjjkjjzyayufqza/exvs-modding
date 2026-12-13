@@ -1,0 +1,32 @@
+---
+title: "モデルの補助コンストレイントを編集する"
+description: "NUHLPB の制約を変更、追加、削除し、開き直して保存結果を確かめます。"
+---
+
+EXVS2 の展開済みユニットをローカルにコピーし、フォルダーの横に構造 JSON を置きます。NUHLPB は補助コンストレイントのファイルで、NUSKTB スケルトンや [JNTTBL のボーン対応表](./edit-model-tables.mdx) とは別です。
+
+## 補助ファイルを開く
+
+1. [Unit Model Editor](../editors/unit-model.mdx) で **File** > **Open model folder** を選び、展開済みのユニットフォルダーを開きます。
+2. **Structure** の **Package root** > **nuhlpb** を展開し、`.nuhlpb` ファイルをクリックします。Workshop では `workshop_core.nuhlpb` を開きます。
+3. **Aim Constraints** は変更しません。**Orient Constraints** の `WorkshopOrient` を展開し、ソースが `NODE`、ターゲットが `MARKER` であることを確認します。
+
+## 既存の制約を変更する
+
+1. `range_max` の最初の値を `45` から `60` に変えます。残りの値とボーン名は変更しません。
+2. 保存前の編集を戻すには **Reset** をクリックします。保存する場合は **Save** の後に **Reload** を押し、保存された値を確認します。
+
+![Workshop の Orient 行で range_max の最初の値を 60 に変更した画面](/shots/en/nuhlpb-orient-edit.webp)
+
+## 試験用の行を追加して削除する
+
+1. **Orient Constraints** の **Add** をクリックします。`name` を `OrientationTrial`、両方の親ボーン欄と `source_bone_name` を `ROOT`、`target_bone_name` を `NODE` にします。
+2. **Save** をクリックします。エディターを再起動し、同じファイルに 2 行あり、元の行の値が `60` のままか確認します。
+
+![実際に再起動して開き直した補助ファイル。Orient が 2 行表示されている](/shots/en/nuhlpb-added-reopened.webp)
+
+3. `OrientationTrial` のごみ箱アイコンだけをクリックし、**Save** を押します。閉じて開き直し、`WorkshopOrient` だけ残っていることを確認します。
+
+![開き直すと Orient は WorkshopOrient の 1 行だけ残っている。](/shots/en/nuhlpb-removed-reopened.webp)
+
+名前と数値は Workshop の例専用です。NUHLPB 以外のファイルは未変更で、変形やゲーム内での動作は未検証です。

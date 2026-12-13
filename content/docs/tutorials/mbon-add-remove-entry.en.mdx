@@ -1,0 +1,36 @@
+---
+title: "Add and remove one MBON archive entry"
+description: "Append one original practice file, reopen the rebuilt package, then remove only that entry from a disposable copy."
+---
+
+Use EXVS Mod Project v0.1.18. Save the original practice archive [AF736BA2.bin](/fixtures/ps4/AF736BA2.bin) and the text-only [workshop-added.bin](/fixtures/ps4/workshop-added.bin). Neither contains game assets. Work outside the game folder.
+
+## Add the file to the FHM root
+
+1. Follow [the MBON Unpack steps](./mbon-archive-roundtrip.mdx) with a fresh workspace and name the extracted folder `entry-workshop`. Use **Open in workspace**, then click `AF736BA2` in the left tree. The original package has `001.bin` and `002.bin`.
+2. Click **Add file**. Keep **FHM folder** on `/`, click **Choose**, and pick `workshop-added.bin`. Leave **Load type** on **Auto (from the file format)**, then click **Add**.
+
+![Native MBON Add file dialog with the root FHM folder, original practice file and Auto selected](/shots/en/mbon-entry-add.webp)
+
+3. Look for `003.bin` and `L0` in **Package entries**. In v0.1.18 the tree can still show two items after Add writes the working files. Click the **Workspace folder** path beside the MBON badge and choose the same workspace root again, then click the existing `AF736BA2` row. Do not unpack again or click Add a second time.
+
+![Native package tree reopened from the workspace showing the third entry and Load type 0](/shots/en/mbon-entry-added.webp)
+
+## Save a separate archive and read it back
+
+1. Use the **Repack as** save icon next to **Repack** in the package panel. Choose a separate empty folder and save as `AF736BA2.bin`. Check that the confirmation names the new path, then confirm.
+2. Open the new file in **MBON Single FHM** > **Unpack**, into a different empty workspace as `entry-reopened`. Open it in the workspace, select the `AF736BA2` tree row, then `003.bin` > **Hex**. Scroll to the ASCII column if needed; the text begins `Workshop third entry`.
+
+![Native Hex inspection of the actual added member after unpacking the rebuilt archive](/shots/en/mbon-entry-reopened.webp)
+
+## Remove only the test entry
+
+1. In `entry-reopened`, select `003.bin` in **Package entries**. Click **Remove** in the inspector. Verify the confirmation says `003.bin` before confirming **Remove**. Do not remove `001.bin` or `002.bin`.
+
+![Actual MBON confirmation for removing only 003.bin in the disposable extracted package](/shots/en/mbon-entry-remove-confirm.webp)
+
+2. Use **Repack as** again, in a new empty folder so the first rebuilt archive stays intact. Unpack the new file into another workspace and check that only `001.bin` and `002.bin` remain. For this practice archive, those two members and the final archive match the original bytes.
+
+![Native readback after removing only the practice entry](/shots/en/mbon-entry-removed.webp)
+
+This exercise covers one normal, unshared root entry. Remove can delete the working file if no other entry uses it. It does not change the original archive or verify an in-game load.

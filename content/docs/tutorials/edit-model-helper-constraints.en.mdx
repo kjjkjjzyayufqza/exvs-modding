@@ -1,0 +1,32 @@
+---
+title: "Edit helper constraints"
+description: "Change, add, and remove a NUHLPB constraint, then reopen the saved file to check it."
+---
+
+Work on a local copy of an extracted EXVS2 unit, with its structure JSON beside the folder. NUHLPB stores helper constraints; the NUSKTB skeleton and [JNTTBL bone bindings](./edit-model-tables.mdx) are separate files.
+
+## Open the helper file
+
+1. In the [Unit Model Editor](../editors/unit-model.mdx), choose **File** > **Open model folder** and select the extracted unit folder.
+2. In **Structure**, expand **Package root** > **nuhlpb** and click the `.nuhlpb` file. The Workshop example opens `workshop_core.nuhlpb`.
+3. Leave **Aim Constraints** unchanged. Expand `WorkshopOrient` under **Orient Constraints** and confirm its source `NODE` and target `MARKER` match the intended bones.
+
+## Change an existing constraint
+
+1. In `range_max`, change the first value from `45` to `60`. Leave the other two values and the bone names alone.
+2. To abandon an unsaved change, click **Reset**. Otherwise, click **Save**, then **Reload** to check the value saved to disk.
+
+![The Workshop Orient row with the first range_max value changed to 60](/shots/en/nuhlpb-orient-edit.webp)
+
+## Add and remove a trial row
+
+1. Click **Add** beside **Orient Constraints**. Set `name` to `OrientationTrial`, set both parent fields and `source_bone_name` to `ROOT`, and set `target_bone_name` to `NODE`.
+2. Click **Save**. Restart the editor and open the same helper file to check that both rows are present and the original row still holds `60`.
+
+![Two Orient rows in the helper file after restarting the native editor](/shots/en/nuhlpb-added-reopened.webp)
+
+3. Click the trash icon on **only** `OrientationTrial`, then **Save**. Close and reopen the helper file and check that only `WorkshopOrient` remains.
+
+![After reopening, one Orient constraint remains: WorkshopOrient.](/shots/en/nuhlpb-removed-reopened.webp)
+
+These names and values are specific to the Workshop fixture. In this test only the NUHLPB changed; the skeleton, JNTTBL and other package files stayed unchanged, and deformation and gameplay were not tested.

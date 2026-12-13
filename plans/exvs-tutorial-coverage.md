@@ -54,4 +54,6 @@ Fourth release: [prepared SSBH folder](../content/docs/tutorials/replace-model-f
 
 Fifth release: [prepared-model-folder mesh route](../content/docs/tutorials/replace-model-from-folder.en.mdx), [FBX name-map export](../content/docs/tutorials/export-fbx-name-map.en.mdx), [template JSON generation](../content/docs/tutorials/generate-template-json.en.mdx), [unit motion playback](../content/docs/tutorials/control-unit-motion-playback.en.mdx), [Effect project Param file](../content/docs/tutorials/edit-effect-project-param.en.mdx). The standalone FBX tool saves JSON mappings but cannot rewrite FBX nodes in this release.
 
+Sixth release: [remove an unused unit texture](../content/docs/tutorials/remove-unused-unit-texture.en.mdx), [promote a registry alias](../content/docs/tutorials/promote-registry-alias.en.mdx), [edit a Vernier Param value](../content/docs/tutorials/edit-vernier-param.en.mdx), [add and remove one MBON archive entry](../content/docs/tutorials/mbon-add-remove-entry.en.mdx), [edit NUHLPB helper constraints](../content/docs/tutorials/edit-model-helper-constraints.en.mdx). See the ledger for editor-native scope and remaining branches.
+
 Close the plan only when all in-scope rows are covered or carry a precise blocker, owner and restart condition.

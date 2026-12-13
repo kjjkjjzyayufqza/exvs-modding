@@ -1,0 +1,36 @@
+---
+title: "新增並移除一個 MBON 工作包條目"
+description: "在練習包追加一個原創檔案，重新解包確認，再只從測試副本移除該項。"
+---
+
+使用 EXVS Mod Project v0.1.18。另存原創練習包 [AF736BA2.bin](/fixtures/ps4/AF736BA2.bin) 和純文字 [workshop-added.bin](/fixtures/ps4/workshop-added.bin)。兩者都沒有遊戲素材。請在遊戲資料夾外操作。
+
+## 追加到 FHM 根資料夾
+
+1. 按 [MBON 解包步驟](./mbon-archive-roundtrip.mdx) 解到新工作區，將工作包命名為 `entry-workshop`。點 **在工作区中打开**，再點左側 `AF736BA2`。原包有 `001.bin` 和 `002.bin`。
+2. 點 **添加文件**。**FHM 文件夹** 選 `/`，點 **选择** 加入 `workshop-added.bin`。**Load type** 保持 **自动（按文件格式）**，再點 **添加**。
+
+![原生 MBON 添加文件對話框已選 FHM 根資料夾、原創練習檔和自動類型](/shots/zh/mbon-entry-add.webp)
+
+3. **工作包条目** 應有 `003.bin` 和 `L0`。v0.1.18 可能已把檔案寫進工作包，但清單仍只顯示兩項。點 MBON 標記旁的 **工作区文件夹** 路徑欄，重新選同一個工作區根目錄，再點原有的 `AF736BA2`。不要重新解包，也不要再按一次添加。
+
+![重開工作包後的實際 MBON 清單，顯示第三項和 Load type 0](/shots/zh/mbon-entry-added.webp)
+
+## 打包到新位置，再讀回
+
+1. 點工作包面板 **重新打包** 旁的 **另存为封包** 儲存圖示。選另一個空資料夾，檔名填 `AF736BA2.bin`。核對確認視窗顯示的是新輸出路徑後再確認。
+2. 用 **MBON Single FHM** 的 **解包**，把新包解到另一個空工作區，命名為 `entry-reopened`。在工作區重新選 `AF736BA2`，再選 `003.bin` > **十六进制**。必要時向右捲到文字欄，開頭應是 `Workshop third entry`。
+
+![原生檢查器從打包後重新解出的 003.bin 讀回實際文字](/shots/zh/mbon-entry-reopened.webp)
+
+## 只移除新增的練習項
+
+1. 在 `entry-reopened` 的 **工作包条目** 選 `003.bin`。點檢查器的 **移除**。確認視窗指的是 `003.bin` 才按 **移除**。不要移除 `001.bin` 或 `002.bin`。
+
+![原生 MBON 確認視窗指定移除測試副本的 003.bin](/shots/zh/mbon-entry-remove-confirm.webp)
+
+2. 再用 **另存为封包** 寫到新的空資料夾，保留第一次打包的檔案。把新包解到另一個工作區，確認只剩 `001.bin` 和 `002.bin`，且兩個成員與整個回包都與原始練習包逐位元組一致。
+
+![只移除練習項後的原生工作包讀回結果](/shots/zh/mbon-entry-removed.webp)
+
+本例只處理根層一個不共用的普通條目。沒有其他條目引用時，移除也會刪除工作包中的檔案。這些操作不改原包，也未驗證遊戲內載入。

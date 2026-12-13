@@ -1,0 +1,48 @@
+---
+title: "Promote a workspace resource alias"
+description: "Copy an alias to the app's global registry and check which entry takes precedence."
+---
+
+Use a disposable app profile to try these steps. A separate workspace folder does not isolate global changes.
+
+If the same alias may already exist globally, check **Global** from an empty workspace before promoting. The editor can replace a global alias with the same category, slot and seed.
+
+## Copy a workspace alias to global
+
+1. Open [Resource Registry](../editors/more.mdx) and pick the workspace with your [saved alias](./resource-registry-alias.mdx). Choose **Workspace** under **Source**.
+2. Find the row by its seed or hash. On the `WS` row, click the up-arrow button **Promote to global** only if you want that name available in other workspaces.
+
+![The workspace row for Workshop Scope Pad has the promote button](/shots/en/registry-scope-promote.webp)
+
+3. Switch **Source** to **Global**. The row may be hidden while the current workspace has an entry with the same category, slot and seed.
+
+![Global is selected; the promoted row is hidden by the matching workspace row](/shots/en/registry-scope-hidden.webp)
+
+4. Choose an empty **Workspace folder** and click **Reload**. With **Global** still selected, verify the alias, hash and `G` badge.
+
+![The promoted alias appears as G in the empty second workspace](/shots/en/registry-scope-global.webp)
+
+Promotion copies the entry. It does not remove the original `WS` row.
+
+## Remove just the workspace entry
+
+1. Return to the original folder and select **Merged**. Find the `WS` row and click its trash button **Delete**.
+2. Read the confirmation and check that you want to remove the local mapping. Confirm **Delete**, or click **Cancel** to leave it unchanged.
+
+![The confirmation says deletion only affects the workspace registry file](/shots/en/registry-scope-delete.webp)
+
+3. Keep **Merged** selected and check the same seed. If a matching global mapping exists, it now appears as `G`.
+
+This page has no global delete or reset command. Removing the workspace alias does not undo promotion or delete an asset file.
+
+## Check a bundled default
+
+An empty global registry can be initialized once from the editor's bundled defaults. These rows use the same `G` badge as user-promoted aliases.
+
+In this synthetic example, `Workshop Local Mount` overrides the bundled mount's name. Both use the same category, slot and seed.
+
+![The sample bundled name is masked by Workshop Local Mount with a WS badge](/shots/en/registry-scope-override.webp)
+
+After deleting only the `WS` row and reloading, `Workshop Bundle Mount / model` is visible again. The bundled value is not deleted.
+
+![After removing the local override, the bundled Workshop Bundle Mount returns as G](/shots/en/registry-scope-fallback.webp)

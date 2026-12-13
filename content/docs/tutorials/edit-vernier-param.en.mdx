@@ -1,0 +1,32 @@
+---
+title: "Edit one Vernier table value"
+description: "Open the named table, change one scale value, and check it after Reload."
+---
+
+Work on a copy of a verified Vernier table in a separate Over Boost workspace. The example uses a synthetic file without game assets.
+
+## Open the named Vernier table
+
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open PARAM > **Param**. Under **Table type**, choose **Vernier table** (`vernier_table_*.bin`).
+2. Use **File** to choose the verified table. In the example, the loaded name below the picker is `vernier_table_workshop.bin`.
+
+An unrelated basename is rejected even in the correct folder. If the name does not match, select the correct table instead of renaming another file.
+
+![The Vernier type rejects a file with a different basename](/shots/en/workspace-vernier-param-name.webp)
+
+A matching name alone does not make a file a Vernier table. If the editor reports missing model, joint, or effect fields, stop and verify the extracted file.
+
+![The Vernier parser rejects a correctly named file with the wrong contents](/shots/en/workspace-vernier-param-schema.webp)
+
+## Edit one value and reopen
+
+1. Select `0x0000B622` and filter for `effectScale`. Check that the field is marked **f32**.
+2. Change its decimal value from `1` to `1.25` in the test copy. Leave the entry ID, `boneHash`, `hitgroupRef`, `effectId`, and `effectModelHash` unchanged.
+
+![The selected Vernier entry with effectScale changed before Save](/shots/en/workspace-vernier-param-edit.webp)
+
+3. Click **Save**, then **Reload**. Select `0x0000B622` and check that `effectScale` reads `1.25` and the reference fields are unchanged.
+
+![The same entry after Reload showing the saved scale value](/shots/en/workspace-vernier-param-reload.webp)
+
+This is a table edit, not a [bone binding or model slot edit](./edit-model-tables.mdx). No visual result in the game is verified.

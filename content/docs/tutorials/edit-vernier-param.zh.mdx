@@ -1,0 +1,32 @@
+---
+title: "編輯 Vernier 表的一個數值"
+description: "開啟指定名稱的表，改一個比例值，重新載入後核對。"
+---
+
+請將確認無誤的 Vernier 表複製到獨立的 Over Boost 工作區。範例檔為自製，不含遊戲資產。
+
+## 開啟指定名稱的 Vernier 表
+
+1. 在 [EXVS2 Workspace](../workflow/workspace.mdx) 開啟 PARAM > **Param**。在 **Table type** 選 **Vernier table**（`vernier_table_*.bin`）。
+2. 用 **File** 選擇已核對的表。範例在選擇欄下方顯示已載入 `vernier_table_workshop.bin`。
+
+即使資料夾正確，檔名不符仍會被拒絕。請改選正確的表，不要重新命名其他檔案來代替。
+
+![Vernier 類型拒絕檔名不符的檔案](/shots/zh/workspace-vernier-param-name.webp)
+
+只有檔名相符，並不代表內容是 Vernier 表。如果編輯器指出缺少模型、關節或特效欄位，先停止並核對解包檔。
+
+![檔名正確但內容不相符，仍無法載入](/shots/zh/workspace-vernier-param-schema.webp)
+
+## 修改一個值並重新載入
+
+1. 選取 `0x0000B622`，篩選 `effectScale`。檢查欄位標為 **f32**。
+2. 在測試副本中把十進位值由 `1` 改為 `1.25`。不要更動條目 ID、`boneHash`、`hitgroupRef`、`effectId` 和 `effectModelHash`。
+
+![選定 Vernier 條目的 effectScale 已改，尚未儲存](/shots/zh/workspace-vernier-param-edit.webp)
+
+3. 點 **Save** 後點 **Reload**。重新選取 `0x0000B622`，確認 `effectScale` 為 `1.25`，各參照欄位不變。
+
+![重新載入同一條目後讀到已儲存的比例值](/shots/zh/workspace-vernier-param-reload.webp)
+
+這是表內的數值修改，不是[骨骼綁定或模型槽位編輯](./edit-model-tables.mdx)。未驗證遊戲內的視覺結果。

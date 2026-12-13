@@ -1,0 +1,32 @@
+---
+title: "バーニアテーブルの値を 1 つ編集する"
+description: "所定の名前のテーブルを開き、倍率を 1 つ変更して読み直す。"
+---
+
+確認済みの Vernier テーブルを、別の Over Boost ワークスペースにコピーして使う。画面例はゲームアセットを含まない作例ファイル。
+
+## 所定の名前のテーブルを開く
+
+1. [EXVS2 Workspace](../workflow/workspace.mdx) で PARAM > **Param** を開く。**Table type** は **Vernier table**（`vernier_table_*.bin`）を選ぶ。
+2. **File** で確認済みのテーブルを選ぶ。作例では欄の下に `vernier_table_workshop.bin` が表示される。
+
+フォルダーが合っていても、ファイル名が違うと開けない。別のファイルの名前だけを変えず、正しいテーブルを選ぶ。
+
+![Vernier の種類を選んだ状態で、異なるファイル名が拒否される](/shots/en/workspace-vernier-param-name.webp)
+
+ファイル名が合っていても、内容が Vernier テーブルとは限らない。モデル、関節、またはエフェクトのフィールドがないと表示されたら、作業を止めて展開ファイルを確認する。
+
+![ファイル名が正しくても形式が違うファイルは開けない](/shots/en/workspace-vernier-param-schema.webp)
+
+## 値を 1 つ変更して読み直す
+
+1. `0x0000B622` を選び、`effectScale` を検索する。**f32** と表示されていることを確認する。
+2. 作業用コピーで 10 進数の値を `1` から `1.25` に変える。行の ID、`boneHash`、`hitgroupRef`、`effectId`、`effectModelHash` は変更しない。
+
+![保存前に選択した Vernier の行で effectScale を変更した状態](/shots/en/workspace-vernier-param-edit.webp)
+
+3. **Save** の後、**Reload** を押す。`0x0000B622` を選び直し、`effectScale` が `1.25` で参照フィールドが変わっていないことを確認する。
+
+![再読み込み後に同じ行で保存済みの倍率を表示](/shots/en/workspace-vernier-param-reload.webp)
+
+これはテーブルの値を変える作業で、[ボーンの割り当てやモデルスロットの編集](./edit-model-tables.mdx)とは別。ゲーム内での見た目は確認していない。

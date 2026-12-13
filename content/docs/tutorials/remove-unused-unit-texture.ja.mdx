@@ -1,0 +1,36 @@
+---
+title: "参照を確認して未使用の機体テクスチャを削除する"
+description: "展開済み OB パッケージでマテリアルの参照先を確認し、未参照のテクスチャだけを削除します。"
+---
+
+展開済み OB モデルフォルダーと対応する `<名前>_structure.json` を一緒にコピーして作業します。実際の画面には自作の workshop サンプルを使います。
+
+## 参照しているマテリアルを確認する
+
+1. [Unit Model Editor](../editors/unit-model.mdx) でコピーを開き、左側の **Textures** を選びます。
+2. `spare_panel.nutexb` を選択します。**used by** に Maya と Nust の NUMATB が表示され、**Remove** は無効です。
+3. リンクを選ぶとマテリアルを確認できます。参照されているテクスチャをファイルマネージャーで削除せず、[マテリアル割り当て](./edit-material-mapping.mdx)を確認するか、[画像だけを置き換えます](./recolor.mdx)。
+
+![実際の Textures 画面で spare_panel.nutexb の参照元 NUMATB 2 件と無効な Remove を表示](/shots/en/unit-texture-used-by.webp)
+
+構造やマテリアルから参照されている間は **Remove** を使えません。サムネイルや名前だけで判断せず、両方の参照を確認します。
+
+## 未参照の項目だけを削除する
+
+1. `textures/` にファイルがあるのに一覧に出ない場合は、リンクアイコンの **Register orphan textures already on disk in textures/** を使えます。見つかった未登録テクスチャをすべて登録する操作なので、先にフォルダーの内容を確認してください。
+2. 登録してもマテリアルには割り当てられません。例の `loose_swatch.nutexb` は **loose** と表示され、**used by** がなく、**Remove** を使えます。
+3. 対象行で **Remove** を押し、確認画面のファイル名を確認します。削除するつもりのファイルと異なる場合は **Cancel** を選びます。
+
+![実際の共有プールに未参照の色見本と、参照されているテクスチャ 2 件がある](/shots/en/unit-texture-loose.webp)
+
+![実際のデスクトップ確認画面に loose_swatch.nutexb だけが表示されている](/shots/en/unit-texture-confirm.webp)
+
+確定すると作業フォルダー内のファイルと一覧の項目がすぐに削除されます。キャンセルした場合はどちらも残ります。
+
+## 開き直して確かめる
+
+同じモデルフォルダーを開き直し、**Textures** を選びます。例では未参照の色見本だけがなくなり、`spare_frame.nutexb` と `spare_panel.nutexb` の参照は残っています。
+
+![開き直した実際の画面に、参照されているテクスチャ 2 件が残っている](/shots/en/unit-texture-reopened.webp)
+
+**Validate for repack** を実行し、[再パックしたパッケージを確認します](./verify-repacked-model.mdx)。**loose** は開いているパッケージの外にある依存関係を確認するものではありません。

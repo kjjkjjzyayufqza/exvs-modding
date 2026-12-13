@@ -1,0 +1,32 @@
+---
+title: "編輯模型輔助約束"
+description: "修改、新增與移除 NUHLPB 約束，並重新開啟已儲存的檔案確認。"
+---
+
+使用已解包 EXVS2 機體的本機副本，保留資料夾旁的結構 JSON。NUHLPB 儲存輔助約束；NUSKTB 骨架和 [JNTTBL 骨骼綁定](./edit-model-tables.mdx) 是不同的檔案。
+
+## 開啟輔助檔
+
+1. 在[機體模型編輯器](../editors/unit-model.mdx)選擇 **文件** > **打开模型文件夹**，開啟已解包的機體資料夾。
+2. 在 **结构** 展開 **Package root** > **nuhlpb**，點選 `.nuhlpb` 檔案。Workshop 範例開啟 `workshop_core.nuhlpb`。
+3. 保留 **Aim Constraints** 不動。在 **Orient Constraints** 展開 `WorkshopOrient`，確認來源 `NODE`、目標 `MARKER` 是要使用的骨骼。
+
+## 修改既有約束
+
+1. 在 `range_max` 把第一個值由 `45` 改成 `60`。保留另外兩個值和骨骼名稱。
+2. 若要捨棄未儲存的變更，點選 **重置**。否則，點選 **保存** 再點 **重新加载**，確認磁碟上的值。
+
+![重新開啟 Workshop 的 Orient 條目，range_max 第一個值顯示 60](/shots/zh/nuhlpb-orient-edit.webp)
+
+## 新增和移除測試條目
+
+1. 在 **Orient Constraints** 旁點 **Add**。把 `name` 設成 `OrientationTrial`，兩個父骨骼欄和 `source_bone_name` 設成 `ROOT`，`target_bone_name` 設成 `NODE`。
+2. 點 **保存**。重啟編輯器後開啟同一檔案，確認兩筆都在，而且原有條目仍是 `60`。
+
+![重啟原生編輯器後，輔助檔有兩筆 Orient 約束](/shots/zh/nuhlpb-added-reopened.webp)
+
+3. 只點 `OrientationTrial` 的垃圾桶圖示，再點 **保存**。關閉並重新開啟檔案，確認只剩下 `WorkshopOrient`。
+
+![重新開啟後只剩一筆 Orient 約束：WorkshopOrient。](/shots/zh/nuhlpb-removed-reopened.webp)
+
+以上名稱與數值只適用於 Workshop 範例。本例只改動 NUHLPB，骨架、JNTTBL 與其他包內檔案不變；未測試變形或遊戲內表現。
