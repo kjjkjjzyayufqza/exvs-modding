@@ -1,0 +1,34 @@
+---
+title: "常用名詞"
+---
+
+| 名詞 | 意思 |
+| --- | --- |
+| `dplcache_release` | 遊戲存放封包的資料夾。編輯器只會讀取它。Config 裡叫 OB dplcache_release directory。 |
+| `.fhm2d` 封包 | 這個資料夾裡的一個封包。檔名是雜湊值，例如 `0x412A8FE9.fhm2d`。 |
+| 雜湊值 | 封包檔名中的 8 位十六進位數字。Character ID Table 等表格用這個數字指向封包。 |
+| 工作區 | 你自己的資料夾，封包在這裡解開並編輯。Config 裡叫 Workspace folder。 |
+| 路由資料夾 | 工作區下依封包種類分組的資料夾，例如放機體模型的 `002chara`、放列表的 `012list`。 |
+| Structure JSON | 每個解開的資料夾旁邊會寫出 `<名稱>_structure.json`。重新打包會讀它，請和資料夾放在一起。 |
+| Mod 資料夾 | 接收重新打包後封包的資料夾。Config 裡叫 OB mod directory。 |
+| 重新打包 | 把編輯過的工作區資料夾寫回 mod 資料夾中的一個 `.fhm2d` 封包。 |
+
+## 常見的路由資料夾
+
+| 資料夾 | 內容 |
+| --- | --- |
+| `002chara` | 機體模型，名為 `Model_<雜湊值>`。 |
+| `003motion` | 機體動作，名為 `Motion_<雜湊值>`。 |
+| `006effect` | 特效，名為 `Effect_<雜湊值>`。 |
+| `009gui` | HUD、圖片與字型封包。 |
+| `012list` | 共用列表，例如 Character ID Table 與 Character List。 |
+| `040msc` | 機體腳本，名為 `Msc_<雜湊值>`。 |
+| `041cpm` | Param、Cost 與 Striker。機體 Param 會放成 `Param_<雜湊值>`。 |
+| `051mission` | 任務與場景表格。 |
+| `090sound` | 音效表格與機體音效庫，名為 `Sound_<雜湊值>`。 |
+
+下面的工作區來自 [FHM2D Init](../workflow/init.mdx) 加上一次 **全部提取到工作区**。
+
+![含路由資料夾、機體模型與 MSC 資料夾的工作區](/shots/zh/unit-files-extracted.webp)
+
+[從角色 ID 找出機體檔案](../tutorials/find-unit-files.mdx) 示範這些機體資料夾怎麼產生。

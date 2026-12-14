@@ -2,5 +2,5 @@
   "title": "はじめに",
   "icon": "Rocket",
   "defaultOpen": true,
-  "pages": ["install", "setup"]
+  "pages": ["install", "setup", "terms"]
 }

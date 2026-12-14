@@ -12,7 +12,7 @@ sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicat
 ./build.sh
 ```
 
-`build.sh` clones the editor next to this repo at `EDITOR_TAG` (default `v0.1.17`) and builds the debug binary. Set `EDITOR_DIR` to reuse another checkout.
+`build.sh` clones the editor next to this repo at `EDITOR_TAG` (default `v0.1.17`) and builds the debug binary. Set `EDITOR_DIR` to reuse another checkout. `EDITOR_TAG=main` builds the cross-platform and render fix, which `v0.1.19` does not include.
 
 ## Game files
 
@@ -27,6 +27,7 @@ Put the `.fhm2d` files a shot needs in `/EXVS2OB/dplcache_release` (set `DEMO_RO
 | `0x1444BF61.fhm2d`, `0x45BF8579.fhm2d`, `0x308FB7AF.fhm2d`, `0x0B909FF1.fhm2d` | id-extract-all, param-edit, param-repack, msc, effect |
 | `0x1587139A.fhm2d` | effect (Common Effect, through FHM2D Init) |
 | `0x49235031.fhm2d`, `0x3CC8B10B.fhm2d`, `0x0CEE3991.fhm2d` | card-icons, stage-icons |
+| `0x412A8FE9.fhm2d`, `0xBA711A2E.fhm2d`, `0x816E3270.fhm2d`, `0x9EBA12E0.fhm2d`, `0xCF4128F8.fhm2d`, `0x6FECA76A.fhm2d` | unit-files-* (Character ID 1009001) |
 
 fhm2d-init counts every table pack it knows in that folder.
 
@@ -56,6 +57,11 @@ The screen is 1440x900 at 2x, so crop values are twice the CSS pixels. `pkill -f
 | settings | `#/` | click Options, Settings | |
 | config | `#/Config` | | |
 | fhm2d-init | `#/` | click FHM2D Init, extract Character ID Table | |
+| fhm2d-init-batch | `#/` | FHM2D Init, Batch, Select All (33) | |
+| unit-files-list | `#/` | List tab, search 1009001, select the card | |
+| unit-files-id-row | `#/` | Jump to Character ID Table, collapse EDITORS | |
+| unit-files-extracted | `#/` | Extract All to Workspace, expand `002chara` and `040msc` | |
+| unit-files-model | `#/UnitModelEdit` | File, Open model folder, `002chara/Model_412A8FE9` | |
 | workspace | `#/` | ID table tab, select ID: 1001001 | |
 | repack | `#/` | edit a value, Save File, Repack changes | |
 | workspace-layout | `#/` | click the layout button at 1692,132 | |

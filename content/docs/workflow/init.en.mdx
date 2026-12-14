@@ -9,11 +9,17 @@ FHM2D Init copies the shared game tables into your workspace. Run it once before
 3. **EXVS2 Workspace Folder**: a folder of its own for mod files, e.g. `E:\XB\mod`.
 4. Click **Extract** on an item, or turn on **Batch**, select items, and click **Extract N items**.
 
-![FHM2D Init with 0 of 33 files available in an empty test source](/shots/en/fhm2d-init.webp)
+![FHM2D Init finding 30 of 33 archives in a game dplcache_release folder](/shots/en/fhm2d-init.webp)
 
-Each item lands under a route folder in the workspace, such as `012list` or `041cpm`.
+With **Batch** on, **Select All (33)** checks every item and the button counts them. Items marked **Missing** cannot be extracted.
 
-The v0.1.18 counter shows how many of the 33 catalog items are present in the selected source folder. Other items show **Missing**.
+![Batch mode with all 33 items selected](/shots/en/fhm2d-init-batch.webp)
+
+Each item lands under a route folder in the workspace, such as `012list` or `041cpm`. A full batch fills `002chara`, `009gui`, `012list`, `041cpm`, `051mission`, and `090sound`.
+
+The counter shows how many of the 33 catalog items are present in the selected source folder. Other items show **Missing**.
+
+An editor tab you opened before the extract can still show **Unknown error**. Click **Reload** in that tab to read the new file.
 
 | Group | Items |
 | --- | --- |

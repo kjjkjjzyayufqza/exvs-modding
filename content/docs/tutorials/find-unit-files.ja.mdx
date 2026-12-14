@@ -1,0 +1,46 @@
+---
+title: "キャラクター ID から機体のファイルを探す"
+description: "ジョニー・ライデン専用高機動型ザクⅡを調べ、6 つのパックを展開してモデルを開きます。"
+---
+
+先に [FHM2D Init](../workflow/init.mdx) で Character List と Character ID Table を展開する。フォルダー名は [用語](../start/terms.mdx) を参照。
+
+## キャラクター ID を探す
+
+1. **EXVS2 Workspace** を開き、CHARACTER > **List** タブに切り替える。
+2. 検索欄に `1009001` と入力する。`21009001` のように、この数字を含む ID も表示される。
+3. ID 1009001 のカードを選ぶ。フォームに 高機動型ザクⅡ 後期型（ジョニー・ライデン機） などの名前が表示される。
+
+![キャラクター ID 1009001 を選んだ Character List](/shots/en/unit-files-list.webp)
+
+## 6 つのリンクを読む
+
+1. **Jump to Character ID Table** をクリックする。ID table タブが開き、1009001 の行が選ばれる。
+2. この行は Model、Effect、Sound、Param、MSC、Motion の 6 つのパックを指す。
+3. リンクの右の欄を右から左へ読むとアーカイブ名になる。`E9 8F 2A 41` は `0x412A8FE9.fhm2d`。
+
+![OB バッジが緑の Character ID Table の行 1009001](/shots/en/unit-files-id-row.webp)
+
+各バッジは 1 つのフォルダーを確認する。**OB** は `dplcache_release`、**MOD** は mod フォルダー、**WS** はワークスペースで、緑ならアーカイブがある。
+
+左の欄は同じ値を符号付き 10 進数で表したもの。
+
+## 展開する
+
+1. **Extract All to Workspace** をクリックし、**Extract to Workspace** をクリックする。ダイアログに書き込み先のワークスペースが表示される。
+2. **Successfully extracted 6 assets to workspace** が出るまで待つ。
+3. ファイルツリーに `002chara/Model_412A8FE9`、`003motion/Motion_6FECA76A`、`006effect/Effect_BA711A2E`、`040msc/Msc_CF4128F8`、`041cpm/Param_9EBA12E0`、`090sound/Sound_816E3270` が増える。
+
+![ワークスペースのファイルツリーにある 6 つの機体フォルダー](/shots/en/unit-files-extracted.webp)
+
+新しいフォルダーには黄色の点が付き、**Repack changes** にも表示される。再パックするときは、編集していないパックのチェックを外す。
+
+## モデルを開く
+
+1. サイドバーで **Unit Model Editor** を開く。
+2. **File** > **Open model folder** をクリックし、ワークスペースの `002chara/Model_412A8FE9` を選ぶ。
+3. モデルが表示される。**Validation** は **Ready to repack** になり、このパックには 9 個のモデルがある。
+
+![Unit Model Editor に表示した高機動型ザクⅡ](/shots/en/unit-files-model.webp)
+
+モデルやテクスチャの置き換えは [Unit Model Editor](../editors/unit-model.mdx) を参照。

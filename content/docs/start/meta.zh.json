@@ -2,5 +2,5 @@
   "title": "開始使用",
   "icon": "Rocket",
   "defaultOpen": true,
-  "pages": ["install", "setup"]
+  "pages": ["install", "setup", "terms"]
 }
