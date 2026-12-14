@@ -1,31 +1,32 @@
 ---
 title: "Speed Param の値を 1 つ編集する"
-description: "Speed param を選び、符号付き整数を 1 つ変更して Reload で確認します。"
+description: "機体の speedparam.bin を開き、符号付き整数を 1 つ変更して Reload で確認します。"
 ---
 
-Over Boost の `speedparam.bin` をバックアップし、破棄できる作業用コピーで試してください。図の行、ラベル、値は自作のサンプルで、ゲームデータや推奨値ではありません。
+始める前に `speedparam.bin` をバックアップします。図では Over Boost の機体 `001gundam_009hmzk2r_001` を `/EXVS2OB/workspace` に展開しています。
 
-## 正しいテーブルを開く
+## テーブルを開く
 
-1. [EXVS2 ワークスペース](../workflow/workspace.mdx)で PARAM > **Param** を開き、**Table type** から **Speed param** を選びます。この手順では別タブの **Speed (outdated)** は使いません。
-2. **File** で確認済みの `speedparam.bin` を開きます。フィールドの型が拒否された場合は中止し、展開したファイルが正しいかを確認します。
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)で PARAM > **Param** を開き、**Table type** から **Speed param** を選びます。別タブの **Speed (outdated)** は使いません。
+2. **File** で `041cpm/Param_9EBA12E0/speedparam.bin` を開きます。ピッカーの下のパスで、読み込んだファイルを確認できます。
 
-ファイル名が一致しても中身が正しいとは限りません。下の例は意図的に型を誤らせた検証用ファイルです。
+ファイル名が一致しても中身が正しいとは限りません。フィールドの型が拒否された場合は中止し、展開したファイルを確認します。
 
-![フィールドの型が一致しないサンプルを Speed param が拒否した画面](/shots/en/workspace-speed-param-schema.webp)
+## フィールドを探す
 
-## 1 行を編集して読み直す
+1. 唯一の行 `0xC2B19D12` を選びます。ラベルは `SKL_MOVE` と `CHR_001GUNDAM_009HMZK2R_001` で、見出しに 75 fields と表示されます。
+2. フィールドの絞り込みに `boostDash` と入力します。`boostDashSpeedTerminal` は **I32**、オフセット `0x60` で、値は `245` です。
 
-1. `0x0000E922` を選び、一覧の動作ラベルとリソースラベルを確認します。`groundWalkSpeed` で絞り込み、符号付き整数の **I32** と表示された `groundWalkSpeedInitial` を探します。
+![boostDash で絞り込んだ 0xC2B19D12 の I32 フィールド 4 つ、boostDashSpeedTerminal は 245](/shots/en/workspace-speed-param-before.webp)
 
-![編集前の選択行で整数と隣接フィールドを確認した画面](/shots/en/workspace-speed-param-before.webp)
+## 編集、保存、再読み込み
 
-2. この例では 左側の入力欄にある 10 進数の値だけを `120` から `125` に変えます。delta、terminal、行 ID、ラベルは変更しません。
+1. 左側の入力欄の 10 進数の値だけを `245` から `250` に変えます。右側の 16 進数も `F5 00 00 00` から `FA 00 00 00` に変わります。
 
-![Save 前に groundWalkSpeedInitial が 125 になった編集内容](/shots/en/workspace-speed-param-edit.webp)
+![Save 前に boostDashSpeedTerminal が 250 になった編集内容](/shots/en/workspace-speed-param-edit.webp)
 
-3. **Save** を押してから **Reload** を押します。同じ行を選び直して絞り込みを戻し、値の `125` と元のラベルを確認します。
+2. **Save** を押してから **Reload** を押します。同じ行を選び直して絞り込みを戻し、`250` と隣のフィールドが変わっていないことを確認します。
 
-![再読み込みした行で 125 と元の隣接フィールドを確認した画面](/shots/en/workspace-speed-param-reload.webp)
+![再読み込み後も同じ行が 250 で、隣の値は元のままの画面](/shots/en/workspace-speed-param-reload.webp)
 
-確認したのはファイルの編集だけです。単位、ゲーム内の移動への影響、再パック、ゲーム上での実動作は検証していません。
+このテストで変わったのはファイルの 1 バイトだけです。ゲームで試す前に **Repack changes** で再パックし、元に戻せるようバックアップを残してください。

@@ -3,23 +3,24 @@ title: "Edit JNTTBL, Shell and Param"
 description: "Restore a bone binding, correct a Shell slot and check a camera value after saving."
 ---
 
-Keep the extracted unit folder and its `<Name>_structure.json` unchanged, and use a working copy for each exercise. The screenshots use a synthetic Workshop fixture.
+Keep the extracted unit folder and its `<Name>_structure.json` unchanged, and use a working copy for each exercise. The figures use the Over Boost unit `001gundam_009hmzk2r_001`, opened from `002chara/Model_412A8FE9`.
 
 ## Restore a JNTTBL binding
 
 1. Before [replacing the full model](./replace-model-fbx.mdx), open **Structure** in the [Unit Model Editor](../editors/unit-model.mdx). Expand **Package root**, **models** and the model folder, then click its `.jnttbl`.
 2. Check **Loaded** against the original skeleton. Set **Hash display** to **BE**, clear the search and save the output of **Copy list** outside the pack.
+
+In the figure, `body_normal.jnttbl` loads `__maya__.nusktb` with 60 bones. Searching `ATAMA` finds hash `0000000E` on `40. ATAMA`.
+
+![The body_normal JNTTBL searched for ATAMA, showing hash 0000000E on bone 40](/shots/en/tables-jnttbl-open.webp)
+
 3. Close the table before replacing the model. Full replacement builds a new table with the bone index as the initial hash on each row.
 4. Open the new `.jnttbl` and check **Loaded** again. Use **Pick .nusktb** if the target skeleton is missing or wrong.
 5. Find the same bone by name and role on the new skeleton. If you cannot identify it, stop rather than reusing its old index.
 6. Search for the original eight-digit hash in **BE** and check for an exact match. If it appears twice, resolve the conflict before editing.
 7. If absent, click **Add row**, clear the filter, enter the original hash in the new row and press Tab. For an existing hash, edit its row instead.
-8. Choose the target under **Bone index**. For example, if `MARKER` moved from index `1` to `2`, keep its hash and select `2. MARKER`.
+8. Choose the target under **Bone index**. For example, if `ATAMA` moved from index `40` to `41`, keep `0000000E` and select `41. ATAMA`.
 9. Click **Save**, then **Reload**. Check the loaded skeleton and compare the hash, index and bone name with your notes.
-
-![Choose MARKER from the compatible skeleton while keeping the original hash](/shots/en/tables-jnttbl-select.webp)
-
-![JNTTBL read from disk with the hash mapped to 2. MARKER](/shots/en/tables-jnttbl-reload.webp)
 
 **Fill missing (debug)** generates test hashes. Repeat the check for every required binding before repacking.
 
@@ -27,25 +28,28 @@ Keep the extracted unit folder and its `<Name>_structure.json` unchanged, and us
 
 1. Under **Structure**, expand **Package root** and click the unit's `shell_*.shl`. Save a local copy of **Copy JSON** before editing.
 2. Match the affected row to the untouched pack by folder, type and ID. Several Shell rows can point to the same model folder.
+
+The figure shows the unit's 9 slots. Row 1 is `body_normal` as **0 · Body** with **Model id (LE)** `375756EB`, and the weapon rows follow.
+
+![The unit's Shell with 9 model slots, Body first](/shots/en/tables-shell-open.webp)
+
 3. To fix a wrong folder, choose the intended one under **Model (folder)**. This also changes the slot index but leaves **Model id (LE)** alone.
 4. To fix a wrong ID, copy the eight digits from the reference row's **Model id (LE)** and press Tab. For example, numeric ID `0x1234ABCD` displays as `CDAB3412`.
 5. Keep **Type** and **unk1** unchanged for this repair. A unit pack needs at least one **Body (type 0)** slot.
 6. Click **Save**, then **Reload** and compare **Copy JSON** with the first copy. If unrelated rows changed or a folder is out of range, restore the backup.
 7. Run **Validate for repack** and [check the written model](./verify-repacked-model.mdx). For a new slot, follow [model registration](./register-model-shell.mdx) instead.
 
-![The edited Shell ID for workshop_addon with the Body row unchanged](/shots/en/tables-shell-edit.webp)
-
 ## Change one Character param value
 
 1. In [EXVS2 Workspace](../workflow/workspace.mdx), find the unit in CHARACTER > **ID table**. Extract its Param pack into a clean workspace and back up the pack outside it.
-2. Open PARAM > **Param** and set **Table type** to **Character param**. Use **File** to select `characterparam.bin` in that unit's `041cpm` pack.
+2. Open PARAM > **Param** and set **Table type** to **Character param**. Use **File** to select `characterparam.bin` in that unit's pack, here `041cpm/Param_9EBA12E0`.
 3. Confirm the loaded path below the picker. Click **Export JSON** and move the resulting `.param_export.json` outside the pack before exporting again.
-4. Record the entry ID and filter the fields for `cameraVerticalHeightCorrection`. Stop if the field is missing or is not marked `f32`.
-5. Change only its decimal value, for example from `1` to `1.25` in a test copy. Leave the entry ID unchanged.
+4. Record the entry ID, here `0x1B12AE7D` with 200 fields. Filter for `camera` and find `cameraVerticalHeightCorrection`, marked **F32** at `0xFC`.
+5. Change only its decimal value, for example from `0` to `0.5` in a test copy. Leave the entry ID unchanged.
 6. Click **Save**, then **Reload** and select the same ID. Move the second JSON export outside the pack and compare both entries for any other changes.
 7. For an isolated repack, temporarily point **OB mod directory** in [Config](../start/setup.mdx) at an empty test folder and click **Save paths**. Under **Repack changes**, select only that Param pack and click **Repack**.
 8. Restore the previous output path and click **Save paths**. Reloading the table checks the saved value, not the in-game camera.
 
-![Character param entry 0x000004D2 with the camera field edited to 1.25](/shots/en/tables-param-edit.webp)
+![Character param entry 0x1B12AE7D with cameraVerticalHeightCorrection edited to 0.5](/shots/en/tables-param-edit.webp)
 
-![Character param reloaded from disk with the saved camera value of 1.25](/shots/en/tables-param-reload.webp)
+![Character param reloaded from disk with the saved value of 0.5](/shots/en/tables-param-reload.webp)

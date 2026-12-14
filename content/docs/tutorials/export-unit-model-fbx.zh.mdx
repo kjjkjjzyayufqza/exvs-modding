@@ -1,42 +1,38 @@
 ---
 title: "將 OB 機體模型匯出為靜態 FBX"
-description: "將單一模型或已載入的模型匯出到獨立資料夾，再檢查綁定姿勢、名稱與貼圖。"
+description: "將單一模型或全部已載入的模型匯出到獨立資料夾，再檢查綁定姿勢與貼圖檔。"
 ---
 
-在 [機體模型編輯器](../editors/unit-model.mdx) 開啟解包後的 OB 機體資料夾副本及其 `<Name>_structure.json`。本例使用原創 Workshop，載入了 `workshop_core` 和另一個模型 `workshop_addon`。
+在 [機體模型編輯器](../editors/unit-model.mdx) 開啟解包後的 OB 機體資料夾副本。圖中使用 `002chara/Model_412A8FE9` 的機體 `001gundam_009hmzk2r_001`，共載入 9 個模型。
 
 ## 只匯出一個模型
 
-1. 在 **结构** → **模型** 對 `workshop_core` 按右鍵，選 **导出模型…**。確認視窗顯示單一模型的名稱，而不是已載入模型的數量。
+1. 在 **结构** 下方的 **模型** 清單，對 `001gundam_009hmzk2r_001_body_normal` 按右鍵，選 **导出模型…**。
 
-![實際模型清單上，workshop_core 的右鍵選單有「导出模型」](/shots/zh/unit-static-fbx-menu.webp)
+![模型清單的右鍵選單，有导出模型、替换模型和移除模型](/shots/zh/unit-static-fbx-menu.webp)
 
-2. 在 **输出目录** 選機體套件外的新空資料夾。本例把 **向上轴** 設成 **Y-Up**，並勾選 **导出引用的纹理**。
+2. 確認視窗標題是這個模型的名稱，並顯示 **1 个已加载模型可导出为 FBX**。**输出目录** 選機體資料夾外的新空資料夾，**向上轴** 保持 **Y-Up**，**导出引用的纹理** 保持勾選。
 
-![實際單模型 FBX 匯出視窗顯示 workshop_core、Y-Up，並啟用貼圖匯出](/shots/zh/unit-static-fbx-single.webp)
+![body_normal 的單模型 FBX 匯出視窗，Y-Up 並啟用貼圖匯出](/shots/zh/unit-static-fbx-single.webp)
 
-3. 按 **导出**，確認資料夾中有 `workshop_core.fbx` 和兩張 PNG。匯出的是磁碟上的綁定姿勢，不是預覽視窗目前播放的動作。
+3. 按 **导出**。提示訊息顯示已匯出 1 個 FBX，資料夾內有 `001gundam_009hmzk2r_001_body_normal.fbx` 和 15 張 PNG。
 
-## 檢查結果並保護舊檔
+FBX 取自磁碟上的檔案，是綁定姿勢，不是預覽視窗目前播放的動作。
 
-在 Blender 開啟 FBX，確認網格數、軸向、UV 及材質欄位。本例保留兩個網格名稱、兩個材質名稱及三根骨骼的關係。
+## 檢查結果
 
-<KnownIssue title="v0.1.18 已知缺陷" status="預計於下一版修復。">
+在 Blender 開啟 FBX，確認網格數、軸向、UV 及材質欄位。PNG 名稱可對照來源的 [材質對應](./edit-material-mapping.mdx)。
 
-本例啟用貼圖匯出後，兩張 Nust BaseColorMap 貼圖都有寫成 PNG，但 FBX 內沒有這兩張圖的材質連結。需要時請在 Blender 手動連接。
+本次測試中，FBX 只連結了兩張基本色貼圖 `emi_basecolor.png` 和 `pbr1_basecolor.png`。法線、粗糙度、金屬度等 PNG 有匯出但沒有連結，需要時請在 Blender 手動連接。
 
-</KnownIssue>
+每次匯出都用新的空資料夾。先前的測試中，匯出到同一資料夾會直接覆寫同名 FBX，不會再詢問。
 
-如需重新接貼圖，先核對來源的 [材質對應](./edit-material-mapping.mdx)。本例是 `FrameMat` 對 `spare_frame.png`，`PanelEditedMat` 對 `spare_panel.png`。
+## 匯出全部已載入的模型
 
-若接收端需要不同軸向，本例使用 **Z-Up** 並關閉貼圖匯出，寫出 FBX 但沒有新增 PNG。在可丟棄的目的地測試，取消不改舊檔；實際匯出則直接覆寫同名 FBX，沒有再跳確認。
+按工具列的 **将已加载模型导出为 FBX**。這台機體的視窗顯示 **9 个已加载模型可导出为 FBX**。
 
-![實際匯出視窗顯示獨立的 Z-Up 輸出資料夾並關閉貼圖匯出](/shots/zh/unit-static-fbx-zup.webp)
+![工具列匯出視窗，對象為 9 個已載入的模型](/shots/zh/unit-static-fbx-loaded.webp)
 
-## 一起匯出已載入的模型
+匯出到新資料夾後，本次測試寫出 9 個 FBX 和 21 張共用的 PNG。編輯器可能帶入上次的輸出資料夾，每次都要確認。
 
-需要多個模型時，用工具列的 **将已加载模型导出为 FBX**。確認數量和新的輸出資料夾；Workshop 的兩個模型都載入時，會寫出兩個 FBX 和同一組 PNG。
-
-![實際工具列匯出視窗顯示兩個已載入的磁碟模型，而不是單一模型](/shots/zh/unit-static-fbx-loaded.webp)
-
-編輯器可能帶入上次的輸出資料夾，每次都要重新確認。本例不包含可重用預設、DAE、動作，或獨立的 [場景模型 FBX 匯出](./export-scene-model-fbx.mdx)。
+本例不包含 DAE、動作，或獨立的 [場景模型 FBX 匯出](./export-scene-model-fbx.mdx)。

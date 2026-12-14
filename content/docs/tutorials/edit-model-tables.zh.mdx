@@ -3,23 +3,24 @@ title: "編輯 JNTTBL、Shell 與 Param"
 description: "還原骨骼對應、修正 Shell 槽位，並回讀儲存後的鏡頭參數。"
 ---
 
-保留原始解包的機體資料夾與同層的 `<Name>_structure.json`，每個練習各用一份工作副本。截圖使用合成的 Workshop 範例。
+保留原始解包的機體資料夾與同層的 `<Name>_structure.json`，每個練習各用一份工作副本。圖中使用 Over Boost 機體 `001gundam_009hmzk2r_001`，從 `002chara/Model_412A8FE9` 開啟。
 
 ## 還原 JNTTBL 的骨骼對應
 
 1. [完整替換模型](./replace-model-fbx.mdx)前，在[機體模型編輯器](../editors/unit-model.mdx)開啟 **结构**。展開 **Package root**、**models** 和模型資料夾，再點該模型的 `.jnttbl`。
 2. 確認 **Loaded** 指向原骨架。將 **Hash display** 設為 **BE**，清空搜尋欄，把 **Copy list** 複製的清單存到封包外。
+
+圖中 `body_normal.jnttbl` 載入 `__maya__.nusktb`，共 60 根骨骼。搜尋 `ATAMA` 會找到雜湊值 `0000000E`，對應 `40. ATAMA`。
+
+![body_normal 的 JNTTBL 搜尋 ATAMA，雜湊值 0000000E 對應骨骼 40](/shots/zh/tables-jnttbl-open.webp)
+
 3. 關閉表格再替換模型。完整替換會重建表格，每列的初始雜湊值與骨骼索引相同。
 4. 開啟新的 `.jnttbl`，再確認 **Loaded**。若沒載入目標骨架或選錯了，用 **Pick .nusktb** 指定。
 5. 依名稱與用途在新骨架中找出對應骨骼。無法辨認就先停下，不要沿用舊索引。
 6. 在 **BE** 模式搜尋原本的八位十六進位雜湊值，逐字核對。若有重複，先釐清衝突再改。
 7. 找不到時，點 **Add row**，清空篩選，在新列輸入原雜湊值並按 Tab。若已有該雜湊值，直接改原列。
-8. 在 **Bone index** 選目標骨骼。例如 `MARKER` 從索引 `1` 移到 `2`，就保留雜湊值，改選 `2. MARKER`。
+8. 在 **Bone index** 選目標骨骼。例如 `ATAMA` 從索引 `40` 移到 `41`，就保留 `0000000E`，改選 `41. ATAMA`。
 9. 點 **保存**，再點 **重新加载**。確認載入的骨架，並對照筆記核對雜湊值、索引與骨名。
-
-![保留原雜湊值，在相容骨架的下拉選單選取 MARKER](/shots/zh/tables-jnttbl-select.webp)
-
-![從磁碟重新載入後，同一個 JNTTBL 雜湊值對應 2. MARKER](/shots/zh/tables-jnttbl-reload.webp)
 
 **Fill missing (debug)** 會產生測試用雜湊值。重新打包前，逐一核對所有需要的骨骼對應。
 
@@ -27,25 +28,28 @@ description: "還原骨骼對應、修正 Shell 槽位，並回讀儲存後的�
 
 1. 在 **结构** 展開 **Package root**，點選機體的 `shell_*.shl`。修改前用 **复制 JSON** 將內容另存到本機。
 2. 依資料夾、類型與 ID，對照原封包找出要改的列。多列 Shell 可以指向同一個模型資料夾。
+
+圖中是這台機體的 9 個槽位。第 1 列是 `body_normal`，類型 **0 · Body**，**Model id (LE)** 為 `375756EB`，後面是武器各列。
+
+![機體 Shell 的 9 個模型槽位，Body 在第一列](/shots/zh/tables-shell-open.webp)
+
 3. 若資料夾指錯，在 **Model (folder)** 選正確的資料夾。槽位索引會跟著改，**Model id (LE)** 則維持原值。
 4. 若 ID 錯誤，從參照列的 **Model id (LE)** 複製八位十六進位值，貼上後按 Tab。例如數值 `0x1234ABCD` 在此顯示為 `CDAB3412`。
 5. 這次修正保留 **Type** 與 **unk1**。機體封包至少要有一個 **Body (type 0)** 槽位。
 6. 點 **保存**、**重新加载**，再用 **复制 JSON** 與第一份比較。若其他列也有變動或資料夾索引超出範圍，請還原備份。
 7. 點 **验证是否可重新打包**，再[檢查寫出的模型](./verify-repacked-model.mdx)。要新增槽位，請改看[登錄模型](./register-model-shell.mdx)。
 
-![Shell 修正 workshop_addon 的 ID，保留 Body 列](/shots/zh/tables-shell-edit.webp)
-
 ## 修改一個 Character param 鏡頭參數
 
 1. 在 [EXVS2 工作區](../workflow/workspace.mdx)的 CHARACTER > **ID table** 找到機體。將該機體的 Param 封包解到空白工作區，在工作區外另存一份備份。
-2. 開啟 PARAM > **Param**，將 **Table type** 設為 **Character param**。用 **File** 選取該機體 `041cpm` 封包裡的 `characterparam.bin`。
+2. 開啟 PARAM > **Param**，將 **Table type** 設為 **Character param**。用 **File** 選取該機體封包裡的 `characterparam.bin`，本例為 `041cpm/Param_9EBA12E0`。
 3. 確認選檔欄下方已載入的路徑。點 **Export JSON**，再次匯出前先把產生的 `.param_export.json` 移到封包外。
-4. 記下條目 ID，在欄位篩選框搜尋 `cameraVerticalHeightCorrection`。若找不到或型別不是 `f32`，請停下。
-5. 只改這個欄位的十進位數值，例如在測試副本把 `1` 改成 `1.25`。保留條目 ID。
+4. 記下條目 ID，本例為 `0x1B12AE7D`，共 200 個欄位。用 `camera` 篩選，找到標示 **F32**、位移 `0xFC` 的 `cameraVerticalHeightCorrection`。
+5. 只改這個欄位的十進位數值，例如在測試副本把 `0` 改成 `0.5`。保留條目 ID。
 6. 點 **Save**、**Reload**，再選同一個 ID。將第二次匯出的 JSON 也移到封包外，再對照兩份條目，確認沒有其他變動。
 7. 要隔離測試重新打包，先在[設定](../start/setup.mdx)把 **OB mod 目录** 暫時改成空白測試資料夾，點 **保存路径**。開啟 **重新打包更改**，只勾選該 Param 封包，點 **重新打包**。
 8. 還原原本的輸出路徑並點 **保存路径**。回讀表格只能確認數值已儲存，無法驗證遊戲內鏡頭。
 
-![Character param 條目 0x000004D2 的鏡頭欄位已改為 1.25](/shots/zh/tables-param-edit.webp)
+![Character param 條目 0x1B12AE7D 的 cameraVerticalHeightCorrection 已改為 0.5](/shots/zh/tables-param-edit.webp)
 
-![從磁碟重新載入 Character param 後，確認鏡頭數值仍為 1.25](/shots/zh/tables-param-reload.webp)
+![從磁碟重新載入 Character param 後，數值仍為 0.5](/shots/zh/tables-param-reload.webp)

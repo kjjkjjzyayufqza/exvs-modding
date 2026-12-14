@@ -1,32 +1,29 @@
 ---
 title: "バーニアテーブルの値を 1 つ編集する"
-description: "所定の名前のテーブルを開き、倍率を 1 つ変更して読み直す。"
+description: "機体のバーニアテーブルを開き、倍率を 1 つ変更して読み直します。"
 ---
 
-確認済みの Vernier テーブルを、別の Over Boost ワークスペースにコピーして使う。画面例はゲームアセットを含まない作例ファイル。
+始める前にテーブルをバックアップします。図では Over Boost の機体 `001gundam_009hmzk2r_001` を `/EXVS2OB/workspace` に展開しています。
 
-## 所定の名前のテーブルを開く
+## 機体のバーニアテーブルを開く
 
-1. [EXVS2 Workspace](../workflow/workspace.mdx) で PARAM > **Param** を開く。**Table type** は **Vernier table**（`vernier_table_*.bin`）を選ぶ。
-2. **File** で確認済みのテーブルを選ぶ。作例では欄の下に `vernier_table_workshop.bin` が表示される。
+1. [EXVS2 ワークスペース](../workflow/workspace.mdx)で PARAM > **Param** を開きます。**Table type** から **Vernier table**（`vernier_table_*.bin`）を選びます。
+2. **File** で `002chara/Model_412A8FE9/vernier_table_001gundam_009hmzk2r_001.bin` を開きます。このファイルは `041cpm` ではなく機体のモデルフォルダにあります。
 
-フォルダーが合っていても、ファイル名が違うと開けない。別のファイルの名前だけを変えず、正しいテーブルを選ぶ。
+エディターはファイル名を確認するため、名前が違うファイルは正しいフォルダにあっても拒否されます。別のファイルの名前を変えず、本物のテーブルを選んでください。
 
-![Vernier の種類を選んだ状態で、異なるファイル名が拒否される](/shots/en/workspace-vernier-param-name.webp)
+3. 一覧には 22 行あります。最初の行 `0x022DA430` を選び、フィールドの絞り込みに `Scale` と入力します。
 
-ファイル名が合っていても、内容が Vernier テーブルとは限らない。モデル、関節、またはエフェクトのフィールドがないと表示されたら、作業を止めて展開ファイルを確認する。
+![機体のバーニアテーブルの 0x022DA430 を effectScale に絞り込んだ画面、値は 1](/shots/en/workspace-vernier-param-load.webp)
 
-![ファイル名が正しくても形式が違うファイルは開けない](/shots/en/workspace-vernier-param-schema.webp)
+## 値を 1 つ変えて開き直す
 
-## 値を 1 つ変更して読み直す
+1. `effectScale` は **F32**、オフセット `0x80` で、値は `1` です。これを `1.25` に変え、行 ID と参照フィールドは変更しません。
 
-1. `0x0000B622` を選び、`effectScale` を検索する。**f32** と表示されていることを確認する。
-2. 作業用コピーで 10 進数の値を `1` から `1.25` に変える。行の ID、`boneHash`、`hitgroupRef`、`effectId`、`effectModelHash` は変更しない。
+![編集中の effectScale が 1.25、行に EDITED、見出しに Unsaved changes が出た画面](/shots/en/workspace-vernier-param-edit.webp)
 
-![保存前に選択した Vernier の行で effectScale を変更した状態](/shots/en/workspace-vernier-param-edit.webp)
+2. **Save** を押してから **Reload** を押します。`0x022DA430` を選び直し、`effectScale` が `1.25` であることを確認します。
 
-3. **Save** の後、**Reload** を押す。`0x0000B622` を選び直し、`effectScale` が `1.25` で参照フィールドが変わっていないことを確認する。
+![再読み込み後も同じ行の effectScale が 1.25 の画面](/shots/en/workspace-vernier-param-reload.webp)
 
-![再読み込み後に同じ行で保存済みの倍率を表示](/shots/en/workspace-vernier-param-reload.webp)
-
-これはテーブルの値を変える作業で、[ボーンの割り当てやモデルスロットの編集](./edit-model-tables.mdx)とは別。ゲーム内での見た目は確認していない。
+このテストで変わったのはファイルの 1 バイトだけです。これはテーブルの値を変える作業で、[ボーンの割り当てやモデルスロットの編集](./edit-model-tables.mdx)とは別です。
