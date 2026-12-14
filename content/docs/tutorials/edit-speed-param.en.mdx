@@ -1,31 +1,32 @@
 ---
 title: "Edit one Speed Param value"
-description: "Select the Speed param table type, change one signed integer, and verify it after Reload."
+description: "Open a unit's speedparam.bin, change one signed integer, and verify it after Reload."
 ---
 
-Use a backup of an Over Boost `speedparam.bin` in a disposable workspace. The figures use invented rows, labels, and values, not game data or recommended movement settings.
+Back up `speedparam.bin` before you start. The figures use the Over Boost unit `001gundam_009hmzk2r_001`, unpacked into `/EXVS2OB/workspace`.
 
-## Open the correct table
+## Open the table
 
-1. In [EXVS2 Workspace](../workflow/workspace.mdx), open PARAM > **Param** and choose **Speed param** under **Table type**. Do not use the separate **Speed (outdated)** tab for this workflow.
-2. Use **File** to open your verified `speedparam.bin`. If the editor rejects a field type, stop and check that you have the correct extracted table.
+1. In [EXVS2 Workspace](../workflow/workspace.mdx), open PARAM > **Param** and choose **Speed param** under **Table type**. Do not use the separate **Speed (outdated)** tab.
+2. Use **File** to open `041cpm/Param_9EBA12E0/speedparam.bin`. The path under the picker confirms which file is loaded.
 
-A matching filename does not validate the contents. The example below is deliberately invalid.
+A matching filename does not prove the contents. If the editor rejects a field type, stop and check the extracted file.
 
-![The Speed param editor rejects a synthetic file with a field-type mismatch](/shots/en/workspace-speed-param-schema.webp)
+## Find the field
 
-## Edit and reload a single entry
+1. Select the only row, `0xC2B19D12`. Its labels read `SKL_MOVE` and `CHR_001GUNDAM_009HMZK2R_001`, and the header shows 75 fields.
+2. Type `boostDash` into the field filter. `boostDashSpeedTerminal` is marked **I32** at offset `0x60` and reads `245`.
 
-1. Select `0x0000E922` and check its action and resource labels in the list. Filter the fields for `groundWalkSpeed` and find `groundWalkSpeedInitial` marked **I32**, a signed integer.
+![The boostDash filter shows four I32 fields of row 0xC2B19D12, with boostDashSpeedTerminal at 245](/shots/en/workspace-speed-param-before.webp)
 
-![The selected Speed Param entry shows the original signed value and both neighbor fields](/shots/en/workspace-speed-param-before.webp)
+## Edit, save, and reload
 
-2. In the example, change only the decimal value in the left input from `120` to `125`. Leave the delta, terminal, entry ID, and labels alone.
+1. Change only the decimal value in the left input from `245` to `250`. The hex column follows, from `F5 00 00 00` to `FA 00 00 00`.
 
-![The draft shows groundWalkSpeedInitial changed to 125 before Save](/shots/en/workspace-speed-param-edit.webp)
+![The draft shows boostDashSpeedTerminal changed to 250 before Save](/shots/en/workspace-speed-param-edit.webp)
 
-3. Click **Save**, then **Reload**. Select the same entry again, reapply the filter, and check that `125` and the original labels are still there.
+2. Click **Save**, then **Reload**. Select the row again, reapply the filter, and check that `250` and the neighboring fields are unchanged.
 
-![After Reload the same Speed Param entry shows 125 with the original neighboring fields](/shots/en/workspace-speed-param-reload.webp)
+![After Reload the same row shows 250 and the original neighboring values](/shots/en/workspace-speed-param-reload.webp)
 
-This verifies the file edit only. It does not establish units, a change in movement, repacking, or game runtime behavior.
+In this test, one byte of the file changed. Repack with **Repack changes** before testing in game, and keep the backup to undo it.

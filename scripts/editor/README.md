@@ -77,6 +77,11 @@ The screen is 1440x900 at 2x, so crop values are twice the CSS pixels. `pkill -f
 | recolor-replace, recolor-render | `#/UnitModelEdit` | Textures, Replace on `pbr1_basecolor` with a hue-shifted PNG | |
 | id-extract-all | `#/` | ID table, search 20008001, Extract All to Workspace | |
 | param-edit, param-repack | `#/` | Param, pick `armsparam.bin`, set ammoCount and initialAmmoCount to 12, Save, Repack changes | |
+| workspace-speed-param-* | `#/` | Param, Speed param, pick `041cpm/Param_9EBA12E0/speedparam.bin`, filter `boostDash`, 245 to 250, Save, Reload | |
+| workspace-vernier-param-* | `#/` | Param, Vernier table, pick `002chara/Model_412A8FE9/vernier_table_001gundam_009hmzk2r_001.bin`, filter `Scale`, 1 to 1.25, Save, Reload | |
+| tables-param-* | `#/` | Param, Character param, pick `041cpm/Param_9EBA12E0/characterparam.bin`, filter `camera`, 0 to 0.5, Save, Reload | |
+| tables-shell-open, tables-jnttbl-open | `#/UnitModelEdit` | Open `002chara/Model_412A8FE9`, Package root, click the `.shl`; models, body_normal, its `.jnttbl`, search `ATAMA` | |
+| unit-static-fbx-* | `#/UnitModelEdit` | Same folder, right-click the first Models row, Export model; toolbar Export loaded models as FBX | |
 | msc | `#/` | MSC, Pick folder, Decompile All | |
 | effect | `#/` | Effect, Browse, Load | |
 | card-icons, stage-icons | `#/` | Init pack, Refresh Nutexb | |

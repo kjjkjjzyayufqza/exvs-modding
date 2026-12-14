@@ -1,42 +1,38 @@
 ---
 title: "Export an OB unit model as static FBX"
-description: "Export one existing model or the loaded models to a separate folder, then check the bind pose, labels and texture files."
+description: "Export one existing model or all loaded models to a separate folder, then check the bind pose and texture files."
 ---
 
-Open a copy of the extracted OB unit folder and its matching `<Name>_structure.json` in the [Unit Model Editor](../editors/unit-model.mdx). This original synthetic Workshop example uses `workshop_core` and a second loaded model called `workshop_addon`.
+Open a copy of the extracted OB unit folder in the [Unit Model Editor](../editors/unit-model.mdx). The figures use the unit `001gundam_009hmzk2r_001` from `002chara/Model_412A8FE9`, which loads 9 models.
 
 ## Export just one model
 
-1. Under **Structure** → **Models**, right-click `workshop_core` and choose **Export model…**. Check the dialog names that model, not a count of loaded models.
+1. In the **Models** list below **Structure**, right-click `001gundam_009hmzk2r_001_body_normal` and choose **Export model…**.
 
-![The native Models context menu shows Export model for workshop_core](/shots/en/unit-static-fbx-menu.webp)
+![The Models list context menu with Export model, Replace model and Remove model](/shots/en/unit-static-fbx-menu.webp)
 
-2. Set **Output Directory** to a new empty folder outside the unit. The example uses **Up Axis** → **Y-Up** and enables **Export referenced textures**.
+2. Check that the dialog title names that model and reads **1 loaded model ready for FBX export**. Set the output folder to a new empty folder outside the unit, keep **Y-Up**, and leave **Export referenced textures** on.
 
-![The native one-model FBX dialog shows workshop_core, Y-Up and referenced textures enabled](/shots/en/unit-static-fbx-single.webp)
+![The one-model FBX dialog for body_normal with Y-Up and texture export on](/shots/en/unit-static-fbx-single.webp)
 
-3. Click **Export** and check that `workshop_core.fbx` and the two PNGs are in that folder. This uses the model on disk in its bind pose, not its current animation in the viewport.
+3. Click **Export**. The toast reads **Exported 1 FBX file**, and the folder holds `001gundam_009hmzk2r_001_body_normal.fbx` with 15 PNGs.
 
-## Check the output and protect earlier exports
+The FBX comes from the files on disk in bind pose, not from the animation playing in the viewport.
 
-Open the FBX in Blender and check the mesh count, axes, UVs and material slots. This sample retained two named meshes, two material labels and the three-bone hierarchy.
+## Check the output
 
-<KnownIssue title="Known issue in v0.1.18" status="Planned fix: next version.">
+Open the FBX in Blender and check the mesh count, axes, UVs and material slots. Compare the PNG names with the source [material assignments](./edit-material-mapping.mdx).
 
-With textures enabled, this Nust BaseColorMap example produced two PNGs, but the emitted FBX had no image links for them. Reconnect the PNGs in Blender if needed.
+In this test, the FBX linked only the two base color maps, `emi_basecolor.png` and `pbr1_basecolor.png`. The normal, roughness, metallic and other PNGs were exported but not linked, so connect them in Blender if you need them.
 
-</KnownIssue>
+Use a new empty folder for each export. In an earlier test, exporting into the same folder replaced a same-name FBX without asking.
 
-Use the source [material assignments](./edit-material-mapping.mdx) to check any links you need to reconnect. In this sample, `FrameMat` uses `spare_frame.png` and `PanelEditedMat` uses `spare_panel.png`.
+## Export all loaded models
 
-For a different destination convention, **Z-Up** and textures off produced an FBX without new PNGs. Cancel left a disposable destination untouched, while exporting into that same folder replaced the existing same-name FBX without another prompt.
+Click the toolbar button **Export loaded models as FBX**. The dialog reads **9 loaded models ready for FBX export** for this unit.
 
-![The native dialog shows the separate Z-Up output folder with texture export turned off](/shots/en/unit-static-fbx-zup.webp)
+![The toolbar export dialog for all 9 loaded models](/shots/en/unit-static-fbx-loaded.webp)
 
-## Export the loaded models together
+With a new folder, this test wrote 9 FBX files and 21 shared PNGs, and the toast read **Exported 9 FBX files**. Check the output folder each time, because the app can suggest the last one.
 
-Use the toolbar **Export loaded models as FBX** when you want more than one. Confirm the count and choose a new output folder; with both Workshop models loaded this wrote two FBXs and their shared output PNGs.
-
-![The toolbar export dialog identifies two loaded disk-backed models, not one model](/shots/en/unit-static-fbx-loaded.webp)
-
-The app can suggest the last output folder, so check it each time. This workflow does not cover reusable presets, DAE, motion, or the separate [Scene model FBX export](./export-scene-model-fbx.mdx).
+This workflow does not cover DAE, motion, or the separate [Scene model FBX export](./export-scene-model-fbx.mdx).
