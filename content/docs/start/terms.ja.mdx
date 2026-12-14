@@ -1,0 +1,34 @@
+---
+title: "用語"
+---
+
+| 用語 | 意味 |
+| --- | --- |
+| `dplcache_release` | ゲームのパック済みアーカイブのフォルダー。エディターは読み取るだけ。Config では OB dplcache_release directory。 |
+| `.fhm2d` アーカイブ | このフォルダー内の 1 つのパック。名前はハッシュで、例は `0x412A8FE9.fhm2d`。 |
+| ハッシュ | アーカイブ名の 8 桁の 16 進数。Character ID Table などのテーブルはこの数でアーカイブを指す。 |
+| ワークスペース | パックを展開して編集する自分のフォルダー。Config では Workspace folder。 |
+| ルートフォルダー | ワークスペース内で種類ごとにパックをまとめるフォルダー。機体モデルは `002chara`、リストは `012list`。 |
+| Structure JSON | 展開した各フォルダーの横に書かれる `<名前>_structure.json`。再パックが読むので、フォルダーと一緒に置く。 |
+| Mod フォルダー | 再パックしたアーカイブの出力先。Config では OB mod directory。 |
+| 再パック | 編集したワークスペースのフォルダーを、mod フォルダーの 1 つの `.fhm2d` に書き戻すこと。 |
+
+## よく見るルートフォルダー
+
+| フォルダー | 中身 |
+| --- | --- |
+| `002chara` | 機体モデル。`Model_<HASH>`。 |
+| `003motion` | 機体モーション。`Motion_<HASH>`。 |
+| `006effect` | エフェクト。`Effect_<HASH>`。 |
+| `009gui` | HUD、画像、フォントのパック。 |
+| `012list` | Character ID Table や Character List などの共通リスト。 |
+| `040msc` | 機体スクリプト。`Msc_<HASH>`。 |
+| `041cpm` | Param、Cost、Striker。機体の Param は `Param_<HASH>`。 |
+| `051mission` | ミッションとシーンのテーブル。 |
+| `090sound` | サウンドテーブルと機体のサウンドバンク。`Sound_<HASH>`。 |
+
+下のワークスペースは [FHM2D Init](../workflow/init.mdx) と 1 回の **Extract All to Workspace** で作ったもの。
+
+![ルートフォルダー、機体モデル、MSC フォルダーがあるワークスペース](/shots/en/unit-files-extracted.webp)
+
+[キャラクター ID から機体のファイルを探す](../tutorials/find-unit-files.mdx) で、機体のフォルダーの作り方を説明している。

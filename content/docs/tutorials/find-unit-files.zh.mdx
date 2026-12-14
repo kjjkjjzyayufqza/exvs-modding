@@ -1,0 +1,46 @@
+---
+title: "從角色 ID 找出機體檔案"
+description: "查出強尼・萊汀的高機動型渣古 II，解出它的六個封包並開啟模型。"
+---
+
+請先用 [FHM2D Init](../workflow/init.mdx) 解出 Character List 與 Character ID Table。資料夾名稱的意思見 [常用名詞](../start/terms.mdx)。
+
+## 找出角色 ID
+
+1. 開 **EXVS2 Workspace**，切到 CHARACTER > **List** 分頁。
+2. 在搜尋框輸入 `1009001`。包含這串數字的 ID，例如 `21009001`，也會列出。
+3. 選 ID 為 1009001 的卡片。表單會顯示它的名稱，例如 高機動型ザクⅡ 後期型（ジョニー・ライデン機）。
+
+![選中角色 ID 1009001 的機體列表](/shots/zh/unit-files-list.webp)
+
+## 看懂六個連結
+
+1. 點 **Jump to Character ID Table**。ID table 分頁會開啟並選中 1009001 這一列。
+2. 這一列連到六個封包：模型、效果、声音、参数、MSC 與 动作。
+3. 把連結右側的格子由右往左讀，就是封包名稱。`E9 8F 2A 41` 對應 `0x412A8FE9.fhm2d`。
+
+![Character ID Table 中 1009001 這一列，OB 標記為綠色](/shots/zh/unit-files-id-row.webp)
+
+每個標記檢查一個資料夾：**OB** 是 `dplcache_release`，**MOD** 是 mod 資料夾，**WS** 是工作區。綠色代表封包在那裡。
+
+左側格子是同一個值的有號十進位數字。
+
+## 解出封包
+
+1. 點 **全部提取到工作区**，再點 **提取到工作区**。對話框會寫出它要寫入的工作區。
+2. 等待出現 **Successfully extracted 6 assets to workspace**。
+3. 檔案樹會多出 `002chara/Model_412A8FE9`、`003motion/Motion_6FECA76A`、`006effect/Effect_BA711A2E`、`040msc/Msc_CF4128F8`、`041cpm/Param_9EBA12E0` 與 `090sound/Sound_816E3270`。
+
+![工作區檔案樹中的六個機體資料夾](/shots/zh/unit-files-extracted.webp)
+
+每個新資料夾都會標上黃點，**重新打包更改** 也會列出它。重新打包時，取消勾選沒改過的封包。
+
+## 開啟模型
+
+1. 在側欄開 **Unit Model Editor**。
+2. 點 **文件** > **打开模型文件夹**，選工作區裡的 `002chara/Model_412A8FE9`。
+3. 模型會顯示出來。**验证** 顯示 **可以重打包**，這個封包有 9 個模型。
+
+![Unit Model Editor 中的高機動型渣古 II 模型](/shots/zh/unit-files-model.webp)
+
+替換模型與貼圖請看 [Unit Model Editor](../editors/unit-model.mdx)。

@@ -22,6 +22,7 @@ export const tutorialCategories = [
     },
     slugs: [
       'batch-initialize-exvs2-workspace',
+      'find-unit-files',
       'open-exvs-common-workspace',
       'resource-registry-alias',
       'look-up-resource-hash',

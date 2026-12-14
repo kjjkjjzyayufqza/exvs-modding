@@ -1,0 +1,46 @@
+---
+title: "Find a unit's files from its Character ID"
+description: "Look up Johnny Ridden's High Mobility Zaku II, unpack its six packs, and open its model."
+---
+
+Run [FHM2D Init](../workflow/init.mdx) for Character List and Character ID Table first. [Key terms](../start/terms.mdx) explains the folder names.
+
+## Find the Character ID
+
+1. Open **EXVS2 Workspace** and the CHARACTER > **List** tab.
+2. Type `1009001` in the search box. IDs that contain it, such as `21009001`, also match.
+3. Select the card with ID 1009001. The form shows its names, such as 高機動型ザクⅡ 後期型（ジョニー・ライデン機）.
+
+![Character List with Character ID 1009001 selected](/shots/en/unit-files-list.webp)
+
+## Read the six links
+
+1. Click **Jump to Character ID Table**. The ID table tab opens with row 1009001 selected.
+2. The row links six packs: Model, Effect, Sound, Param, MSC, and Motion.
+3. Read the right box of a link from right to left to get its archive. `E9 8F 2A 41` is `0x412A8FE9.fhm2d`.
+
+![Character ID Table row 1009001 with green OB badges](/shots/en/unit-files-id-row.webp)
+
+Each badge checks one folder for the archive: **OB** is `dplcache_release`, **MOD** the mod folder, and **WS** the workspace. Green means the archive is there.
+
+The left box holds the same value as a signed decimal number.
+
+## Unpack them
+
+1. Click **Extract All to Workspace**, then **Extract to Workspace**. The dialog names the workspace it writes to.
+2. Wait for **Successfully extracted 6 assets to workspace**.
+3. The file tree now lists `002chara/Model_412A8FE9`, `003motion/Motion_6FECA76A`, `006effect/Effect_BA711A2E`, `040msc/Msc_CF4128F8`, `041cpm/Param_9EBA12E0`, and `090sound/Sound_816E3270`.
+
+![The six unit folders in the workspace file tree](/shots/en/unit-files-extracted.webp)
+
+Each new folder gets a yellow dot, and **Repack changes** lists it. Uncheck the packs you did not edit when you repack.
+
+## Open the model
+
+1. Open **Unit Model Editor** in the sidebar.
+2. Click **File** > **Open model folder** and pick `002chara/Model_412A8FE9` in the workspace.
+3. The model renders. **Validation** reads **Ready to repack**, and the pack holds 9 models.
+
+![The High Mobility Zaku II model in the Unit Model Editor](/shots/en/unit-files-model.webp)
+
+[Unit Model Editor](../editors/unit-model.mdx) covers replacing models and textures.

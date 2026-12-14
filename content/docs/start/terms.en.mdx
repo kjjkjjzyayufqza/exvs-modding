@@ -1,0 +1,34 @@
+---
+title: "Key terms"
+---
+
+| Term | Meaning |
+| --- | --- |
+| `dplcache_release` | The game's folder of packed archives. The editor only reads it. Config calls it the OB dplcache_release directory. |
+| `.fhm2d` archive | One pack in that folder. Its name is a hash, such as `0x412A8FE9.fhm2d`. |
+| Hash | The 8 hex digits in an archive name. Tables such as the Character ID Table point to archives by this number. |
+| Workspace | Your own folder where packs are unpacked and edited. Config calls it the Workspace folder. |
+| Route folder | A folder under the workspace that groups one kind of pack, such as `002chara` for unit models or `012list` for lists. |
+| Structure JSON | The `<name>_structure.json` file written next to each unpacked folder. Repacking reads it, so keep it with the folder. |
+| Mod folder | The folder that receives repacked archives. Config calls it the OB mod directory. |
+| Repack | Writing an edited workspace folder back into one `.fhm2d` archive in the mod folder. |
+
+## Route folders you will see
+
+| Folder | Holds |
+| --- | --- |
+| `002chara` | Unit models, as `Model_<HASH>`. |
+| `003motion` | Unit motions, as `Motion_<HASH>`. |
+| `006effect` | Effects, as `Effect_<HASH>`. |
+| `009gui` | HUD, image, and font packs. |
+| `012list` | Shared lists, such as the Character ID Table and Character List. |
+| `040msc` | Unit scripts, as `Msc_<HASH>`. |
+| `041cpm` | Params, costs, and strikers. Unit params land as `Param_<HASH>`. |
+| `051mission` | Mission and scene tables. |
+| `090sound` | Sound tables and unit sound banks, as `Sound_<HASH>`. |
+
+The workspace below came from [FHM2D Init](../workflow/init.mdx) and one **Extract All to Workspace**.
+
+![A workspace with its route folders, a unit model, and its MSC folder](/shots/en/unit-files-extracted.webp)
+
+[Find a unit's files from its Character ID](../tutorials/find-unit-files.mdx) shows how those unit folders are made.

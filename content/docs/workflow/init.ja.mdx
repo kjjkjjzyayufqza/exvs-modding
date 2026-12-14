@@ -9,11 +9,17 @@ FHM2D Init はゲームの共通テーブルをワークスペースに写す。
 3. **EXVS2 Workspace Folder**: mod ファイル専用のフォルダ。例: `E:\XB\mod`。
 4. 項目の **Extract** を押す。まとめるときは **Batch** をオンにして選び、**Extract N items** を押す。
 
-![空のテスト用ソースで利用可能なファイル数が 0 / 33 と表示された FHM2D Init](/shots/en/fhm2d-init.webp)
+![ゲームの dplcache_release で 33 個中 30 個のアーカイブを見つけた FHM2D Init](/shots/en/fhm2d-init.webp)
 
-各項目はワークスペースのルートフォルダ、例えば `012list` や `041cpm` に入る。
+**Batch** をオンにして **Select All (33)** を押すと全項目にチェックが入り、ボタンに数が出る。**Missing** の項目は展開できない。
 
-v0.1.18 のカウンターは、一覧の 33 項目のうちソースフォルダにある数を示す。ないファイルは **Missing** と出る。
+![Batch モードで 33 項目すべてを選んだ状態](/shots/en/fhm2d-init-batch.webp)
+
+各項目はワークスペースのルートフォルダ、例えば `012list` や `041cpm` に入る。すべて展開すると `002chara`、`009gui`、`012list`、`041cpm`、`051mission`、`090sound` ができる。
+
+カウンターは、一覧の 33 項目のうちソースフォルダにある数を示す。ないファイルは **Missing** と出る。
+
+展開前に開いていたエディタータブには **Unknown error** が残ることがある。そのタブの **Reload** を押すと新しいファイルを読む。
 
 | グループ | 項目 |
 | --- | --- |

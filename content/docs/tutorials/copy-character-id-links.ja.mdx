@@ -3,26 +3,26 @@ title: "キャラクター ID 間でアセット参照をコピーする"
 description: "既存の行に 6 個のアセットハッシュをコピーし、保存結果を確認する。"
 ---
 
-Over Boost のワークスペースをコピーし、Character ID Table のフォルダーと対応する構造 JSON を残す。画面例の ID とハッシュは作例用で、ゲームのアセットは含まない。
+Over Boost のワークスペースをコピーし、Character ID Table のフォルダーと対応する構造 JSON を残す。作例では `1009001`（ジョニー・ライデン専用高機動型ザクⅡ）の参照を `21009001` にコピーする。
 
 ## 6 個の参照をコピーする
 
 1. [EXVS2 Workspace](../workflow/workspace.mdx) を開き、CHARACTER > **ID table** を選ぶ。テーブルがない場合は [FHM2D Init](../workflow/init.mdx) で **Character ID Table** を展開する。
-2. キャラクター ID でコピー元の行を選ぶ。作例では `9103101` を選び、**Copy fields**（フィールドをコピー）を押す。
+2. キャラクター ID でコピー元の行を選ぶ。作例では `1009001` を選び、**Copy fields**（フィールドをコピー）を押す。
 
-![コピー元のキャラクター ID 9103101 の 6 個のハッシュをコピーした状態](/shots/en/workspace-character-id-copy.webp)
+![コピー元のキャラクター ID 1009001 の 6 個のハッシュをコピーした状態](/shots/en/workspace-character-id-copy.webp)
 
-3. コピー先の既存行 `9103105` を選び、ID を確認してから**Paste fields**（フィールドを貼り付け）を押す。確認画面に **Model**、**Effect**、**Sound**、**Param**、**MSC**、**Motion** の変更前と変更後の値が 10 進数で表示される。
+3. コピー先の既存行 `21009001` を選び、ID を確認してから**Paste fields**（フィールドを貼り付け）を押す。確認画面に **Model**、**Effect**、**Sound**、**Param**、**MSC**、**Motion** の変更前と変更後の値が 10 進数で表示される。
 
 ![確定前の画面に 6 個のハッシュの変更前後が並ぶ](/shots/en/workspace-character-id-paste.webp)
 
 4. コピー元の ID と 6 個の差分を確認し、**Overwrite** を押す。値が違う場合は **Cancel**（キャンセル）を押す。
 5. **Save File** を押して、ワークスペースの `character_id_table.bin` に書き込む。
-6. **Reload** を押し、コピー先の行を選び直す。ID が `9103105` のままで、6 個の値がコピー元と一致することを確認する。
+6. **Reload** を押し、コピー先の行を選び直す。ID が `21009001` のままで、6 個の値がコピー元と一致することを確認する。
 
-![再読み込み後、ID 9103105 にコピー元のハッシュが表示される](/shots/en/workspace-character-id-reopen.webp)
+![再読み込み後、ID 21009001 にコピー元のハッシュが表示される](/shots/en/workspace-character-id-reopen.webp)
 
-作例にはテーブルしか含まれないため、画面例のバッジは赤い。
+**OB** バッジが緑なので、コピーしたアーカイブはすべてゲームのフォルダーにある。
 
 ## 参照を 1 個だけ変更する
 
