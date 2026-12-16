@@ -44,20 +44,34 @@ html:has(.usage-gate) {
   position: fixed;
   inset: 0;
   z-index: 1000;
+  display: grid;
+  place-items: center;
+  background-color: rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(4px);
+}
+.usage-gate-panel {
+  width: 90vw;
+  height: 90vh;
   overflow-y: auto;
   overscroll-behavior: contain;
+  border: 2px solid var(--color-fd-border);
+  border-radius: 1rem;
   background-color: var(--color-fd-background);
   color: var(--color-fd-foreground);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.5);
 }
-
-.usage-gate-panel {
+@supports (height: 1dvh) {
+  .usage-gate-panel {
+    height: 90dvh;
+  }
+}
+.usage-gate-body {
   max-width: 68rem;
   margin-inline: auto;
   padding: clamp(1.25rem, 4vw, 3.5rem);
   font-size: clamp(1.3rem, 0.95rem + 1.6vw, 2.4rem);
   line-height: 1.45;
 }
-
 .usage-gate section + section {
   margin-top: 1.5em;
   padding-top: 1.5em;
