@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TermsLine } from '@/components/usage-notice';
 import { localeOrder, terms, termsHtmlLang } from '@/lib/usage-terms';
 
-// Full-screen terms shown on every page load. Nothing is stored, so a refresh shows it again.
+// Terms dialog over 90% of the screen on every page load. Nothing is stored, so a refresh shows it again.
 export function UsageGate({ lang }: { lang: string }) {
   const [open, setOpen] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
@@ -24,28 +24,30 @@ export function UsageGate({ lang }: { lang: string }) {
   return (
     <div ref={ref} className="usage-gate" role="dialog" aria-modal="true" aria-labelledby="usage-gate-title">
       <div className="usage-gate-panel">
-        {localeOrder(lang).map((locale, i) => {
-          const t = terms[locale];
-          return (
-            <section key={locale} lang={termsHtmlLang(locale)}>
-              <h2 id={i === 0 ? 'usage-gate-title' : undefined} tabIndex={i === 0 ? -1 : undefined}>
-                {t.heading}
-              </h2>
-              <p>{t.intro}</p>
-              <ol>
-                {t.clauses.map((clause, j) => (
-                  <li key={j}>
-                    <TermsLine line={clause} />
-                  </li>
-                ))}
-              </ol>
-              <p className="usage-gate-outro">{t.outro}</p>
-            </section>
-          );
-        })}
-        <button type="button" className="usage-gate-agree" onClick={() => setOpen(false)}>
-          AGREE
-        </button>
+        <div className="usage-gate-body">
+          {localeOrder(lang).map((locale, i) => {
+            const t = terms[locale];
+            return (
+              <section key={locale} lang={termsHtmlLang(locale)}>
+                <h2 id={i === 0 ? 'usage-gate-title' : undefined} tabIndex={i === 0 ? -1 : undefined}>
+                  {t.heading}
+                </h2>
+                <p>{t.intro}</p>
+                <ol>
+                  {t.clauses.map((clause, j) => (
+                    <li key={j}>
+                      <TermsLine line={clause} />
+                    </li>
+                  ))}
+                </ol>
+                <p className="usage-gate-outro">{t.outro}</p>
+              </section>
+            );
+          })}
+          <button type="button" className="usage-gate-agree" onClick={() => setOpen(false)}>
+            AGREE
+          </button>
+        </div>
       </div>
     </div>
   );
