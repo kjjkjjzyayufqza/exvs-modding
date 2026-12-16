@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { SectionCards } from '@/components/section-cards';
+import { UsageNotice } from '@/components/usage-notice';
 import { source } from '@/lib/source';
 
 export default async function HomePage({ params }: PageProps<'/[lang]'>) {
@@ -13,7 +14,9 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{page.data.title}</h1>
         <p className="text-fd-muted-foreground md:text-lg">{page.data.description}</p>
       </div>
+      <UsageNotice kind="lead" lang={lang} />
       <SectionCards lang={lang} />
+      <UsageNotice kind="close" lang={lang} />
     </main>
   );
 }

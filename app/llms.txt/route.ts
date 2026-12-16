@@ -1,7 +1,7 @@
-import { docsLlms } from '@/lib/source';
+import { serveDocsFile } from '@/lib/source';
 
 export const revalidate = false;
 
 export async function GET() {
-  return (await docsLlms.serve('/llms.txt'))!;
+  return (await serveDocsFile('/llms.txt'))!;
 }

@@ -7,12 +7,13 @@ import {
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
 import { Lightbox } from 'fumadocs-ui/components/image-zoom';
-import { createRelativeLink } from 'fumadocs-ui/mdx';
+import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import { SectionCards } from '@/components/section-cards';
 import { TutorialDirectory } from '@/components/tutorial-directory';
+import { UsageNotice } from '@/components/usage-notice';
 import { gitConfig } from '@/lib/shared';
 import { source } from '@/lib/source';
 
@@ -23,6 +24,10 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
 
   const MDX = page.data.body;
   const markdownUrl = `/llms.mdx${page.url}.md`;
+  // The middle terms notice goes before the middle `##` heading.
+  const sections = page.data.toc.filter((item) => item.depth === 2);
+  const middleId = sections[Math.floor(sections.length / 2)]?.url.slice(1);
+  const H2 = defaultMdxComponents.h2;
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
@@ -36,16 +41,27 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
         />
       </div>
       <DocsBody>
+        <UsageNotice kind="lead" lang={lang} />
         <Lightbox>
           <MDX
             components={getMDXComponents({
               // Links to other pages use relative file paths, e.g. `../start/setup.mdx`.
               a: createRelativeLink(source, page),
+              h2: (props) =>
+                props.id === middleId ? (
+                  <>
+                    <UsageNotice kind="ai" lang={lang} />
+                    <H2 {...props} />
+                  </>
+                ) : (
+                  <H2 {...props} />
+                ),
               SectionCards: () => <SectionCards lang={lang} />,
               TutorialDirectory: () => <TutorialDirectory lang={lang} />,
             })}
           />
         </Lightbox>
+        <UsageNotice kind="close" lang={lang} />
       </DocsBody>
     </DocsPage>
   );

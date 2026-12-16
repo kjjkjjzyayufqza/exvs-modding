@@ -34,3 +34,98 @@ html > body[data-scroll-locked] {
 .known-issue-status {
   font-weight: 600;
 }
+
+/* Usage terms gate: shown on every page load until AGREE is pressed. */
+html:has(.usage-gate) {
+  overflow: hidden;
+}
+
+.usage-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--color-fd-background);
+  color: var(--color-fd-foreground);
+}
+
+.usage-gate-panel {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  font-size: clamp(1.3rem, 0.95rem + 1.6vw, 2.4rem);
+  line-height: 1.45;
+}
+
+.usage-gate section + section {
+  margin-top: 1.5em;
+  padding-top: 1.5em;
+  border-top: 2px solid var(--color-fd-border);
+}
+
+.usage-gate h2 {
+  font-size: 1.4em;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+}
+
+.usage-gate ol {
+  list-style: decimal;
+  padding-inline-start: 1.4em;
+  margin-block: 0.75em;
+}
+
+.usage-gate li + li {
+  margin-top: 0.5em;
+}
+
+.usage-gate-outro {
+  font-weight: 700;
+}
+
+.usage-gate-agree {
+  display: block;
+  width: 100%;
+  margin-top: 1.5em;
+  padding: 0.6em 1em;
+  border-radius: 0.5rem;
+  background-color: #b00000;
+  color: #ffffff;
+  font-size: 1.25em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.usage-gate-agree:hover {
+  background-color: #8f0000;
+}
+
+.usage-gate-agree:focus-visible,
+.usage-gate h2:focus-visible {
+  outline: 3px solid var(--color-fd-ring);
+  outline-offset: 3px;
+}
+
+.usage-red {
+  color: #b00000;
+  font-weight: 800;
+}
+
+.dark .usage-red {
+  color: #ff7b7b;
+}
+
+.usage-notice {
+  margin-block: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #b00000;
+  border-inline-start-width: 4px;
+  border-radius: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.dark .usage-notice {
+  border-color: #ff7b7b;
+}
