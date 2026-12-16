@@ -4,6 +4,9 @@ import { uiTranslations } from 'fumadocs-ui/i18n';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { i18n } from './i18n';
 import { appName, gitConfig } from './shared';
+import { terms } from './usage-terms';
+
+const promptKey = 'Read {url}, I want to ask questions about it.(page actions)';
 
 export const translations = i18n
   .translations()
@@ -11,9 +14,10 @@ export const translations = i18n
   .preset('zh', zhTW())
   .preset('ja', ja())
   .add({
-    en: { displayName: 'English' },
-    zh: { displayName: '中文' },
-    ja: { displayName: '日本語' },
+    // The "Open in" AI links carry the terms in their prompt.
+    en: { displayName: 'English', [promptKey]: terms.en.prompt },
+    zh: { displayName: '中文', [promptKey]: terms.zh.prompt },
+    ja: { displayName: '日本語', [promptKey]: terms.ja.prompt },
   });
 
 export function baseOptions(locale: string): BaseLayoutProps {
