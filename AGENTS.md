@@ -62,7 +62,7 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 ### Always
 
 - Keep the three locales saying the same thing.
-- Run `pnpm build`, then check `/en`, `/zh`, `/ja`, and one docs page at 390, 820, and 1440 px, light and dark.
+- Test only what is needed. Spend the effort on the change and its details. Run `pnpm build`; it must pass. When layout, theme, or components change, check the changed page at 390 and 1440 px, plus dark mode if colors changed.
 
 ### Ask first
 
