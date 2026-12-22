@@ -29,12 +29,12 @@ export const source = loader({
 
 export const docsLlms = llms(source, {
   renderPage: async (page) =>
-    withMarkdownNotices(`# ${page.data.title} (${page.url})\n\n${await page.data.getText('processed')}`, page.locale ?? 'en'),
+    withMarkdownNotices(`# ${page.data.title} (${page.url})\n\n${await page.data.getText('processed')}`, page.locale ?? 'en', page.url),
   // Link to the files under `/llms.mdx`.
   renderUrl: (item) => (/^\/.*\.(md|txt)$/.test(item.url) ? `/llms.mdx${item.url}` : item.url),
 });
 
-/** Serves a `llms` file. Whole-site text files get the terms notice at both ends; pages carry their own. */
+/** Serves a `llms` file. Whole-site text files get the credit and the terms notice at both ends; pages carry their own. */
 export async function serveDocsFile(path: string): Promise<Response | undefined> {
   const res = await docsLlms.serve(path);
   if (!res || path.endsWith('.md')) return res;

@@ -48,6 +48,7 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 - Maintain sidebar metadata in localized `meta*.json` files; assign each tutorial to one category in `lib/tutorial-navigation.ts`.
 - Link pages by relative file path, e.g. `../scope.mdx`. Links resolve per locale. In page content, the IB limit is written once, on `scope`.
 - `lib/usage-terms.ts` holds the terms gate shown on every load, the page notices, and the notice added to copies and to `llms`, search, `robots.txt`, and meta output. Keep its three locales in step.
+- `lib/author.mjs` holds the author name and the original site. `components/author-credit.tsx`, `lib/credit-guard.ts`, and `scripts/credit/` put the credit in pages, copies, and build output.
 - Screenshots come from the real editor in that UI language, via `scripts/editor/README.md`. Name buttons as the UI shows them.
 
 ## Skills
@@ -74,7 +75,7 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 - Never document a version still in operation, or the latest release. Infinite Boost is out.
 - Never commit game executables, dumps, publisher assets, `.env` files, or secrets.
 - Never invent byte layouts or copy the editor's internals into pages.
-- Never remove or weaken the terms gate or the terms notices without the owner's word.
+- Never remove or weaken the terms gate, the terms notices, the author credit, or its guard without the owner's word.
 
 ## Gotchas
 - Static export has no middleware. `/` picks a language in the browser.

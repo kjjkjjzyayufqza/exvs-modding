@@ -11,7 +11,7 @@ export function UsageGate({ lang }: { lang: string }) {
   useEffect(() => {
     const gate = ref.current;
     if (!open || !gate) return;
-    const rest = Array.from(document.body.children).filter((el) => el !== gate);
+    const rest = Array.from(document.body.children).filter((el) => el !== gate && !el.hasAttribute('data-credit-bar'));
     for (const el of rest) el.setAttribute('inert', '');
     gate.querySelector<HTMLElement>('#usage-gate-title')?.focus();
     return () => {
