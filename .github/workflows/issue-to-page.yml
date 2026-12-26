@@ -9,7 +9,7 @@ permissions: {}
 
 jobs:
   page:
-    if: github.event.label.name == 'page: accepted'
+    if: "github.event.label.name == 'page: accepted'"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

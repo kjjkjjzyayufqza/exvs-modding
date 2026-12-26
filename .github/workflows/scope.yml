@@ -35,14 +35,14 @@ jobs:
         env:
           POST_TITLE: ${{ github.event.issue.title || github.event.pull_request.title }}
           POST_BODY: ${{ github.event.issue.body || github.event.pull_request.body }}
-          FLAGGED: ${{ contains(github.event.issue.labels.*.name, 'scope: check') || contains(github.event.pull_request.labels.*.name, 'scope: check') }}
+          FLAGGED: "${{ contains(github.event.issue.labels.*.name, 'scope: check') || contains(github.event.pull_request.labels.*.name, 'scope: check') }}"
         run: |
           if [ "$FLAGGED" = true ] || node scripts/community/scan-post.mjs; then exit 0; fi
           gh api "$POST/labels" -f 'labels[]=scope: check' --silent
           gh api "$POST/comments" -F body=@.github/messages/scope-check.md --silent
 
   close:
-    if: github.event.action == 'labeled' && github.event.label.name == 'scope: live version'
+    if: "github.event.action == 'labeled' && github.event.label.name == 'scope: live version'"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
