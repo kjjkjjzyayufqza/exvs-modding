@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { author, site } from '@/lib/author.mjs';
+import { author, holders, site } from '@/lib/author.mjs';
 import { guardCredit } from '@/lib/credit-guard';
 import { sealCredit } from '@/lib/credit-seal.mjs';
 import { pageLabels } from '@/lib/page-labels';
@@ -16,7 +16,18 @@ function AuthorLink() {
   );
 }
 
-// Author and year under a page title. A community page names its writers first.
+function HolderLinks() {
+  return holders.map(({ name, url }, i) => (
+    <Fragment key={name}>
+      {i > 0 && ', '}
+      <a href={url} translate="no" className={linkClass}>
+        {name}
+      </a>
+    </Fragment>
+  ));
+}
+
+// Author and copyright under a page title. A community page names its writers first.
 export function Byline({ lang, contributors = [] }: { lang: string; contributors?: string[] }) {
   const locale = asTermsLocale(lang);
   const labels = pageLabels[locale];
@@ -31,9 +42,17 @@ export function Byline({ lang, contributors = [] }: { lang: string; contributors
           </a>
         </Fragment>
       ))}
-      {contributors.length > 0 ? ` · ${labels.siteBy}` : terms[locale].labels.author}
-      <AuthorLink />
-      {` · © ${site.years}`}
+      {contributors.length > 0 ? (
+        ` · ${labels.site}`
+      ) : (
+        <>
+          {terms[locale].labels.author}
+          <AuthorLink />
+          {' · '}
+        </>
+      )}
+      {`© ${site.years} `}
+      <HolderLinks />
     </p>
   );
 }
@@ -50,7 +69,7 @@ export function SiteFooter({ lang }: { lang: string }) {
     >
       <p>
         {`© ${site.years} `}
-        <AuthorLink />
+        <HolderLinks />
         {` · ${site.name} · ${labels.original}`}
         <a href={site.url} translate="no" className={linkClass}>
           {new URL(site.url).hostname}

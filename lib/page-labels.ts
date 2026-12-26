@@ -8,7 +8,7 @@ export type Level = (typeof levels)[number];
 type PageLabels = {
   contribute: string;
   pageBy: string;
-  siteBy: string;
+  site: string;
   tags: string;
   levels: Record<Level, string>;
   edit: string;
@@ -20,7 +20,7 @@ export const pageLabels: Record<TermsLocale, PageLabels> = {
   en: {
     contribute: 'Contribute',
     pageBy: 'Page by ',
-    siteBy: 'Site by ',
+    site: 'Site ',
     tags: 'Tags',
     levels: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' },
     edit: 'Edit this page',
@@ -30,7 +30,7 @@ export const pageLabels: Record<TermsLocale, PageLabels> = {
   zh: {
     contribute: '參與投稿',
     pageBy: '本頁作者：',
-    siteBy: '網站作者：',
+    site: '網站 ',
     tags: '標籤',
     levels: { beginner: '入門', intermediate: '進階', advanced: '高階' },
     edit: '編輯本頁',
@@ -40,7 +40,7 @@ export const pageLabels: Record<TermsLocale, PageLabels> = {
   ja: {
     contribute: '投稿する',
     pageBy: 'このページの作者：',
-    siteBy: 'サイト作者：',
+    site: 'サイト ',
     tags: 'タグ',
     levels: { beginner: '初級', intermediate: '中級', advanced: '上級' },
     edit: 'このページを編集',

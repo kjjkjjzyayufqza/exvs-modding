@@ -3,8 +3,9 @@
 <h1 align="center">EXVS Modding</h1>
 
 <p align="center">
-  <strong>© 2026 <a href="https://github.com/kjjkjjzyayufqza">kjjkjjzyayufqza</a>. All rights reserved.</strong><br>
-  版權所有 kjjkjjzyayufqza · 著作権 kjjkjjzyayufqza<br>
+  <strong>© 2026 <a href="https://github.com/kjjkjjzyayufqza">kjjkjjzyayufqza</a> and <a href="https://github.com/descatal">descatal</a>. All rights reserved.</strong><br>
+  版權所有 kjjkjjzyayufqza 與 descatal<br>
+  著作権 kjjkjjzyayufqza と descatal<br>
   <a href="LICENSE.md">Copyright and terms</a>
 </p>
 
@@ -54,10 +55,10 @@ The editor zip is a separate download. It does not belong in this folder.
 
 ## Author and copyright
 
-© 2026 [kjjkjjzyayufqza](https://github.com/kjjkjjzyayufqza). All rights reserved. The original site is https://modding.exvsmod.com.
+© 2026 [kjjkjjzyayufqza](https://github.com/kjjkjjzyayufqza) and [descatal](https://github.com/descatal). All rights reserved. The original site is https://modding.exvsmod.com.
 Community pages belong to the writers named on them. Fork this repo only to send changes back. See [LICENSE.md](LICENSE.md).
 
-The author name lives in `lib/author.mjs`. `pnpm build` lists every hand-written file that still has another name.
-`pnpm credit:check <file, folder, or URL>` shows which author marks a copy still carries.
+The names live in `lib/author.mjs`. `pnpm build` fails when a hand-written file misses one.
+`pnpm credit:check <file, folder, or URL>` shows which marks a copy still carries.
 
 Built with [Fumadocs](https://fumadocs.dev).

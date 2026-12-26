@@ -2,6 +2,9 @@
   "name": "exvs-modding",
   "private": true,
   "author": "kjjkjjzyayufqza (https://github.com/kjjkjjzyayufqza)",
+  "contributors": [
+    "descatal (https://github.com/descatal)"
+  ],
   "license": "SEE LICENSE IN LICENSE.md",
   "homepage": "https://modding.exvsmod.com",
   "engines": {

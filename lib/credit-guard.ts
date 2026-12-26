@@ -1,10 +1,9 @@
 type Seal = {
-  name: string;
-  url: string;
+  holders: { name: string; url: string }[];
   site: string;
   line: string;
   hosts: number[];
-  text: Record<string, [copy: string, author: string, original: string, keep: string]>;
+  text: Record<string, [copy: string, copyright: string, original: string, keep: string]>;
 };
 
 /**
@@ -35,8 +34,8 @@ export function guardCredit(sealed: string): () => void {
   const intact = (selector: string) =>
     Array.from(d.querySelectorAll(selector)).some((el) => {
       const links = Array.from(el.querySelectorAll('a'), (a) => a.href);
-      const linked = [seal.url, seal.site].every((url) => links.some((href) => href.startsWith(url)));
-      return (el.textContent ?? '').includes(seal.name) && (home || linked) && visible(el);
+      const linked = [...seal.holders.map((h) => h.url), seal.site].every((url) => links.some((href) => href.startsWith(url)));
+      return seal.holders.every((h) => (el.textContent ?? '').includes(h.name)) && (home || linked) && visible(el);
     });
 
   const link = (href: string, label: string) => {
@@ -47,6 +46,7 @@ export function guardCredit(sealed: string): () => void {
     a.style.cssText = 'color:inherit!important;font-weight:700;text-decoration:underline;overflow-wrap:anywhere';
     return a;
   };
+  const holderLinks = () => seal.holders.flatMap((h, i) => (i > 0 ? [', ', link(h.url, h.name)] : [link(h.url, h.name)]));
   const add = (attr: string, css: string, parts: (string | Node)[]) => {
     const el = d.createElement('aside');
     el.setAttribute(attr, '');
@@ -63,14 +63,14 @@ export function guardCredit(sealed: string): () => void {
     const original = link(page, decodeURI(page));
     if (!intact('[data-credit]')) {
       restored?.remove();
-      restored = add('data-credit', '', [`${seal.line} · ${t[1]}`, link(seal.url, seal.name), ` · ${t[2]}`, original, ` · ${t[3]}`]);
+      restored = add('data-credit', '', [`${seal.line} · ${t[1]}`, ...holderLinks(), ` · ${t[2]}`, original, ` · ${t[3]}`]);
       left--;
     }
     if (!home && !intact('[data-credit-bar]')) {
       bar?.remove();
       bar = add('data-credit-bar', 'position:sticky;bottom:0;z-index:2147483647;border-top:2px solid #946200', [
         `${t[0]} ${t[1]}`,
-        link(seal.url, seal.name),
+        ...holderLinks(),
         ` · ${t[2]}`,
         original.cloneNode(true),
       ]);

@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { author, creditLine, site } from '../../lib/author.mjs';
+import { author, creditLine, holders, site } from '../../lib/author.mjs';
 import { pageRef } from '../../lib/credit-seal.mjs';
 import { creditImage } from './image.mjs';
 
@@ -17,7 +17,7 @@ const escaped = Array.from(creditLine(), (c) => `\\${c.codePointAt(0).toString(1
 const cssFallback = `\nbody:not(:has([data-credit]))::after{content:"${escaped}";display:block;padding:12px 16px;text-align:center;font-size:14px}\n`;
 
 function stampHtml(html, path) {
-  const comment = `<!-- ${creditLine(path)} | ${author.url} | ${keep} -->`;
+  const comment = `<!-- ${creditLine(path)} | ${holders.map(({ url }) => url).join(' ')} | ${keep} -->`;
   if (html.includes(comment)) return html;
   return `${html.replace(/^<!DOCTYPE html>/i, (doctype) => `${doctype}${comment}`)}${comment}`;
 }
@@ -68,9 +68,10 @@ for (const entry of readdirSync(out, { recursive: true, withFileTypes: true })) 
   }
 }
 
-// Files that carry the name by hand.
+// Files that carry the names by hand.
 for (const file of ['LICENSE.md', 'README.md', 'package.json', ...['en', 'zh', 'ja'].map((l) => `content/docs/copyright.${l}.mdx`)]) {
-  if (!readFileSync(join(root, file), 'utf8').includes(author.name)) problems.push(`${file}: no author name`);
+  const text = readFileSync(join(root, file), 'utf8');
+  for (const { name } of holders) if (!text.includes(name)) problems.push(`${file}: no ${name}`);
 }
 for (const file of ['llms.txt', 'llms-full.txt', 'robots.txt', 'api/search']) {
   if (!readFileSync(join(out, file), 'utf8').includes(creditLine())) problems.push(`${file}: no credit line`);

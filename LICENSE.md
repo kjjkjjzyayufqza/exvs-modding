@@ -1,6 +1,6 @@
 # Copyright
 
-Copyright (c) 2026 kjjkjjzyayufqza (https://github.com/kjjkjjzyayufqza). All rights reserved.
+Copyright (c) 2026 kjjkjjzyayufqza (https://github.com/kjjkjjzyayufqza) and descatal (https://github.com/descatal). All rights reserved.
 
 Original site: https://modding.exvsmod.com
 
@@ -8,16 +8,16 @@ This covers the text, code, logo, and screenshots made for EXVS Modding.
 
 You must not:
 
-- Remove, change, or replace the author credit, in the source, the built site, or any copy.
+- Remove, change, or replace the credit to either of them, in the source, the built site, or any copy.
 - Claim this work as your own.
-- Republish or mirror it without the author's permission.
+- Republish or mirror it without the copyright holders' permission.
 
-A quote must keep the author name and a link to its source page.
+A quote must keep both names and a link to its source page.
 
 ## Forks
 
 GitHub lets everyone fork a public repo on GitHub. A fork is for sending changes back to this repo, and gives no other right.
-You must not publish a site from a fork, turn it into another project, or remove this file or the author credit from it.
+You must not publish a site from a fork, turn it into another project, or remove this file or the credit from it.
 
 ## Contributions
 
