@@ -14,7 +14,7 @@ export function TutorialDirectory({ lang }: { lang: string }) {
   const locale = tutorialLocale(lang);
   const articles = source.getPages(locale).flatMap((page) => (
     page.slugs.length === 2 && page.slugs[0] === 'tutorials'
-      ? [{ slug: page.slugs[1], item: { title: page.data.title, url: page.url } }]
+      ? [{ slug: page.slugs[1], category: page.data.category, item: { title: page.data.title, url: page.url } }]
       : []
   ));
 

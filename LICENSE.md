@@ -14,6 +14,12 @@ You must not:
 
 A quote must keep the author name and a link to its source page.
 
+## Contributions
+
+You keep the copyright in the pages, text, and screenshots you contribute.
+By submitting them you confirm that you may share them, and you let the site publish, edit, and translate them for as long as it runs.
+Your GitHub name stays on the pages you write.
+
 ## Not covered
 
 - Game titles, trademarks, and game assets shown in screenshots belong to their owners.

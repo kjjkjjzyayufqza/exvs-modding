@@ -14,4 +14,4 @@ Project contract: `AGENTS.md`.
 - UI strings come from `@fumadocs/language` packs. Site strings live in `lib/layout.shared.tsx`.
 - Comments are English, one line each.
 - Check the changed page at 390 and 1440 px, plus dark mode if colors changed. No full matrix unless the owner asks.
-- The IB limit is written once, on `scope`.
+- Only `contributing/rules` names IB.

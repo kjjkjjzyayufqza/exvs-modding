@@ -1,0 +1,45 @@
+---
+title: "Submit a page"
+description: "Three ways to add a page, from a web form to a pull request."
+icon: Send
+---
+
+Every way needs a free GitHub account. Write in English, Chinese, or Japanese; one language is enough.
+
+## Use the form
+
+1. Open the [Submit a page form](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=1-submit-page.yml).
+2. Fill in the title, the file name, and the tags. [Page format](./page-format.mdx) lists the tags.
+3. Write the steps in **Page text**. Drag pictures into the box.
+4. Tick the rules and press **Create**.
+
+A maintainer reads it and turns it into a page. If something is missing, the reply on your issue says what.
+
+## Edit on GitHub
+
+1. Open the page on this site and press **Edit this page** at the end.
+2. GitHub asks to fork the project. Accept it.
+3. Change the text, then press **Commit changes** and **Propose changes**.
+4. Press **Create pull request** and fill in the list.
+
+## Send a pull request
+
+You need Git, Node.js 24 or newer, and pnpm.
+
+1. Fork the project on GitHub and clone your fork.
+2. Run `pnpm install`, then `pnpm dev`, and open http://127.0.0.1:2010.
+3. Add `content/docs/tutorials/<name>.<en|zh|ja>.mdx` from the template in [Page format](./page-format.mdx).
+4. Run both checks:
+
+```bash
+pnpm content:check --partial
+pnpm build
+```
+
+5. Commit on a new branch, push it, and open a pull request.
+
+`--partial` accepts a page in one language. A maintainer adds the other two before the merge.
+
+## After you submit
+
+[Review](./review.mdx) shows what each label means.

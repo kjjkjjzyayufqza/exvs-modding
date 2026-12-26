@@ -4,26 +4,29 @@ The contract for this repo. `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructi
 
 ## Project
 
-How to use EXVS Mod Project, the editor. Version 1 documents the editor only. Locales: `en`, `zh` (Traditional Chinese), `ja`. Covers MBON, GVS, EXVS2, EXVS2XB, EXVS2OB. Not the live release.
+Community guides for modding with EXVS Mod Project, the editor. Anyone can submit a page. Locales: `en`, `zh` (Traditional Chinese), `ja`. Covers MBON, GVS, EXVS2, EXVS2XB, EXVS2OB. Not the live release.
+
+The rules for people are in `content/docs/contributing/`. An agent that helps someone submit follows them too, and refuses anything about a version in operation.
 
 ## Stack
 
 - Next.js 16 with static export to `out/`, Fumadocs UI 16, Fumadocs MDX 15, Tailwind CSS 4, pnpm.
 - Fumadocs changes fast. Check https://fumadocs.dev/llms.txt before relying on memory.
-- `pnpm dev` (port 2010), `pnpm build`, `pnpm serve` (`out/` on 2010), `pnpm types:check`, `pnpm skills`.
+- `pnpm dev` (port 2010), `pnpm build`, `pnpm serve` (`out/` on 2010), `pnpm types:check`, `pnpm content:check`, `pnpm test`, `pnpm skills`.
 
 ## Layout
 
 - `content/docs/`: pages and `meta*.json` sidebar files.
 - `app/[lang]/`: home and docs routes. `app/(root)/` sends `/` to a language.
 - `lib/`: i18n, content source, UI strings. `components/`: MDX and site components. `scripts/editor/`: build and screenshot the editor.
-- `public/`: logo, favicon. `public/shots/en/` and `public/shots/zh/`: editor screenshots as WebP. `ja` uses `en`.
+- `scripts/community/`: content check, post scan, and the script that turns a form into a page. `.github/`: forms, workflows, replies, `MAINTAINERS.md`.
+- `public/`: logo, favicon. `public/shots/en/` and `public/shots/zh/`: editor screenshots as WebP. `ja` uses `en`. `public/shots/community/`: pictures from contributors, any language.
 
 ## Writing
 
 These rules apply to everything in the repo. Agent replies keep the same limits, in the user's language.
 
-- English only. The exceptions are `*.zh.mdx`, `*.ja.mdx`, `meta.zh.json`, `meta.ja.json`, and locale tables in `lib/`.
+- English only. The exceptions are `*.zh.mdx`, `*.ja.mdx`, `meta.zh.json`, `meta.ja.json`, locale tables in `lib/`, and the texts contributors see: `README.md`, `CONTRIBUTING.md`, and the forms, replies, and pull request template in `.github/`.
 - Say it once. No intro, no summary, no restating the title, no filler, no roadmap.
 - One fact per sentence. A paragraph is at most 2 sentences.
 - A page is at most 60 body lines. Split it when it grows past that.
@@ -43,10 +46,11 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 
 ## Conventions
 
-- One page, three files: `<path>.en.mdx`, `<path>.zh.mdx`, `<path>.ja.mdx`. Change all three together.
+- One page, three files: `<path>.en.mdx`, `<path>.zh.mdx`, `<path>.ja.mdx`. Change all three together. A contributor may send one; a maintainer adds the others before the merge.
 - The page title is `title:` in frontmatter. No H1 in the body.
-- Maintain sidebar metadata in localized `meta*.json` files; assign each tutorial to one category in `lib/tutorial-navigation.ts`.
-- Link pages by relative file path, e.g. `../scope.mdx`. Links resolve per locale. In page content, the IB limit is written once, on `scope`.
+- Maintain sidebar metadata in localized `meta*.json` files; give each new tutorial `category`, `games`, `level`, and `authors` in its frontmatter. `lib/tutorial-navigation.ts` keeps the order of older ones.
+- `lib/community.mjs` holds the allowed tags and the versions in operation. The submit form repeats the tags; `pnpm test` compares them.
+- Link pages by relative file path, e.g. `../scope.mdx`. Links resolve per locale. In page content, only `contributing/rules` names IB. `pnpm content:check` stops it anywhere else.
 - `lib/usage-terms.ts` holds the terms gate shown on every load, the page notices, and the notice added to copies and to `llms`, search, `robots.txt`, and meta output. Keep its three locales in step.
 - `lib/author.mjs` holds the author name and the original site. `components/author-credit.tsx`, `lib/credit-guard.ts`, and `scripts/credit/` put the credit in pages, copies, and build output.
 - Screenshots come from the real editor in that UI language, via `scripts/editor/README.md`. Name buttons as the UI shows them.
@@ -63,7 +67,7 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 ### Always
 
 - Keep the three locales saying the same thing.
-- Test only what is needed. Spend the effort on the change and its details. Run `pnpm build`; it must pass. When layout, theme, or components change, check the changed page at 390 and 1440 px, plus dark mode if colors changed.
+- Test only what is needed. Spend the effort on the change and its details. Run `pnpm test` and `pnpm build`; both must pass. When layout, theme, or components change, check the changed page at 390 and 1440 px, plus dark mode if colors changed.
 
 ### Ask first
 
@@ -74,6 +78,9 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 
 - Never document a version still in operation, or the latest release. Infinite Boost is out.
 - Never commit game executables, dumps, publisher assets, `.env` files, or secrets.
+- Never allow JavaScript, HTML, or `<include>` in pages. `lib/content-guard.ts` and the content check stop them.
+- Never check out or run pull request code in a workflow with write access.
+- Never replace the names in `authors:` or drop a `Co-authored-by` line.
 - Never invent byte layouts or copy the editor's internals into pages.
 - Never remove or weaken the terms gate, the terms notices, the author credit, or its guard without the owner's word.
 

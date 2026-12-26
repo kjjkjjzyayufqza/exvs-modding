@@ -1,0 +1,51 @@
+# Turns an accepted "Submit a page" issue into a branch. A maintainer opens the pull request, so the checks run on it.
+name: Issue to page
+
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  page:
+    if: github.event.label.name == 'page: accepted'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+      BRANCH: page/issue-${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Write the page
+        id: write
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_AUTHOR_ID: ${{ github.event.issue.user.id }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          log="$RUNNER_TEMP/log.txt"
+          if ! { node scripts/community/issue-to-page.mjs && env -u GITHUB_ACTIONS node scripts/community/check.mjs --partial; } > "$log" 2>&1; then
+            { echo 'The page could not be made. Edit the issue, then remove and add `page: accepted` again.'; echo; echo '```'; grep -v ' warning(s)\.$' "$log" | cut -c 1-500 | head -n 20; echo '```'; } > "$RUNNER_TEMP/reply.md"
+            gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/reply.md"
+            gh issue edit "$NUMBER" --remove-label "page: accepted"
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git add content/docs/tutorials public/shots/community
+          git commit -m "docs: add page from issue $NUMBER" -m "Co-authored-by: $ISSUE_AUTHOR <$ISSUE_AUTHOR_ID+$ISSUE_AUTHOR@users.noreply.github.com>"
+          git push origin "$BRANCH"
+      - name: Link the pull request form
+        run: |
+          url="$GITHUB_SERVER_URL/$GH_REPO/compare/main...$BRANCH?expand=1&title=docs:+add+page+from+issue+$NUMBER&body=Closes+%23$NUMBER"
+          gh issue comment "$NUMBER" --body "The page is ready on \`$BRANCH\`. Maintainers: [open the pull request]($url)."

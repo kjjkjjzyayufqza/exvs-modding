@@ -1,0 +1,45 @@
+---
+title: "投稿の手引き"
+description: "ページを追加する三つの方法。Web フォームから pull request まで。"
+icon: Send
+---
+
+どの方法でも無料の GitHub アカウントが必要です。日本語、英語、中国語のどれか一つで書けば十分です。
+
+## フォームで投稿する
+
+1. [投稿フォーム](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=1-submit-page.yml)を開きます。
+2. タイトル、ファイル名、タグを入力します。使えるタグは[ページの形式](./page-format.mdx)にあります。
+3. **本文** に手順を書きます。画像は入力欄にドラッグします。
+4. ルールにチェックを入れ、**Create** を押します。
+
+管理者が確認してページにします。足りないものがあれば、issue への返信でお知らせします。
+
+## GitHub 上で編集する
+
+1. このサイトで直したいページを開き、一番下の **このページを編集** を押します。
+2. GitHub がプロジェクトのフォークを求めるので、承認します。
+3. 文章を直し、**Commit changes**、**Propose changes** の順に押します。
+4. **Create pull request** を押し、一覧を埋めます。
+
+## pull request を送る
+
+Git、Node.js 24 以降、pnpm が必要です。
+
+1. GitHub でプロジェクトをフォークし、自分のフォークを clone します。
+2. `pnpm install`、`pnpm dev` の順に実行し、http://127.0.0.1:2010 を開きます。
+3. [ページの形式](./page-format.mdx)のひな形から `content/docs/tutorials/<name>.<en|zh|ja>.mdx` を追加します。
+4. 二つの確認を実行します。
+
+```bash
+pnpm content:check --partial
+pnpm build
+```
+
+5. 新しいブランチに commit して push し、pull request を開きます。
+
+`--partial` を付けると、一言語だけのページも通ります。残りの二言語はマージ前に管理者が足します。
+
+## 投稿したあと
+
+ラベルの意味は[確認の流れ](./review.mdx)にあります。

@@ -3,8 +3,9 @@ import { zhTW } from '@fumadocs/language/zh-tw';
 import { uiTranslations } from 'fumadocs-ui/i18n';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { i18n } from './i18n';
-import { appName, gitConfig } from './shared';
-import { terms } from './usage-terms';
+import { pageLabels } from './page-labels';
+import { appName, repoUrl } from './shared';
+import { asTermsLocale, terms } from './usage-terms';
 
 const promptKey = 'Read {url}, I want to ask questions about it.(page actions)';
 
@@ -32,6 +33,7 @@ export function baseOptions(locale: string): BaseLayoutProps {
       ),
       url: `/${locale}`,
     },
-    githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
+    links: [{ text: pageLabels[asTermsLocale(locale)].contribute, url: `/${locale}/docs/contributing` }],
+    githubUrl: repoUrl,
   };
 }

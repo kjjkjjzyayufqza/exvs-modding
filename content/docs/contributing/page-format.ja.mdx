@@ -1,0 +1,58 @@
+---
+title: "ページの形式"
+description: "ファイル名、タグ、そのまま使えるひな形。"
+icon: FileText
+---
+
+チュートリアルは一つのファイルです: `content/docs/tutorials/<name>.<language>.mdx`。名前は小文字の英単語をハイフンでつなぎ、言語は `en`、`zh`、`ja` のどれかです。
+
+## ひな形
+
+````md
+---
+title: "シールドの色を変える"
+description: "テクスチャを一枚差し替えて、機体を再パックします。"
+category: materials
+games: [EXVS2OB]
+level: beginner
+authors: [your-github-name]
+---
+
+読む人が用意するものを一文で書きます。
+
+## モデルを開く
+
+1. **Unit Model Editor** を開き、**File** を押します。
+2. モデルのフォルダを選びます。
+
+![File メニュー](/shots/community/recolor-a-shield-1.webp)
+````
+
+## タグ
+
+| 項目 | 使える値 |
+| --- | --- |
+| `category` | `setup`、`models`、`tables`、`materials`、`motion`、`scenes`、`hud`、`audio`、`missions`、`validation`、`gvs`、`mbon` |
+| `games` | `MBON`、`GVS`、`EXVS2`、`EXVS2XB`、`EXVS2OB` |
+| `level` | `beginner`、`intermediate`、`advanced` |
+| `authors` | GitHub のアカウント名 |
+
+`category` で、サイドバーと[チュートリアル](../tutorials/index.mdx)での位置が決まります。ほかのファイルの変更は不要です。
+
+## 文章
+
+- 一つの手順に一つの操作を書きます。ボタン名は太字で、エディターの表示どおりに書きます。
+- 確認に使ったゲームの版とエディターのバージョンを書きます。
+- 確認していないことは、そう書きます。短くても構いませんが、推測は書かないでください。
+
+## 画像
+
+- 自分で撮ったスクリーンショットを使います。形式は WebP、PNG、JPEG、一枚 1 MB 未満です。
+- `public/shots/community/` に置き、`<ページ名>-<番号>` という名前にします。
+- アカウント名、本名の入ったフォルダ、チャット画面は隠します。
+
+## 確認で止まるもの
+
+- 稼働中の版。どの呼び方でも止まります。
+- ゲームのファイル、アーカイブ、プログラム。
+- 本文中の JavaScript、HTML タグ、`<Component>` タグ。

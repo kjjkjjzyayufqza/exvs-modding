@@ -1,0 +1,29 @@
+name: Report a problem / 回報問題 / 問題を報告
+description: A page is wrong, outdated, or badly translated. / 頁面有錯、過時或翻譯不好。/ ページの間違い、古い内容、不自然な翻訳。
+labels: ["page: fix"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page address / 頁面網址 / ページの URL
+      placeholder: https://modding.exvsmod.com/en/docs/tutorials/recolor
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong / 哪裡有問題 / 問題の内容
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What it should say / 應該怎麼寫 / 正しい内容
+      description: Add your game version, editor version, and a screenshot if you have one. / 請附上遊戲版本、編輯器版本，有截圖更好。/ ゲームの版、エディターのバージョン、あれば画像も。
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules / 規則 / ルール
+      options:
+        - label: This has nothing to do with Infinite Boost (IB) or any version in operation. / 內容與 IB 或任何營運中的版本無關。/ IB や稼働中の版とは無関係です。
+          required: true

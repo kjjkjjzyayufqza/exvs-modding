@@ -1,0 +1,115 @@
+name: Submit a page / 投稿新頁面 / 新しいページを投稿
+description: Write a tutorial here. No Git needed. / 直接在這裡寫教學，不需要會 Git。/ ここにチュートリアルを書けます。Git は不要です。
+labels: ["page: new"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Nothing about Infinite Boost (IB) or any other version in operation.** One person's mistake can leave everyone without mods.
+        **不得涉及 IB 或任何營運中的版本。** 一個人的錯，可以讓所有人都沒有 mod 可玩。
+        **IB やほかの稼働中の版は扱いません。** 一人の過ちで、全員が mod を失うことがあります。
+
+        [Rules](https://modding.exvsmod.com/en/docs/contributing/rules) · [社群規則](https://modding.exvsmod.com/zh/docs/contributing/rules) · [ルール](https://modding.exvsmod.com/ja/docs/contributing/rules)
+  - type: input
+    id: title
+    attributes:
+      label: Page title / 標題 / タイトル
+      placeholder: Recolor a shield
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: File name / 檔名 / ファイル名
+      description: Lowercase English words with hyphens. / 小寫英文加連字號。/ 小文字の英単語とハイフン。
+      placeholder: recolor-a-shield
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language / 語言 / 言語
+      description: One language is enough. 簡體中文也可以，維護者會轉成繁體。/ 一つの言語で十分です。
+      options:
+        - English
+        - 中文
+        - 日本語
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category / 分類 / カテゴリ
+      options:
+        - "setup: Setup and workspace / 環境與工作區 / セットアップ"
+        - "models: Unit models and FBX / 機體模型與 FBX / 機体モデルと FBX"
+        - "tables: Shell and Param tables / Shell 與 Param 表格 / Shell と Param テーブル"
+        - "materials: Materials and textures / 材質與貼圖 / マテリアルとテクスチャ"
+        - "motion: Motion, cameras, effects / 動作、攝影機、特效 / モーション、カメラ、エフェクト"
+        - "scenes: Stages and scenes / 關卡與場景 / ステージとシーン"
+        - "hud: Menus, icons, HUD / 選單、圖示、HUD / メニュー、アイコン、HUD"
+        - "audio: Audio and voices / 音訊與語音 / 音声とボイス"
+        - "missions: Missions and Triad / 任務與 Triad / ミッションとトライアド"
+        - "validation: Validation and troubleshooting / 驗證與疑難排解 / 検証とトラブルシューティング"
+        - "gvs: Gundam Versus (PS4)"
+        - "mbon: Maxi Boost ON (PS4)"
+    validations:
+      required: true
+  - type: dropdown
+    id: games
+    attributes:
+      label: Games / 遊戲版本 / 対象ゲーム
+      description: Pick every version you tested. / 選出你測試過的所有版本。/ 確認した版をすべて選んでください。
+      multiple: true
+      options:
+        - MBON
+        - GVS
+        - EXVS2
+        - EXVS2XB
+        - EXVS2OB
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level / 難度 / 難易度
+      options:
+        - beginner / 入門 / 初級
+        - intermediate / 進階 / 中級
+        - advanced / 高階 / 上級
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: One-line summary / 一句話簡介 / 一行の説明
+  - type: input
+    id: sources
+    attributes:
+      label: Sources and credits / 來源與致謝 / 出典とクレジット
+      description: People and pages your work builds on. / 你參考過的人與頁面。/ 参考にした人やページ。
+  - type: textarea
+    id: body
+    attributes:
+      label: Page text / 內文 / 本文
+      description: Markdown works. Drag pictures in. / 可用 Markdown，圖片直接拖進來。/ Markdown が使えます。画像はドラッグしてください。
+      placeholder: |
+        ## Open the model
+
+        1. Open **Unit Model Editor** and click **File**.
+        2. Pick the model folder.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules / 規則 / ルール
+      options:
+        - label: This has nothing to do with Infinite Boost (IB) or any version in operation. / 內容與 IB 或任何營運中的版本無關。/ IB や稼働中の版とは無関係です。
+          required: true
+        - label: No game files, dumps, or links to them. / 沒有遊戲檔案、dump 或相關連結。/ ゲームのファイル、ダンプ、そのリンクはありません。
+          required: true
+        - label: I wrote this, or I have permission and name the source. / 這是我寫的，或已取得同意並標明來源。/ 自分で書いたもの、または許可を得て出典を記したものです。
+          required: true
+        - label: The site may publish, edit, and translate it under my GitHub name. / 允許網站以我的 GitHub 名稱發布、編輯與翻譯。/ サイトが私の GitHub 名で公開、編集、翻訳することを許可します。
+          required: true

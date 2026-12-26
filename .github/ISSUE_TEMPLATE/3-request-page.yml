@@ -1,0 +1,36 @@
+name: Request a page / 許願頁面 / ページのリクエスト
+description: Name a topic you want someone to write. / 希望有人寫的主題。/ 書いてほしい内容。
+labels: ["page: request", "help wanted"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic / 主題 / 内容
+    validations:
+      required: true
+  - type: dropdown
+    id: games
+    attributes:
+      label: Games / 遊戲版本 / 対象ゲーム
+      multiple: true
+      options:
+        - MBON
+        - GVS
+        - EXVS2
+        - EXVS2XB
+        - EXVS2OB
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What you want to do, and what you tried / 想做什麼、試過什麼 / やりたいことと試したこと
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules / 規則 / ルール
+      options:
+        - label: This has nothing to do with Infinite Boost (IB) or any version in operation. / 內容與 IB 或任何營運中的版本無關。/ IB や稼働中の版とは無関係です。
+          required: true

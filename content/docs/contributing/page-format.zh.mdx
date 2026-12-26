@@ -1,0 +1,58 @@
+---
+title: "頁面格式"
+description: "檔名、標籤，以及可以直接複製的範本。"
+icon: FileText
+---
+
+一篇教學就是一個檔案：`content/docs/tutorials/<name>.<language>.mdx`。檔名用小寫英文加連字號，語言是 `en`、`zh` 或 `ja`。
+
+## 範本
+
+````md
+---
+title: "替盾牌換色"
+description: "替換一張貼圖，再重新打包機體。"
+category: materials
+games: [EXVS2OB]
+level: beginner
+authors: [your-github-name]
+---
+
+用一句話說明讀者需要準備什麼。
+
+## 開啟模型
+
+1. 開 **Unit Model Editor**，點 **文件**。
+2. 選模型資料夾。
+
+![檔案選單](/shots/community/recolor-a-shield-1.webp)
+````
+
+## 標籤
+
+| 欄位 | 可用的值 |
+| --- | --- |
+| `category` | `setup`、`models`、`tables`、`materials`、`motion`、`scenes`、`hud`、`audio`、`missions`、`validation`、`gvs`、`mbon` |
+| `games` | `MBON`、`GVS`、`EXVS2`、`EXVS2XB`、`EXVS2OB` |
+| `level` | `beginner`、`intermediate`、`advanced` |
+| `authors` | GitHub 帳號名稱 |
+
+`category` 決定頁面在側邊欄與[教學](../tutorials/index.mdx)裡的位置，不用改其他檔案。
+
+## 文字
+
+- 一個步驟只寫一個動作。按鈕名稱用粗體，照編輯器顯示的寫。
+- 寫明你測試用的遊戲版本與編輯器版本。
+- 沒測過的地方要說明。內容少沒關係，但不要用猜的。
+
+## 圖片
+
+- 用自己截的圖，格式為 WebP、PNG 或 JPEG，每張小於 1 MB。
+- 放在 `public/shots/community/`，檔名為 `<頁面檔名>-<編號>`。
+- 遮住帳號名稱、含真實姓名的資料夾，以及聊天視窗。
+
+## 檢查會擋下的內容
+
+- 營運中的版本，不論用什麼名稱。
+- 遊戲檔案、壓縮檔與程式。
+- 內文裡的 JavaScript、HTML 標籤與 `<Component>` 標籤。

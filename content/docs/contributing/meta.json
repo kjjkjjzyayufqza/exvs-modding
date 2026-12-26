@@ -1,0 +1,6 @@
+{
+  "title": "Contribute",
+  "icon": "Users",
+  "defaultOpen": true,
+  "pages": ["index", "rules", "submit", "page-format", "review"]
+}

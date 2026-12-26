@@ -6,3 +6,5 @@ export const gitConfig = {
   repo: 'exvs-modding',
   branch: 'main',
 };
+
+export const repoUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;

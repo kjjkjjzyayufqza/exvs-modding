@@ -1,9 +1,32 @@
 # EXVS Modding
 
-How to use EXVS Mod Project, the EXVS2 editor. Pages are in English, Traditional Chinese, and Japanese.
-Covers MBON, GVS, EXVS2, EXVS2XB, EXVS2OB.
+Community guides for modding MBON, GVS, EXVS2, EXVS2XB, and EXVS2OB with [EXVS Mod Project](https://github.com/kjjkjjzyayufqza/exvs-mod-project).
+Read them at https://modding.exvsmod.com in English, Traditional Chinese, and Japanese.
+
+> [!CAUTION]
+> **Nothing about Infinite Boost (IB) or any other version in operation.** One person's mistake can leave everyone without mods.
+>
+> **不得涉及 Infinite Boost（IB）或任何營運中的版本。** 一個人的錯，可以讓所有人都沒有 mod 可玩。
+>
+> **Infinite Boost（IB）やほかの稼働中の版は扱いません。** 一人の過ちで、全員が mod を失うことがあります。
+>
+> [Community rules](https://modding.exvsmod.com/en/docs/contributing/rules) · [社群規則](https://modding.exvsmod.com/zh/docs/contributing/rules) · [ルール](https://modding.exvsmod.com/ja/docs/contributing/rules)
+
+## Take part
+
+| | |
+| --- | --- |
+| [Submit a page](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=1-submit-page.yml) | 投稿新頁面 / 新しいページを投稿. No Git needed. |
+| [Report a problem](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=2-fix-page.yml) | 回報問題 / 問題を報告 |
+| [Request a page](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=3-request-page.yml) | 許願頁面 / ページのリクエスト |
+| [Topics to write](https://github.com/kjjkjjzyayufqza/exvs-modding/issues?q=is%3Aopen+label%3A%22page%3A+request%22) | 等人來寫的主題 / 書き手を待つ内容 |
+| [Discussions](https://github.com/kjjkjjzyayufqza/exvs-modding/discussions) | 發問與展示 / 質問と作品紹介 |
+
+[CONTRIBUTING.md](CONTRIBUTING.md) links the guide in each language.
 
 ## Preview
+
+You need Node.js 24 or newer and pnpm.
 
 ```bash
 pnpm install
@@ -12,14 +35,19 @@ pnpm dev
 
 Open http://127.0.0.1:2010. 2010 is the arcade release year of the first Extreme Vs.
 
-`pnpm build` writes a static site to `out/`. `pnpm serve` serves it on the same port.
+| Command | Use |
+| --- | --- |
+| `pnpm content:check` | Checks names, tags, languages, files, and versions in operation. |
+| `pnpm test` | Tests the community scripts. |
+| `pnpm build` | Writes a static site to `out/`. |
+| `pnpm serve` | Serves `out/` on the same port. |
 
 The editor zip is a separate download. It does not belong in this folder.
 
 ## Author and copyright
 
 © 2026 [kjjkjjzyayufqza](https://github.com/kjjkjjzyayufqza). All rights reserved. The original site is https://modding.exvsmod.com.
-See [LICENSE.md](LICENSE.md).
+Community pages belong to the writers named on them. See [LICENSE.md](LICENSE.md).
 
 The author name lives in `lib/author.mjs`. `pnpm build` lists every hand-written file that still has another name.
 `pnpm credit:check <file, folder, or URL>` shows which author marks a copy still carries.

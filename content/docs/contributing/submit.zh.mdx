@@ -1,0 +1,45 @@
+---
+title: "提交手冊"
+description: "新增頁面的三種方式，從網頁表單到 pull request。"
+icon: Send
+---
+
+三種方式都需要免費的 GitHub 帳號。可以用中文、英文或日文寫，只寫一種語言就可以。
+
+## 用表單投稿
+
+1. 打開[投稿表單](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=1-submit-page.yml)。
+2. 填標題、檔名與標籤。可用的標籤列在[頁面格式](./page-format.mdx)。
+3. 在 **內文** 寫步驟，圖片直接拖進輸入框。
+4. 勾選規則，按 **Create**。
+
+維護者看過後會把它轉成頁面。如果缺了什麼，會在你的 issue 底下回覆說明。
+
+## 在 GitHub 網頁上編輯
+
+1. 在本網站打開要改的頁面，按最下方的 **編輯本頁**。
+2. GitHub 會要求 fork 專案，按同意。
+3. 改好文字後，按 **Commit changes**，再按 **Propose changes**。
+4. 按 **Create pull request**，填好清單。
+
+## 自己送 pull request
+
+需要 Git、Node.js 24 以上，以及 pnpm。
+
+1. 在 GitHub 上 fork 專案，把你的 fork clone 下來。
+2. 執行 `pnpm install`，再執行 `pnpm dev`，打開 http://127.0.0.1:2010。
+3. 用[頁面格式](./page-format.mdx)的範本，新增 `content/docs/tutorials/<name>.<en|zh|ja>.mdx`。
+4. 執行兩項檢查：
+
+```bash
+pnpm content:check --partial
+pnpm build
+```
+
+5. 在新分支上 commit、push，然後開 pull request。
+
+`--partial` 允許頁面只有一種語言。合併前，維護者會補上另外兩種。
+
+## 提交之後
+
+每個標籤代表什麼，寫在[審核流程](./review.mdx)。

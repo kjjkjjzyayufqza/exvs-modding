@@ -1,6 +1,8 @@
+import { Fragment } from 'react';
 import { author, site } from '@/lib/author.mjs';
 import { guardCredit } from '@/lib/credit-guard';
 import { sealCredit } from '@/lib/credit-seal.mjs';
+import { pageLabels } from '@/lib/page-labels';
 import { asTermsLocale, creditJsonLd, terms, termsHtmlLang } from '@/lib/usage-terms';
 import { TermsLine } from './usage-notice';
 
@@ -14,12 +16,22 @@ function AuthorLink() {
   );
 }
 
-// Author and year under a page title.
-export function Byline({ lang }: { lang: string }) {
-  const { labels } = terms[asTermsLocale(lang)];
+// Author and year under a page title. A community page names its writers first.
+export function Byline({ lang, contributors = [] }: { lang: string; contributors?: string[] }) {
+  const locale = asTermsLocale(lang);
+  const labels = pageLabels[locale];
   return (
     <p className="text-sm text-fd-muted-foreground">
-      {labels.author}
+      {contributors.length > 0 && labels.pageBy}
+      {contributors.map((login, i) => (
+        <Fragment key={login}>
+          {i > 0 && ', '}
+          <a href={`https://github.com/${login}`} translate="no" className={linkClass}>
+            {login}
+          </a>
+        </Fragment>
+      ))}
+      {contributors.length > 0 ? ` · ${labels.siteBy}` : terms[locale].labels.author}
       <AuthorLink />
       {` · © ${site.years}`}
     </p>

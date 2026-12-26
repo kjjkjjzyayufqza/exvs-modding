@@ -1,11 +1,12 @@
 import type * as PageTree from 'fumadocs-core/page-tree';
+import type { categories } from './community.mjs';
 import { docsRoute } from './shared';
 
 type Locale = 'en' | 'zh' | 'ja';
 type LocalizedText = Readonly<Record<Locale, string>>;
 
 interface TutorialCategoryDefinition {
-  id: string;
+  id: (typeof categories)[number] | 'other';
   label: LocalizedText;
   description: LocalizedText;
   slugs: readonly string[];
@@ -329,24 +330,32 @@ export function getTutorialIndexHref(lang: string, category?: TutorialCategoryId
   return `/${tutorialLocale(lang)}${docsRoute}/tutorials${category ? `#${category}` : ''}`;
 }
 
-export function groupTutorialItems<T>(entries: readonly { slug: string; item: T }[]) {
+/** Listed pages keep the order above. Pages with a `category:` in their frontmatter follow. */
+export function groupTutorialItems<T>(entries: readonly { slug: string; category?: string; item: T }[]) {
   const bySlug = new Map(entries.map(({ slug, item }) => [slug, item]));
+  const unlisted = entries.filter(({ slug }) => !getTutorialCategory(slug));
   const groups: { category: TutorialCategoryDefinition; items: T[] }[] = [];
 
   for (const category of tutorialCategories) {
-    const items = category.slugs.flatMap((slug) => {
+    const listed = category.slugs.flatMap((slug) => {
       const item = bySlug.get(slug);
       return item === undefined ? [] : [item];
     });
+    const tagged = unlisted.filter((entry) => entry.category === category.id).map(({ item }) => item);
+    const items = [...listed, ...tagged];
     if (items.length > 0) groups.push({ category, items });
   }
 
-  const other = entries.filter(({ slug }) => !getTutorialCategory(slug)).map(({ item }) => item);
+  const other = unlisted.filter(({ category }) => !category).map(({ item }) => item);
   if (other.length > 0) groups.push({ category: otherTutorials, items: other });
   return groups;
 }
 
-export function groupTutorialPageTree(tree: PageTree.Root, lang: string): PageTree.Root {
+export function groupTutorialPageTree(
+  tree: PageTree.Root,
+  lang: string,
+  categoryOf: (slug: string) => string | undefined,
+): PageTree.Root {
   const indexHref = getTutorialIndexHref(lang);
   const articlePrefix = `${indexHref}/`;
   const articleSlug = (url: string) => url.startsWith(articlePrefix) ? url.slice(articlePrefix.length).replace(/\/$/, '') : '';
@@ -356,11 +365,11 @@ export function groupTutorialPageTree(tree: PageTree.Root, lang: string): PageTr
     children: tree.children.map((node) => {
       if (node.type !== 'folder' || node.index?.url.replace(/\/$/, '') !== indexHref) return node;
 
-      const pages: { slug: string; item: PageTree.Item }[] = [];
+      const pages: { slug: string; category?: string; item: PageTree.Item }[] = [];
       const rest: PageTree.Node[] = [];
       for (const child of node.children) {
         const slug = child.type === 'page' ? articleSlug(child.url) : '';
-        if (child.type === 'page' && slug && !slug.includes('/')) pages.push({ slug, item: child });
+        if (child.type === 'page' && slug && !slug.includes('/')) pages.push({ slug, category: categoryOf(slug), item: child });
         else rest.push(child);
       }
 

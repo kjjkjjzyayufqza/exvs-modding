@@ -1,0 +1,58 @@
+---
+title: "Page format"
+description: "The file name, the tags, and a template to copy."
+icon: FileText
+---
+
+A tutorial is one file: `content/docs/tutorials/<name>.<language>.mdx`. The name is lowercase English words with hyphens, the language is `en`, `zh`, or `ja`.
+
+## Template
+
+````md
+---
+title: "Recolor a shield"
+description: "Change one texture and repack the unit."
+category: materials
+games: [EXVS2OB]
+level: beginner
+authors: [your-github-name]
+---
+
+State what the reader needs, in one sentence.
+
+## Open the model
+
+1. Open **Unit Model Editor** and click **File**.
+2. Pick the model folder.
+
+![The File menu](/shots/community/recolor-a-shield-1.webp)
+````
+
+## Tags
+
+| Field | Values |
+| --- | --- |
+| `category` | `setup`, `models`, `tables`, `materials`, `motion`, `scenes`, `hud`, `audio`, `missions`, `validation`, `gvs`, `mbon` |
+| `games` | `MBON`, `GVS`, `EXVS2`, `EXVS2XB`, `EXVS2OB` |
+| `level` | `beginner`, `intermediate`, `advanced` |
+| `authors` | GitHub names |
+
+`category` places the page in the sidebar and on [Tutorials](../tutorials/index.mdx). No other file needs a change.
+
+## Text
+
+- One action per step. Write button names in bold, as the editor shows them.
+- Say which game and which editor version you tested.
+- Say what you did not test. A thin page is fine, a guess is not.
+
+## Pictures
+
+- Use your own screenshots, in WebP, PNG, or JPEG, under 1 MB each.
+- Put them in `public/shots/community/`, named `<page name>-<number>`.
+- Hide account names, folders with your real name, and chat windows.
+
+## What the check stops
+
+- A version in operation, by any name.
+- Game files, archives, and programs.
+- JavaScript, HTML tags, and `<Component>` tags in the text.

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Community rules / 社群規則 / コミュニティのルール
+    url: https://modding.exvsmod.com/en/docs/contributing/rules
+    about: Read this before you post. Nothing about a version in operation, no exceptions.
+  - name: Questions and mod showcase / 發問與展示 / 質問と作品紹介
+    url: https://github.com/kjjkjjzyayufqza/exvs-modding/discussions
+    about: Ask for help or show your own mod in Discussions.
+  - name: Editor bug / 編輯器 bug / エディターの不具合
+    url: https://github.com/kjjkjjzyayufqza/exvs-mod-project/issues
+    about: Problems in EXVS Mod Project itself belong in its own repo.

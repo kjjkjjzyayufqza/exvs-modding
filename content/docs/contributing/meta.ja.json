@@ -1,0 +1,6 @@
+{
+  "title": "投稿する",
+  "icon": "Users",
+  "defaultOpen": true,
+  "pages": ["index", "rules", "submit", "page-format", "review"]
+}

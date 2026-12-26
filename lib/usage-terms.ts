@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import { author, creditLine, site } from './author.mjs';
 import { htmlLang } from './i18n';
+import { pageLabels } from './page-labels';
 
 export type TermsLocale = 'en' | 'zh' | 'ja';
 /** A run of text. `red` runs render red and bold, and bold in Markdown. */
@@ -36,6 +37,7 @@ export const terms: Record<TermsLocale, Terms> = {
       [
         `The text, code, and screenshots on this site are © ${site.years} ${author.name}. Game titles, trademarks, and game assets belong to their owners.`,
       ],
+      ['A page that names other writers belongs to those writers.'],
       [{ red: 'You must not remove, change, or replace the author credit, or claim this work as your own.' }],
       [`Every copy must keep the author name and a link to ${site.url}.`],
       ['If you do not agree, close this page.'],
@@ -87,6 +89,7 @@ export const terms: Record<TermsLocale, Terms> = {
       [
         `本網站的文字、程式碼與截圖，著作權歸 ${author.name} 所有（© ${site.years}）。遊戲名稱、商標與遊戲素材歸其權利人所有。`,
       ],
+      ['頁面若標明其他作者，該頁的著作權歸那些作者所有。'],
       [{ red: '不得刪除、修改或替換作者署名，也不得冒充作者。' }],
       [`任何副本都必須保留作者名稱，並附上原站連結 ${site.url}。`],
       ['如不同意，請關閉本頁。'],
@@ -132,6 +135,7 @@ export const terms: Record<TermsLocale, Terms> = {
       [
         `このサイトの文章、コード、スクリーンショットの著作権は ${author.name} に帰属します（© ${site.years}）。ゲームの名称、商標、ゲーム素材の権利は、それぞれの権利者に帰属します。`,
       ],
+      ['ほかの作者名が記載されたページの著作権は、その作者に帰属します。'],
       [{ red: '作者表示の削除、変更、差し替えをしてはなりません。作者を詐称してはなりません。' }],
       [`複製には必ず作者名を残し、元のサイト ${site.url} へのリンクを付けてください。`],
       ['同意しない場合は、このページを閉じてください。'],
@@ -254,7 +258,7 @@ function middleLine(lines: string[]): number {
 }
 
 /** A page's Markdown with the credit and the terms at the top, in the middle, and at the end. */
-export function withMarkdownNotices(markdown: string, lang: string, path: string): string {
+export function withMarkdownNotices(markdown: string, lang: string, path: string, contributors: string[] = []): string {
   const lines = markdown.replace(/\s+$/, '').split('\n');
   const [title, ...body] = lines;
   const rest = body.slice(body.findIndex((l) => l.trim() !== ''));
@@ -263,6 +267,7 @@ export function withMarkdownNotices(markdown: string, lang: string, path: string
   return [
     title,
     '',
+    ...(contributors.length > 0 ? [`> ${pageLabels[asTermsLocale(lang)].pageBy}${contributors.join(', ')}`, '>'] : []),
     `> ${creditLine(path)}`,
     '>',
     noticeMarkdown('lead', lang),
@@ -292,11 +297,15 @@ export function robotsComments(): string {
   return [creditLine(), ...noticeLines('credit'), ...noticeLines('lead'), ...noticeLines('ai')].map((l) => `# ${l}`).join('\n');
 }
 
+function contributor(login: string) {
+  return { name: login, url: `https://github.com/${login}` };
+}
+
 /** Author, copyright, canonical address, and terms for the page head. */
-export function creditMetadata(path?: string): Metadata {
+export function creditMetadata(path?: string, contributors: string[] = []): Metadata {
   return {
     metadataBase: new URL(site.url),
-    authors: [author],
+    authors: [...contributors.map(contributor), author],
     creator: author.name,
     ...(path !== undefined && { alternates: { canonical: path } }),
     other: {
@@ -310,21 +319,22 @@ export function creditMetadata(path?: string): Metadata {
 const person = { '@type': 'Person', name: author.name, url: author.url };
 
 /** The credit and the terms as structured data, for `<script type="application/ld+json">`. */
-export function creditJsonLd(path = '', ref?: string, headline?: string): string {
+export function creditJsonLd(path = '', ref?: string, headline?: string, contributors: string[] = []): string {
+  const writers = contributors.map((login) => ({ '@type': 'Person', ...contributor(login) }));
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@type': headline ? 'TechArticle' : 'WebSite',
     ...(headline ? { headline } : { name: site.name }),
     url: `${site.url}${path}`,
     ...(ref && { identifier: ref }),
-    author: person,
-    copyrightHolder: person,
+    author: writers.length > 0 ? writers : person,
+    copyrightHolder: writers.length > 0 ? writers : person,
     copyrightYear: site.years,
     copyrightNotice: creditLine(path),
     creditText: author.name,
     license: `${site.url}/en/docs/copyright`,
     ...(headline
-      ? { isPartOf: { '@type': 'WebSite', name: site.name, url: site.url } }
+      ? { isPartOf: { '@type': 'WebSite', name: site.name, url: site.url, author: person } }
       : { conditionsOfAccess: [...noticeLines('credit'), ...noticeLines('lead'), ...noticeLines('ai')] }),
   }).replace(/</g, '\\u003c');
 }

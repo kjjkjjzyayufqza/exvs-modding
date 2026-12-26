@@ -1,0 +1,57 @@
+# Keeps versions in operation out of issues and pull requests.
+# It has write access, so it runs only code from the default branch, never from a pull request.
+name: Scope
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+  pull_request_target:
+    types: [opened, edited, reopened, labeled]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  # Pull requests share the issue API.
+  POST: repos/${{ github.repository }}/issues/${{ github.event.issue.number || github.event.pull_request.number }}
+
+jobs:
+  scan:
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Flag a post that names a version in operation
+        env:
+          POST_TITLE: ${{ github.event.issue.title || github.event.pull_request.title }}
+          POST_BODY: ${{ github.event.issue.body || github.event.pull_request.body }}
+          FLAGGED: ${{ contains(github.event.issue.labels.*.name, 'scope: check') || contains(github.event.pull_request.labels.*.name, 'scope: check') }}
+        run: |
+          if [ "$FLAGGED" = true ] || node scripts/community/scan-post.mjs; then exit 0; fi
+          gh api "$POST/labels" -f 'labels[]=scope: check' --silent
+          gh api "$POST/comments" -F body=@.github/messages/scope-check.md --silent
+
+  close:
+    if: github.event.action == 'labeled' && github.event.label.name == 'scope: live version'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Explain, close, and lock
+        run: |
+          gh api "$POST/comments" -F body=@.github/messages/live-version.md --silent
+          gh api -X PATCH "$POST" -f state=closed --silent
+          gh api -X PUT "$POST/lock" -f lock_reason=off-topic --silent

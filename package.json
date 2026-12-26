@@ -4,10 +4,15 @@
   "author": "kjjkjjzyayufqza (https://github.com/kjjkjjzyayufqza)",
   "license": "SEE LICENSE IN LICENSE.md",
   "homepage": "https://modding.exvsmod.com",
+  "engines": {
+    "node": ">=24.2.0"
+  },
   "packageManager": "pnpm@12.11.2",
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 2010",
-    "build": "next build && node scripts/credit/stamp.mjs",
+    "build": "node scripts/community/check.mjs --partial && next build && node scripts/credit/stamp.mjs",
+    "content:check": "node scripts/community/check.mjs",
+    "test": "node --test scripts/community/community.test.mjs",
     "credit:check": "node scripts/credit/check.mjs",
     "serve": "serve out -l tcp://127.0.0.1:2010",
     "types:check": "next typegen && tsc --noEmit",

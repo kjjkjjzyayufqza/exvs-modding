@@ -18,6 +18,8 @@ Project contract: `AGENTS.md`.
 - No icons or images in running text. Icons go in `icon:` frontmatter or `meta.json`.
 - A screenshot is its own line: `![alt](/shots/<en|zh>/<name>.webp)`. `ja` uses `en`.
 - Link pages by relative file path: `../scope.mdx`.
+- A new tutorial has `category`, `games`, `level`, and `authors` in its frontmatter. The values are on `contributing/page-format`.
+- No JavaScript, HTML, or `<include>` in a page.
 - Sidebar titles and order live in `meta.json`, `meta.zh.json`, `meta.ja.json`.
 - Do not add tutorials for a version still in operation, or for the latest release. The covered list is on `scope`.
 - Do not invent byte layouts.
