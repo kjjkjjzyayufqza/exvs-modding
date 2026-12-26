@@ -22,9 +22,9 @@ Read them at https://modding.exvsmod.com in English, Traditional Chinese, and Ja
 
 ## Take part
 
-| | |
+| English | 中文 / 日本語 |
 | --- | --- |
-| [Submit a page](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=1-submit-page.yml) | 投稿新頁面 / 新しいページを投稿. No Git needed. |
+| [Submit a page](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=1-submit-page.yml) | 投稿新頁面 / 新しいページを投稿 |
 | [Report a problem](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=2-fix-page.yml) | 回報問題 / 問題を報告 |
 | [Request a page](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=3-request-page.yml) | 許願頁面 / ページのリクエスト |
 | [Topics to write](https://github.com/kjjkjjzyayufqza/exvs-modding/issues?q=is%3Aopen+label%3A%22page%3A+request%22) | 等人來寫的主題 / 書き手を待つ内容 |
