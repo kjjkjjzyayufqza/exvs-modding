@@ -32,7 +32,7 @@ export const terms: Record<TermsLocale, Terms> = {
       ['By reading this site, or by using any tool, file, or technique it provides, you agree to these terms.'],
       [{ red: 'You must not use any of it to modify a game version that is in live operation.' }],
       [{ red: 'You must not use any of it to modify Infinite Boost (IB).' }],
-      ['The docs cover only MBON, GVS, EXVS2, EXVS2XB, and EXVS2OB.'],
+      ['The docs cover only EXVS, FB, MB, MBON, EXVS Force, GVS, EXVS2, EXVS2XB, and EXVS2OB.'],
       ['These terms also apply to anything you copy or download from this site, and to any AI, crawler, or program that reads it.'],
       [
         `The text, code, and screenshots on this site are © ${site.years} ${author.name}. Game titles, trademarks, and game assets belong to their owners.`,
@@ -84,7 +84,7 @@ export const terms: Record<TermsLocale, Terms> = {
       ['閱讀本網站，或使用本網站提供的任何工具、檔案或技術，即表示你同意以下條款。'],
       [{ red: '不得將其中任何內容用於修改營運中的遊戲版本。' }],
       [{ red: '不得將其中任何內容用於修改 Infinite Boost（IB）。' }],
-      ['本網站文件只涵蓋 MBON、GVS、EXVS2、EXVS2XB、EXVS2OB。'],
+      ['本網站文件只涵蓋 EXVS、FB、MB、MBON、EXVS Force、GVS、EXVS2、EXVS2XB、EXVS2OB。'],
       ['從本網站複製或下載的任何內容，以及讀取本網站的任何 AI、爬蟲或程式，同樣適用本條款。'],
       [
         `本網站的文字、程式碼與截圖，著作權歸 ${author.name} 所有（© ${site.years}）。遊戲名稱、商標與遊戲素材歸其權利人所有。`,
@@ -130,7 +130,7 @@ export const terms: Record<TermsLocale, Terms> = {
       ['このサイトを閲覧すること、またはこのサイトが提供するツール、ファイル、技術を使用することで、以下の規約に同意したものとみなします。'],
       [{ red: '稼働中のゲームのバージョンの改造に、いずれも使用してはなりません。' }],
       [{ red: 'Infinite Boost（IB）の改造に、いずれも使用してはなりません。' }],
-      ['このドキュメントの対象は MBON、GVS、EXVS2、EXVS2XB、EXVS2OB のみです。'],
+      ['このドキュメントの対象は EXVS、FB、MB、MBON、EXVS Force、GVS、EXVS2、EXVS2XB、EXVS2OB のみです。'],
       ['このサイトからコピーまたはダウンロードした内容、およびこのサイトを読み取る AI、クローラー、プログラムにも、この規約が適用されます。'],
       [
         `このサイトの文章、コード、スクリーンショットの著作権は ${author.name} に帰属します（© ${site.years}）。ゲームの名称、商標、ゲーム素材の権利は、それぞれの権利者に帰属します。`,

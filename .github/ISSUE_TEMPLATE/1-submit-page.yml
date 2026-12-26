@@ -62,7 +62,11 @@ body:
       description: Pick every version you tested. / 選出你測試過的所有版本。/ 確認した版をすべて選んでください。
       multiple: true
       options:
+        - EXVS
+        - FB
+        - MB
         - MBON
+        - FORCE
         - GVS
         - EXVS2
         - EXVS2XB

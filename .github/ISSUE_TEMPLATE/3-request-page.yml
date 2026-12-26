@@ -14,7 +14,11 @@ body:
       label: Games / 遊戲版本 / 対象ゲーム
       multiple: true
       options:
+        - EXVS
+        - FB
+        - MB
         - MBON
+        - FORCE
         - GVS
         - EXVS2
         - EXVS2XB

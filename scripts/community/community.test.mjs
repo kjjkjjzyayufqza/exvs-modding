@@ -7,6 +7,7 @@ import { buildPage, escapeMdx, formLabels, imageType, languages, localizeImages 
 import { scanPost } from './scan-post.mjs';
 
 const form = readFileSync(new URL('../../.github/ISSUE_TEMPLATE/1-submit-page.yml', import.meta.url), 'utf8');
+const request = readFileSync(new URL('../../.github/ISSUE_TEMPLATE/3-request-page.yml', import.meta.url), 'utf8');
 const image = 'https://github.com/user-attachments/assets/01234567-89ab-cdef-0123-456789abcdef';
 
 function issue(answers = {}) {
@@ -100,6 +101,7 @@ test('the form offers exactly the tags the site knows', () => {
   assert.deepEqual(options(formLabels.language), Object.keys(languages));
   assert.deepEqual(options(formLabels.category).map((option) => option.replace(/^"/, '').split(':')[0]), [...categories]);
   assert.deepEqual(options(formLabels.games), [...games]);
+  assert.deepEqual(Array.from(request.matchAll(/^ {8}- ([A-Z\d]+)$/gm), (match) => match[1]), [...games]);
   assert.deepEqual(options(formLabels.level).map((option) => option.split(' ')[0]), [...levels]);
 });
 

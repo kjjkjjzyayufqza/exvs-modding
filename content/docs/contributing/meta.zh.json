@@ -2,5 +2,5 @@
   "title": "參與投稿",
   "icon": "Users",
   "defaultOpen": true,
-  "pages": ["index", "rules", "submit", "page-format", "review"]
+  "pages": ["index", "rules", "topics", "submit", "page-format", "review"]
 }

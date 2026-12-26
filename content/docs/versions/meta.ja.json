@@ -1,0 +1,6 @@
+{
+  "title": "作品一覧",
+  "icon": "Gamepad2",
+  "defaultOpen": false,
+  "pages": ["index", "exvs", "full-boost", "maxi-boost", "force", "maxi-boost-on", "gvs", "exvs2", "cross-boost", "over-boost"]
+}

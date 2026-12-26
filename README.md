@@ -8,7 +8,7 @@
   <a href="LICENSE.md">Copyright and terms</a>
 </p>
 
-Community guides for modding MBON, GVS, EXVS2, EXVS2XB, and EXVS2OB with [EXVS Mod Project](https://github.com/kjjkjjzyayufqza/exvs-mod-project).
+Community guides for modding the Extreme Vs. series: EXVS, FB, MB, MBON, EXVS Force, GVS, EXVS2, EXVS2XB, and EXVS2OB. Many use [EXVS Mod Project](https://github.com/kjjkjjzyayufqza/exvs-mod-project), the editor.
 Read them at https://modding.exvsmod.com in English, Traditional Chinese, and Japanese.
 
 > [!CAUTION]
@@ -27,7 +27,7 @@ Read them at https://modding.exvsmod.com in English, Traditional Chinese, and Ja
 | [Submit a page](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=1-submit-page.yml) | 投稿新頁面 / 新しいページを投稿 |
 | [Report a problem](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=2-fix-page.yml) | 回報問題 / 問題を報告 |
 | [Request a page](https://github.com/kjjkjjzyayufqza/exvs-modding/issues/new?template=3-request-page.yml) | 許願頁面 / ページのリクエスト |
-| [Topics to write](https://github.com/kjjkjjzyayufqza/exvs-modding/issues?q=is%3Aopen+label%3A%22page%3A+request%22) | 等人來寫的主題 / 書き手を待つ内容 |
+| [Topics to write](https://modding.exvsmod.com/en/docs/contributing/topics) | [徵稿主題](https://modding.exvsmod.com/zh/docs/contributing/topics) / [募集中の内容](https://modding.exvsmod.com/ja/docs/contributing/topics) |
 | [Discussions](https://github.com/kjjkjjzyayufqza/exvs-modding/discussions) | 發問與展示 / 質問と作品紹介 |
 
 [CONTRIBUTING.md](CONTRIBUTING.md) links the guide in each language.

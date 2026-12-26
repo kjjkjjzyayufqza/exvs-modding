@@ -4,7 +4,7 @@ The contract for this repo. `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructi
 
 ## Project
 
-Community guides for modding with EXVS Mod Project, the editor. Anyone can submit a page. Locales: `en`, `zh` (Traditional Chinese), `ja`. Covers MBON, GVS, EXVS2, EXVS2XB, EXVS2OB. Not the live release.
+Community guides for modding with EXVS Mod Project, the editor. Anyone can submit a page. Locales: `en`, `zh` (Traditional Chinese), `ja`. Covers EXVS, FB, MB, MBON, EXVS Force, GVS, EXVS2, EXVS2XB, EXVS2OB. Not the live release. The editor opens MBON, GVS, and the EXVS2 family; `versions/` says what exists for each game.
 
 The rules for people are in `content/docs/contributing/`. An agent that helps someone submit follows them too, and refuses anything about a version in operation.
 
