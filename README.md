@@ -4,8 +4,8 @@
 
 <p align="center">
   <strong>© 2026 <a href="https://github.com/kjjkjjzyayufqza">kjjkjjzyayufqza</a> and <a href="https://github.com/descatal">descatal</a>. All rights reserved.</strong><br>
-  版權所有 kjjkjjzyayufqza 與 descatal<br>
-  著作権 kjjkjjzyayufqza と descatal<br>
+  作者與版權所有 kjjkjjzyayufqza 與 descatal<br>
+  作者・著作権 kjjkjjzyayufqza と descatal<br>
   <a href="LICENSE.md">Copyright and terms</a>
 </p>
 
@@ -53,7 +53,7 @@ Open http://127.0.0.1:2010. 2010 is the arcade release year of the first Extreme
 
 The editor zip is a separate download. It does not belong in this folder.
 
-## Author and copyright
+## Authors and copyright
 
 © 2026 [kjjkjjzyayufqza](https://github.com/kjjkjjzyayufqza) and [descatal](https://github.com/descatal). All rights reserved. The original site is https://modding.exvsmod.com.
 Community pages belong to the writers named on them. Fork this repo only to send changes back. See [LICENSE.md](LICENSE.md).

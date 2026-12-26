@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { holders, site } from '../../lib/author.mjs';
+import { authors, site } from '../../lib/author.mjs';
 import { pageRef } from '../../lib/credit-seal.mjs';
 import { hasCredit } from './image.mjs';
 
@@ -33,10 +33,10 @@ function marks(name, data) {
   const found = [];
   if (hasCredit(data)) found.push('image credit');
   const text = data.toString('utf8');
-  for (const { name } of holders) if (text.includes(name)) found.push(`name ${name}`);
+  for (const { name } of authors) if (text.includes(name)) found.push(`name ${name}`);
   if (text.includes(site.url)) found.push('original address');
   const seal = openSeal(text);
-  if (seal) found.push(`guard sealed for ${seal.holders.map((h) => h.name).join(', ')}, ${seal.site}`);
+  if (seal) found.push(`guard sealed for ${seal.authors.map((a) => a.name).join(', ')}, ${seal.site}`);
   for (const ref of new Set(text.match(/\b[0-9a-f]{16}\b/g))) {
     if (refs.has(ref)) found.push(`mark ${ref} = ${site.url}${refs.get(ref)}`);
     else if (ref === pageRef(basename(name))) found.push(`mark ${ref} = ${basename(name)}`);

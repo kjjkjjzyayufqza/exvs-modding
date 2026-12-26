@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { author, creditLine, holders, site } from '../../lib/author.mjs';
+import { authorNames, authors, creditLine, site } from '../../lib/author.mjs';
 import { pageRef } from '../../lib/credit-seal.mjs';
 import { creditImage } from './image.mjs';
 
@@ -17,7 +17,7 @@ const escaped = Array.from(creditLine(), (c) => `\\${c.codePointAt(0).toString(1
 const cssFallback = `\nbody:not(:has([data-credit]))::after{content:"${escaped}";display:block;padding:12px 16px;text-align:center;font-size:14px}\n`;
 
 function stampHtml(html, path) {
-  const comment = `<!-- ${creditLine(path)} | ${holders.map(({ url }) => url).join(' ')} | ${keep} -->`;
+  const comment = `<!-- ${creditLine(path)} | ${authors.map(({ url }) => url).join(' ')} | ${keep} -->`;
   if (html.includes(comment)) return html;
   return `${html.replace(/^<!DOCTYPE html>/i, (doctype) => `${doctype}${comment}`)}${comment}`;
 }
@@ -25,7 +25,7 @@ function stampHtml(html, path) {
 function checkHtml(html, path) {
   const needed = {
     comment: `<!-- ${creditLine(path)}`,
-    'author meta': `<meta name="author" content="${author.name}"/>`,
+    ...Object.fromEntries(authors.map(({ name }) => [`author meta for ${name}`, `<meta name="author" content="${name}"/>`])),
     'copyright meta': `<meta name="copyright" content="${creditLine(path)}"/>`,
     'structured data': '"copyrightHolder"',
     footer: '<footer data-credit=""',
@@ -62,7 +62,7 @@ for (const entry of readdirSync(out, { recursive: true, withFileTypes: true })) 
     const image = readFileSync(file);
     writeFileSync(
       file,
-      creditImage(image, { ...author, line: creditLine(), source: site.url, ref: pageRef(entry.name) }),
+      creditImage(image, { name: authorNames, url: authors.map(({ url }) => url).join(' '), line: creditLine(), source: site.url, ref: pageRef(entry.name) }),
     );
     count.images++;
   }
@@ -71,7 +71,7 @@ for (const entry of readdirSync(out, { recursive: true, withFileTypes: true })) 
 // Files that carry the names by hand.
 for (const file of ['LICENSE.md', 'README.md', 'package.json', ...['en', 'zh', 'ja'].map((l) => `content/docs/copyright.${l}.mdx`)]) {
   const text = readFileSync(join(root, file), 'utf8');
-  for (const { name } of holders) if (!text.includes(name)) problems.push(`${file}: no ${name}`);
+  for (const { name } of authors) if (!text.includes(name)) problems.push(`${file}: no ${name}`);
 }
 for (const file of ['llms.txt', 'llms-full.txt', 'robots.txt', 'api/search']) {
   if (!readFileSync(join(out, file), 'utf8').includes(creditLine())) problems.push(`${file}: no credit line`);

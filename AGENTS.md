@@ -52,7 +52,7 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 - `lib/community.mjs` holds the allowed tags and the versions in operation. The submit form repeats the tags; `pnpm test` compares them.
 - Link pages by relative file path, e.g. `../scope.mdx`. Links resolve per locale. In page content, only `contributing/rules` names IB. `pnpm content:check` stops it anywhere else.
 - `lib/usage-terms.ts` holds the terms gate shown on every load, the page notices, and the notice added to copies and to `llms`, search, `robots.txt`, and meta output. Keep its three locales in step.
-- `lib/author.mjs` holds the author, both copyright holders, and the original site. `components/author-credit.tsx`, `lib/credit-guard.ts`, and `scripts/credit/` put the credit in pages, copies, and build output.
+- `lib/author.mjs` holds both authors, who share the copyright, and the original site. `components/author-credit.tsx`, `lib/credit-guard.ts`, and `scripts/credit/` put the credit in pages, copies, and build output.
 - Screenshots come from the real editor in that UI language, via `scripts/editor/README.md`. Name buttons as the UI shows them.
 
 ## Skills
