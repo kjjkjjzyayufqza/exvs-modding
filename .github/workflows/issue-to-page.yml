@@ -42,7 +42,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$BRANCH"
-          git add content/docs/tutorials public/shots/community
+          git add content public
           git commit -m "docs: add page from issue $NUMBER" -m "Co-authored-by: $ISSUE_AUTHOR <$ISSUE_AUTHOR_ID+$ISSUE_AUTHOR@users.noreply.github.com>"
           git push origin "$BRANCH"
       - name: Link the pull request form
