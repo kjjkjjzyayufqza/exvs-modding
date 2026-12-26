@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { TutorialDirectoryAnchor } from '@/components/tutorial-directory-anchor';
-import { source } from '@/lib/source';
-import { groupTutorialItems, tutorialLocale } from '@/lib/tutorial-navigation';
+import { tutorialLocale } from '@/lib/tutorial-navigation';
+import { getTutorialGroups } from '@/lib/tutorials';
 
 const labels = {
   en: 'Tutorial topics',
@@ -12,16 +12,11 @@ const labels = {
 
 export function TutorialDirectory({ lang }: { lang: string }) {
   const locale = tutorialLocale(lang);
-  const articles = source.getPages(locale).flatMap((page) => (
-    page.slugs.length === 2 && page.slugs[0] === 'tutorials'
-      ? [{ slug: page.slugs[1], category: page.data.category, item: { title: page.data.title, url: page.url } }]
-      : []
-  ));
 
   return (
     <nav aria-label={labels[locale]} className="not-prose grid max-w-5xl gap-3">
       <TutorialDirectoryAnchor />
-      {groupTutorialItems(articles).map(({ category, items }) => (
+      {getTutorialGroups(lang).map(({ category, items }) => (
         <details
           className="group scroll-mt-24 rounded-xl border border-fd-border bg-fd-card text-fd-card-foreground"
           data-tutorial-category={category.id}

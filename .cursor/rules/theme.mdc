@@ -8,7 +8,8 @@ alwaysApply: false
 
 Project contract: `AGENTS.md`.
 
-- Stock Fumadocs: `neutral` preset and the docs layout. Keep it unless the owner asks for a change.
+- Docs pages are stock Fumadocs: `neutral` preset and the docs layout. Keep them unless the owner asks for a change.
+- The home page has its own design: neutral colors, real editor pictures, almost no motion. No generated pictures.
 - Style changes go through Fumadocs presets, layouts, and CSS variables in `app/global.css`.
 - Interactive content (three.js, model viewers) is a client component, loaded only on pages that use it.
 - UI strings come from `@fumadocs/language` packs. Site strings live in `lib/layout.shared.tsx`.

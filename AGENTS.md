@@ -20,7 +20,7 @@ The rules for people are in `content/docs/contributing/`. An agent that helps so
 - `app/[lang]/`: home and docs routes. `app/(root)/` sends `/` to a language.
 - `lib/`: i18n, content source, UI strings. `components/`: MDX and site components. `scripts/editor/`: build and screenshot the editor.
 - `scripts/community/`: content check, post scan, and the script that turns a form into a page. `.github/`: forms, workflows, replies, `MAINTAINERS.md`.
-- `public/`: logo, favicon. `public/shots/en/` and `public/shots/zh/`: editor screenshots as WebP. `ja` uses `en`. `public/shots/community/`: pictures from contributors, any language.
+- `public/`: logo, favicon. `public/shots/en/` and `public/shots/zh/`: editor screenshots as WebP. `ja` uses `en`. `public/shots/community/`: pictures from contributors, any language. `public/shots/home/`: crops for the home page that read the same in every language.
 
 ## Writing
 
@@ -38,7 +38,8 @@ These rules apply to everything in the repo. Agent replies keep the same limits,
 
 ## Design
 
-- Stock Fumadocs: `neutral` preset and the docs layout. Keep it unless the owner asks for a change.
+- Docs pages are stock Fumadocs: `neutral` preset and the docs layout. Keep them unless the owner asks for a change.
+- The home page has its own design: neutral colors, real editor pictures, almost no motion. No generated pictures. Its parts are `components/home-sections.tsx` and `components/compare-slider.tsx`, its texts `lib/home.ts`.
 - Style changes go through Fumadocs presets, layouts, and CSS variables in `app/global.css`.
 - Icons are lucide names, set by `icon:` in frontmatter or `meta.json`. No icons in running text.
 - Interactive content (three.js, model viewers) is a client component in `components/`, loaded only where used.
