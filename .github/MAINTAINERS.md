@@ -24,7 +24,9 @@ To run it again, delete the branch, then remove and add the label.
 - Discussions and comments are not scanned. Read them.
 - When a new version goes live, add it to `liveVersions` in `lib/community.mjs`.
 
-## Settings for a public repo
+## Repo settings
+
+All are on except **Reported content**, which only the web page can change. Admins may push to `main` directly.
 
 | Setting | Value |
 | --- | --- |

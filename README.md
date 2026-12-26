@@ -1,4 +1,12 @@
-# EXVS Modding
+<p align="center"><a href="https://modding.exvsmod.com"><img src="public/icon-128.png" width="128" height="128" alt="EXVS Modding logo"></a></p>
+
+<h1 align="center">EXVS Modding</h1>
+
+<p align="center">
+  <strong>© 2026 <a href="https://github.com/kjjkjjzyayufqza">kjjkjjzyayufqza</a>. All rights reserved.</strong><br>
+  版權所有 kjjkjjzyayufqza · 著作権 kjjkjjzyayufqza<br>
+  <a href="LICENSE.md">Copyright and terms</a>
+</p>
 
 Community guides for modding MBON, GVS, EXVS2, EXVS2XB, and EXVS2OB with [EXVS Mod Project](https://github.com/kjjkjjzyayufqza/exvs-mod-project).
 Read them at https://modding.exvsmod.com in English, Traditional Chinese, and Japanese.
@@ -47,7 +55,7 @@ The editor zip is a separate download. It does not belong in this folder.
 ## Author and copyright
 
 © 2026 [kjjkjjzyayufqza](https://github.com/kjjkjjzyayufqza). All rights reserved. The original site is https://modding.exvsmod.com.
-Community pages belong to the writers named on them. See [LICENSE.md](LICENSE.md).
+Community pages belong to the writers named on them. Fork this repo only to send changes back. See [LICENSE.md](LICENSE.md).
 
 The author name lives in `lib/author.mjs`. `pnpm build` lists every hand-written file that still has another name.
 `pnpm credit:check <file, folder, or URL>` shows which author marks a copy still carries.

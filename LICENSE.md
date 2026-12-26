@@ -4,7 +4,7 @@ Copyright (c) 2026 kjjkjjzyayufqza (https://github.com/kjjkjjzyayufqza). All rig
 
 Original site: https://modding.exvsmod.com
 
-This covers the text, code, and screenshots made for EXVS Modding.
+This covers the text, code, logo, and screenshots made for EXVS Modding.
 
 You must not:
 
@@ -13,6 +13,11 @@ You must not:
 - Republish or mirror it without the author's permission.
 
 A quote must keep the author name and a link to its source page.
+
+## Forks
+
+GitHub lets everyone fork a public repo on GitHub. A fork is for sending changes back to this repo, and gives no other right.
+You must not publish a site from a fork, turn it into another project, or remove this file or the author credit from it.
 
 ## Contributions
 
